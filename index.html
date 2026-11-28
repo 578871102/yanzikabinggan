@@ -114,8 +114,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v32.9.1.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v32.9.1.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v32.9.7.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v32.9.7.js" fetchpriority="high"></script>
 
    
   <script>
@@ -375,7 +375,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v32.9.1.css','dist/app.v32.9.1.js'];
+      var BOOT_FILES = ['dist/app.v32.9.7.css','dist/app.v32.9.7.js'];
 
 
 
@@ -1842,6 +1842,10 @@
             <div class="ap-btnrow" style="margin:10px 0 6px">
               <button type="button" class="ap-btn pri" id="emoOwnEntry" data-view="emoown">打开聊天情绪自设池 · 自己填的词</button>
             </div>
+             
+            <div class="ap-btnrow" style="margin:2px 0 6px">
+              <button type="button" class="ap-btn pri" id="cjOwnEntry" data-view="cjown">打开世界感知自设池 · 自己填的台词</button>
+            </div>
           </div>
           <p class="data-note">三级标签链（情绪 → 心意 → 交流意图）出自作者的前作「星言」；逻辑连接词另有单独一档（上方「逻辑连接词」）。同一账号 小红书 @言序。</p>
         </div>
@@ -2118,6 +2122,36 @@
           <textarea id="eoInput" class="fs-sheet-ta" rows="6" placeholder="一行一个词，比如：开心呀" aria-label="要加的词，一行一个"></textarea>
           <div class="fs-sheet-note">可一次粘贴多行，一行进一个；你自己这一组里已经写过的一模一样的会跳过（挂进出厂那一组时，与出厂同文的词照存，但不重复占抽中的机会）；超过 12 个字的截到 12 个字存下。</div>
           <div class="fs-sheet-acts"><button type="button" class="soft-btn" id="eoAddYes">添加</button><button type="button" class="soft-btn" id="eoAddNo">取消</button></div>
+        </div>
+      </div>
+    </div>
+     
+    <section class="view" id="cjOwnView">
+      <div class="cjo-page" id="cjoList"></div>
+    </section>
+     
+    <div class="fs-sheet-mask fs-sheet-full" id="cjoAddMask" hidden>
+      <div class="fs-sheet">
+        <div class="fs-sheet-bar">
+          <div class="fs-sheet-t"><span class="fs-sheet-ti" id="cjoAddTi">加台词</span><span class="fs-sheet-en">CJOWN</span></div>
+          <button type="button" class="fs-sheet-close" id="cjoAddClose" aria-label="关闭">×</button>
+        </div>
+        <div class="fs-sheet-body">
+          <div class="cl-grp" id="cjoTgtGrp">
+            <div class="cl-grp-head">
+              <span class="cl-grp-l">加进哪一档</span>
+            </div>
+            <div class="fchips cl-grp-row" id="cjoTgtRow"></div>
+          </div>
+          <div class="cl-grp" id="cjoFamGrp" hidden>
+            <div class="cl-grp-head">
+              <span class="cl-grp-l">加进哪一级</span>
+            </div>
+            <div class="fchips cl-grp-row" id="cjoFamRow"></div>
+          </div>
+          <textarea id="cjoInput" class="fs-sheet-ta" rows="6" placeholder="一行一句，比如：安稳得很，不轰不轰的" aria-label="要加的台词，一行一句"></textarea>
+          <div class="fs-sheet-note" id="cjoAddNote">一行一句，可一次粘贴多行；同一落点已写的一模一样的会跳过；超过 40 个字的截到 40 存下。</div>
+          <div class="fs-sheet-acts"><button type="button" class="soft-btn" id="cjoAddYes">添加</button><button type="button" class="soft-btn" id="cjoAddNo">取消</button></div>
         </div>
       </div>
     </div>
@@ -2581,6 +2615,8 @@
         <div id="lsOutput"><div class="stats-load"><i></i><i></i><i></i></div></div>
       </div>
     </section>
+     
+    <template id="tpl-settingsView">
     <section class="view" id="settingsView">
       <div class="settings-top">
          
@@ -2948,6 +2984,7 @@
         </div>
       </div>
     </section>
+    </template>
      
     <section class="view" id="screenView">
       <div class="diag-page">
