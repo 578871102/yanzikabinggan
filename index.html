@@ -34,7 +34,9 @@
 
 
 
-  .ag-scroll{flex:1 1 auto;min-height:0;overflow-y:auto}
+  
+
+  .ag-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:none}
 
 
 
@@ -114,8 +116,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v33.1.4.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v33.1.4.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v33.2.8.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v33.2.8.js" fetchpriority="high"></script>
 
    
   <script>
@@ -375,7 +377,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v33.1.4.css','dist/app.v33.1.4.js'];
+      var BOOT_FILES = ['dist/app.v33.2.8.css','dist/app.v33.2.8.js'];
 
 
 
@@ -1263,8 +1265,8 @@
         </div>
         <div class="fav-seg" id="collectTabs">
            
-          <button type="button" class="fav-seg-btn" data-tab="ta">TA 的</button>
-          <button type="button" class="fav-seg-btn sel" data-tab="mine">我的</button>
+          <button type="button" class="fav-seg-btn sel" data-tab="ta">TA 的</button>
+          <button type="button" class="fav-seg-btn" data-tab="mine">我的</button>
         </div>
         <div class="fav-search-row" id="favSearchRow" hidden>
           <input id="favSearch" class="fav-search" placeholder="在这页收藏里找…" autocomplete="off">
@@ -1578,7 +1580,7 @@
         </div>
       </div>
        
-      <div class="group-search-wrap" id="cardsSearchRow"><input id="groupSearchInput" class="group-search" placeholder="搜索字卡" autocomplete="off"><button type="button" class="home-add cards-plus" id="newCardGroup" aria-label="新建分组或导入字卡"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
+      <div class="group-search-wrap" id="cardsSearchRow"><input id="groupSearchInput" class="group-search" placeholder="搜索字卡" autocomplete="off"><button type="button" class="home-add cards-plus" id="newCardGroup" aria-label="管理分组或导入字卡"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></button></div>
        
       <div class="cards-search-meta" id="cardsSearchMeta" hidden><span id="cardsSearchMetaN"></span></div>
        
@@ -1601,6 +1603,8 @@
           <button class="cards-menu-item" id="exportVoiceAll">导出全部语音（zip）</button>
           <button class="cards-menu-item" id="addCardsBatch">＋ 批量添加</button>
            
+          <button class="cards-menu-item" id="cardsGrpManage"><span class="menu-label">管理分组</span><small class="menu-tip">改名 · 删除 · 停用</small></button>
+           
           <button class="cards-menu-item" data-view="cardfit">字卡适应度…</button>
            
           <button class="cards-menu-item" id="cardsTidyOpen"><span class="menu-label">整理字卡</span><small class="menu-tip">找重复 · 不花钱</small></button>
@@ -1617,14 +1621,14 @@
        
       <div class="cards-modal-mask" id="cardsPlusMask" hidden>
         <div class="cards-modal cards-menu">
-          <div class="cards-modal-head"><strong>新建</strong><button class="cards-menu-close" id="cardsPlusClose" aria-label="关闭">×</button></div>
+          <div class="cards-modal-head"><strong>新建 / 管理</strong><button class="cards-menu-close" id="cardsPlusClose" aria-label="关闭">×</button></div>
           <button class="cards-menu-item" id="plusImportJson">批量导入字卡（JSON）</button>
           <button class="cards-menu-item" id="plusImportTxt">批量导入字卡（TXT）</button>
           <button class="cards-menu-item" id="plusAddBatch">＋ 批量添加字卡</button>
           <button class="cards-menu-item" id="plusAddImg">＋ 添加表情包 / 图片</button>
            
           <button class="cards-menu-item" id="plusAddVoice">＋ 添加语音（选音频文件）</button>
-          <button class="cards-menu-item" id="plusNewGroup">新建分组</button>
+          <button class="cards-menu-item" id="plusNewGroup"><span class="menu-label">管理分组</span><small class="menu-tip">改名 · 删除 · 停用</small></button>
           <div class="cards-modal-hint">导入会自动按文件里的分组建好组，不用先手动建组；想先建组再逐张加也行</div>
         </div>
       </div>
@@ -1735,18 +1739,13 @@
       </div>
 
        
-      <div class="cards-modal-mask" id="cardsMoveMask" hidden>
-        <div class="cards-modal">
-          <div class="cards-modal-head"><strong>放入分组</strong><button class="cards-menu-close" id="cardsMoveClose" aria-label="关闭">×</button></div>
-          <div class="cards-pick-list" id="cardsMoveList"></div>
-          <div class="cards-modal-row"><button type="button" class="soft-btn" id="cardsMoveCancel">取消</button></div>
-        </div>
-      </div>
 
        
       <div class="cards-modal-mask" id="cardsVoiceMask" hidden>
         <div class="cards-modal">
           <div class="cards-modal-head"><strong>编辑语音卡</strong><button class="cards-menu-close" id="cardsVoiceClose" aria-label="关闭">×</button></div>
+           
+          <div class="cards-modal-hint" id="cardsVoiceGrp"></div>
           <div class="cards-modal-hint">名字 · 字卡库墙上那一行</div>
           <input class="cards-modal-input" id="cardsVoiceName" autocomplete="off" placeholder="这条语音叫什么" aria-label="语音卡的名字">
           <div class="cards-modal-hint">文字内容 · 发出去时印在那条语音下面的整句（留空＝印名字）</div>
@@ -1880,6 +1879,11 @@
           <p class="bx-lead">本站是字卡传讯：聊天里的每一句都从本地字卡池随机抽，不经过任何 AI；接 AI 只是帮忙写卡，不接一切照常。</p>
           <button type="button" class="bx-head-go" id="bxHeadDesk">写一张 <span aria-hidden="true">›</span></button>
         </div>
+         
+        <div class="bx-use" id="bxUseRow">
+          <label class="ap-row"><span>使用帮写字卡</span><input type="checkbox" id="bxOn"></label>
+          <p class="bx-hint" id="bxUseHint"></p>
+        </div>
         <div class="bx-status" id="bxStatus"></div>
         <div class="bx-tabs" id="bxTabs">
           <button type="button" class="scope-chip on" data-bx-tab="api">接口</button>
@@ -1892,7 +1896,7 @@
         <div class="bx-pane" data-bx-pane="api">
           <div class="bx-sec">
             <div class="bx-hd"><span class="bx-t">接口</span><span class="bx-sub">OpenAI 兼容 / MiniMax</span></div>
-            <label class="ap-row"><span>启用</span><input type="checkbox" id="bxOn"></label>
+            <p class="bx-hint">接口配好后，用不用帮写字卡由本页顶部的「使用帮写字卡」决定；关掉后接口、Key 与模型都还留着。</p>
             <div class="bx-cap">给谁用</div>
             <div class="contact-chip-row" id="bxApiWhoRow"></div>
             <label class="ap-row" id="bxApiOwnRow" hidden><span>这一位单独一套</span><input type="checkbox" id="bxApiOwn"></label>
@@ -1994,7 +1998,7 @@
           <div class="bx-sec">
             <div class="bx-hd"><span class="bx-t">它是什么，不是什么</span></div>
             <p class="bx-about">言字卡的本质是字卡传讯：聊天里的每一句话都来自本地字卡池，TA 什么时候回、回几条，由本地概率引擎决定，不经过任何 AI。帮写字卡只做一件事——把「这句话该怎么写」借给外部模型。它不会接管回复，也不会在后台替你聊天。</p>
-            <p class="bx-about">关掉总开关后，这一页不会发出任何请求；已经写好的卡仍留在字卡库与聊天记录里，照常可用。</p>
+            <p class="bx-about">关掉使用开关后，帮写与两条自动触发都不会发出请求（「检测」「试写一张」是你手动点的，仍会发）；已经写好的卡仍留在字卡库与聊天记录里，照常可用。接口与 Key 不会被删掉，随时能再打开。</p>
           </div>
           <div class="bx-sec">
             <div class="bx-hd"><span class="bx-t">隐私与费用</span></div>
@@ -2934,6 +2938,13 @@
         </div>
         <div class="setting-card" data-tab="desk">
           <button type="button" class="mate-jump" id="globalLookLibBtn"><span class="fold-tx"><span class="fold-ti">美化库</span><small class="fold-sum" id="sumLookLibG">方案 · 背景图 · 气泡 · 字体 · 引用框 · 贴纸</small></span></button>
+        </div>
+
+         
+        <div class="set-sec" data-tab="data"><span>功能管理</span><small>用不上的可以卸掉 · 数据留着，随时装回来</small></div>
+        <div class="setting-card fold" data-tab="data" data-fold="feat">
+          <button type="button" class="fold-hd"><span class="fold-ti">已安装的功能</span><span class="fold-sum" id="sumFeat">展开后列出</span><i class="fold-ar">›</i></button>
+          <div class="fold-bd"><p class="data-note">卸掉的功能从「更多」页、底栏和功能大全里一起消失，它那一段代码也不会再下载；<b>聊天记录、字卡、信件这些数据一分不动</b>，想用的时候在这一栏点「装回来」，原样还在。核心四页（会话 · 字卡库 · 聊天 · 设置）不在这张单子里，卸不掉。</p><div id="featBody"><div class="st-idle">点开这一栏就在读，稍等。</div></div></div>
         </div>
 
         <div class="set-sec" data-tab="data"><span>备份与容量</span><small>导出导入 · 占了多少地方</small></div>
@@ -4496,14 +4507,9 @@
       <div class="cl-grp">
         <div class="cl-grp-head">
           <span class="cl-grp-l">加进哪一组</span>
-          <button type="button" class="cl-grp-new" id="clGrpNew">＋ 新建分组</button>
+          <button type="button" class="cl-grp-new" id="clGrpNew">管理分组</button>
         </div>
         <div class="fchips cl-grp-row" id="clGrpRow"></div>
-        <div class="cl-newrow" id="clGrpNewRow" hidden>
-          <input type="text" id="clGrpNewInput" maxlength="24" autocomplete="off" placeholder="新分组名" aria-label="新分组名">
-          <button type="button" class="soft-btn" id="clGrpNewOk">创建</button>
-          <button type="button" class="soft-btn" id="clGrpNewNo">取消</button>
-        </div>
       </div>
       <textarea id="cardLinesInput" class="fs-sheet-ta" rows="6" placeholder="一行一张字卡" aria-label="字卡内容，一行一张"></textarea>
       <div class="fs-sheet-note">可一次粘贴多行，一行进一张；这一组里已经有一模一样的自动跳过。</div>
@@ -5054,6 +5060,15 @@
           <button type="button" class="soft-btn" id="cardsPvCancel">关闭</button>
           <button type="button" class="primary-btn" id="cardsPvEdit">编辑</button>
         </div>
+      </div>
+    </div>
+
+     
+    <div class="cards-modal-mask" id="cardsMoveMask" hidden>
+      <div class="cards-modal" role="dialog" aria-label="放入分组">
+        <div class="cards-modal-head"><strong>放入分组</strong><button class="cards-menu-close" id="cardsMoveClose" aria-label="关闭">×</button></div>
+        <div class="cards-pick-list" id="cardsMoveList"></div>
+        <div class="cards-modal-row"><button type="button" class="soft-btn" id="cardsMoveCancel">取消</button></div>
       </div>
     </div>
      
