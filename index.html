@@ -116,8 +116,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v33.2.8.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v33.2.8.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v33.3.1.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v33.3.1.js" fetchpriority="high"></script>
 
    
   <script>
@@ -377,7 +377,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v33.2.8.css','dist/app.v33.2.8.js'];
+      var BOOT_FILES = ['dist/app.v33.3.1.css','dist/app.v33.3.1.js'];
 
 
 
@@ -1591,143 +1591,7 @@
       <div class="group-list" id="groupList"></div>
       <div class="cards-batch-bar" id="cardsBatchBar" hidden><span class="batch-count" id="batchSelCount">已选 0 项</span><button class="soft-btn" id="batchSelectAll">全选</button><button class="soft-btn" id="batchMove">放入分组</button><button class="soft-btn" id="batchExportVoice" hidden>导出语音</button><button class="soft-btn" id="batchDelete">删除</button><button class="soft-btn" id="batchCancel">取消</button></div>
 
-      <div class="cards-modal-mask" id="cardsMoreMask" hidden>
-        <div class="cards-modal cards-menu">
-          <div class="cards-modal-head"><strong>字卡库操作</strong><button class="cards-menu-close" id="cardsMoreClose" aria-label="关闭">×</button></div>
-          <button class="cards-menu-item" id="importCards">导入字卡（JSON）</button>
-          <button class="cards-menu-item" id="importTxtCards">导入 TXT</button>
-          <button class="cards-menu-item" id="exportCards">导出字卡（JSON）</button>
-           
-          <button class="cards-menu-item" id="exportMilkCards">导出字卡（milk 格式）</button>
-          <button class="cards-menu-item" id="exportTxtCards">导出字卡（TXT）</button>
-          <button class="cards-menu-item" id="exportVoiceAll">导出全部语音（zip）</button>
-          <button class="cards-menu-item" id="addCardsBatch">＋ 批量添加</button>
-           
-          <button class="cards-menu-item" id="cardsGrpManage"><span class="menu-label">管理分组</span><small class="menu-tip">改名 · 删除 · 停用</small></button>
-           
-          <button class="cards-menu-item" data-view="cardfit">字卡适应度…</button>
-           
-          <button class="cards-menu-item" id="cardsTidyOpen"><span class="menu-label">整理字卡</span><small class="menu-tip">找重复 · 不花钱</small></button>
-           
-          <button class="cards-menu-item" id="cardsBxDesk">帮写几张…</button>
-           
-          <button class="cards-menu-item" id="toggleBatchCards"><span class="menu-label">批量管理</span><small class="menu-tip">长按字卡也可</small></button>
-          <button class="cards-menu-item danger" id="clearAllCards">清空全部字卡</button>
-           
-          <div class="cards-modal-hint" id="duplicateHint">自动查重已开启 · 导出分三条路：给 mochi「公用字卡」那一页 ∶ 给 mochi「专属字卡」那一页 ∶ 给 mochi「全量导入」，另出一路给 milk 字卡库 · 导入认 言字卡 与 mochi 导出的 JSON</div>
-        </div>
-      </div>
-
        
-      <div class="cards-modal-mask" id="cardsPlusMask" hidden>
-        <div class="cards-modal cards-menu">
-          <div class="cards-modal-head"><strong>新建 / 管理</strong><button class="cards-menu-close" id="cardsPlusClose" aria-label="关闭">×</button></div>
-          <button class="cards-menu-item" id="plusImportJson">批量导入字卡（JSON）</button>
-          <button class="cards-menu-item" id="plusImportTxt">批量导入字卡（TXT）</button>
-          <button class="cards-menu-item" id="plusAddBatch">＋ 批量添加字卡</button>
-          <button class="cards-menu-item" id="plusAddImg">＋ 添加表情包 / 图片</button>
-           
-          <button class="cards-menu-item" id="plusAddVoice">＋ 添加语音（选音频文件）</button>
-          <button class="cards-menu-item" id="plusNewGroup"><span class="menu-label">管理分组</span><small class="menu-tip">改名 · 删除 · 停用</small></button>
-          <div class="cards-modal-hint">导入会自动按文件里的分组建好组，不用先手动建组；想先建组再逐张加也行</div>
-        </div>
-      </div>
-
-       
-      <div class="cards-modal-mask" id="cardsExpMask" hidden>
-        <div class="cards-modal cards-menu">
-          <div class="cards-modal-head"><strong id="cardsExpTitle">导出哪一本</strong><button class="cards-menu-close" id="cardsExpClose" aria-label="关闭">×</button></div>
-          <div class="cards-modal-hint" id="cardsExpHint"></div>
-          <div id="cardsExpRows"></div>
-          <div class="cards-modal-row">
-            <button type="button" class="soft-btn" id="cardsExpCancel">取消</button>
-          </div>
-        </div>
-      </div>
-
-       
-      <div class="cards-modal-mask" id="cardsExpPickMask" hidden>
-        <div class="cards-modal">
-          <div class="cards-modal-head"><strong>导出勾选的分组</strong><button class="cards-menu-close" id="cardsExpPickClose" aria-label="关闭">×</button></div>
-          <div class="cards-modal-hint" id="cardsExpPickHint"></div>
-          <div id="cardsExpPickList"></div>
-          <div class="cards-modal-row">
-            <button type="button" class="soft-btn" id="cardsExpPickCancel">取消</button>
-            <button type="button" class="primary-btn" id="cardsExpPickOk">导出</button>
-          </div>
-        </div>
-      </div>
-
-       
-      <div class="cards-modal-mask" id="cardsTxtMask" hidden>
-        <div class="cards-modal">
-          <div class="cards-modal-head"><strong>导出 TXT</strong><button class="cards-menu-close" id="cardsTxtClose" aria-label="关闭">×</button></div>
-          <div class="cards-modal-hint" id="cardsTxtHint">勾选要导出的分类</div>
-          <div id="cardsTxtCats"></div>
-          <div class="cards-modal-row">
-            <button type="button" class="soft-btn" id="cardsTxtCancel">取消</button>
-            <button type="button" class="primary-btn" id="cardsTxtOk">导出</button>
-          </div>
-        </div>
-      </div>
-
-       
-      <div class="cards-modal-mask" id="cardsImpMask" hidden>
-        <div class="cards-modal">
-          <div class="cards-modal-head"><strong>导入 TXT</strong><button class="cards-menu-close" id="cardsImpClose" aria-label="关闭">×</button></div>
-          <div class="cards-modal-hint" id="cardsImpHint">只导入到当前公用字卡，【】里是分组名，一行一张</div>
-          <div class="cards-modal-hint">同名分组会并进已有那一组 · 重复的一张不收 · 想换一列就先点上面那一列再导</div>
-          <div class="cards-modal-hint" id="cardsImpWarn" hidden></div>
-          <div class="cards-modal-row">
-            <button type="button" class="soft-btn" id="cardsImpPaste">粘贴内容</button>
-            <button type="button" class="primary-btn" id="cardsImpPick">挑文件</button>
-          </div>
-        </div>
-      </div>
-
-      <div class="cards-modal-mask" id="cardsBindMask" hidden>
-        <div class="cards-modal">
-          <div class="cards-modal-head"><strong>绑定到联系人</strong><button class="cards-menu-close" id="cardsBindClose" aria-label="关闭">×</button></div>
-          <div class="cards-bind-list" id="cardsBindList"></div>
-          <div class="cards-modal-hint">专属字卡只在该联系人的会话里被 TA 使用（群聊里每位成员都用得上自己那份）；公用字卡所有会话共用；选「未绑定」＝这组字卡谁都调不到。</div>
-        </div>
-      </div>
-
-       
-      <div class="cards-modal-mask" id="cardsPasteMask" hidden>
-        <div class="cards-modal">
-          <div class="cards-modal-head"><strong>粘贴导入字卡</strong><button class="cards-menu-close" id="cardsPasteClose" aria-label="关闭">×</button></div>
-          <textarea class="cards-modal-textarea" id="cardsPasteInput" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="把整份 JSON 内容贴进来：既认 言字卡 导出的字卡包，也认 mochi 导出的字卡库"></textarea>
-          <div class="cards-modal-hint" id="cardsPasteHint">这边的「挑文件」起不来时用这一条：先在别处打开那份 JSON（文本编辑器／聊天里发给自己的那条），整份复制后贴进来，后面的导入与「挑文件」完全一样。</div>
-          <div class="cards-modal-row">
-            <button type="button" class="soft-btn" id="cardsPasteCancel">取消</button>
-            <button type="button" class="primary-btn" id="cardsPasteOk">导入</button>
-          </div>
-        </div>
-      </div>
-
-       
-      <div class="cards-modal-mask" id="cardsOwnMask" hidden>
-        <div class="cards-modal">
-          <div class="cards-modal-head"><strong id="cardsOwnTitle">这批专属字卡给谁</strong><button class="cards-menu-close" id="cardsOwnClose" aria-label="关闭">×</button></div>
-          <div class="cards-bind-list" id="cardsOwnList"></div>
-          <div class="cards-modal-hint" id="cardsOwnHint">整批一起给的：点一位就把这次导入进来的全部新分组挂到 TA 名下。想要分开给不同人，就按人各导一次（每次导完挑一位）。</div>
-        </div>
-      </div>
-
-       
-      <div class="cards-modal-mask" id="cardsNameMask" hidden>
-        <div class="cards-modal">
-          <div class="cards-modal-head"><strong id="cardsNameTitle">新建分组</strong><button class="cards-menu-close" id="cardsNameClose" aria-label="关闭">×</button></div>
-          <input class="cards-modal-input" id="cardsNameInput" maxlength="24" autocomplete="off" placeholder="分组名称">
-          <div class="cards-modal-hint" id="cardsNameHint">名字会显示在分组列表里</div>
-          <div class="cards-modal-row">
-            <button type="button" class="soft-btn" id="cardsNameCancel">取消</button>
-            <button type="button" class="primary-btn" id="cardsNameOk">创建</button>
-          </div>
-        </div>
-      </div>
-
        
       <div class="cards-gpick" id="cardsGroupPickMask" hidden>
         <div class="cards-gpick-panel" role="dialog" aria-label="分组">
@@ -1739,22 +1603,6 @@
       </div>
 
        
-
-       
-      <div class="cards-modal-mask" id="cardsVoiceMask" hidden>
-        <div class="cards-modal">
-          <div class="cards-modal-head"><strong>编辑语音卡</strong><button class="cards-menu-close" id="cardsVoiceClose" aria-label="关闭">×</button></div>
-           
-          <div class="cards-modal-hint" id="cardsVoiceGrp"></div>
-          <div class="cards-modal-hint">名字 · 字卡库墙上那一行</div>
-          <input class="cards-modal-input" id="cardsVoiceName" autocomplete="off" placeholder="这条语音叫什么" aria-label="语音卡的名字">
-          <div class="cards-modal-hint">文字内容 · 发出去时印在那条语音下面的整句（留空＝印名字）</div>
-          <textarea class="cards-modal-textarea" id="cardsVoiceText" rows="3" placeholder="发送这条语音时显示的文字" aria-label="发送这条语音时显示的文字"></textarea>
-          <div class="cards-modal-hint">改的只是显示的字，那段录音一个字不动；已经发出去的那几条不跟着变。</div>
-          <div class="cards-modal-row"><button type="button" class="soft-btn" id="cardsVoiceCancel">取消</button><button type="button" class="primary-btn" id="cardsVoiceOk">保存</button></div>
-        </div>
-      </div>
-
       <button id="addCardImages" hidden aria-hidden="true"></button>
     </section>
  
@@ -5067,10 +4915,151 @@
     <div class="cards-modal-mask" id="cardsMoveMask" hidden>
       <div class="cards-modal" role="dialog" aria-label="放入分组">
         <div class="cards-modal-head"><strong>放入分组</strong><button class="cards-menu-close" id="cardsMoveClose" aria-label="关闭">×</button></div>
-        <div class="cards-pick-list" id="cardsMoveList"></div>
+         
+        <div class="cards-mv-top">
+          <div class="fchips cards-mv-scopes" id="cardsMoveScopes"></div>
+          <input class="cards-modal-input cards-mv-search" id="cardsMoveSearch" type="text" inputmode="search" placeholder="搜分组名" autocomplete="off" aria-label="搜分组名">
+        </div>
+        <div class="cards-pick-list cards-mv-list" id="cardsMoveList"></div>
         <div class="cards-modal-row"><button type="button" class="soft-btn" id="cardsMoveCancel">取消</button></div>
       </div>
     </div>
+
+     
+          <button class="cards-menu-item" id="exportMilkCards">导出字卡（milk 格式）</button>
+          <button class="cards-menu-item" id="exportTxtCards">导出字卡（TXT）</button>
+          <button class="cards-menu-item" id="exportVoiceAll">导出全部语音（zip）</button>
+          <button class="cards-menu-item" id="addCardsBatch">＋ 批量添加</button>
+           
+          <button class="cards-menu-item" id="cardsGrpManage"><span class="menu-label">管理分组</span><small class="menu-tip">改名 · 删除 · 停用</small></button>
+           
+          <button class="cards-menu-item" data-view="cardfit">字卡适应度…</button>
+           
+          <button class="cards-menu-item" id="cardsTidyOpen"><span class="menu-label">整理字卡</span><small class="menu-tip">找重复 · 不花钱</small></button>
+           
+          <button class="cards-menu-item" id="cardsBxDesk">帮写几张…</button>
+           
+          <button class="cards-menu-item" id="toggleBatchCards"><span class="menu-label">批量管理</span><small class="menu-tip">长按字卡也可</small></button>
+          <button class="cards-menu-item danger" id="clearAllCards">清空全部字卡</button>
+           
+          <div class="cards-modal-hint" id="duplicateHint">自动查重已开启 · 导出分三条路：给 mochi「公用字卡」那一页 ∶ 给 mochi「专属字卡」那一页 ∶ 给 mochi「全量导入」，另出一路给 milk 字卡库 · 导入认 言字卡 与 mochi 导出的 JSON</div>
+        </div>
+      </div>
+       
+      <div class="cards-modal-mask" id="cardsPlusMask" hidden>
+        <div class="cards-modal cards-menu">
+          <div class="cards-modal-head"><strong>新建 / 管理</strong><button class="cards-menu-close" id="cardsPlusClose" aria-label="关闭">×</button></div>
+          <button class="cards-menu-item" id="plusImportJson">批量导入字卡（JSON）</button>
+          <button class="cards-menu-item" id="plusImportTxt">批量导入字卡（TXT）</button>
+          <button class="cards-menu-item" id="plusAddBatch">＋ 批量添加字卡</button>
+          <button class="cards-menu-item" id="plusAddImg">＋ 添加表情包 / 图片</button>
+           
+          <button class="cards-menu-item" id="plusAddVoice">＋ 添加语音（选音频文件）</button>
+          <button class="cards-menu-item" id="plusNewGroup"><span class="menu-label">管理分组</span><small class="menu-tip">改名 · 删除 · 停用</small></button>
+          <div class="cards-modal-hint">导入会自动按文件里的分组建好组，不用先手动建组；想先建组再逐张加也行</div>
+        </div>
+      </div>
+       
+      <div class="cards-modal-mask" id="cardsExpMask" hidden>
+        <div class="cards-modal cards-menu">
+          <div class="cards-modal-head"><strong id="cardsExpTitle">导出哪一本</strong><button class="cards-menu-close" id="cardsExpClose" aria-label="关闭">×</button></div>
+          <div class="cards-modal-hint" id="cardsExpHint"></div>
+          <div id="cardsExpRows"></div>
+          <div class="cards-modal-row">
+            <button type="button" class="soft-btn" id="cardsExpCancel">取消</button>
+          </div>
+        </div>
+      </div>
+       
+      <div class="cards-modal-mask" id="cardsExpPickMask" hidden>
+        <div class="cards-modal">
+          <div class="cards-modal-head"><strong>导出勾选的分组</strong><button class="cards-menu-close" id="cardsExpPickClose" aria-label="关闭">×</button></div>
+          <div class="cards-modal-hint" id="cardsExpPickHint"></div>
+          <div id="cardsExpPickList"></div>
+          <div class="cards-modal-row">
+            <button type="button" class="soft-btn" id="cardsExpPickCancel">取消</button>
+            <button type="button" class="primary-btn" id="cardsExpPickOk">导出</button>
+          </div>
+        </div>
+      </div>
+       
+      <div class="cards-modal-mask" id="cardsTxtMask" hidden>
+        <div class="cards-modal">
+          <div class="cards-modal-head"><strong>导出 TXT</strong><button class="cards-menu-close" id="cardsTxtClose" aria-label="关闭">×</button></div>
+          <div class="cards-modal-hint" id="cardsTxtHint">勾选要导出的分类</div>
+          <div id="cardsTxtCats"></div>
+          <div class="cards-modal-row">
+            <button type="button" class="soft-btn" id="cardsTxtCancel">取消</button>
+            <button type="button" class="primary-btn" id="cardsTxtOk">导出</button>
+          </div>
+        </div>
+      </div>
+       
+      <div class="cards-modal-mask" id="cardsImpMask" hidden>
+        <div class="cards-modal">
+          <div class="cards-modal-head"><strong>导入 TXT</strong><button class="cards-menu-close" id="cardsImpClose" aria-label="关闭">×</button></div>
+          <div class="cards-modal-hint" id="cardsImpHint">只导入到当前公用字卡，【】里是分组名，一行一张</div>
+          <div class="cards-modal-hint">同名分组会并进已有那一组 · 重复的一张不收 · 想换一列就先点上面那一列再导</div>
+          <div class="cards-modal-hint" id="cardsImpWarn" hidden></div>
+          <div class="cards-modal-row">
+            <button type="button" class="soft-btn" id="cardsImpPaste">粘贴内容</button>
+            <button type="button" class="primary-btn" id="cardsImpPick">挑文件</button>
+          </div>
+        </div>
+      </div>
+      <div class="cards-modal-mask" id="cardsBindMask" hidden>
+        <div class="cards-modal">
+          <div class="cards-modal-head"><strong>绑定到联系人</strong><button class="cards-menu-close" id="cardsBindClose" aria-label="关闭">×</button></div>
+          <div class="cards-bind-list" id="cardsBindList"></div>
+          <div class="cards-modal-hint">专属字卡只在该联系人的会话里被 TA 使用（群聊里每位成员都用得上自己那份）；公用字卡所有会话共用；选「未绑定」＝这组字卡谁都调不到。</div>
+        </div>
+      </div>
+       
+      <div class="cards-modal-mask" id="cardsPasteMask" hidden>
+        <div class="cards-modal">
+          <div class="cards-modal-head"><strong>粘贴导入字卡</strong><button class="cards-menu-close" id="cardsPasteClose" aria-label="关闭">×</button></div>
+          <textarea class="cards-modal-textarea" id="cardsPasteInput" spellcheck="false" autocapitalize="off" autocorrect="off" placeholder="把整份 JSON 内容贴进来：既认 言字卡 导出的字卡包，也认 mochi 导出的字卡库"></textarea>
+          <div class="cards-modal-hint" id="cardsPasteHint">这边的「挑文件」起不来时用这一条：先在别处打开那份 JSON（文本编辑器／聊天里发给自己的那条），整份复制后贴进来，后面的导入与「挑文件」完全一样。</div>
+          <div class="cards-modal-row">
+            <button type="button" class="soft-btn" id="cardsPasteCancel">取消</button>
+            <button type="button" class="primary-btn" id="cardsPasteOk">导入</button>
+          </div>
+        </div>
+      </div>
+       
+      <div class="cards-modal-mask" id="cardsOwnMask" hidden>
+        <div class="cards-modal">
+          <div class="cards-modal-head"><strong id="cardsOwnTitle">这批专属字卡给谁</strong><button class="cards-menu-close" id="cardsOwnClose" aria-label="关闭">×</button></div>
+          <div class="cards-bind-list" id="cardsOwnList"></div>
+          <div class="cards-modal-hint" id="cardsOwnHint">整批一起给的：点一位就把这次导入进来的全部新分组挂到 TA 名下。想要分开给不同人，就按人各导一次（每次导完挑一位）。</div>
+        </div>
+      </div>
+       
+      <div class="cards-modal-mask" id="cardsNameMask" hidden>
+        <div class="cards-modal">
+          <div class="cards-modal-head"><strong id="cardsNameTitle">新建分组</strong><button class="cards-menu-close" id="cardsNameClose" aria-label="关闭">×</button></div>
+          <input class="cards-modal-input" id="cardsNameInput" maxlength="24" autocomplete="off" placeholder="分组名称">
+          <div class="cards-modal-hint" id="cardsNameHint">名字会显示在分组列表里</div>
+          <div class="cards-modal-row">
+            <button type="button" class="soft-btn" id="cardsNameCancel">取消</button>
+            <button type="button" class="primary-btn" id="cardsNameOk">创建</button>
+          </div>
+        </div>
+      </div>
+       
+      <div class="cards-modal-mask" id="cardsVoiceMask" hidden>
+        <div class="cards-modal">
+          <div class="cards-modal-head"><strong>编辑语音卡</strong><button class="cards-menu-close" id="cardsVoiceClose" aria-label="关闭">×</button></div>
+           
+          <div class="cards-modal-hint" id="cardsVoiceGrp"></div>
+          <div class="cards-modal-hint">名字 · 字卡库墙上那一行</div>
+          <input class="cards-modal-input" id="cardsVoiceName" autocomplete="off" placeholder="这条语音叫什么" aria-label="语音卡的名字">
+          <div class="cards-modal-hint">文字内容 · 发出去时印在那条语音下面的整句（留空＝印名字）</div>
+          <textarea class="cards-modal-textarea" id="cardsVoiceText" rows="3" placeholder="发送这条语音时显示的文字" aria-label="发送这条语音时显示的文字"></textarea>
+          <div class="cards-modal-hint">改的只是显示的字，那段录音一个字不动；已经发出去的那几条不跟着变。</div>
+          <div class="cards-modal-row"><button type="button" class="soft-btn" id="cardsVoiceCancel">取消</button><button type="button" class="primary-btn" id="cardsVoiceOk">保存</button></div>
+        </div>
+      </div>
      
     <section class="view" id="avatarlibView">
       <div class="av-page">
