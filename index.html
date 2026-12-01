@@ -116,8 +116,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v33.3.1.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v33.3.1.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v33.3.3.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v33.3.3.js" fetchpriority="high"></script>
 
    
   <script>
@@ -377,7 +377,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v33.3.1.css','dist/app.v33.3.1.js'];
+      var BOOT_FILES = ['dist/app.v33.3.3.css','dist/app.v33.3.3.js'];
 
 
 
@@ -4914,11 +4914,16 @@
      
     <div class="cards-modal-mask" id="cardsMoveMask" hidden>
       <div class="cards-modal" role="dialog" aria-label="放入分组">
-        <div class="cards-modal-head"><strong>放入分组</strong><button class="cards-menu-close" id="cardsMoveClose" aria-label="关闭">×</button></div>
+        <div class="cards-modal-head"><strong>放入分组 · 换绑</strong><button class="cards-menu-close" id="cardsMoveClose" aria-label="关闭">×</button></div>
          
         <div class="cards-mv-top">
           <div class="fchips cards-mv-scopes" id="cardsMoveScopes"></div>
           <input class="cards-modal-input cards-mv-search" id="cardsMoveSearch" type="text" inputmode="search" placeholder="搜分组名" autocomplete="off" aria-label="搜分组名">
+        </div>
+         
+        <div class="cards-mv-own" id="cardsMoveOwnRow">
+          <div class="cards-mv-own-label">或者，把这批字卡直接换绑给一位 TA（归到 TA 名下的同名分组，没有就建一组）</div>
+          <div class="cards-bind-list cards-mv-own-list" id="cardsMoveOwnList"></div>
         </div>
         <div class="cards-pick-list cards-mv-list" id="cardsMoveList"></div>
         <div class="cards-modal-row"><button type="button" class="soft-btn" id="cardsMoveCancel">取消</button></div>
@@ -4926,6 +4931,13 @@
     </div>
 
      
+      <div class="cards-modal-mask" id="cardsMoreMask" hidden>
+        <div class="cards-modal cards-menu">
+          <div class="cards-modal-head"><strong>字卡库操作</strong><button class="cards-menu-close" id="cardsMoreClose" aria-label="关闭">×</button></div>
+          <button class="cards-menu-item" id="importCards">导入字卡（JSON）</button>
+          <button class="cards-menu-item" id="importTxtCards">导入 TXT</button>
+          <button class="cards-menu-item" id="exportCards">导出字卡（JSON）</button>
+           
           <button class="cards-menu-item" id="exportMilkCards">导出字卡（milk 格式）</button>
           <button class="cards-menu-item" id="exportTxtCards">导出字卡（TXT）</button>
           <button class="cards-menu-item" id="exportVoiceAll">导出全部语音（zip）</button>
