@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.9.3.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.9.3.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.9.3.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.9.3.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.9.3.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.9.3.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.9.3.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.9.3.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.9.3.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.9.3.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.9.3.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.9.3.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.9.3.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.9.3.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.9.3.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.9.3.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.9.3.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.9.3.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.9.3.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.9.3.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.9.3.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.9.3.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.9.3.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.9.3.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.9.3.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.9.6.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.9.6.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.9.6.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.9.6.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.9.6.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.9.6.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.9.6.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.9.6.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.9.6.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.9.6.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.9.6.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.9.6.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.9.6.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.9.6.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.9.6.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.9.6.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.9.6.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.9.6.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.9.6.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.9.6.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.9.6.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.9.6.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.9.6.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.9.6.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.9.6.update.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -394,9 +394,13 @@ s.onerror = function () { fin(false); };
 });
 }
 function _lazyStart(id) {
-const ready = window.__ordinalDataReady;
-if (ready && typeof ready.then === 'function') return ready.then(function () { return _lazyStartNow(id); });
+const go = function () {
+if (id && typeof featChunkOff === 'function' && featChunkOff(id)) return Promise.resolve(true);
 return _lazyStartNow(id);
+};
+const ready = window.__ordinalDataReady;
+if (ready && typeof ready.then === 'function') return ready.then(go);
+return go();
 }
 function _lazyStartNow(id) {
 const c = LAZY_CFG.filter(function (x) { return x.id === id; })[0];
@@ -4897,9 +4901,10 @@ try { renderFeatPage(); } catch (e) {}
 try { if (typeof renderChatHome === 'function') renderChatHome(); } catch (e) {}
 try { if (typeof renderChatsList === 'function') renderChatsList(); } catch (e) {}
 try { if (typeof renderShortcutsPage === 'function') renderShortcutsPage(); } catch (e) {}
+try { if (typeof _askHistSync === 'function') _askHistSync(); } catch (e) {}
 try {
 var v = document.body && document.body.dataset.view;
-if (v && featOff(v) && typeof showView === 'function') showView('home');
+if (v && featOff(v) && typeof showView === 'function') showView('chat');
 } catch (e) {}
 try { if (featOff('player') && typeof _plStopAudio === 'function') _plStopAudio(); } catch (e) {}
 try { if (featOff('sleeproom') && typeof window.__srGateStop === 'function') window.__srGateStop(); } catch (e) {}
@@ -29254,7 +29259,7 @@ try { (window.__shellBinds = window.__shellBinds || {})['mailboxView'] = _mailbo
 try { if (document.getElementById('mailboxView')) _mailboxBindShell(); } catch (e) {}
 const MB_BOOK_NAME = { proactive: 'TA 的来信', reply: 'TA 的回信', sent: '我的写信' };
 const MB_SEARCH_MAX = 200;
-const _mbSearchState = { q: '', book: 'all', time: 'all', from: '', to: '', exact: false };
+const _mbSearchState = { q: '', book: 'all', time: 'all', from: '', to: '', exact: false, who: 'all' };
 let _mbSearchTimer = null;
 function _mbSearchTsOf(m) {
 if (!m) return 0;
@@ -29286,6 +29291,19 @@ if (ex) { ex.classList.toggle('on', !!st.exact); ex.setAttribute('aria-pressed',
 const dates = $('#mbSearchDates'); if (dates) dates.hidden = st.time !== 'custom';
 const fr = $('#mbSearchFrom'); if (fr && fr.value !== st.from) fr.value = st.from || '';
 const to = $('#mbSearchTo'); if (to && to.value !== st.to) to.value = st.to || '';
+_mbSearchWhoPaint();
+}
+function _mbSearchWhoPaint() {
+const box = $('#mbSearchWho');
+if (!box) return;
+const has = {};
+(data.receivedLetters || []).forEach(m => { if (m && m.cid) has[m.cid] = 1; });
+(data.sentLetters || []).forEach(m => { if (m && m.cid) has[m.cid] = 1; });
+const rows = [{ id: 'all', name: '全部' }];
+_mbSingles().forEach(c => { if (has[c.id] || _mbSearchState.who === c.id) rows.push({ id: c.id, name: _mbOwnerName(c.id) || 'TA' }); });
+if (!rows.some(x => x.id === _mbSearchState.who)) _mbSearchState.who = 'all';
+box.innerHTML = '<span class="mb-sf-lb">人</span>' + rows.map(a =>
+`<button type="button" class="mb-sf-chip${_mbSearchState.who === a.id ? ' on' : ''}" data-mb-swho="${escapeHTML(a.id)}">${escapeHTML(a.name)}</button>`).join('');
 }
 function _mbSearchRun() {
 const st = _mbSearchState;
@@ -29302,6 +29320,7 @@ return;
 }
 const rows = _mbSearchAllRows().filter(r => {
 if (st.book !== 'all' && r.book !== st.book) return false;
+if (st.who !== 'all' && String(r.m.cid || mainChatId()) !== String(st.who)) return false;
 if (!_srchTimeHit(r.ts, st.time, st.from, st.to)) return false;
 if (!hasQ) return true;
 const owner = _mbOwnerName(r.m.cid || mainChatId());
@@ -29379,13 +29398,15 @@ const bk = e.target.closest('[data-mb-sbook]');
 if (bk) { _mbSearchState.book = bk.dataset.mbSbook || 'all'; _mbSearchSyncUI(); _mbSearchRun(); return; }
 const tm = e.target.closest('[data-mb-stime]');
 if (tm) { _mbSearchState.time = tm.dataset.mbStime || 'all'; _mbSearchSyncUI(); _mbSearchRun(); return; }
+const wh = e.target.closest('[data-mb-swho]');
+if (wh) { _mbSearchState.who = wh.dataset.mbSwho || 'all'; _mbSearchSyncUI(); _mbSearchRun(); return; }
 if (e.target.closest('#mbSearchExact')) {
 _mbSearchState.exact = !_mbSearchState.exact;
 _mbSearchSyncUI(); _mbSearchRun(); return;
 }
 if (e.target.closest('#mbSearchReset')) {
 _mbSearchState.q = ''; _mbSearchState.book = 'all'; _mbSearchState.time = 'all';
-_mbSearchState.from = ''; _mbSearchState.to = ''; _mbSearchState.exact = false;
+_mbSearchState.from = ''; _mbSearchState.to = ''; _mbSearchState.exact = false; _mbSearchState.who = 'all';
 const inp = $('#mbSearchInput'); if (inp) inp.value = '';
 _mbSearchSyncUI(); _mbSearchRun(); return;
 }
@@ -38938,7 +38959,7 @@ return true;
 function showView(name) {
 try { window.__ltTag && window.__ltTag('切页'); } catch (e0) {}
 if (typeof featOff === 'function' && featOff(name)) {
-if (typeof showToast === 'function') showToast('这个功能已经收起来了——在「更多 → 功能管理」里能放回（更多 → 数据 → 功能管理 也有）', 4200);
+if (typeof showToast === 'function') showToast('这个功能已经关闭了——在「更多 → 功能管理」里打开（更多 → 数据 → 功能管理 也有）', 4200);
 return;
 }
 if (name === 'emotion') { currentSysCardsTab = PRESET_EMO_TAB; name = 'syscards'; }
@@ -52267,8 +52288,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v34.9.3';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.9.3' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v34.9.6';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.9.6' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();

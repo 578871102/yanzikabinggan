@@ -1037,6 +1037,7 @@ const has = !!raw || _mmQueryTime !== 'all' || _mmQueryAuthor !== 'all';
 if (!has) { note.textContent = '按正文、评论或作者找；空格分多个词＝都要命中，「整句」＝按原样匹配；可叠加时间和作者。'; return; }
 const terms = typeof _srchTermsOf === 'function' ? _srchTermsOf(_mmQuery, _mmQueryExact) : (raw ? [raw.toLowerCase()] : []);
 const n = (data.moments || []).filter(m => {
+if (_mmFilter !== 'all' && String(m.author) !== String(_mmFilter)) return false;
 if (_mmQueryAuthor !== 'all' && String(m.author) !== String(_mmQueryAuthor)) return false;
 if (typeof _srchTimeHit === 'function' && !_srchTimeHit(_mmTs(m), _mmQueryTime, _mmQueryFrom, _mmQueryTo)) return false;
 return terms.length ? _mmSearchMatch(m, terms, _mmQueryField) : true;
@@ -1106,6 +1107,7 @@ const rows = (data.moments || []).slice().sort((a, b) => _mmTs(b) - _mmTs(a));
 const i = rows.findIndex(m => String(m.id) === String(id));
 if (i < 0) return;
 const key = _mmBucketKey(_mmTs(rows[i]));
+_mmClosedBuckets[key] = false;
 let n = 0;
 for (let j = 0; j <= i; j++) if (_mmBucketKey(_mmTs(rows[j])) === key) n++;
 if (n > (_mmShown[key] || 0)) _mmShown[key] = n;
@@ -1718,7 +1720,8 @@ const tsh = $('#mmTimeSheet');
 if (tsh) tsh.addEventListener('click', e => {
 if (e.target === tsh || e.target.closest('.fs-sheet-close')) { tsh.hidden = true; return; }
 if (e.target.closest('#mmTimeExpand')) {
-_mmClosedBuckets = {}; _momentsKey = ''; renderMoments(); tsh.hidden = true; return;
+(data.moments || []).forEach(m => { _mmClosedBuckets[_mmBucketKey(_mmTs(m))] = false; });
+_momentsKey = ''; renderMoments(); tsh.hidden = true; return;
 }
 if (e.target.closest('#mmTimeCollapse')) {
 (data.moments || []).forEach(m => { _mmClosedBuckets[_mmBucketKey(_mmTs(m))] = true; });
