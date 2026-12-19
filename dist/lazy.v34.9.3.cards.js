@@ -324,9 +324,10 @@ const v = (document.body && document.body.dataset.view) || '';
 if (v === 'syscards') return document.getElementById('sysCardsView') || $('#cardsView');
 return document.getElementById('cardsView');
 }
+var _groupPickAnchor = null;
 function _placeGroupPick() {
 const view = _groupPickHostView();
-const btn = view && view.querySelector('[data-cards-group-all]');
+const btn = (_groupPickAnchor && _groupPickAnchor.isConnected) ? _groupPickAnchor : (view && view.querySelector('[data-cards-group-all]'));
 const panel = $('#cardsGroupPickMask .cards-gpick-panel');
 if (!view || !btn || !panel) return;
 const vr = view.getBoundingClientRect(), br = btn.getBoundingClientRect();
@@ -354,7 +355,8 @@ function _reflowGroupPick() { const m = $('#cardsGroupPickMask'); if (m && !m.hi
 window.addEventListener('resize', _reflowGroupPick);
 if (window.visualViewport) window.visualViewport.addEventListener('resize', _reflowGroupPick);
 function _closeGroupPick() { const m = $('#cardsGroupPickMask'); if (m) m.hidden = true; }
-function _openGroupPick() {
+function _openGroupPick(anchor) {
+_groupPickAnchor = anchor || null;
 _groupPickQ = '';
 const inp = $('#cardsGroupPickSearch');
 if (inp) inp.value = '';
@@ -372,7 +374,7 @@ if ($('#cardsGroupPickClose')) $('#cardsGroupPickClose').onclick = _closeGroupPi
 document.addEventListener('click', e => {
 const m = $('#cardsGroupPickMask');
 if (!m || m.hidden) return;
-if (e.target.closest('#cardsGroupPickMask') || e.target.closest('[data-cards-group-all]')) return;
+if (e.target.closest('#cardsGroupPickMask') || e.target.closest('[data-cards-group-all]') || e.target.closest('#cardsQuickTarget')) return;
 m.hidden = true;
 });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') _closeGroupPick(); });
@@ -674,6 +676,7 @@ box.hidden = false;
 box.innerHTML = labels.map(L => `<button type="button" class="fchip${L === _sysOwnLab ? ' on' : ''}" data-sys-own-lab="${escapeHTML(L)}">${escapeHTML(L)}</button>`).join('');
 }
 function _sysOwnSheetOpen(groupName, idx) {
+if (typeof featOff === 'function' && featOff('presetown')) { if (typeof showToast === 'function') showToast('「其他功能字卡库」已在「功能管理」里关闭'); return; }
 if (!groupName || typeof presetOwnEnsure !== 'function' || typeof presetOwnCards !== 'function') return;
 _sysOwnSheetClose();
 _sysOwnGroup = groupName;
@@ -769,6 +772,34 @@ if (_lpFired) { _lpFired = false; return; }
 const root = e.currentTarget;
 const presetOnly = root.id === 'sysCardList';
 const paint = () => renderGroups('#' + root.id, presetOnly ? '#sysCardsSub' : '#cardsSub', presetOnly);
+if (e.target.closest('[data-cards-batch-toggle]')) {
+if (cardsBatchMode) exitCardsBatch(); else enterCardsBatch('');
+return;
+}
+if (e.target.closest('[data-empty-ai]')) {
+const ce = document.getElementById('cardsBxEntry');
+if (ce && !ce.hidden) { ce.click(); return; }
+if (typeof bxDeskOpen === 'function') { bxDeskOpen({ from: 'cards' }); return; }
+if (typeof ensureChunk === 'function') {
+ensureChunk('bangxie', 9000).then(ok => {
+if (ok && typeof bxDeskOpen === 'function') bxDeskOpen({ from: 'cards' });
+else if (typeof showToast === 'function') showToast('帮写台没打开，网络好了再点一次');
+});
+}
+return;
+}
+const evSmp = e.target.closest('[data-empty-ev-sample]');
+if (evSmp) {
+const inp = document.getElementById('cardsQuickInput');
+if (inp) inp.value = evSmp.dataset.emptyEvSample || '';
+_qaSubmit();
+return;
+}
+const evEx = e.target.closest('[data-ev-example]');
+if (evEx) { _qaFillEvExample(evEx.dataset.evExample || ''); return; }
+const evRoom = e.target.closest('[data-ev-room]');
+if (evRoom) { currentEvRoom = evRoom.dataset.evRoom || ''; paint(); return; }
+if (e.target.closest('[data-cards-more-cats]')) { _cardsMoreOpen = !_cardsMoreOpen; paint(); return; }
 const soAdd = e.target.closest('[data-sys-own-add]');
 if (soAdd) { _sysOwnSheetOpen(soAdd.dataset.sysOwnAdd, -1); return; }
 const soEdit = e.target.closest('[data-sys-own-edit]');
@@ -830,6 +861,7 @@ currentCardsScope = sc.dataset.cardsScope;
 const _wantTab = sc.dataset.cardsScopeTab;
 if (_wantTab && CARD_CATEGORIES.includes(_wantTab)
 && !(currentCardsScope === 'public' && OWN_ONLY_CATEGORIES.includes(_wantTab))) currentCardsTab = _wantTab;
+currentEvRoom = '';
 saveCardsScope(); cardsSelectGroup(-1, ''); _clearCardsSearch(); cardsBatchSel.clear(); paint(); updateBatchBar(); return;
 }
 const catOpen = e.target.closest('[data-sys-cat-open]');
@@ -859,10 +891,15 @@ if (si) si.value = '';
 const panel = document.getElementById('sysCatPanel');
 if (panel) panel.hidden = true;
 document.querySelectorAll('[data-sys-cat-open]').forEach(b => b.setAttribute('aria-expanded', 'false'));
-} else currentCardsTab = tab.dataset.cardsTab;
+} else {
+currentCardsTab = tab.dataset.cardsTab;
+currentEvRoom = '';
+const _moreCats = ['表情包', '图片', '拍一拍', '语音', (typeof HOME_EVENT_CATEGORY !== 'undefined' ? HOME_EVENT_CATEGORY : '小窝事件')];
+_cardsMoreOpen = _moreCats.indexOf(currentCardsTab) >= 0;
+}
 cardsSelectGroup(-1, ''); _clearCardsSearch(); cardsBatchSel.clear(); paint(); updateBatchBar(); return;
 }
-if (e.target.closest('[data-cards-group-all]')) { _openGroupPick(); return; }
+if (e.target.closest('[data-cards-group-all]')) { _openGroupPick(e.target.closest('[data-cards-group-all]')); return; }
 if (e.target.closest('[data-cards-tidy]')) { showView('cardtidy'); return; }
 const secOpen = e.target.closest('[data-group-open]');
 if (secOpen) { cardsSelectGroup(Number(secOpen.dataset.groupOpen), secOpen.dataset.groupOpenName || ''); paint(); return; }
@@ -873,6 +910,7 @@ if (who) {
 const wid = who.dataset.cardsWho;
 saveCardsWho(wid);
 _cardsPctPickCid = (wid && wid !== 'all' && wid !== '_none') ? wid : '';
+currentEvRoom = '';
 cardsSelectGroup(-1, ''); _clearCardsSearch(); cardsBatchSel.clear(); paint(); updateBatchBar();
 if (typeof renderCardsPctBar === 'function') renderCardsPctBar();
 return;
@@ -1329,6 +1367,8 @@ if (lab) lab.textContent = text; else btn.textContent = text;
 function updateBatchBar() {
 const el = $('#batchSelCount');
 if (el) el.textContent = `已选 ${cardsBatchSel.size} 项`;
+const sa = $('#batchSelectAll');
+if (sa) sa.textContent = String(groupSearch || '').trim() ? '全选结果' : ((selectedGroupGi >= 0 || selectedGroupName) ? '全选本组' : '全选本分类');
 const ex = $('#batchExportVoice');
 if (ex) ex.hidden = currentCardsTab !== '语音' && !String(groupSearch || '').trim();
 }
@@ -2169,7 +2209,7 @@ showToast(`已导入 ${Object.keys(groups).length} 个分组 · 收进 ${added} 
 } catch { hideProgress(); showToast('TXT 文件格式不正确'); }
 }
 if ($('#importTxtCards')) $('#importTxtCards').onclick = _openCardsImp;
-var _ORD_TO_MOCHI = { '主字卡': 'text', '颜文字': 'kaomoji', 'emoji': 'emoji', '表情包': 'sticker', '图片': 'image', '拍一拍': 'poke', '语音': 'voice', '帮写字卡': 'text' };
+var _ORD_TO_MOCHI = { '主字卡': 'text', '颜文字': 'kaomoji', 'emoji': 'emoji', '表情包': 'sticker', '图片': 'image', '拍一拍': 'poke', '语音': 'voice', '帮写字卡': 'text', '小窝事件': 'text' };
 function _outCardStr(c, t) {
 const v = voiceCardParts(c);
 if (t === 'sticker' || t === 'image') return v ? '' : (cardImage(c) || '');
@@ -2532,7 +2572,7 @@ _expSaveJson(_buildMochiExport(allow), '言字卡-字卡.json', '言字卡-字�
 head + '带两本，走 mochi 的「全量导入」。' + _expLossNote(voiceN, dropN));
 }
 };
-var _TXT_EXP_CATS = ['主字卡', '颜文字', 'emoji', '拍一拍', '帮写字卡'];
+var _TXT_EXP_CATS = ['主字卡', '颜文字', 'emoji', '拍一拍', '帮写字卡', '小窝事件'];
 function _txtExpCount(cat) {
 let gn = 0, cn = 0;
 data.groups.forEach(g => {
@@ -2972,12 +3012,34 @@ return gg && !gg.off && !gg.preset && !gg.system && (gg.category || '主字卡')
 });
 if (row) gi = row.gi;
 }
-const g = gi >= 0 ? data.groups[gi] : null;
-if (!g || g.preset || g.system) return hide();
-_qaGi = gi;
+let g = gi >= 0 ? data.groups[gi] : null;
+if (g && (g.preset || g.system)) g = null;
+_qaGi = g ? gi : -1;
 host.hidden = false;
+const _evCat = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
+const _evTab = cat === _evCat;
+const tgt = document.getElementById('cardsQuickTarget');
+if (tgt) {
+tgt.innerHTML = g
+? '存到「<b>' + escapeHTML(g.name || '未命名') + '</b>」'
+: '自动新建「<b>' + escapeHTML('新' + cat + '组') + '</b>」';
+tgt.title = g ? '点一下切换目标分组' : '还没有分组：存的时候自动新建一组';
+}
 const inp = document.getElementById('cardsQuickInput');
-if (inp) inp.placeholder = `写一句 · 回车存「${g.name || '未命名'}」`;
+if (inp) inp.placeholder = _evTab
+? (g ? `写一条事件 · 例：客厅｜沙发｜窝着看手机｜10~40` : `写一条事件 · 回车自动新建「新${cat}组」`)
+: (g ? `写一句 · 回车存「${g.name || '未命名'}」` : `写一句 · 回车自动新建「新${cat}组」`);
+}
+function _qaFillEvExample(txt) {
+const _evCat = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
+if (currentCardsTab !== _evCat) return;
+if (cardsBatchMode) { showToast('先退出批量管理，再添加事件'); return; }
+renderCardsQuick();
+const inp = document.getElementById('cardsQuickInput');
+if (!inp) return;
+inp.value = String(txt || '');
+try { inp.focus(); } catch (e) {}
+try { inp.dispatchEvent(new Event('input', { bubbles: true })); } catch (e) {}
 }
 async function _qaSubmit() {
 if (_qaBusy) return;
@@ -2985,11 +3047,33 @@ const inp = document.getElementById('cardsQuickInput');
 if (!inp) return;
 const raw = String(inp.value || '').trim().slice(0, 120);
 if (!raw) return;
-const g = data.groups[_qaGi];
-if (!g) { renderCardsQuick(); return; }
 if (typeof _ownAddBlocked === 'function' && _ownAddBlocked()) { _ownAddBlockTip(); return; }
+let g = data.groups[_qaGi];
+let created = false;
+if (!g || g.preset || g.system || (g.category || '主字卡') !== currentCardsTab
+|| cardScope(g) !== currentCardsScope || !_cardsOwnerMatch(g)) {
+const cat = currentCardsTab;
+const owner = _newGroupOwnerOf();
+let name = '新' + cat + '组', i = 1;
+while (data.groups.some(x => x && !x.preset && !x.system && (x.category || '主字卡') === cat
+&& cardScope(x) === currentCardsScope && (x.name || '') === name
+&& (currentCardsScope !== 'own' || (x.contactId || '') === owner))) name = '新' + cat + '组' + (++i);
+g = _newGroup(name, cat); g.contactId = owner;
+data.groups.push(g);
+_qaGi = data.groups.length - 1;
+cardsSelectGroup(_qaGi, g.name);
+created = true;
+}
 const r = _cardsAbsorbLines(g, [raw]);
-if (!r.added) { showToast(r.dup ? '这一组已经有这句了' : '这句存不进去（文字卡不收图或读不懂的字节）'); return; }
+if (!r.added) {
+if (created) {
+const i = data.groups.indexOf(g);
+if (i >= 0) data.groups.splice(i, 1);
+cardsSelectGroup(-1, '');
+renderGroups();
+}
+showToast(r.dup ? '这一组已经有这句了' : '这句存不进去（文字卡不收图或读不懂的字节）'); return;
+}
 _qaBusy = true;
 try {
 await save();
@@ -2997,7 +3081,7 @@ inp.value = '';
 renderGroups();
 const again = document.getElementById('cardsQuickInput');
 if (again) again.focus();
-showToast(`已存进「${g.name || '未命名'}」`);
+showToast(`已存进「${g.name || '未命名'}」${created ? '（新建分组）' : ''}`);
 } finally { _qaBusy = false; }
 }
 (function _qaBind() {
@@ -3009,6 +3093,13 @@ _qaSubmit();
 });
 const btn = document.getElementById('cardsQuickSave');
 if (btn) btn.addEventListener('click', e => { e.preventDefault(); _qaSubmit(); });
+const tgt = document.getElementById('cardsQuickTarget');
+if (tgt) tgt.addEventListener('click', e => {
+e.preventDefault(); e.stopPropagation();
+const m = document.getElementById('cardsGroupPickMask');
+if (m && !m.hidden && _groupPickAnchor === tgt) { _closeGroupPick(); return; }
+_openGroupPick(tgt);
+});
 })();
 var CARD_AUDIO_MAX = 2 * 1024 * 1024;
 var _voiceTargetGi = -1;

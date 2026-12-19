@@ -651,13 +651,16 @@ var BX_PRESETS = [
 { id: 'relay', kind: 'openai', name: '中转站', base: '', model: '' }
 ];
 var BX_MM_MODELS = ['MiniMax-M2', 'MiniMax-M1', 'MiniMax-Text-01', 'abab6.5s-chat', 'abab6.5g-chat'];
+var BX_EV_TYPE_ID = 'homeev';
+var BX_EV_REQ = '写几条情侣小窝里的随机事件，每条一行，格式固定：房间｜东西｜做了什么｜最少~最多分钟（房间只能是客厅、卧室、书房、厨房、餐厅、浴室、阳台、玄关之一；东西要具体，动作是日常小事，时长用阿拉伯数字分钟，1~90）。';
 var BX_TPLS = [
 { id: 'day', name: '日常', text: '写几句日常的、像随口发过来的话。' },
 { id: 'night', name: '晚安', text: '写几句睡前会说的话，语气亲近但不要腻。' },
 { id: 'miss', name: '想念', text: '写几句想念对方、但不直接说「想你」的话。' },
 { id: 'sorry', name: '道歉', text: '写几句在闹别扭后先软下来的话，别解释太多。' },
 { id: 'ask', name: '邀约', text: '写几句约对方一起做点什么的话，具体一点。' },
-{ id: 'care', name: '关心', text: '写几句问对方今天怎么样的话，别像查岗。' }
+{ id: 'care', name: '关心', text: '写几句问对方今天怎么样的话，别像查岗。' },
+{ id: BX_EV_TYPE_ID, name: '小窝事件', text: BX_EV_REQ }
 ];
 function BX_TYPES_OF() {
 try {
@@ -1516,7 +1519,7 @@ const mate = bxMate(cid);
 const who = _bxNameOf(cid);
 const plan = _bxTypePlan(o.types, o.each, o.total);
 const n = plan.length ? plan.reduce((a, b) => a + b.k, 0) : Math.max(1, Math.min(BX_MAX_N, Number(o.n) || 1));
-const maxLen = _bxNum(o.maxLen, 6, 80, cfg.maxLen);
+const maxLen = o.event ? 80 : _bxNum(o.maxLen, 6, 80, cfg.maxLen);
 const L = [];
 L.push('你是「言字卡」的写卡助手。只输出 JSON，不要 Markdown 代码块，不要解释。');
 L.push('言字卡是一款用字卡传讯的应用：用户和一位虚拟联系人互发短句字卡。你只帮用户想「下一张字卡写什么」，不参与聊天系统的回复调度。');
@@ -1567,6 +1570,14 @@ const _banCh = _ban.marks.map(id => (BX_MARKS.filter(x => x.id === id)[0] || {})
 _banLines.push('正文里不准出现这些标点（一个都不许）：' + _banCh);
 }
 L.push('【基本要求（每一条都必须遵守，优先级高于其它写法建议）】\n' + _banLines.join('\n'));
+}
+if (o.event) {
+L.push('【小窝事件（这次要写这种事件时，优先于下面「不要写动作或场景旁白」那条）】\n'
++ '每条一行，格式固定：房间｜东西｜做了什么｜最少~最多分钟。\n'
++ '· 房间只能是：客厅、卧室、书房、厨房、餐厅、浴室、阳台、玄关之一。\n'
++ '· 东西要具体（沙发、台灯、水壶、窗边…），动作是日常小事；时长用阿拉伯数字分钟，1~90。\n'
++ '· 不要编号、不要引号、不要解释；一条事件就是一张卡。\n'
++ '· 示例：客厅｜沙发｜窝着看手机｜10~40');
 }
 L.push('【写法】');
 L.push('1. 贴人优先：先按【世界观】与【' + who + ' 的人设／说话习惯】判断「这像不像这一个人会说的」；宁可具体、笨拙，也不要放到谁身上都成立的万能甜话。称呼、口癖、句长必须与设定和口吻样本一致。');
@@ -1892,19 +1903,20 @@ if (_bxJob === ctrl) _bxJob = null;
 if (lastErr) throw lastErr;
 const _msg0 = (j && j.choices && j.choices[0]) ? (j.choices[0].message || { text: j.choices[0].text }) : null;
 const _got = _bxMsgText(_msg0 || {});
-const _rescued = (!_got.text.trim() && _got.reasoning.trim()) ? _bxRescueCards(_got.reasoning, n, api.maxLen, banRe) : null;
+const _lim = o.event ? 80 : api.maxLen;
+const _rescued = (!_got.text.trim() && _got.reasoning.trim()) ? _bxRescueCards(_got.reasoning, n, _lim, banRe) : null;
 if (!_got.text.trim() && !_rescued) throw _bxNoTextErr(_msg0 || {}, j && j.__bxUrl);
 const c = _got.text.trim() ? _got.text : JSON.stringify({ cards: _rescued.cards });
-const out = _bxParse(c, n, api.maxLen, banRe);
+const out = _bxParse(c, n, _lim, banRe);
 if (o.autoGroup && out.cards.length) {
 if (token !== _bxJobToken) throw _bxCancelErr();
 if (onDelta) { try { onDelta('', 'group'); } catch (e2) {} }
 let g = '';
-try { g = await _bxGroupNameAsk(cid, out.cards, { groups: _bxGroupsOf(cid).map(x => x.name) }); }
+try { g = await _bxGroupNameAsk(cid, out.cards, { groups: _bxGroupsOf(cid, o.cat, o.scope).map(x => x.name) }); }
 catch (e2) {
 if (e2 && (e2.canceled || e2.aborted)) throw e2;
 }
-out.group = g || _bxGroupGuessLocal(cid, out.cards);
+out.group = g || _bxGroupGuessLocal(cid, out.cards, o.cat, o.scope);
 } else {
 out.group = '';
 }
@@ -1918,22 +1930,35 @@ out.promptChars = Array.from(sysPrompt).length + Array.from(o.req ? String(o.req
 try { _bxUsageAdd(out.usage, 1, '帮写', (j && j.model) || api.model, null, api); } catch (e) {}
 return out;
 }
-function _bxGroupsOf(cid) {
-return (data.groups || []).filter(g => g && !g.preset && g.category === '帮写字卡' && cardScope(g) === 'own' && g.contactId === cid);
-}
-function _bxUniqueGroupName(name, cid) {
-const base = _bxCleanGroup(name) || '未分组';
-let out = base, i = 1;
-while (_bxGroupsOf(cid).some(g => g.name === out)) out = base + (++i);
+function _bxEvCat() { return (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件'; }
+function _bxEvTypeNames() {
+var out = [_bxEvCat(), '屋里的事'];
+try { BX_TYPES_OF().forEach(function (x) { if (x && x.id === BX_EV_TYPE_ID && x.name && out.indexOf(x.name) < 0) out.push(x.name); }); } catch (e) {}
 return out;
 }
-async function bxSaveCards(cid, cards, groupName) {
+function _bxGroupsOf(cid, cat, scope) {
+cat = cat || '帮写字卡';
+if (scope === 'public') return (data.groups || []).filter(g => g && !g.preset && g.category === cat && cardScope(g) === 'public');
+return (data.groups || []).filter(g => g && !g.preset && g.category === cat && cardScope(g) === 'own' && g.contactId === cid);
+}
+function _bxUniqueGroupName(name, cid, cat, scope) {
+const base = _bxCleanGroup(name) || '未分组';
+let out = base, i = 1;
+while (_bxGroupsOf(cid, cat, scope).some(g => g.name === out)) out = base + (++i);
+return out;
+}
+async function bxSaveCards(cid, cards, groupName, opts) {
+const o = opts || {};
+const evCat = _bxEvCat();
+const cat = (o.cat === evCat) ? evCat : '帮写字卡';
+const scope = (cat === evCat && o.scope === 'public') ? 'public' : 'own';
 const contact = (data.contacts || []).find(c => c && c.id === cid && c.kind !== 'group');
-if (!contact) return { added: 0, dup: 0, skip: 0, group: '' };
-const list = (cards || []).map(s => _bxCleanCard(s, bxCfg().maxLen)).filter(Boolean);
+if (scope === 'own' && !contact) return { added: 0, dup: 0, skip: 0, group: '' };
+const lim = (cat === evCat) ? 80 : bxCfg().maxLen;
+const list = (cards || []).map(s => _bxCleanCard(s, lim)).filter(Boolean);
 if (!list.length) return { added: 0, dup: 0, skip: 0, group: '' };
 const seen = {};
-_bxGroupsOf(cid).forEach(g => (g.cards || []).forEach(c => {
+_bxGroupsOf(cid, cat, scope).forEach(g => (g.cards || []).forEach(c => {
 const t = (typeof cardText === 'function') ? cardText(c) : '';
 if (t) seen[t] = 1;
 }));
@@ -1942,9 +1967,9 @@ let dup = 0;
 list.forEach(s => { if (seen[s]) { dup++; return; } seen[s] = 1; fresh.push(s); });
 if (!fresh.length) return { added: 0, dup: dup, skip: 0, group: '' };
 const name = _bxCleanGroup(groupName) || '未分组';
-let g = _bxGroupsOf(cid).find(x => x.name === name);
+let g = _bxGroupsOf(cid, cat, scope).find(x => x.name === name);
 if (!g) {
-g = { name: _bxUniqueGroupName(name, cid), category: '帮写字卡', scope: 'own', contactId: cid, cards: [] };
+g = { name: _bxUniqueGroupName(name, cid, cat, scope), category: cat, scope: scope, contactId: scope === 'own' ? cid : '', cards: [] };
 data.groups.push(g);
 }
 if (!Array.isArray(g.cards)) g.cards = [];
@@ -1954,9 +1979,34 @@ else {
 fresh.forEach(s => { if (g.cards.includes(s)) r.dup++; else { g.cards.push(s); r.added++; } });
 }
 try { await save(); } catch (e) {}
-try { if (r.added > 0) _bxLibSync(cid, fresh, g.name); } catch (e) {}
+try { if (cat === '帮写字卡' && r.added > 0) _bxLibSync(cid, fresh, g.name); } catch (e) {}
 try { if (typeof renderGroups === 'function') renderGroups(); } catch (e) {}
 return { added: r.added, dup: dup + r.dup, skip: r.skip, group: g.name };
+}
+async function _bxSaveItems(d, items, group) {
+if (!d) return { added: 0, dup: 0, skip: 0, group: '' };
+const evCat = _bxEvCat();
+const allEv = d.cat === evCat;
+const evNames = _bxEvTypeNames();
+const evList = [], normList = [];
+(items || []).forEach(function (it) {
+const t = String((it && it.text) || '').trim();
+if (!t) return;
+const isEv = allEv || (it && it.type && evNames.indexOf(it.type) >= 0);
+(isEv ? evList : normList).push(t);
+});
+const out = { added: 0, dup: 0, skip: 0, group: '', groupEv: '' };
+if (normList.length) {
+const r = await bxSaveCards(d.cid, normList, group);
+out.added += r.added; out.dup += r.dup; out.skip += r.skip; if (r.group) out.group = r.group;
+}
+if (evList.length) {
+const r = await bxSaveCards(d.cid, evList, group, { cat: evCat, scope: d.scope || 'own' });
+out.added += r.added; out.dup += r.dup; out.skip += r.skip; if (r.group) out.groupEv = r.group;
+}
+if (!out.group) out.group = out.groupEv;
+else if (out.groupEv && out.groupEv !== out.group) out.group = out.group + ' / ' + out.groupEv;
+return out;
 }
 function _bxRand(p) { return (Math.random() * 100) < (Number(p) || 0); }
 var _bxSayAt = 0;
@@ -2106,6 +2156,7 @@ return bxMaybeSend(cid, { timing: 'mycard', card: t });
 function _bxManualSend() {
 const d = _bxDesk;
 if (!d) return;
+if (d.cat === _bxEvCat()) { showToast('小窝事件存进字卡库，不发进聊天'); return; }
 const list = _bxManualList();
 if (!list.length) { showToast('先写一句'); return; }
 const cid = d.cid;
@@ -2130,6 +2181,13 @@ const ai = root.querySelector('[data-bx-ai]');
 if (ai) ai.hidden = d.mode === 'manual';
 const manual = document.getElementById('bxDeskManual');
 if (manual) manual.hidden = d.mode !== 'manual';
+const ms = document.getElementById('bxManualSend');
+if (ms) {
+const ev = d.cat === _bxEvCat();
+ms.hidden = ev;
+const row = ms.closest ? ms.closest('.bx-desk-run') : null;
+if (row) row.hidden = ev;
+}
 if (d.mode === 'manual') _bxManualSatPaint();
 }
 function _bxSendNow(cid, text, group, meta) {
@@ -2609,16 +2667,26 @@ return;
 const contacts = (data.contacts || []).filter(c => c && c.kind !== 'group');
 if (!contacts.length) { showToast('先在首页建一位联系人'); return; }
 let keep = (!o.cid && !o.seed) ? _bxDeskKeep : null;
+const _evCat = _bxEvCat();
+const _evTab = o.from === 'cards' && typeof currentCardsTab !== 'undefined' && currentCardsTab === _evCat;
+const _wantCat = (o.cat === _evCat || o.ev || _evTab) ? _evCat : '帮写字卡';
+if (keep && o.from === 'cards' && (keep.cat || '帮写字卡') !== _wantCat) keep = null;
+const _cat = (keep && keep.cat) || _wantCat;
+const _scope = (_cat === _evCat)
+? ((keep && keep.scope) || o.scope || ((o.from === 'cards' && typeof currentCardsScope !== 'undefined' && currentCardsScope === 'public') ? 'public' : 'own'))
+: 'own';
 _bxDeskKeep = null;
 _bxMgMore = false;
 let cid = (keep && keep.cid) || o.cid || _bxWho();
 if (!cid || !contacts.some(c => c.id === cid)) cid = contacts[0].id;
 const _seed = String(o.seed || '').replace(/\s+/g, ' ').trim();
 const _req = keep ? String(keep.req || '')
-: (_seed ? ('接着 TA 这句「' + Array.from(_seed).slice(0, 40).join('') + '」写一句，像平时回消息那样。') : '');
+: (_seed ? ('接着 TA 这句「' + Array.from(_seed).slice(0, 40).join('') + '」写一句，像平时回消息那样。')
+: (_cat === _evCat ? BX_EV_REQ : ''));
 const _kCards = (keep && Array.isArray(keep.cards)) ? keep.cards.slice(0, BX_MAX_N) : [];
 _bxDesk = {
-cid, req: _req, n: (keep && keep.n) || 3, ctx: keep ? !!keep.ctx : true, autoGroup: keep ? !!keep.autoGroup : true,
+cid, cat: _cat, scope: _scope, req: _req, n: (keep && keep.n) || 3, ctx: keep ? !!keep.ctx : true,
+autoGroup: keep ? !!keep.autoGroup : (_cat === _evCat ? false : true),
 myLine: (keep && keep.myLine) || '',
 group: (keep && keep.group) || o.group || '', groupPick: (keep && keep.groupPick) || '',
 cards: _kCards,
@@ -2658,7 +2726,8 @@ _bxDesk = null;
 function _bxDeskStash(d) {
 if (!d) return;
 _bxDeskKeep = {
-cid: d.cid, mode: d.mode || 'ai', req: d.req || '', n: d.n || 3,
+cid: d.cid, cat: d.cat || '帮写字卡', scope: d.scope || 'own',
+mode: d.mode || 'ai', req: d.req || '', n: d.n || 3,
 myLine: d.myLine || '',
 ctx: !!d.ctx, autoGroup: !!d.autoGroup, group: d.group || '', groupPick: d.groupPick || '',
 manualText: d.manualText || '', manualSat: (d.manualSat || []).slice(),
@@ -2670,11 +2739,11 @@ btEach: JSON.parse(JSON.stringify(d.btEach || {})), btTotal: d.btTotal || 12, bt
 };
 if (d.cards && d.cards.length) {
 if (d.histAt) _bxHistSync();
-else d.histAt = _bxHistAdd({ cid: d.cid, req: d.req || '', group: d.group || '', cards: d.cards.slice() });
+else d.histAt = _bxHistAdd({ cid: d.cid, req: d.req || '', group: d.group || '', cards: d.cards.slice(), types: (d.cardTypes || []).slice(), cat: d.cat, scope: d.scope });
 }
 if (d.mode === 'manual') {
 const list = _bxManualList();
-if (list.length) _bxHistAdd({ cid: d.cid, req: '（我直接写）', group: d.mGroup || '', cards: list, sat: (d.manualSat || []).slice() });
+if (list.length) _bxHistAdd({ cid: d.cid, req: '（我直接写）', group: d.mGroup || '', cards: list, sat: (d.manualSat || []).slice(), cat: d.cat, scope: d.scope });
 }
 }
 function bxGoChat(targetId) {
@@ -2755,7 +2824,8 @@ function _bxDeskToPersona() {
 const d = _bxDesk;
 if (d) {
 _bxDeskKeep = {
-cid: d.cid, req: d.req, n: d.n, ctx: d.ctx, myLine: d.myLine || '',
+cid: d.cid, cat: d.cat || '帮写字卡', scope: d.scope || 'own',
+req: d.req, n: d.n, ctx: d.ctx, myLine: d.myLine || '',
 autoGroup: d.autoGroup, group: d.group || ''
 };
 }
@@ -2766,7 +2836,7 @@ else if (typeof showView === 'function') showView('bangxie');
 function _bxManualList() {
 const d = _bxDesk;
 if (!d) return [];
-const maxLen = bxCfg().maxLen;
+const maxLen = (d.cat === _bxEvCat()) ? 80 : bxCfg().maxLen;
 const out = [], seen = {};
 String(d.manualText || '').split(/\r?\n+/).forEach(function (line) {
 const t = _bxCleanCard(line, maxLen);
@@ -2781,7 +2851,7 @@ function _bxManualGroupPaint() {
 const d = _bxDesk;
 const row = document.getElementById('bxManualGroupRow');
 if (!row || !d) return;
-const opts = _bxGroupsOf(d.cid).map(g => g.name);
+const opts = _bxGroupsOf(d.cid, d.cat, d.scope).map(g => g.name);
 if (opts.indexOf('未分组') < 0) opts.push('未分组');
 const cur = d.mGroup || '未分组';
 const gChip = x => '<button type="button" class="contact-chip' + (cur === x ? ' active' : '') + '" data-bx-mgroup="' + escapeHTML(x) + '">' + escapeHTML(x) + '</button>';
@@ -2864,8 +2934,8 @@ try { _bxUsageAdd(j && j.usage, 1, '分组', (j && j.model) || api.model, null, 
 if (!c) return '';
 return _bxCleanGroup(String(c).split(/\r?\n/)[0]);
 }
-function _bxGroupGuessLocal(cid, cards) {
-const gs = _bxGroupsOf(cid).filter(g => g.name && g.name !== '未分组');
+function _bxGroupGuessLocal(cid, cards, cat, scope) {
+const gs = _bxGroupsOf(cid, cat, scope).filter(g => g.name && g.name !== '未分组');
 if (!gs.length) return '';
 const txt = (cards || []).join('\n');
 const grams = s => {
@@ -2917,7 +2987,7 @@ if (++n >= 9) {
 clearInterval(iv);
 d.satManualBusy = false;
 try { showToast('TA 的满意度出来了'); } catch (e) {}
-_bxHistAdd({ cid: d.cid, req: '（我直接写）', group: d.mGroup || '', cards: list, sat: d.manualSat.slice() });
+_bxHistAdd({ cid: d.cid, req: '（我直接写）', group: d.mGroup || '', cards: list, sat: d.manualSat.slice(), cat: d.cat, scope: d.scope });
 }
 }, 80);
 }
@@ -2940,7 +3010,7 @@ d._mSatBusy[i] = false;
 if (!d.manualSat) d.manualSat = [];
 d.manualSat[i] = last;
 _bxManualSatPaint();
-_bxHistAdd({ cid: d.cid, req: '（我直接写）', group: d.mGroup || '', cards: _bxManualList(), sat: d.manualSat.slice() });
+_bxHistAdd({ cid: d.cid, req: '（我直接写）', group: d.mGroup || '', cards: _bxManualList(), sat: d.manualSat.slice(), cat: d.cat, scope: d.scope });
 }
 }, 80);
 }
@@ -2951,9 +3021,9 @@ const list = _bxManualList();
 if (!list.length) { showToast('先写一句'); return; }
 const group = d.mGroup || '未分组';
 try {
-const r = await bxSaveCards(d.cid, list, group);
+const r = await _bxSaveItems(d, list.map(function (t) { return { text: t, type: '' }; }), group);
 showToast('存进「' + (r.group || '未分组') + '」· 新增 ' + r.added + ' 张' + (r.dup ? '，跳过重复 ' + r.dup : ''));
-_bxHistAdd({ cid: d.cid, req: '（我直接写）', group: r.group || group, cards: list, sat: (d.manualSat || []).slice() });
+_bxHistAdd({ cid: d.cid, req: '（我直接写）', group: r.group || group, cards: list, sat: (d.manualSat || []).slice(), cat: d.cat, scope: d.scope });
 } catch (e) { showToast('没存进去：' + _bxWhy(e)); }
 }
 function _bxDeskPaint(full) {
@@ -2992,11 +3062,12 @@ const gen = document.getElementById('bxDeskGen');
 if (gen) gen.disabled = !!d.busy;
 const cancel = document.getElementById('bxDeskCancel');
 if (cancel) cancel.hidden = !d.busy;
+const _isEv = d.cat === _bxEvCat();
 const gr = document.getElementById('bxDeskGroupRow');
 if (gr) {
 gr.hidden = false;
 const ai = (d.group && d.group !== '未分组') ? d.group : '';
-const opts = _bxGroupsOf(d.cid).map(g => g.name).filter(n => n && n !== '未分组' && n !== ai);
+const opts = _bxGroupsOf(d.cid, d.cat, d.scope).map(g => g.name).filter(n => n && n !== '未分组' && n !== ai);
 if (opts.indexOf('未分组') < 0) opts.push('未分组');
 const cur = d.groupPick || '未分组';
 gr.innerHTML = '<button type="button" class="contact-chip' + (d.autoGroup ? ' active' : '') + '" data-bx-dgroup-ai>AI 自动分组' + (d.aiNameBusy ? ' · 拟着…' : (ai ? '「' + escapeHTML(ai) + '」' : '')) + '</button>'
@@ -3009,8 +3080,9 @@ else list.innerHTML = d.cards.map((c, i) => {
 const satv = (d.sat || [])[i];
 const satTag = '<span class="bx-card-no bx-sat" data-bx-dsattag="' + i + '"' + (satv != null ? '' : ' hidden') + '>' + (satv != null ? '满意度 ' + satv + '/10' : '') + '</span>';
 const _typeTag = (d.cardTypes && d.cardTypes[i]) ? ' · ' + escapeHTML(d.cardTypes[i]) : '';
+const _sendBtn = _isEv ? '' : '<button type="button" class="bx-act" data-bx-dsend="' + i + '">发到聊天</button>';
 return '<div class="bx-card" data-bx-card="' + i + '"><div class="bx-card-hd"><span class="bx-card-no">第 ' + (i + 1) + ' 张' + _typeTag + '</span>' + satTag
-+ '<div class="bx-card-acts"><button type="button" class="bx-act" data-bx-dsend="' + i + '">发到聊天</button><button type="button" class="bx-act" data-bx-dedit="' + i + '">编辑</button><button type="button" class="bx-act" data-bx-dsat="' + i + '">TA的满意度</button><button type="button" class="bx-act" data-bx-ddrop="' + i + '">丢掉</button></div></div>'
++ '<div class="bx-card-acts">' + _sendBtn + '<button type="button" class="bx-act" data-bx-dedit="' + i + '">编辑</button><button type="button" class="bx-act" data-bx-dsat="' + i + '">TA的满意度</button><button type="button" class="bx-act" data-bx-ddrop="' + i + '">丢掉</button></div></div>'
 + '<textarea class="bx-ta" data-bx-dtext="' + i + '" rows="2" aria-label="第 ' + (i + 1) + ' 张（可直接改）">' + escapeHTML(c) + '</textarea><label class="bx-card-sel"><input type="checkbox" data-bx-dsel="' + i + '"' + (d.sel[i] ? ' checked' : '') + '> 存这张</label></div>';
 }).join('');
 }
@@ -3030,15 +3102,19 @@ _bxHistRender();
 }
 function _bxAutoReq(d) {
 if (!d) return (BX_TYPES_OF()[0] || BX_TPLS[0]).text;
+if (d.cat === _bxEvCat()) return BX_EV_REQ;
 if (String(d.myLine || '').trim()) return '接住我刚刚说的那句，写 TA 会怎么回。';
 let ctx = [];
 if (d.ctx) { try { ctx = _bxCtxLines(d.cid, 3); } catch (e) {} }
 return ctx.length ? '接着最近的聊天，写几张 TA 接下来可能会说的话。' : (BX_TYPES_OF()[0] || BX_TPLS[0]).text;
 }
-async function _bxDeskAutoStore(cid, cards, autoGroup, group) {
+async function _bxDeskAutoStore(cid, cards, autoGroup, group, d, cardTypes) {
 if (!bxCfg().autoSave) return null;
-try { return await bxSaveCards(cid, (cards || []).slice(), autoGroup ? (group || '') : '未分组'); }
-catch (e) { return null; }
+try {
+const dd = d || _bxDesk || { cid: cid, cat: '帮写字卡', scope: 'own' };
+const items = (cards || []).map(function (text, i) { return { text: text, type: (cardTypes && cardTypes[i]) || '' }; });
+return await _bxSaveItems(dd, items, autoGroup ? (group || '') : '未分组');
+} catch (e) { return null; }
 }
 async function _bxDeskGen() {
 const d = _bxDesk;
@@ -3112,15 +3188,21 @@ if (d.btMode === 'total') btOpts.total = d.btTotal;
 else btOpts.each = d.btEach;
 }
 }
+const _evNames = _bxEvTypeNames();
+const _evOn = d.cat === _bxEvCat()
+|| !!(d.inReq && d.inReq['tpl:' + BX_EV_TYPE_ID])
+|| req.indexOf('房间｜东西') >= 0
+|| !!(btOpts.types && btOpts.types.some(function (x) { return _evNames.indexOf(x.name) >= 0; }));
 try {
 const r = await _bxGenerate(myCid, Object.assign({
-n: d.n, req: useReq, autoGroup: d.autoGroup, myLine: d.myLine,
+n: d.n, req: useReq, autoGroup: d.autoGroup, myLine: d.myLine, event: _evOn,
+cat: d.cat, scope: d.scope,
 ctxN: d.ctx ? BX_CTX_N : 0, prev: d.cards.slice(), fix: d.lastFix, onDelta
 }, btOpts));
 if (!r.cards.length) throw new Error('这次没写出来（模型返回空）');
 if (_bxDesk !== d || d.cid !== myCid) {
-_bxHistAdd({ cid: myCid, req: useReq, group: r.group, cards: r.cards.slice() });
-const st = await _bxDeskAutoStore(myCid, r.cards, myAutoGroup, r.group);
+_bxHistAdd({ cid: myCid, req: useReq, group: r.group, cards: r.cards.slice(), cat: d.cat, scope: d.scope });
+const st = await _bxDeskAutoStore(myCid, r.cards, myAutoGroup, r.group, d, null);
 try {
 showToast(st && st.added
 ? ('这一批写好了 ' + r.cards.length + ' 张，已自动存进「' + st.group + '」')
@@ -3144,8 +3226,8 @@ d.group = r.group;
 d.lastFix = '';
 _bxFails = 0;
 _bxLast = { at: Date.now(), ok: true, why: '', text: r.cards[0], usage: r.usage || null };
-d.histAt = _bxHistAdd({ cid: d.cid, req: useReq, group: r.group, cards: r.cards.slice() });
-const st = await _bxDeskAutoStore(d.cid, r.cards, myAutoGroup, r.group);
+d.histAt = _bxHistAdd({ cid: d.cid, req: useReq, group: r.group, cards: r.cards.slice(), types: (d.cardTypes || []).slice(), cat: d.cat, scope: d.scope });
+const st = await _bxDeskAutoStore(d.cid, r.cards, myAutoGroup, r.group, d, d.cardTypes);
 _bxDeskNote('写好了 ' + r.cards.length + ' 张' + (r.group ? ' · 建议分组「' + r.group + '」' : '') + _bxUsageText(r.usage)
 + (r.promptChars ? ' · 带了 ' + r.promptChars + ' 字上下文' : '')
 + (st ? (st.added ? ' · 已自动存进「' + st.group + '」' + st.added + ' 张' : ' · 库里已经有了，没有新增') : ''));
@@ -3247,6 +3329,7 @@ const idxs = [];
 if (!idxs.length) { showToast('这批里没有「' + typeName + '」'); return; }
 const typeObj = BX_TYPES_OF().find(x => x.name === typeName);
 if (!typeObj) { showToast('这个类型已经不在类型表里了'); return; }
+const _evT = d.cat === _bxEvCat() || _bxEvTypeNames().indexOf(typeObj.name) >= 0;
 const k = idxs.length;
 const myCid = d.cid;
 const reqEl = document.getElementById('bxDeskReq');
@@ -3258,14 +3341,15 @@ _bxDeskPaint();
 try {
 const r = await _bxGenerate(myCid, {
 types: [{ id: typeObj.id, name: typeObj.name, text: typeObj.text }], each: each,
-req: req, autoGroup: false, myLine: d.myLine, ctxN: d.ctx ? BX_CTX_N : 0, prev: [], fix: ''
+req: req, autoGroup: false, myLine: d.myLine, event: _evT, cat: d.cat, scope: d.scope,
+ctxN: d.ctx ? BX_CTX_N : 0, prev: [], fix: ''
 });
 if (_bxDesk === d && d.cid === myCid && r.cards.length) {
 idxs.forEach((pos, j) => { if (j < r.cards.length) d.cards[pos] = r.cards[j]; });
 for (let j = idxs.length; j < r.cards.length; j++) { d.cards.push(r.cards[j]); d.sel.push(true); d.cardTypes.push(typeName); }
 d.sat = [];
 _bxDeskNote('「' + typeName + '」重写好了 ' + r.cards.length + ' 张');
-try { _bxHistAdd({ cid: d.cid, req: req, group: d.group || '', cards: d.cards.slice(), sat: [] }); d.histAt = 0; } catch (e) {}
+try { _bxHistAdd({ cid: d.cid, req: req, group: d.group || '', cards: d.cards.slice(), sat: [], types: (d.cardTypes || []).slice(), cat: d.cat, scope: d.scope }); d.histAt = 0; } catch (e) {}
 }
 } catch (e) {
 if (!(e && (e.canceled || e.aborted))) { if (_bxDesk === d) _bxDeskNote(_bxWhy(e, bxApiFor(myCid))); }
@@ -3310,20 +3394,21 @@ if (sum) sum.textContent = _bxBatchHint();
 async function _bxDeskSave(all) {
 const d = _bxDesk;
 if (!d || !d.cards.length) { showToast('先让 AI 写几张'); return; }
-const picks = d.cards.filter((c, i) => all || d.sel[i]);
-if (!picks.length) { showToast('没勾选要存的卡'); return; }
+const items = d.cards.map((c, i) => ({ text: c, type: (d.cardTypes || [])[i] || '' }))
+.filter((it, i) => all || d.sel[i]);
+if (!items.length) { showToast('没勾选要存的卡'); return; }
 const group = d.autoGroup ? d.group : (d.groupPick || '未分组');
 try {
-const r = await bxSaveCards(d.cid, picks, group);
+const r = await _bxSaveItems(d, items, group);
 showToast('存进「' + (r.group || '未分组') + '」· 新增 ' + r.added + ' 张' + (r.dup ? '，跳过重复 ' + r.dup : ''));
 _bxDeskPaint();
 } catch (e) { showToast('没存进去：' + _bxWhy(e)); }
 }
 function _bxCmpHas(d, key) { return !!(d && (d.cmp || []).some(v => v.key === key)); }
-function _bxCmpLibSet(cid) {
+function _bxCmpLibSet(cid, cat, scope) {
 const set = {};
 try {
-_bxGroupsOf(cid).forEach(g => (g.cards || []).forEach(c => {
+_bxGroupsOf(cid, cat, scope).forEach(g => (g.cards || []).forEach(c => {
 const t = String((typeof cardText === 'function') ? cardText(c) : '').replace(/\s+/g, ' ').trim();
 if (t) set[t] = 1;
 }));
@@ -3343,7 +3428,7 @@ const out = [];
 if (!d || !d.picks) return out;
 (d.cmp || []).forEach((v, vi) => {
 (v.cards || []).forEach((c, ci) => {
-if (d.picks[v.key + '|' + c]) out.push({ vi: vi, ci: ci, text: c });
+if (d.picks[v.key + '|' + c]) out.push({ vi: vi, ci: ci, text: c, type: (v.types && v.types[ci]) || '' });
 });
 });
 return out;
@@ -3365,7 +3450,9 @@ return;
 if (d.cmp.length >= BX_CMP_MAX) { showToast('最多并排 ' + BX_CMP_MAX + ' 版，先撤一版'); return; }
 const x = _bxHistLoad().filter(e => Number(e.at) === k)[0];
 if (!x) { showToast('这一版已经不在「最近写过」里了'); return; }
-const snap = { key: k, at: k, group: x.group, cards: (x.cards || []).slice(), sat: (x.sat || []).slice() };
+const _xEvTypes = (x.cat === _bxEvCat() && !(Array.isArray(x.types) && x.types.some(Boolean)))
+? (x.cards || []).map(() => _bxEvTypeNames()[0]) : (x.types || []).slice();
+const snap = { key: k, at: k, group: x.group, cards: (x.cards || []).slice(), sat: (x.sat || []).slice(), types: _xEvTypes };
 d.cmp.push(snap);
 _bxCmpDefaultPicks(d, k, snap);
 _bxCmpRender(d);
@@ -3376,7 +3463,9 @@ return;
 if (!d.cards.length) { showToast('这一批还没写出来'); return; }
 if (d.cmp.length >= BX_CMP_MAX) { showToast('最多并排 ' + BX_CMP_MAX + ' 版，先撤一版'); return; }
 const at = Date.now();
-const snap = { key: -at, at: at, group: d.group, cards: d.cards.slice(), sat: (d.sat || []).slice() };
+const _dEvTypes = (d.cat === _bxEvCat() && !(d.cardTypes || []).some(Boolean))
+? d.cards.map(() => _bxEvTypeNames()[0]) : (d.cardTypes || []).slice();
+const snap = { key: -at, at: at, group: d.group, cards: d.cards.slice(), sat: (d.sat || []).slice(), types: _dEvTypes };
 d.cmp.push(snap);
 _bxCmpDefaultPicks(d, snap.key, snap);
 _bxCmpRender(d);
@@ -3385,7 +3474,7 @@ if (sec) { try { sec.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
 }
 function _bxCmpDefaultPicks(d, k, snap) {
 const stable = _bxCmpStable(d.cmp);
-const lib = _bxCmpLibSet(d.cid);
+const lib = _bxCmpLibSet(d.cid, d.cat, d.scope);
 if (!d.picks) d.picks = {};
 Object.keys(stable).forEach(t => { if (stable[t] > 1 && !lib[t]) d.picks[k + '|' + t] = 1; });
 }
@@ -3396,7 +3485,8 @@ const list = _bxManualList();
 if (!list.length) { showToast('先写一句'); return; }
 if ((d.cmp || []).length >= BX_CMP_MAX) { showToast('最多并排 ' + BX_CMP_MAX + ' 版，先撤一版'); return; }
 const at = Date.now();
-const snap = { key: -at, at: at, group: d.mGroup || '', cards: list.slice(), sat: (d.manualSat || []).slice() };
+const _mEvTypes = d.cat === _bxEvCat() ? list.map(() => _bxEvTypeNames()[0]) : list.map(() => '');
+const snap = { key: -at, at: at, group: d.mGroup || '', cards: list.slice(), sat: (d.manualSat || []).slice(), types: _mEvTypes };
 d.cmp.push(snap);
 _bxCmpDefaultPicks(d, snap.key, snap);
 _bxCmpRender(d);
@@ -3410,7 +3500,9 @@ const sig = d.cards.join('|');
 if (d.cmp.some(v => (v.cards || []).join('|') === sig)) return;
 while (d.cmp.length >= BX_CMP_MAX) d.cmp.shift();
 const at = Date.now();
-const snap = { key: -at, at: at, group: d.group || '', cards: d.cards.slice(), sat: (d.sat || []).slice() };
+const _aEvTypes = (d.cat === _bxEvCat() && !(d.cardTypes || []).some(Boolean))
+? d.cards.map(() => _bxEvTypeNames()[0]) : (d.cardTypes || []).slice();
+const snap = { key: -at, at: at, group: d.group || '', cards: d.cards.slice(), sat: (d.sat || []).slice(), types: _aEvTypes };
 d.cmp.push(snap);
 _bxCmpDefaultPicks(d, snap.key, snap);
 }
@@ -3425,7 +3517,7 @@ if (!cmp.length) return;
 const cnt = document.getElementById('bxCmpCount');
 if (cnt) cnt.textContent = cmp.length + ' 版';
 const stable = _bxCmpStable(cmp);
-const lib = _bxCmpLibSet(d.cid);
+const lib = _bxCmpLibSet(d.cid, d.cat, d.scope);
 const box = document.getElementById('bxCmpList');
 if (box) {
 box.innerHTML = cmp.map((v, vi) => {
@@ -3451,12 +3543,12 @@ if (btn) btn.textContent = '存下选中的 ' + _bxCmpPickList(d).length + ' 张
 async function _bxCmpSave() {
 const d = _bxDesk;
 if (!d) return;
-const texts = [];
-_bxCmpPickList(d).forEach(p => { if (texts.indexOf(p.text) < 0) texts.push(p.text); });
-if (!texts.length) { showToast('先勾要留的卡'); return; }
+const items = [];
+_bxCmpPickList(d).forEach(p => { if (!items.some(x => x.text === p.text)) items.push({ text: p.text, type: p.type || '' }); });
+if (!items.length) { showToast('先勾要留的卡'); return; }
 const group = d.autoGroup ? d.group : (d.groupPick || '未分组');
 try {
-const r = await bxSaveCards(d.cid, texts, group);
+const r = await _bxSaveItems(d, items, group);
 showToast('存进「' + (r.group || '未分组') + '」· 新增 ' + r.added + ' 张' + (r.dup ? '，跳过重复 ' + r.dup : ''));
 d.picks = {};
 _bxCmpRender(d);
@@ -3472,6 +3564,7 @@ _bxCmpRender(d);
 function _bxDeskSend(i) {
 const d = _bxDesk;
 if (!d || !d.cards[i]) return;
+if (d.cat === _bxEvCat()) { showToast('小窝事件存进字卡库，不发进聊天'); return; }
 const text = _bxCleanCard(d.cards[i], bxCfg().maxLen);
 if (!text) { showToast('这张是空的'); return; }
 _bxSendNow(d.cid, text, d.group, { timing: 'desk', from: 'partner', original: text, noAutoSave: true, pin: true });
@@ -3488,13 +3581,23 @@ try { localStorage.setItem(BX_HIST_KEY, JSON.stringify((list || []).slice(0, BX_
 }
 function _bxHistAdd(entry) {
 if (!entry || !entry.cards || !entry.cards.length) return 0;
-const cards = entry.cards.map(x => _bxCleanCard(x, bxCfg().maxLen)).filter(Boolean).slice(0, BX_MAX_N);
+const evCat = _bxEvCat();
+const evNames = _bxEvTypeNames();
+const typesIn = Array.isArray(entry.types) ? entry.types : null;
+const isEv = entry.cat === evCat || !!(typesIn && typesIn.some(t => t && evNames.indexOf(t) >= 0));
+const lim = isEv ? 80 : bxCfg().maxLen;
+const pairs = entry.cards.map((x, i) => ({ t: _bxCleanCard(x, lim), ty: typesIn ? String(typesIn[i] || '') : '' }))
+.filter(p => p.t).slice(0, BX_MAX_N);
+const cards = pairs.map(p => p.t);
 if (!cards.length) return 0;
 const list = _bxHistLoad();
 const sig = (entry.cid || '') + '|' + cards.join('|');
 const rest = list.filter(x => ((x.cid || '') + '|' + (x.cards || []).join('|')) !== sig);
 const at = Date.now();
 const rec = { at: at, cid: entry.cid || '', req: String(entry.req || '').slice(0, 300), group: String(entry.group || ''), cards: cards };
+if (pairs.some(p => p.ty)) rec.types = pairs.map(p => p.ty);
+if (entry.cat === evCat) rec.cat = evCat;
+if (entry.scope) rec.scope = entry.scope;
 const _sat = Array.isArray(entry.sat) ? entry.sat.slice(0, cards.length) : [];
 if (_sat.some(v => v != null)) rec.sat = _sat;
 rest.unshift(rec);
@@ -3509,9 +3612,15 @@ if (!d || !d.histAt || !d.cards.length) return;
 const list = _bxHistLoad();
 const x = list.filter(e => e.at === d.histAt)[0];
 if (!x) return;
-const cards = d.cards.map(c => _bxCleanCard(c, bxCfg().maxLen));
+const evNames = _bxEvTypeNames();
+const isEv = d.cat === _bxEvCat() || (d.cardTypes || []).some(t => t && evNames.indexOf(t) >= 0);
+const lim = isEv ? 80 : bxCfg().maxLen;
+const cards = d.cards.map(c => _bxCleanCard(c, lim));
 if (cards.join('|') !== (x.cards || []).join('|')) x.ed = 1;
 x.cards = cards;
+if (Array.isArray(d.cardTypes) && d.cardTypes.some(Boolean)) x.types = d.cardTypes.slice(0, cards.length);
+if (d.cat === _bxEvCat()) x.cat = _bxEvCat();
+if (d.scope) x.scope = d.scope;
 const sat = (d.sat || []).slice(0, cards.length);
 if (sat.some(v => v != null)) x.sat = sat;
 _bxHistSave(list);
@@ -3568,7 +3677,11 @@ d.group = x.group || '';
 d.cards = (x.cards || []).slice();
 d.sel = d.cards.map(() => true);
 d.sat = (x.sat || []).slice();
-d.cardTypes = d.cards.map(() => '');
+const evNames = _bxEvTypeNames();
+const xEv = x.cat === _bxEvCat() || !!(Array.isArray(x.types) && x.types.some(t => t && evNames.indexOf(t) >= 0));
+d.cat = xEv ? _bxEvCat() : ((x.cat === '帮写字卡' || !x.cat) ? '帮写字卡' : d.cat);
+if (xEv) d.scope = x.scope || d.scope || 'own';
+d.cardTypes = d.cards.map((c, i) => (x.types && x.types[i]) ? String(x.types[i]) : (xEv && !Array.isArray(x.types) ? _bxEvTypeNames()[0] : ''));
 d.histAt = x.at || 0;
 d.lastFix = '';
 _bxDeskPaint(true);
@@ -4409,9 +4522,10 @@ if (gp) {
 d.autoGroup = false;
 d.groupPick = gp.dataset.bxDgroup;
 _bxDeskPaint();
-const picks = d.cards.filter((c, i) => d.sel[i]);
-if (!picks.length) { showToast('先勾选要存的卡'); return; }
-bxSaveCards(d.cid, picks, d.groupPick)
+const items = d.cards.map((c, i) => ({ text: c, type: (d.cardTypes || [])[i] || '' }))
+.filter((it, i) => d.sel[i]);
+if (!items.length) { showToast('先勾选要存的卡'); return; }
+_bxSaveItems(d, items, d.groupPick)
 .then(r => {
 if (r && r.added) showToast('已存进「' + r.group + '」· 新增 ' + r.added + ' 张');
 else if (r && r.dup) showToast('这几张字卡库里已经有了');

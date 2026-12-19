@@ -377,9 +377,9 @@ const mdCN = p.length >= 3 ? (+p[1]) + '月' + (+p[2]) + '日' : escapeHTML(md);
 return '<span class="lo-ann-it">' + escapeHTML(a.name || (a.main ? '在一起的日子' : '纪念日')) + ' ' + mdCN + '</span>';
 }).join('<i class="lo-ann-dot" aria-hidden="true">·</i>');
 return '<div class="lo-ann-row">' + items
-+ '<button type="button" class="lo-ann-all" data-locmd="annlist">全部日子</button></div>';
++ ((typeof featOff === 'function' && featOff('anniversary')) ? '' : '<button type="button" class="lo-ann-all" data-locmd="annlist">全部日子</button>') + '</div>';
 })()
-+ '<button type="button" class="lo-home-go" data-locmd="gohome">进屋看看 <i aria-hidden="true">›</i></button>'
++ ((typeof featOff === 'function' && featOff('home')) ? '' : '<button type="button" class="lo-home-go" data-locmd="gohome">进屋看看 <i aria-hidden="true">›</i></button>')
 + '</div>';
 }
 function _loAlbumHTML(cid) {
@@ -1116,6 +1116,7 @@ if (mp) {
 const m = (typeof CAL_MOOD_OF !== 'undefined') ? CAL_MOOD_OF[mp.dataset.mpick] : null;
 const key = (typeof calTodayKey === 'function') ? calTodayKey() : '';
 if (!m || !key || typeof calDayOf !== 'function') return;
+if (typeof featOff === 'function' && featOff('calendar')) { if (typeof showToast === 'function') showToast('日历已在「功能管理」里关闭'); return; }
 const d = calDayOf(key);
 d.my = { k: m.k, e: m.e, t: m.t, note: (d.my && d.my.note) || '' };
 save();

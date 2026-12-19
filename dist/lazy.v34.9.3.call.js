@@ -57,6 +57,7 @@ outcome: '', startAt: Date.now(), connAt: 0, incoming: !!(_call && _call.incomin
 endAt: 0, durationMs: 0, open: true,
 greet: [], exprs: [], msgs: []
 };
+if (typeof featOff === 'function' && featOff('calllog')) { rec._unlogged = 1; return rec; }
 (data.callLogs = data.callLogs || []).push(rec);
 if (data.callLogs.length > CALL_LOG_MAX) data.callLogs.splice(0, data.callLogs.length - CALL_LOG_MAX);
 _vcSinkTail = null;
@@ -88,7 +89,7 @@ return null;
 }
 function _callLogFinish() {
 const rec = _call && _call.log;
-if (!rec || !rec.open) return;
+if (!rec || !rec.open || rec._unlogged) return;
 rec.open = false;
 rec.endAt = Date.now();
 rec.durationMs = Math.max(0, rec.endAt - (rec.startAt || rec.endAt));

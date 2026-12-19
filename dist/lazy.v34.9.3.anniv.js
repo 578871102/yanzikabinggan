@@ -56,6 +56,7 @@ if (a.main && !a.contactId) { if (firstMain) firstMain = false; else a.main = fa
 return hit;
 }
 function annSetTogether(cid, date) {
+if (typeof featOff === 'function' && featOff('anniversary')) return null;
 const ds = _annNormDate(date);
 if (!ds || ds > _annToday()) return null;
 if (!Array.isArray(data.anniversaries)) data.anniversaries = [];

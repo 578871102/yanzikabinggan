@@ -676,6 +676,7 @@ if (_dlTaAutoT) { window.clearTimeout(_dlTaAutoT); _dlTaAutoT = 0; }
 }
 function _dlTaAutoArm() {
 _dlTaAutoClear();
+if (typeof featOff === 'function' && featOff('deal')) return;
 if (!_dlTaAuto) return;
 if (_dlMode !== 'ta' || _dlStage !== 'pick' || _dlTaActive || _dlDrawn.length) return;
 _dlTaAutoT = window.setTimeout(() => {
@@ -955,6 +956,7 @@ if (preSays.length) rec.preSays = preSays;
 return rec;
 }
 function _dlSessionFlush() {
+if (typeof featOff === 'function' && featOff('deal')) { _dlSession = []; _dlSessionOn = false; _dlTaAutoClear(); return false; }
 if (!_dlSession.length) { _dlSessionOn = false; return false; }
 const cid = _dlSessionCid || data.activeChat;
 const list = _dlSession.slice();
@@ -1793,6 +1795,7 @@ return { at: Date.now(), cat: '主字卡', title: _dlTitleOf('ta'), by: 'ta', ro
 }
 function dlTaMaybeSend(cid) {
 try {
+if (typeof featOff === 'function' && featOff('deal')) return false;
 if (!cid) return false;
 if (typeof _chatIsGroup === 'function' && _chatIsGroup(cid)) return false;
 if (typeof vcCardNarrow === 'function' && vcCardNarrow(cid)) return false;

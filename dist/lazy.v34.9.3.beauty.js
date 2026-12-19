@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：首屏 JS 分片（进这一页那一刻才取），源＝js/ 那些拆分件
-var AC_TABS = ['css', 'author', 'cards', 'cardcss', 'help'];
+var AC_TABS = ['css', 'author', 'cards', 'cardcss'];
 var AC_TAB_KEY = 'ordinal-apcss-tab';
 var _acTab = 'css';
 function _acTabApply() {

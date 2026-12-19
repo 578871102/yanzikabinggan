@@ -484,6 +484,7 @@ if (!data.cjOwn || typeof data.cjOwn !== 'object' || Array.isArray(data.cjOwn)) 
 return data.cjOwn;
 }
 function _cjOwnPool(name) {
+if (typeof featOff === 'function' && featOff('cjown')) return null;
 if (!CJ_OWN_POOL_SET.has(name)) return null;
 const p = _cjOwnLib()[name];
 return (p && typeof p === 'object' && !Array.isArray(p)) ? p : null;
@@ -742,7 +743,8 @@ const intro = old ? _cjGroupText('回忆引子', /收藏/.test(old) ? /收藏/ :
 if (old && intro) add('flash', intro, { follow: old, probW: _fp });
 }
 const _aqp = (typeof taAskProbOf === 'function') ? taAskProbOf() : 10;
-if (data.taAskOn !== false && _aqp > 0 && !_cjAskWaiting(cid)) {
+if (data.taAskOn !== false && _aqp > 0 && !_cjAskWaiting(cid)
+&& !(typeof featOff === 'function' && featOff('taask'))) {
 if (typeof _taAskPick === 'function') {
 const tc = _taAskPick(cid);
 if (tc && tc.q) add('ask', tc.q, { card: { opts: tc.opts, status: 'waiting' }, probW: _aqp });
@@ -1833,13 +1835,13 @@ return `<p class="sx-pane-lead">这一页管五件事：<b>这一位 TA 那边�
     ${hideRows}
     ${_cjSetCardHTML()}
     ${_cjLuckHTML()}
-    <div class="sx-sec">
+    ${(typeof featOff === 'function' && featOff('cjown')) ? '' : `<div class="sx-sec">
       <div class="cj-set-row">
         <span class="cj-set-k"><b>TA 心里话 · 自设池</b><i>17 池 · 你自己填的台词</i></span>
         <button type="button" class="cj-btn cj-btn-sec" data-cj-open-own="1">打开自设池</button>
       </div>
       <p class="sx-rng">出厂那十七池（情绪 ∶ 示软 ∶ 心动 ∶ 说明白 ∶ 干扰 ∶ 距离 ∶ 方位 ∶ 时辰 ∶ 在做 ∶ 感知 ∶ 读你 ＋ 状态签名 ∶ 天气 ∶ 体感 ∶ 梦境 ∶ 回忆引子 ∶ 触感）只能停用不能加词；你自己填的台词另有独立一页——填进去的和出厂一起抽，也能整池只用你的。出厂池一个字不动。</p>
-    </div>
+    </div>`}
     <div class="sx-sec">
       <button type="button" class="cj-btn cj-btn-sec" id="cjHideReset">恢复这一页的出厂</button>
     </div>`;
@@ -2349,6 +2351,7 @@ const opt = e.target.closest('[data-taq-opt]');
 if (!opt) return;
 const cardEl = opt.closest('[data-taq-id]');
 if (!cardEl) return;
+if (typeof featOff === 'function' && featOff('taask')) { if (typeof showToast === 'function') showToast('「TA 想问你」已在「功能管理」里关闭'); return; }
 const m = data.messages.find(x => String(x.id) === cardEl.dataset.taqId);
 if (!m || !m.taAsk || m.taAsk.status !== 'waiting') return;
 const pick = String(opt.dataset.taqOpt || '');

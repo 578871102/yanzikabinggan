@@ -1916,6 +1916,7 @@ return { at: Date.now(), q: '', sp: sp.id, cards: cards };
 }
 function dvTaMaybeSend(cid) {
 try {
+if (typeof featOff === 'function' && featOff('divine')) return false;
 if (!cid) return false;
 if (typeof _chatIsGroup === 'function' && _chatIsGroup(cid)) return false;
 if (typeof vcCardNarrow === 'function' && vcCardNarrow(cid)) return false;

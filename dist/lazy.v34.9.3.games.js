@@ -339,6 +339,7 @@ const base = sc.ta > 0 ? sc.ta : ({ g2048: 300, merge: 160, pop: 900, link: 260 
 return Math.max(1, Math.round(base * (0.75 + Math.random() * 0.5)));
 }
 function _gTaLiveStart(game) {
+if (typeof featOff === 'function' && featOff('games')) return;
 const L = _gLive[game];
 if (L && L.playing) return;
 _gLive[game] = { score: 0, target: _gTaTarget(game), playing: true, done: false, note: '', t: 0 };
@@ -346,6 +347,10 @@ if (!_gLiveTimer) _gLiveTimer = setInterval(_gLiveTick, 1000);
 if (document.body.dataset.view === 'games' && data.games.tab === game) _gamesRenderTaLine(game);
 }
 function _gLiveTick() {
+if (typeof featOff === 'function' && featOff('games')) {
+if (_gLiveTimer) { clearInterval(_gLiveTimer); _gLiveTimer = 0; }
+return;
+}
 let any = false;
 for (const game of G_SKILLS) {
 const L = _gLive[game];
@@ -368,6 +373,7 @@ return L.score;
 var _gLast = {};
 var _gTaTimers = {};
 function _gamesEnsureChallenge(game) {
+if (typeof featOff === 'function' && featOff('games')) return;
 const cid = data.games.with;
 if (!G_START_TA[game]) return;
 if (_gPhaseOf(game) === 'playing') return;
@@ -400,6 +406,8 @@ if (document.body.dataset.view === 'games') { _gamesRenderTaLine(game); _gamesRe
 }, 8000 + Math.random() * 20000);
 }
 function _gShare(game) {
+if (typeof featGuard === 'function' && !featGuard('games')) return;
+if (typeof featOff === 'function' && featOff('games')) return;
 if (game === 'g2048' && _g2048Mode() === 'coop') { _g2048CoopShare(); return; }
 if (game === 'pop' && _gPopMode() === 'coop') { _gPopCoopShare(); return; }
 if (game === 'link' && _gLinkMode() === 'coop') { _gLinkCoopShare(); return; }

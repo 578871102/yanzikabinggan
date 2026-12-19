@@ -3200,6 +3200,10 @@ if (k !== _srMedia.key) { _srMedia.key = k; _srMediaWrite(p); }
 try { navigator.mediaSession.playbackState = 'playing'; } catch (e) {}
 }
 function goLive() {
+if (!playing && typeof featOff === 'function' && featOff('sleeproom')) {
+if (typeof showToast === 'function') showToast('助眠频道已在「功能管理」里关闭');
+return;
+}
 if (playing) {
 playing = false;
 srFloatT0 = 0;
@@ -5722,6 +5726,7 @@ m.style.left = Math.min(Math.max(8, r.left), Math.max(8, vw - (m.offsetWidth || 
 m.style.top = Math.max(4, r.top - (m.offsetHeight || 96) - 8) + 'px';
 }
 setInterval(function () {
+if (typeof featOff === 'function' && featOff('sleeproom')) return;
 var el = document.getElementById('srFloat'); if (!el) return;
 var want = _srFloatShown();
 if (!want && el.hidden) return;
@@ -5826,6 +5831,7 @@ if (b) b.textContent = String(v);
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape') _srFloatMenuClose(); });
 })();
 setInterval(function () {
+if (typeof featOff === 'function' && featOff('sleeproom')) return;
 var vw = document.getElementById('sleeproomView');
 var fl = document.getElementById('srFloat');
 if (!(vw && vw.classList.contains('active')) && !playing && !(fl && !fl.hidden) && !srEndsAt && !wakeG) return;
@@ -6611,6 +6617,7 @@ if (playing && !_srAsleep && !whT && !whNetDown) whNext(whNextK || 'short', 3000
 if (AC && AC.state === 'suspended') AC.resume().catch(function () {});
 });
 window.__srAutoStart = function (cid, say, scene) {
+if (typeof featOff === 'function' && featOff('sleeproom')) return false;
 if (!cid || !data.chats || !data.chats[cid]) return false;
 if (playing) return false;
 if ((srRead().mates || []).indexOf(cid) < 0) srWrite({ mates: [cid] });
@@ -6700,5 +6707,6 @@ Math.round(20 * Math.log10(pk || 1e-9) * 10) / 10];
 return Promise.all([band(['allpass', 1000]), band(['lowpass', 150]), band(['bandpass', 330, 0.6])])
 .then(function (v) { return { all: v[0][0], peak: v[0][1], sub: v[1][0], subPeak: v[1][1], mid: v[2][0], midPeak: v[2][1] }; });
 };
+window.__srGateStop = function () { try { if (playing) goLive(); } catch (e) {} };
 })();
 (window.__CHUNK_OK__ = window.__CHUNK_OK__ || {})['sleeproom'] = true;

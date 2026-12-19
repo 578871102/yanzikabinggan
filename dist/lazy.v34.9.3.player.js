@@ -5439,6 +5439,7 @@ const p = Math.min(100, base * plLyrK(cid, t));
 return Math.random() * 100 < p;
 }
 function plLyrDeliver(cid, t, pay) {
+if (typeof featOff === 'function' && featOff('player')) return false;
 if (typeof vcCardNarrow === 'function' && vcCardNarrow(cid)) return false;
 const ch = data.chats && data.chats[cid];
 if (!ch || !Array.isArray(ch.msgs)) return false;
@@ -5837,6 +5838,7 @@ _plChatNote(cid, { id: nextId(), from: 'system', text: _plName(cid) + ' 又帮�
 }
 function plMaybeRequest(cid) {
 try {
+if (typeof featOff === 'function' && featOff('player')) return;
 if (document.hidden) return;
 const c = (data.contacts || []).find(x => x && x.id === cid);
 if (!c || c.kind === 'group') return;
@@ -5871,6 +5873,7 @@ renderPlayerSettings();
 try { showToast(on ? 'TA 会偶尔推一首歌来邀你一起听' : '已关掉 TA 的随机推歌邀请'); } catch (e) {}
 }
 async function _plTaInviteTry() {
+if (typeof featOff === 'function' && featOff('player')) return false;
 if (!_plTaInviteOn()) return false;
 const p = _plRoot(), now = Date.now();
 const singles = _plSingles();

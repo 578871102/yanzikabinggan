@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.9.0.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.9.0.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.9.0.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.9.0.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.9.0.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.9.0.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.9.0.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.9.0.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.9.0.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.9.0.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.9.0.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.9.0.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.9.0.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.9.0.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.9.0.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.9.0.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.9.0.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.9.0.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.9.0.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.9.0.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.9.0.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.9.0.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.9.0.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.9.0.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.9.0.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.9.3.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.9.3.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.9.3.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.9.3.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.9.3.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.9.3.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.9.3.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.9.3.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.9.3.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.9.3.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.9.3.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.9.3.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.9.3.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.9.3.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.9.3.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.9.3.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.9.3.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.9.3.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.9.3.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.9.3.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.9.3.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.9.3.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.9.3.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.9.3.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.9.3.update.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -711,7 +711,8 @@ else setTimeout(kick, 8000);
 if (document.readyState === 'complete') start();
 else window.addEventListener('load', start, { once: true });
 })();
-const CARD_CATEGORIES = ['主字卡', '帮写字卡', '颜文字', 'emoji', '表情包', '图片', '拍一拍', '语音', 'TA心里话'];
+const HOME_EVENT_CATEGORY = '小窝事件';
+const CARD_CATEGORIES = ['主字卡', '帮写字卡', '颜文字', 'emoji', '表情包', '图片', '拍一拍', '语音', HOME_EVENT_CATEGORY, 'TA心里话'];
 const PRESET_ONLY_CATEGORIES = ['TA心里话'];
 const OWN_ONLY_CATEGORIES = ['帮写字卡'];
 const PRESET_FEATURES = ['收藏夹', '信箱', '头像昵称', '世界感知', '里程碑', '听歌', '日历', '纪念日', '游戏', '通话', '占卜', '问问TA', '朋友圈', '拍一拍', '家园', '我们的空间', '助眠', '回话'];
@@ -823,6 +824,7 @@ return out;
 }
 const PRESET_OWN_FEATURES = PRESET_FEATURES.filter(f => f !== '世界感知');
 function presetOwnAllowed(name) {
+if (typeof featOff === 'function' && featOff('presetown')) return false;
 return !!name && PRESET_OWN_FEATURES.indexOf(presetFeatureOf({ name })) >= 0;
 }
 function _presetOwnRaw(name) {
@@ -1694,6 +1696,18 @@ out.push(HOME_EV_ROOM_CN[rk] + '｜' + it[0] + '｜' + it[1] + '｜' + it[2] + '
 });
 return out;
 }
+function homeEventParse(text) {
+var s = String(text == null ? '' : text).trim();
+if (!s || /^格式/.test(s)) return null;
+var p = s.split('｜').map(function (x) { return x.trim(); });
+if (p.length >= 4) {
+var m = /(\d+)\s*[~\-]\s*(\d+)/.exec(p[3]);
+return { room: p[0], item: p[1], act: p[2], lo: m ? +m[1] : 3, hi: m ? +m[2] : 15 };
+}
+if (p.length === 3) return { room: p[0], item: p[1], act: p[2], lo: 3, hi: 15 };
+if (p.length === 2) return { room: p[0], item: '', act: p[1], lo: 3, hi: 15 };
+return { room: '', item: '', act: s, lo: 5, hi: 30 };
+}
 const defaults = {
 profile: { name: '', avatar: '' },
 me: { name: '我', avatar: '' },
@@ -1701,6 +1715,7 @@ xinxun: { sessions: [], bg: { img: '', veil: 0, blur: 0, zoom: 100 }, wishMode: 
 timeline: true, card: { skin: 'plain', see: 40, radius: 3,
 back: 'post', paper: false, frame: true, guard: false, imgFull: false, shadow: 'soft' },
 bars: { headLine: 'on', footLine: 'on', headVeil: 0, footVeil: 0 },
+free: { page: '', cardBg: '', cardLine: '', cardInk: '', meta: '', deckW: 0, font: '', css: '' },
 replyMode: 'random', replyMin: 1, replyMax: 3, bookOrder: 'desc', pickMode: 'one',
 onlyDivine: false, addDivine: false, addEmotion: false, addConnect: false },
 apPresets: {},
@@ -1956,6 +1971,7 @@ stickerBubble: true,
 cardCssAsk: '', cardCssTaask: '', cardCssDivine: '', cardCssListen: '',
 cardCssLyric: '', cardCssDeal: '', cardCssFav: '', cardCssCjw: '', cardCssCal: '',
 chatFont: 'inherit', chatFontSize: 'medium',
+chatFontPx: 0,
 timeDx: 0, timeDy: 0, bgPosX: 50, bgPosY: 50, bgZoom: 100,
 timeStyle: 'under',
 timeFreq: 'each', timeGap: 5,
@@ -2844,7 +2860,7 @@ if (!g || g.preset) return;
 const name = g.name || '', cat = g.category || '主字卡';
 if (byKey.has(name + '|' + cat)) { g.preset = true; return; }
 const only = byName.get(name);
-if (only && only !== cat) { g.category = only; g.preset = true; }
+if (only && only !== cat && cat !== HOME_EVENT_CATEGORY) { g.category = only; g.preset = true; }
 });
 return groups;
 }
@@ -4666,6 +4682,84 @@ el.querySelectorAll('.ck-row[hidden]').forEach(r => { r.hidden = false; });
 more.remove();
 };
 }
+function _srchTermsOf(q, exact) {
+const raw = String(q == null ? '' : q).trim();
+if (!raw) return [];
+if (exact) return [raw.toLowerCase()];
+const out = [];
+const re = /\u201c([^\u201d]+)\u201d|"([^"]+)"|(\S+)/g;
+let m;
+while ((m = re.exec(raw))) {
+const t = String(m[1] || m[2] || m[3] || '').trim().toLowerCase();
+if (t && out.indexOf(t) < 0) out.push(t);
+}
+return out;
+}
+function _srchHit(lowHay, terms) {
+const hay = String(lowHay == null ? '' : lowHay).toLowerCase();
+for (let i = 0; i < terms.length; i++) {
+if (hay.indexOf(terms[i]) < 0) return false;
+}
+return true;
+}
+function _srchTimeBounds(mode, from, to) {
+if (!mode || mode === 'all') return null;
+const now = new Date();
+const y = now.getFullYear(), mo = now.getMonth(), d = now.getDate();
+const dayStart = (yy, mm, dd) => new Date(yy, mm, dd, 0, 0, 0, 0).getTime();
+const dayEnd = (yy, mm, dd) => new Date(yy, mm, dd, 23, 59, 59, 999).getTime();
+if (mode === 'today') return { a: dayStart(y, mo, d), b: dayEnd(y, mo, d) };
+if (mode === 'week') return { a: dayStart(y, mo, d) - 6 * 864e5, b: dayEnd(y, mo, d) };
+if (mode === 'month') return { a: dayStart(y, mo, d) - 29 * 864e5, b: dayEnd(y, mo, d) };
+if (mode === 'year') return { a: dayStart(y, 0, 1), b: dayEnd(y, mo, d) };
+if (mode === 'custom') {
+const pa = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(from || '').trim());
+const pb = /^(\d{4})-(\d{1,2})-(\d{1,2})$/.exec(String(to || '').trim());
+const a = pa ? dayStart(+pa[1], +pa[2] - 1, +pa[3]) : -Infinity;
+const b = pb ? dayEnd(+pb[1], +pb[2] - 1, +pb[3]) : Infinity;
+return { a, b };
+}
+return null;
+}
+function _srchTimeHit(ts, mode, from, to) {
+const bd = _srchTimeBounds(mode, from, to);
+if (!bd) return true;
+if (typeof ts !== 'number' || !isFinite(ts) || ts <= 0) return false;
+return ts >= bd.a && ts <= bd.b;
+}
+function _srchHlHtml(raw, terms, cls) {
+const s = String(raw == null ? '' : raw);
+const list = (terms || []).filter(Boolean);
+if (!list.length || !s) return escapeHTML(s);
+const low = s.toLowerCase();
+const spans = [];
+list.forEach(t => {
+let from = 0, guard = 0;
+while (guard < 60) {
+const idx = low.indexOf(t, from);
+if (idx < 0) break;
+spans.push([idx, idx + t.length]);
+from = idx + Math.max(1, t.length);
+guard++;
+}
+});
+if (!spans.length) return escapeHTML(s);
+spans.sort((a, b) => a[0] - b[0] || b[1] - a[1]);
+const merged = [];
+spans.forEach(sp => {
+const last = merged[merged.length - 1];
+if (last && sp[0] <= last[1]) { if (sp[1] > last[1]) last[1] = sp[1]; }
+else merged.push([sp[0], sp[1]]);
+});
+const safeCls = String(cls || 'srch-hl').replace(/[^a-zA-Z0-9_-]/g, '') || 'srch-hl';
+let out = '', at = 0;
+merged.forEach(sp => {
+if (sp[0] > at) out += escapeHTML(s.slice(at, sp[0]));
+out += '<mark class="' + safeCls + '">' + escapeHTML(s.slice(sp[0], sp[1])) + '</mark>';
+at = sp[1];
+});
+return out + escapeHTML(s.slice(at));
+}
 var FEAT_REGS = [
 { key: 'games', name: '小游戏', chunk: 'games', views: ['games'],
 d: '四款游戏 · 合作对战', side: '更多页与底栏里的小游戏入口一起消失' },
@@ -4746,6 +4840,13 @@ var f = featRegOf(k);
 if (!f) return false;
 return !!_featOffMap()[f.key];
 }
+function featOn(k) { return !featOff(k); }
+function featGuard(k) {
+if (!featOff(k)) return true;
+var f = featRegOf(k);
+if (typeof showToast === 'function') showToast('「' + ((f && f.name) || '这个功能') + '」已关闭 · 去 更多 → 功能管理 打开');
+return false;
+}
 function featChunkOff(id) {
 if (!id || !FEAT_REGS || !FEAT_REGS.length) return false;
 for (var i = 0; i < FEAT_REGS.length; i++) {
@@ -4766,8 +4867,9 @@ try { if (typeof save === 'function') save(); } catch (e) {}
 featRefreshUI();
 return true;
 }
-function featSweep() {
-var els = document.querySelectorAll('[data-feat]');
+function _featSweepRoot(root) {
+if (!root || !root.querySelectorAll) return;
+var els = root.querySelectorAll('[data-feat]');
 for (var i = 0; i < els.length; i++) {
 var el = els[i];
 var k = el.getAttribute('data-feat');
@@ -4778,6 +4880,13 @@ else el.removeAttribute('data-feat-off');
 el.hidden = off;
 }
 }
+function featSweep() {
+_featSweepRoot(document);
+var tpls = document.querySelectorAll('template');
+for (var t = 0; t < tpls.length; t++) {
+try { if (tpls[t].content) _featSweepRoot(tpls[t].content); } catch (e) {}
+}
+}
 function featRefreshUI() {
 featSweep();
 try { if (typeof renderMorePage === 'function') renderMorePage(); } catch (e) {}
@@ -4785,22 +4894,31 @@ try { if (typeof renderTabbar === 'function') renderTabbar(); } catch (e) {}
 try { if (typeof renderHubPage === 'function') renderHubPage(); } catch (e) {}
 try { renderFeatCard(); } catch (e) {}
 try { renderFeatPage(); } catch (e) {}
+try { if (typeof renderChatHome === 'function') renderChatHome(); } catch (e) {}
+try { if (typeof renderChatsList === 'function') renderChatsList(); } catch (e) {}
+try { if (typeof renderShortcutsPage === 'function') renderShortcutsPage(); } catch (e) {}
+try {
+var v = document.body && document.body.dataset.view;
+if (v && featOff(v) && typeof showView === 'function') showView('home');
+} catch (e) {}
+try { if (featOff('player') && typeof _plStopAudio === 'function') _plStopAudio(); } catch (e) {}
+try { if (featOff('sleeproom') && typeof window.__srGateStop === 'function') window.__srGateStop(); } catch (e) {}
 }
 function _featRowHTML(f, off, cls) {
 var page = cls === 'fmg-row';
-return '<div class="' + cls + (off ? ' off' : '') + '">'
+return '<div class="' + cls + (off ? ' off' : '') + '" data-feat-row="' + _featEsc(f.key) + '">'
 + '<span class="' + (page ? 'fmg-tx' : 'feat-tx') + '"><b>' + _featEsc(f.name) + '</b><small>'
-+ _featEsc(off ? (page ? ('已收起 · ' + (f.side || '数据一分不动，点「装回来」原样还在')) : '已卸载 · 数据还在，装回来就在') : f.d)
++ _featEsc(off ? ('已关闭 · 你和 TA 都用不了' + (f.side ? '（' + f.side + '）' : '')) : f.d)
 + '</small></span>'
-+ '<button type="button" class="soft-btn' + (off ? '' : (page ? ' fmg-off-btn' : ' feat-off-btn')) + '" data-feat-act="'
-+ (off ? 'on' : 'off') + '" data-feat-key="' + _featEsc(f.key) + '">'
-+ (off ? '装回来' : (page ? '收起' : '卸载')) + '</button></div>';
++ '<button type="button" class="feat-sw' + (off ? '' : ' on') + '" role="switch" aria-checked="' + (off ? 'false' : 'true') + '"'
++ ' aria-label="' + _featEsc(f.name) + '" data-feat-act="' + (off ? 'on' : 'off') + '" data-feat-key="' + _featEsc(f.key) + '">'
++ '<span class="feat-sw-k" aria-hidden="true"></span></button></div>';
 }
 function renderFeatCard() {
 var offN = 0;
 for (var i = 0; i < FEAT_REGS.length; i++) if (featOff(FEAT_REGS[i].key)) offN++;
 var sum = document.getElementById('sumFeat');
-if (sum) sum.textContent = offN ? ('已收起 ' + offN + ' 项 · 点开管理') : ('全部装着 · 共 ' + FEAT_REGS.length + ' 项');
+if (sum) sum.textContent = offN ? ('已关闭 ' + offN + ' 项 · 点开管理') : ('全部开启 · 共 ' + FEAT_REGS.length + ' 项');
 var host = document.getElementById('featBody');
 if (!host) return;
 var rows = [];
@@ -4815,33 +4933,24 @@ var host = document.getElementById('fmgPage');
 if (!host) return;
 var keepY = host.scrollTop || 0;
 var offs = [];
-var ons = [];
-for (var i = 0; i < FEAT_REGS.length; i++) {
-var f = FEAT_REGS[i];
-(featOff(f.key) ? offs : ons).push(f);
-}
+for (var i = 0; i < FEAT_REGS.length; i++) if (featOff(FEAT_REGS[i].key)) offs.push(FEAT_REGS[i]);
+var onN = FEAT_REGS.length - offs.length;
 var h = '<div class="fmg-head">'
 + '<div class="fmg-kick">更多 · 功能管理</div>'
 + '<h1 class="fmg-ti">功能管理</h1>'
-+ '<p class="fmg-sub">用不上的功能可以收起来。收起后它从<b>「更多」、底栏和功能大全里一起消失</b>，'
-+ '独享的那一片代码也不再下载；<b>聊天记录、字卡、信件这些数据一分不动</b>，想用时点「装回来」原样还在。</p>'
-+ '<div class="fmg-sum"><span class="fmg-n">共 <b>' + FEAT_REGS.length + '</b> 项 · 已收起 <b>' + offs.length + '</b> 项'
-+ (offs.length ? ' · 它们的数据都还在' : '') + '</span>'
-+ (offs.length ? '<button type="button" class="fmg-all" data-feat-act="on" data-feat-key="__all__">全部装回来</button>' : '')
++ '<p class="fmg-sub">这里的开关<b>关掉＝这项功能真的不能用</b>：入口不再出现，聊天里不再触发，'
++ '<b>你和 TA 都用不了</b>；想再用随时打开就恢复。<b>聊天记录、字卡、信件这些数据一分不动</b>。</p>'
++ '<div class="fmg-sum"><span class="fmg-n">共 <b>' + FEAT_REGS.length + '</b> 项 · 已关闭 <b>' + offs.length + '</b> 项 · 已开启 <b>' + onN + '</b> 项</span>'
++ (offs.length ? '<button type="button" class="fmg-all" data-feat-act="on" data-feat-key="__all__">全部开启</button>' : '')
 + '</div></div>';
-if (offs.length) {
-h += '<div class="fmg-sec"><div class="fmg-sec-h"><b>已收起</b><small>点「装回来」就回到原样</small></div>'
-+ offs.map(function (x) { return _featRowHTML(x, true, 'fmg-row'); }).join('') + '</div>';
-}
-h += '<div class="fmg-sec"><div class="fmg-sec-h"><b>正在用</b><small>'
-+ (ons.length ? '收起一项＝它的入口一起消失，数据不删' : '全收起来了，上面那片点一下就能装回来')
+h += '<div class="fmg-sec"><div class="fmg-sec-h"><b>全部功能</b><small>'
++ (offs.length ? '关掉的项已停用；打开开关就回来' : '全都开着 · 关掉一项＝它对你和 TA 都停用')
 + '</small></div>'
-+ (ons.length ? ons.map(function (x) { return _featRowHTML(x, false, 'fmg-row'); }).join('')
-: '<div class="fmg-empty">暂时没有正在用的功能——上面「已收起」那片点一下「装回来」就回来了。</div>')
++ FEAT_REGS.map(function (x) { return _featRowHTML(x, featOff(x.key), 'fmg-row'); }).join('')
 + '</div>';
 h += '<p class="fmg-tail">「更多」页原来列尾那条「整理这一页」也并到这一页了——同一本账，这里看得更全。</p>'
 + '<p class="fmg-tail">核心几页（会话 · 字卡库 · 聊天 · 设置 · 更新公告 · 反馈 …）不在这张单子里：'
-+ '它们收起来就再没地方把自己放回来了。收起从不删数据；真要删，去 更多 → 数据 → 清空全部数据。</p>';
++ '它们关掉就再没地方把自己放回来了。关闭从不删数据；真要删，去 更多 → 数据 → 清空全部数据。</p>';
 host.innerHTML = h;
 if (keepY) host.scrollTop = keepY;
 }
@@ -4864,25 +4973,16 @@ return n;
 function featConfirmOff(key) {
 var f = featRegOf(key);
 if (!f) return;
-var body = '收起来之后：「更多」页、底栏、功能大全里都看不到它了'
-+ (f.chunk ? '，它那一片代码也不会再下载（省一点流量与内存）' : '')
-+ '。但数据一分不动，想用的时候在这一页的「已收起」里点「装回来」，原样还在。'
-+ (f.side ? '同时：' + f.side + '。' : '');
-if (typeof openModal === 'function') {
-openModal('收起「' + f.name + '」', '', function () {
+if (featOff(f.key)) { featSet(f.key, false); return; }
 featSet(f.key, true);
-if (typeof showToast === 'function') showToast('已收起「' + f.name + '」· 更多 → 功能管理，或 更多 → 数据 → 功能管理，都能放回', 4200);
-}, { noInput: true, staticText: body, okText: '收起', danger: true });
-} else {
-featSet(f.key, true);
-}
+if (typeof showToast === 'function') showToast('已关闭「' + f.name + '」· 你和 TA 都用不了 · 去 更多 → 功能管理 打开', 3600);
 }
 function featToggle(key, on) {
 var f = featRegOf(key);
 if (!f) return;
 if (on) {
 featSet(f.key, false);
-if (typeof showToast === 'function') showToast('已装回「' + f.name + '」');
+if (typeof showToast === 'function') showToast('已开启「' + f.name + '」');
 return;
 }
 featConfirmOff(f.key);
@@ -4896,7 +4996,7 @@ if (!key) return;
 e.preventDefault();
 if (key === '__all__') {
 var n = featSetAll(false);
-if (typeof showToast === 'function') showToast(n ? ('已装回 ' + n + ' 项') : '没有可装回的功能');
+if (typeof showToast === 'function') showToast(n ? ('已开启 ' + n + ' 项') : '没有已关闭的功能');
 return;
 }
 featToggle(key, b.getAttribute('data-feat-act') === 'on');
@@ -5141,7 +5241,10 @@ return h + ' 小时' + (mm ? ' ' + mm + ' 分' : '');
 }
 var PL_TA_INVITE_NEXT_KEY = 'ordinal-pl-ta-invite-next';
 var plTaInviteTimer = 0;
-function _plTaInviteOn() { return _plRoot().taInviteOn !== false; }
+function _plTaInviteOn() {
+if (typeof featOff === 'function' && featOff('player')) return false;
+return _plRoot().taInviteOn !== false;
+}
 function _plTaInviteNextGet() {
 try { return Number(localStorage.getItem(PL_TA_INVITE_NEXT_KEY)) || 0; } catch (e) { return 0; }
 }
@@ -5150,6 +5253,7 @@ try { localStorage.setItem(PL_TA_INVITE_NEXT_KEY, String(Math.max(0, Math.floor(
 if (!ts) { try { localStorage.removeItem(PL_TA_INVITE_NEXT_KEY); } catch (e) {} }
 }
 function _plTaInviteGo() {
+if (typeof featOff === 'function' && featOff('player')) return;
 if (typeof _plTaInviteTry === 'function') { Promise.resolve(_plTaInviteTry()).catch(function () {}); return; }
 if (typeof ensureChunk !== 'function') return;
 if (!(data.contacts || []).some(function (c) { return c && c.id && c.kind !== 'group'; })) return;
@@ -6250,8 +6354,12 @@ if (!data.emotionOwn || typeof data.emotionOwn !== 'object' || Array.isArray(dat
 EMOTION_OWN_KINDS.forEach(k => { if (!Array.isArray(data.emotionOwn[k])) data.emotionOwn[k] = []; });
 return data.emotionOwn;
 }
-function _emoOwnOnly() { return !!(data.emotionOwn && data.emotionOwn.only === true); }
+function _emoOwnOnly() {
+if (typeof featOff === 'function' && featOff('emoown')) return false;
+return !!(data.emotionOwn && data.emotionOwn.only === true);
+}
 function _emoOwnGroupsOf(kind) {
+if (typeof featOff === 'function' && featOff('emoown')) return [];
 const arr = (data.emotionOwn && data.emotionOwn[kind]) || [];
 return EMOTION_OWN_KINDS.indexOf(kind) >= 0 && Array.isArray(arr) ? arr : [];
 }
@@ -9384,6 +9492,8 @@ if (typeof o.customQuoteCss !== 'string') o.customQuoteCss = '';
 if (typeof o.quotePad !== 'string' || !/^\d{1,2}px(\s+\d{1,2}px){0,3}$/.test(o.quotePad.trim()) || o.quotePad.trim().split(/\s+/).some(x => parseInt(x, 10) > 24)) o.quotePad = '';
 o.quotePad = o.quotePad.trim();
 if (typeof o.chatBgLuma !== 'number' || !isFinite(o.chatBgLuma) || o.chatBgLuma < 0 || o.chatBgLuma > 1) o.chatBgLuma = null;
+if (!(typeof o.chatFontPx === 'number' && isFinite(o.chatFontPx))) o.chatFontPx = 0;
+o.chatFontPx = o.chatFontPx > 0 ? Math.min(22, Math.max(12, Math.round(o.chatFontPx * 2) / 2)) : 0;
 for (const k of ['timeDx', 'timeDy']) {
 if (!(typeof o[k] === 'number' && isFinite(o[k]))) o[k] = cad[k];
 o[k] = Math.min(30, Math.max(-30, Math.round(o[k])));
@@ -13161,6 +13271,7 @@ return out;
 }
 const CAL_GREET_FORM = 'card';
 function calMaybeGreet(cid) {
+if (typeof featOff === 'function' && featOff('calendar')) return;
 if (!data || !data.chats || !data.chats[cid]) return;
 const c = (data.contacts || []).find(x => x && x.id === cid);
 if (!c || c.kind === 'group') return;
@@ -13176,6 +13287,7 @@ calGreetNow(cid);
 }, 700 + Math.floor(Math.random() * 900));
 }
 function calGreetNow(cid) {
+if (typeof featOff === 'function' && featOff('calendar')) return;
 const mood = calPickMood();
 const note = calLineFor(mood);
 const cards = calCardsFor(cid);
@@ -15342,7 +15454,7 @@ const bxNextBtn = (data.bangxie && data.bangxie.on
 && m.from !== 'me' && !m.recalled && m.text && m.text !== '[表情包]' && !imageSrcOf(m.text)
 && !m.sticker && !m.voice && !m.video && !m.ask && !m.taAsk && !m.deal && !m.dv && !m.cal && !m.wcard && !m.fav && !m.lyr && !m.co)
 ? _actTextBtn('bxnext', '帮写') : '';
-const collectBtn = (!m.recalled && typeof collectOK === 'function' && collectOK(m)) ? _actBtn('collect', '收藏') : '';
+const collectBtn = (!m.recalled && !(typeof featOff === 'function' && featOff('collect')) && typeof collectOK === 'function' && collectOK(m)) ? _actBtn('collect', '收藏') : '';
 const actions = `<div class="msg-actions" hidden>${copyBtn}${playBtn}${recallBtn}${editBtn}${_actBtn('quote', '引用')}${collectBtn}${delBtn}${bxEditBtn}${bxNextBtn}${referBtn}${meantBtn}</div>`;
 const el = document.createElement('article');
 el.className = 'message ' + (m.from === 'me' ? 'mine' : '');
@@ -15544,7 +15656,7 @@ const days = Math.max(1, Math.floor((end - start) / 864e5));
 div.textContent = `今天 · ${label}第 ${days} 天`;
 annDay = true;
 }
-if (annDay) {
+if (annDay && !(typeof featOff === 'function' && featOff('anniversary'))) {
 div.classList.add('has-ann');
 div.title = '点按查看纪念日';
 div.addEventListener('click', () => { if (typeof showView === 'function') showView('anniversary'); });
@@ -16510,7 +16622,11 @@ if (k === key(new Date(Date.now() - 864e5))) return '昨天';
 return `${d.getMonth() + 1}月${d.getDate()}日`;
 }
 let _groupsKey = '';
-let currentCardsTab = '主字卡';
+let _cardsMoreOpen = false;
+let currentEvRoom = '';
+const CARDS_TAB_KEY = 'ordinal-cards-tab';
+let currentCardsTab = (() => { try { const v = localStorage.getItem(CARDS_TAB_KEY); return (v && typeof CARD_CATEGORIES !== 'undefined' && CARD_CATEGORIES.includes(v)) ? v : '主字卡'; } catch (e) { return '主字卡'; } })();
+function saveCardsTab(t) { try { if (t) localStorage.setItem(CARDS_TAB_KEY, t); else localStorage.removeItem(CARDS_TAB_KEY); } catch (e) {} }
 let currentSysCardsTab = '';
 const CARDS_SCOPE_KEY = 'ordinal-cards-scope';
 const CARDS_SCOPE_AT_KEY = 'ordinal-cards-scope-at';
@@ -16575,12 +16691,16 @@ const c = (data.contacts || []).find(x => x.id === b.id);
 if (!c) return '已不在通讯录';
 return (fixedNameOf(c) || '未命名') + (c.kind === 'group' ? ' · 群' : '');
 }
-let selectedGroupName = '';
+const CARDS_GROUP_KEY = 'ordinal-cards-group';
+function saveCardsGroupName(n) { try { if (n) localStorage.setItem(CARDS_GROUP_KEY, n); else localStorage.removeItem(CARDS_GROUP_KEY); } catch (e) {} }
+let selectedGroupName = (() => { try { return localStorage.getItem(CARDS_GROUP_KEY) || ''; } catch (e) { return ''; } })();
 let selectedGroupGi = -1;
 function cardsSelectGroup(gi, name) {
 const n = Number(gi);
 selectedGroupGi = (isFinite(n) && n >= 0) ? n : -1;
 selectedGroupName = name || '';
+const v = (typeof document !== 'undefined' && document.body && document.body.dataset) ? (document.body.dataset.view || '') : '';
+if (v !== 'syscards') saveCardsGroupName(selectedGroupName);
 }
 let groupSearch = '';
 let sysCardSearch = '';
@@ -16679,11 +16799,23 @@ const imgThumb = img ? (imgThumbOf(entry) || img) : '';
 const voice = img ? null : voiceCardParts(entry);
 const gObj = data.groups[gi] || null;
 const coff = cardIsOff(gObj, entry);
+const _evCat = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
+const evInfo = (!img && !voice && gObj && (gObj.category || '主字卡') === _evCat && typeof homeEventParse === 'function')
+? homeEventParse(cardText(entry)) : null;
+let evBody = '';
+if (evInfo) {
+const bits = [];
+if (evInfo.room) bits.push('<b class="ev-room">' + _cardHlHTML(evInfo.room, hl) + '</b>');
+if (evInfo.item) bits.push('<span class="ev-item">' + _cardHlHTML(evInfo.item, hl) + '</span>');
+if (evInfo.act) bits.push('<span class="ev-act">' + _cardHlHTML(evInfo.act, hl) + '</span>');
+bits.push('<span class="ev-dur">' + evInfo.lo + '~' + evInfo.hi + ' 分钟</span>');
+evBody = `<span class="card-text ev-card" title="${escapeHTML(String(cardText(entry) || ''))}">${bits.join('<i class="ev-dot" aria-hidden="true">·</i>')}</span>`;
+}
 const body = img
 ? `<span class="card-img"><img data-src="${escapeHTML(imgThumb)}" alt="表情包" data-lazy-img="true"></span>`
 : voice
 ? `<span class="card-text card-voice">${_iconVoice()}<span class="voice-name">${_cardHlHTML(voice.name, hl)}</span></span>`
-: `<span class="card-text">${_cardHlHTML(entry, hl)}</span>`;
+: (evBody || `<span class="card-text">${_cardHlHTML(entry, hl)}</span>`);
 const badgeHtml = (badge ? `<span class="card-badge">${escapeHTML(badge)}</span>` : '') + (coff ? '<em class="card-off-tag">已停用</em>' : '');
 const bindHtml = !batch && bind ? `<button class="card-bind${bind.name ? '' : ' free'}" data-group-bind="${gi}" title="${bind.name ? '已绑定：' + escapeHTML(bind.name) : '未绑定联系人 · 这组字卡任何会话都用不到，点这里绑定'}">${bind.name ? '@' + escapeHTML(bind.name) : 'TA用不到'}</button>` : '';
 const voiceOut = voice ? `<button class="card-voice-out" data-card-voice-export data-group="${gi}" data-card="${ci}" title="导出这句音频">${_ICON_DOWN}</button>` : '';
@@ -16753,7 +16885,7 @@ const local = i - u.start, facN = r.to - r.from;
 let pre = '';
 if (heads && r.gi !== lastGi) { lastGi = r.gi; pre = heads[r.gi] || ''; }
 if (local < facN) {
-const ci = local;
+const ci = r.idx ? r.idx[local] : local;
 return pre + _cardItemHTML(r.gi, ci, g.cards[ci], r.gi + ':' + ci, batch,
 '', heads ? '' : g.name, heads ? null : _cardsBindOf(g, presetOnly), presetOnly);
 }
@@ -16911,6 +17043,7 @@ const _rgKey = [rootSel || '#groupList', subSel || '', !!presetOnly, presetOnly 
 (typeof currentCardsScope !== 'undefined' ? currentCardsScope : ''), (presetOnly ? sysCardSearch : groupSearch) || '',
 (typeof currentCardsWho !== 'undefined' ? currentCardsWho : ''), (typeof _cardsWhoOpen !== 'undefined' && _cardsWhoOpen ? 1 : 0),
 (typeof cardsSort !== 'undefined' ? cardsSort : ''),
+(typeof currentEvRoom !== 'undefined' ? currentEvRoom : ''), (_cardsMoreOpen ? 1 : 0),
 selectedGroupGi, (typeof selectedGroupName !== 'undefined' ? selectedGroupName : ''),
 cardsBatchMode ? 1 : 0, (typeof cardsBatchSel !== 'undefined' && cardsBatchSel ? cardsBatchSel.size : 0),
 data._rev || 0, data.groups.length, _bxUseOn ? 1 : 0].join('|');
@@ -16938,9 +17071,22 @@ const cats = presetOnly ? presetPageTabs(data.groups)
 && !(currentCardsScope === 'public' && OWN_ONLY_CATEGORIES.includes(c)));
 let tab = presetOnly ? currentSysCardsTab : currentCardsTab;
 if (cats.indexOf(tab) < 0) { tab = cats[0] || (presetOnly ? '' : '主字卡'); if (presetOnly) currentSysCardsTab = tab; else currentCardsTab = tab; }
+if (!presetOnly) saveCardsTab(tab);
 {
 const bxEntry = document.getElementById('cardsBxEntry');
-if (bxEntry) bxEntry.hidden = !_bxUseOn || !(!presetOnly && currentCardsScope === 'own' && !searching && tab === '帮写字卡');
+const _evCat = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
+const _evTab = !presetOnly && tab === _evCat;
+const _showBx = _bxUseOn && !presetOnly && !searching
+&& (_evTab || (currentCardsScope === 'own' && tab === '帮写字卡'));
+if (bxEntry) {
+bxEntry.hidden = !_showBx;
+if (_showBx) {
+const tx = bxEntry.querySelector('.cards-bx-entry-tx');
+if (tx) tx.innerHTML = _evTab
+? '<b>让 AI 写些事件</b><small>按「房间｜东西｜做了什么｜最少~最多分钟」写；选中的存进这一档。</small>'
+: '<b>让 AI 写几张</b><small>按世界观与人设写；不满意可以改要求再写，选中的存进这一档。</small>';
+}
+}
 }
 const isEmoTab = presetOnly && tab === PRESET_EMO_TAB;
 const isConnTab = presetOnly && tab === PRESET_CONN_TAB;
@@ -16979,7 +17125,7 @@ return renderGroups(rootSel, subSel, presetOnly);
 let sel = selectedGroupGi >= 0 ? (viewGroups.find(x => x.gi === selectedGroupGi) || null) : null;
 if (!sel && selectedGroupName) sel = viewGroups.find(x => x.g.name === selectedGroupName) || null;
 if (sel) { selectedGroupGi = sel.gi; selectedGroupName = sel.g.name || ''; }
-else { selectedGroupGi = -1; selectedGroupName = ''; }
+else { selectedGroupGi = -1; selectedGroupName = ''; if (!presetOnly) saveCardsGroupName(''); }
 if (!presetOnly && !searching && cardsSort !== 'default' && viewGroups.length > 1) {
 if (cardsSort === 'bind') {
 const _ord = (data.contacts || []).map(c => c.id);
@@ -17043,7 +17189,21 @@ return `<button class="cards-tab" data-cards-tab="${escapeHTML(c)}"${c === tab ?
 const n = `<span class="n">${_catCount[c] || 0}</span>`;
 return `<button class="cards-tab" data-cards-tab="${escapeHTML(c)}"${c === tab ? ' data-active="true"' : ''}>${label}${n}</button>`;
 };
-const tabsHtml = cats.map(_tabBtnOf).join('');
+let tabsHtml = '';
+if (presetOnly) {
+tabsHtml = cats.map(_tabBtnOf).join('');
+} else {
+const _primaryCats = ['主字卡', '帮写字卡', '颜文字', 'emoji'];
+const _mainCats = cats.filter(c => _primaryCats.indexOf(c) >= 0);
+const _moreCats = cats.filter(c => _primaryCats.indexOf(c) < 0);
+const _activeMore = _moreCats.indexOf(tab) >= 0;
+const _moreOpen = _cardsMoreOpen || _activeMore;
+tabsHtml = _mainCats.map(_tabBtnOf).join('')
++ (_moreCats.length
+? `<button type="button" class="cards-more-btn${_activeMore ? ' on' : ''}" data-cards-more-cats aria-expanded="${_moreOpen ? 'true' : 'false'}">更多分类<span class="n">${_moreCats.length}</span></button>`
++ `<div class="cards-more-cats"${_moreOpen ? '' : ' hidden'}>${_moreCats.map(_tabBtnOf).join('')}</div>`
+: '');
+}
 const tabsCls = 'cards-tabs' + ((presetOnly || cats.length > 4) ? ' many' : '');
 const catTotal = viewGroups.reduce((s, x) => s + x.g.cards.length, 0);
 cardsPickTotal = catTotal;
@@ -17069,7 +17229,7 @@ const _nm = who === 'all' ? '' : _cardsWhoLabel(whoBuckets.find(b => b.id === wh
 const _cnt = who === 'all'
 ? ownAll.reduce((s, x) => s + (x.g.cards || []).length, 0)
 : ((whoBuckets.find(b => b.id === who) || { cards: 0 }).cards);
-return `<div class="cards-who-bar"><button type="button" class="cards-who-toggle${_whoHasSel ? ' has-sel' : ''}" data-cards-who-open aria-expanded="${_cardsWhoOpen ? 'true' : 'false'}">按人${_nm ? ' · ' + escapeHTML(_nm) : ' · 全部'}<span class="n">${_cnt}</span>${_srcOwner && (_srcOwner.noPubCards || _srcOwner.noOwnCards) ? '<em class="cards-who-off">取卡已关</em>' : ''}<svg class="cards-who-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></div>`;
+return `<div class="cards-who-bar"><button type="button" class="cards-who-toggle${_whoHasSel ? ' has-sel' : ''}" data-cards-who-open aria-expanded="${_cardsWhoOpen ? 'true' : 'false'}"><span class="cards-who-k">按人</span><b class="cards-who-name">${_nm ? escapeHTML(_nm) : '全部'}</b><span class="n">${_cnt}</span>${_srcOwner && (_srcOwner.noPubCards || _srcOwner.noOwnCards) ? '<em class="cards-who-off">取卡已关</em>' : ''}<svg class="cards-who-chev" viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10l5 5 5-5"/></svg></button></div>`;
 })();
 const whoHtml = (whoShow && !searching && _cardsWhoOpen) ? `<div class="fchips cards-who" id="cardsWho">${[{ id: 'all', cards: ownAll.reduce((s, x) => s + (x.g.cards || []).length, 0), label: '全部' }].concat(whoBuckets).map(b => `<button type="button" class="fchip${who === b.id ? ' on' : ''}" data-cards-who="${escapeHTML(b.id)}">${escapeHTML(b.label || _cardsWhoLabel(b))}<span class="n">${b.cards}</span></button>`).join('')}</div>` : '';
 const srcHtml = (_cardsWhoOpen && _srcOwner)
@@ -17081,11 +17241,56 @@ const groupAllHtml = manyGroups
 : '';
 const _chipOf = x => `<button class="cards-group-tab${x.g.off ? ' g-off' : ''}" data-group-chip="${escapeHTML(x.g.name)}" data-group-gi="${x.gi}"${sel && sel.gi === x.gi ? ' data-active="true"' : ''}>${escapeHTML(x.g.name)}${x.g.off ? '<i class="toff">停用</i>' : ''}<span class="n">${x.g.cards.length}</span></button>`;
 const _chipsShown = manyGroups ? (sel ? _chipOf(sel) : '') : viewGroups.map(_chipOf).join('');
-const chipsHtml = (isEmoTab || searching || viewGroups.length === 0) ? '' : `<div class="cards-group-bar${manyGroups ? ' many' : ''}">${groupAllHtml}<div class="cards-group-tabs"><button class="cards-group-tab" data-group-chip=""${sel ? '' : ' data-active="true"'}>全部<span class="n">${catTotal}</span></button>${_chipsShown}</div></div>`;
+const _oneShownGroup = viewGroups.length === 1 && (viewGroups[0].g.cards || []).length > 0;
+const chipsHtml = (isEmoTab || searching || viewGroups.length === 0 || (!sel && _oneShownGroup)) ? '' : `<div class="cards-group-bar${manyGroups ? ' many' : ''}">${groupAllHtml}<div class="cards-group-tabs"><button class="cards-group-tab" data-group-chip=""${sel ? '' : ' data-active="true"'}>全部<span class="n">${catTotal}</span></button>${_chipsShown}</div></div>`;
 const isImgCat = tab === '表情包' || tab === '图片';
 const gridCls = searching ? 'cards cards-rows' : `cards${isImgCat ? ' category-grid' : ' cards-rows'}`;
 const addName = isImgCat ? '＋ 添加' + (tab === '图片' ? '图片' : '表情包') : (tab === '语音' ? '＋ 添加语音' : '＋ 添加字卡');
 const addAttr = isImgCat ? 'data-add-img-flow="1"' : (tab === '语音' ? 'data-add-voice-flow="1"' : 'data-add-text-flow="1"');
+const _evCatName = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
+const isEvTab = !presetOnly && tab === _evCatName;
+let evRooms = [], evRoomCount = {}, evMatchN = 0;
+if (isEvTab) {
+viewGroups.forEach(x => (x.g.cards || []).forEach(c => {
+const p = (typeof homeEventParse === 'function') ? homeEventParse(cardText(c)) : null;
+if (!p) return;
+const rm = p.room || '';
+if (rm) {
+if (!evRoomCount[rm]) evRooms.push(rm);
+evRoomCount[rm] = (evRoomCount[rm] || 0) + 1;
+}
+if (!currentEvRoom || rm === currentEvRoom) evMatchN++;
+}));
+if (currentEvRoom && evRooms.indexOf(currentEvRoom) < 0) currentEvRoom = '';
+const _rmOrder = (typeof HOME_EV_ROOM_CN !== 'undefined') ? Object.keys(HOME_EV_ROOM_CN).map(k => HOME_EV_ROOM_CN[k]).filter(Boolean) : [];
+evRooms.sort((a, b) => {
+const ia = _rmOrder.indexOf(a), ib = _rmOrder.indexOf(b);
+return (ia < 0 ? 999 : ia) - (ib < 0 ? 999 : ib);
+});
+}
+const evFilterHtml = (isEvTab && !searching && evRooms.length)
+? `<div class="fchips cards-ev-rooms" id="cardsEvRooms"><button type="button" class="fchip${currentEvRoom ? '' : ' on'}" data-ev-room="">全部<span class="n">${catTotal}</span></button>${evRooms.map(rm => `<button type="button" class="fchip${currentEvRoom === rm ? ' on' : ''}" data-ev-room="${escapeHTML(rm)}">${escapeHTML(rm)}<span class="n">${evRoomCount[rm]}</span></button>`).join('')}</div>`
+: '';
+const evHintHtml = (isEvTab && !searching)
+? `<div class="cards-ev-top"><div class="cards-ev-hint"><span class="cards-ev-fmt">格式：<code>房间｜东西｜做了什么｜最少~最多分钟</code></span><button type="button" class="cards-ev-ex" data-ev-example="客厅｜沙发｜窝着看手机｜10~40">示例：客厅｜沙发｜窝着看手机｜10~40</button></div>${evFilterHtml}</div>`
+: '';
+const _evRoomMatch = c => {
+if (!isEvTab || !currentEvRoom) return true;
+const p = (typeof homeEventParse === 'function') ? homeEventParse(cardText(c)) : null;
+return !!(p && p.room === currentEvRoom);
+};
+const _aiWriteOk = _bxUseOn && !presetOnly && (isEvTab || (currentCardsScope === 'own' && tab === '帮写字卡'));
+const _emptyActs = (withAdd) => {
+if (batch) return '';
+const out = [];
+if (withAdd) {
+const lbl = isImgCat ? ('添加' + (tab === '图片' ? '图片' : '表情包')) : (tab === '语音' ? '添加语音' : '添加第一条');
+out.push(`<button type="button" class="cards-empty-btn pri" ${addAttr}>${lbl}</button>`);
+}
+if (_aiWriteOk) out.push('<button type="button" class="cards-empty-btn" data-empty-ai="1">用 AI 写几条</button>');
+if (isEvTab) out.push('<button type="button" class="cards-empty-btn" data-empty-ev-sample="客厅｜沙发｜窝着看手机｜10~40">插入示例事件</button>');
+return out.length ? `<div class="cards-empty-acts">${out.join('')}</div>` : '';
+};
 let listHtml = '', pending = null, badgeText = '';
 const _searchPreset = searching && presetOnly;
 if (searching) {
@@ -17109,6 +17314,7 @@ pending = { count: nHit, at: kOf };
 const idx = [];
 for (let ci = 0; ci < sel.g.cards.length; ci++) {
 if (q && (typeof sel.g.cards[ci] !== 'string' || !sel.g.cards[ci].toLowerCase().includes(q))) continue;
+if (!_evRoomMatch(sel.g.cards[ci])) continue;
 idx.push(ci);
 }
 const addBtn = presetOnly
@@ -17135,7 +17341,7 @@ const nameHtml = presetOnly
 : `<span class="group-bar-name editable" data-group-rename="${sel.gi}" title="点名字改名，或到「管理分组」改名 / 删除 / 停用">${escapeHTML(sel.g.name)}<svg class="grp-edit-ico" viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg></span>`;
 const actsHtml = `<div class="group-bar-acts">${addBtn}${offBtn}${delBtn}</div>`;
 listHtml = `<div class="group-bar"><div class="group-bar-info">${nameHtml}${goffTag}${bindBtn}${scopeBtn}<span class="group-bar-count">${sel.g.cards.length} 张</span></div>${actsHtml}</div>`
-+ (idx.length ? `<div class="${gridCls}"></div><div class="cards-pager"></div>` : `<div class="empty-cards">${q ? '没有匹配的字卡' : '暂无字卡，点右上「＋ 添加」'}</div>`);
++ (idx.length ? `<div class="${gridCls}"></div><div class="cards-pager"></div>` : `<div class="empty-cards"><div class="empty-cards-tx">${q ? '没有匹配的字卡' : '暂无字卡，点右上「＋ 添加」'}</div>${_emptyActs(!presetOnly)}</div>`);
 const _selOwnRows = presetOnly ? _sysOwnRowsOfGroup(sel.gi, sel.g) : [];
 const _selAll = idx.length + _selOwnRows.length;
 if (_selAll) pending = { count: _selAll, at: n => {
@@ -17148,9 +17354,17 @@ const runs = [];
 const tails = {};
 let acc = 0;
 for (const { gi, g } of viewGroups) {
-const n = (g.cards || []).length;
 const tail = presetOnly ? _sysOwnRowsOfGroup(gi, g) : [];
 if (tail.length) tails[gi] = tail;
+if (isEvTab && currentEvRoom) {
+const idx = [];
+(g.cards || []).forEach((c, ci) => { if (_evRoomMatch(c)) idx.push(ci); });
+if (!idx.length && !tail.length) continue;
+runs.push({ gi, g, from: 0, to: idx.length, idx });
+acc += idx.length;
+continue;
+}
+const n = (g.cards || []).length;
 if (!n && !tail.length) continue;
 runs.push({ gi, g, from: acc, to: acc + n });
 acc += n;
@@ -17158,7 +17372,7 @@ acc += n;
 const heads = {};
 for (const r of runs) heads[r.gi] = _cardsSecHTML(r.gi, r.g, presetOnly, batch);
 const src = _cardsSrcOfRuns(runs, batch, presetOnly, heads, presetOnly ? tails : null);
-badgeText = `共 ${catTotal} 张`;
+badgeText = `共 ${(isEvTab && currentEvRoom) ? evMatchN : catTotal} 张`;
 if (src.count) {
 const bindTip = currentCardsScope === 'own' && !presetOnly ? ' · 点组头可换绑' : '';
 const whoTip = who === 'all' ? '' : `只看 ${escapeHTML(_cardsWhoLabel(whoBuckets.find(b => b.id === who) || { id: who }))}`;
@@ -17190,7 +17404,9 @@ pubHint = `<button type="button" class="empty-cards-link" data-cards-scope="${_o
 }
 }
 }
-listHtml = '<div class="empty-cards" style="margin:18px 0 4px">' + (q ? '没有匹配的字卡' : (who !== 'all' && who !== '_none' ? `TA 名下这一类还没有专属卡，点下面「${addName}」会建在 TA 名下` : (catGroups.length ? '当前分类暂无字卡' : (presetOnly ? '这一类没有预置字卡' : (tab === '帮写字卡' && currentCardsScope === 'own' ? '还没有帮写字卡。点上面那行「让 AI 写几张」，或按 ＋ 手动建一组。' : `该${currentCardsScope === 'public' ? '公用' : '专属'}分类暂无分组，点下面「${addName}」会顺手建一组`))))) + pubHint + '</div>';
+const _evCat0 = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
+const _emptyMsg = q ? '没有匹配的字卡' : (who !== 'all' && who !== '_none' ? `TA 名下这一类还没有专属卡，点下面「${addName}」会建在 TA 名下` : (catGroups.length ? '当前分类暂无字卡' : (presetOnly ? '这一类没有预置字卡' : (tab === '帮写字卡' && currentCardsScope === 'own' ? '还没有帮写字卡。点上面那行「让 AI 写几张」，或按 ＋ 手动建一组。' : (tab === _evCat0 ? '还没有小窝事件。点上面那行「让 AI 写些事件」，或按 ＋ 手动建一组。' : `该${currentCardsScope === 'public' ? '公用' : '专属'}分类暂无分组，点下面「${addName}」会顺手建一组`)))));
+listHtml = '<div class="empty-cards" style="margin:18px 0 4px"><div class="empty-cards-tx">' + _emptyMsg + '</div>' + _emptyActs(!presetOnly) + pubHint + '</div>';
 }
 }
 const addAllHtml = (!sel && !batch && !presetOnly)
@@ -17198,7 +17414,10 @@ const addAllHtml = (!sel && !batch && !presetOnly)
 : '';
 const _smOff = document.getElementById('cardsSearchMeta');
 if (_smOff && !searching) _smOff.hidden = true;
-const deckHtml = presetOnly ? '' : `<div class="cards-filterbar">${scopesHtml}${_whoBarHtml}</div>`;
+const _batchToggleHtml = (!presetOnly && !searching)
+? `<button type="button" class="cards-select-btn${batch ? ' on' : ''}" data-cards-batch-toggle>${batch ? '退出批量' : '选择'}</button>`
+: '';
+const deckHtml = presetOnly ? '' : `<div class="cards-filterbar">${_batchToggleHtml}${scopesHtml}${_whoBarHtml}</div>`;
 const _presetSpecial = presetOnly && (isEmoTab || isConnTab);
 const _sysOwnHtml = '';
 let _sysCatHtml = '';
@@ -17228,7 +17447,21 @@ root.innerHTML = presetOnly
 ? _sysCatHtml
 : `${_sysCatHtml}${searching ? listHtml : chipsHtml + listHtml + _sysOwnHtml}`)
 : searching ? `${scopesHtml}${listHtml}`
-: `${deckHtml}${_cardsWhoOpen ? `${whoHtml}${srcHtml}` : ''}<div class="${tabsCls}">${tabsHtml}</div>${chipsHtml}${listHtml}${addAllHtml}`;
+: `${deckHtml}${_cardsWhoOpen ? `${whoHtml}${srcHtml}` : ''}<div class="${tabsCls}">${tabsHtml}</div>${evHintHtml}${chipsHtml}${listHtml}${addAllHtml}`;
+if (!presetOnly) {
+const _te = root.querySelector('.cards-tabs');
+const _ge = root.querySelector('.cards-group-bar');
+const _se = document.getElementById('cardsSearchRow');
+const _sh = _se ? _se.offsetHeight : 0;
+const _th = _te ? _te.offsetHeight : 0;
+const _gh = _ge ? _ge.offsetHeight : 0;
+root.style.setProperty('--cards-search-h', _sh + 'px');
+root.style.setProperty('--cards-tabs-h', _th + 'px');
+root.style.setProperty('--cards-sticky-h', (_sh + _th + _gh) + 'px');
+const _p = scopeN.public, _o = scopeN.own;
+document.querySelectorAll('#cardsView .card-seg-btn[data-cs="cards-public"]').forEach(b => b.classList.toggle('dim', _p === 0 && _o > 0));
+document.querySelectorAll('#cardsView .card-seg-btn[data-cs="cards-own"]').forEach(b => b.classList.toggle('dim', _o === 0 && _p > 0));
+}
 {
 const _cb = document.getElementById(presetOnly ? 'sysCardsCountBadge' : 'cardsCountBadge');
 if (_cb) {
@@ -17344,7 +17577,7 @@ const k = _mbSortKey(r.m, p);
 dated.sort((a, b) => b.k - a.k || b.idx - a.idx);
 return dated.concat(early);
 }
-function _mbGroups(rows) {
+function _mbGroups(rows, book) {
 const groups = [];
 const at = new Map();
 for (const it of _mbOrdered(rows)) {
@@ -17355,12 +17588,51 @@ groups[at.get(key)].rows.push(it);
 const cnt = new Map();
 for (const g of groups) if (g.p) cnt.set(g.p.m, (cnt.get(g.p.m) || 0) + 1);
 for (const g of groups) g.dupYear = !!(g.p && cnt.get(g.p.m) > 1);
+const total = groups.reduce((n, g) => n + g.rows.length, 0);
+const autoFold = groups.length >= 5 || total >= 150;
+groups.forEach((g, idx) => { g.book = book || ''; g._idx = idx; g.autoFold = autoFold; });
 return groups;
+}
+let _mbFoldPicks = {};
+function _mbFoldKeyOf(g) { return (g.book || '') + '|' + g.key; }
+function _mbFoldClosed(g) {
+const k = _mbFoldKeyOf(g);
+if (Object.prototype.hasOwnProperty.call(_mbFoldPicks, k)) return !!_mbFoldPicks[k];
+return !!(g.autoFold && g._idx > 0);
+}
+function _mbFoldToggle(list, btn) {
+const k = btn && btn.dataset && btn.dataset.mbfold;
+if (!k) return false;
+const closed = !btn.classList.contains('off');
+_mbFoldPicks[k] = closed;
+const scope = list || btn.closest('.mailbox-list') || document;
+scope.querySelectorAll('.mb-mg[data-mbfold]').forEach(h => {
+if (h.dataset.mbfold !== k) return;
+h.classList.toggle('off', closed);
+h.setAttribute('aria-expanded', closed ? 'false' : 'true');
+});
+scope.querySelectorAll('.mb-group[data-mbgroup]').forEach(gr => {
+if (gr.dataset.mbgroup === k) gr.hidden = closed;
+});
+return true;
+}
+function _mbApplyFolds(root) {
+const scope = root || document;
+scope.querySelectorAll('.mb-mg[data-mbfold]').forEach(h => {
+const k = h.dataset.mbfold;
+const closed = h.classList.contains('off');
+h.setAttribute('aria-expanded', closed ? 'false' : 'true');
+scope.querySelectorAll('.mb-group[data-mbgroup]').forEach(gr => {
+if (gr.dataset.mbgroup === k) gr.hidden = closed;
+});
+});
 }
 function _mbWhoPrefix(m, show) { return show ? escapeHTML(_mbOwnerName(m.cid || '')) + ' · ' : ''; }
 function _mbGroupHead(g, extra) {
 const name = !g.p ? '早期' : (g.dupYear ? g.p.y + ' 年 ' + g.p.m + ' 月' : g.p.m + ' 月');
-return `<div class="mb-mg"><b>${name}</b><span class="rule"></span><span>${g.rows.length} 封${extra || ''}</span></div>`;
+const closed = _mbFoldClosed(g);
+const k = _mbFoldKeyOf(g);
+return `<button type="button" class="mb-mg${closed ? ' off' : ''}" data-mbfold="${escapeHTML(k)}" aria-expanded="${closed ? 'false' : 'true'}"><b>${name}</b><span class="rule"></span><span>${g.rows.length} 封${extra || ''}</span></button>`;
 }
 function _mbPmHTML(m, p) {
 if (!p) return '<b class="mb-pm-raw">' + escapeHTML(m.postmark || '') + '</b>';
@@ -17407,12 +17679,12 @@ list.innerHTML = `<div class="mailbox-empty"><div class="mailbox-empty-icon"><sv
 return;
 }
 const segCounts = [];
-const segs = _groupSegsLazy(_mbGroups(rows),
+const segs = _groupSegsLazy(_mbGroups(rows, 'proactive'),
 g => {
 const un = g.rows.filter(r => !r.m.read).length;
 return _mbGroupHead(g, un ? ' · ' + un + ' 未拆' : '');
 },
-g => '<div class="mb-group">' + g.rows.map(r => {
+g => '<div class="mb-group" data-mbgroup="' + escapeHTML(_mbFoldKeyOf(g)) + '"' + (_mbFoldClosed(g) ? ' hidden' : '') + '>' + g.rows.map(r => {
 const m = r.m;
 return _mbRow({
 attrs: `data-type="received" data-idx="${r.idx}" ${m.read ? 'data-read="1"' : 'data-unread="1"'} data-animated="false"`,
@@ -17425,7 +17697,7 @@ stat: (m.charCount ? m.charCount + ' 字' : '') + (m.read ? ' · 已读' : '')
 });
 }).join('') + '</div>', LIST_PAGE, segCounts);
 const cum = [0]; segCounts.forEach(n => cum.push(cum[cum.length - 1] + n));
-_listPageFill(list, segs, i => `已显示 ${cum[i] || rows.length} / ${rows.length} 封 · 继续滚动加载`, null, 1);
+_listPageFill(list, segs, i => `已显示 ${cum[i] || rows.length} / ${rows.length} 封 · 继续滚动加载`, () => _mbApplyFolds(list), 1);
 }
 function renderReplyList() {
 const list = $('#replyList');
@@ -17444,12 +17716,12 @@ list.innerHTML = `<div class="mailbox-empty"><div class="mailbox-empty-icon"><sv
 return;
 }
 const segCounts = [];
-const segs = _groupSegsLazy(_mbGroups(rows),
+const segs = _groupSegsLazy(_mbGroups(rows, 'reply'),
 g => {
 const un = g.rows.filter(r => !r.m.read).length;
 return _mbGroupHead(g, un ? ' · ' + un + ' 未拆' : '');
 },
-g => '<div class="mb-group">' + g.rows.map(r => {
+g => '<div class="mb-group" data-mbgroup="' + escapeHTML(_mbFoldKeyOf(g)) + '"' + (_mbFoldClosed(g) ? ' hidden' : '') + '>' + g.rows.map(r => {
 const m = r.m;
 return _mbRow({
 attrs: `data-type="received" data-idx="${r.idx}" ${m.read ? 'data-read="1"' : 'data-unread="1"'} data-animated="false"`,
@@ -17462,7 +17734,7 @@ stat: (m.charCount ? m.charCount + ' 字' : '') + (m.replyTo ? ' · 回你 ' + m
 });
 }).join('') + '</div>', LIST_PAGE, segCounts);
 const cum = [0]; segCounts.forEach(n => cum.push(cum[cum.length - 1] + n));
-_listPageFill(list, segs, i => `已显示 ${cum[i] || rows.length} / ${rows.length} 封 · 继续滚动加载`, null, 1);
+_listPageFill(list, segs, i => `已显示 ${cum[i] || rows.length} / ${rows.length} 封 · 继续滚动加载`, () => _mbApplyFolds(list), 1);
 }
 function renderSentList() {
 const list = $('#sentList');
@@ -17493,9 +17765,9 @@ list.innerHTML = draftRows || `<div class="mailbox-empty"><div class="mailbox-em
 return;
 }
 const segCounts = [];
-const segs = _groupSegsLazy(_mbGroups(rows),
+const segs = _groupSegsLazy(_mbGroups(rows, 'sent'),
 g => _mbGroupHead(g),
-g => '<div class="mb-group">' + g.rows.map(r => {
+g => '<div class="mb-group" data-mbgroup="' + escapeHTML(_mbFoldKeyOf(g)) + '"' + (_mbFoldClosed(g) ? ' hidden' : '') + '>' + g.rows.map(r => {
 const m = r.m;
 return _mbRow({
 attrs: `data-type="sent" data-idx="${r.idx}"`,
@@ -17507,7 +17779,7 @@ stat: m.charCount ? m.charCount + ' 字' : ''
 });
 }).join('') + '</div>', LIST_PAGE, segCounts, draftRows);
 const cum = [0]; segCounts.forEach(n => cum.push(cum[cum.length - 1] + n));
-_listPageFill(list, segs, i => `已显示 ${cum[i] || rows.length} / ${rows.length} 封 · 继续滚动加载`, null, 1);
+_listPageFill(list, segs, i => `已显示 ${cum[i] || rows.length} / ${rows.length} 封 · 继续滚动加载`, () => _mbApplyFolds(list), 1);
 }
 function renderMbOwners() {
 const box = $('#mbOwners');
@@ -18330,11 +18602,13 @@ return !!t && !!cid && cid !== t;
 }
 function openHome() {
 let _obSeen = '1';
+if (!(typeof featOff === 'function' && featOff('onboard'))) {
 try { _obSeen = localStorage.getItem('ordinal-onboard-seen'); } catch (e) {}
 if (!_obSeen) {
 try { localStorage.setItem('ordinal-onboard-seen', '1'); } catch (e) {}
 showView('onboard');
 return;
+}
 }
 const id = soloTargetId();
 if (id && data.chats && data.chats[id]) { switchChat(id); return; }
@@ -18547,9 +18821,10 @@ m.className = 'sheet-mask';
 m.id = 'chatActionsMask';
 const pinLabel = c.pin ? '取消置顶' : '置顶';
 const archLabel = c.archived ? '取消归档' : '归档（收进列表底部）';
+const _featOn = k => !(typeof featOff === 'function' && featOff(k));
 const _cpRows = c.kind === 'group' ? ''
-: `<button type="button" class="sheet-btn" data-act="couple">情侣空间 · 这一位的二人页</button>
-    <button type="button" class="sheet-btn" data-act="home">情侣小窝 · 这一位的屋</button>`;
+: ((_featOn('couple') ? `<button type="button" class="sheet-btn" data-act="couple">情侣空间 · 这一位的二人页</button>` : '')
++ (_featOn('home') ? `<button type="button" class="sheet-btn" data-act="home">情侣小窝 · 这一位的屋</button>` : ''));
 m.innerHTML = `<div class="sheet"><div class="sheet-head">${escapeHTML(chatNameOf(c))}</div>
     <button type="button" class="sheet-btn" data-act="pin">${pinLabel}</button>
     <button type="button" class="sheet-btn" data-act="arch">${archLabel}</button>
@@ -18798,6 +19073,9 @@ metaEl.textContent = conn
 }
 }
 function _chomeRenderLetters(cid) {
+const card = document.getElementById('homeLettersCard');
+if (typeof featOff === 'function' && featOff('mailbox')) { if (card) card.hidden = true; return; }
+if (card) card.hidden = false;
 const unread = (data.receivedLetters || []).filter(m => {
 if (!m || m.read) return false;
 if (!cid) return true;
@@ -18807,7 +19085,6 @@ const countEl = document.getElementById('homeLettersCount');
 const fromEl = document.getElementById('homeLettersFrom');
 const txEl = document.getElementById('homeLettersTx');
 const metaEl = document.getElementById('homeLettersMeta');
-const card = document.getElementById('homeLettersCard');
 if (!countEl || !fromEl || !metaEl) return;
 if (card) card.classList.toggle('has-unread', unread.length > 0);
 countEl.textContent = unread.length ? unread.length + ' 封未拆' : '没有未拆的信';
@@ -18828,6 +19105,7 @@ metaEl.textContent = _chomeWhen(ts);
 function _chomeRenderSpace(cid) {
 const card = document.getElementById('homeSpaceCard');
 if (!card) return;
+if (typeof featOff === 'function' && featOff('couple')) { card.hidden = true; return; }
 const c = cid ? (data.contacts || []).find(x => x && x.id === cid) : null;
 if (!c) { card.hidden = true; return; }
 card.hidden = false;
@@ -18871,6 +19149,7 @@ const CHOME_HOUSE_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentCol
 function _chomeRenderHome(cid) {
 const card = document.getElementById('homeHomeCard');
 if (!card) return;
+if (typeof featOff === 'function' && featOff('home')) { card.hidden = true; return; }
 const c = cid ? (data.contacts || []).find(x => x && x.id === cid) : null;
 if (!c) { card.hidden = true; return; }
 card.hidden = false;
@@ -18924,7 +19203,8 @@ list.push({ ts: _chomeTsOf(m.date, m.time), cid: c.id, kind: 'chat', text: nameO
 break;
 }
 });
-(data.receivedLetters || []).forEach(m => {
+const _featOn = k => !(typeof featOff === 'function' && featOff(k));
+if (_featOn('mailbox')) (data.receivedLetters || []).forEach(m => {
 if (!m || !m.text) return;
 const cid = m.cid || (typeof mainChatId === 'function' ? mainChatId() : '');
 const p = (typeof _mbParsePostmark === 'function') ? _mbParsePostmark(m.postmark) : null;
@@ -18934,20 +19214,20 @@ cid, kind: 'letter',
 text: nameOf(cid) + ' 寄来一封信：' + _chomeOneLine(m.text, 40)
 });
 });
-(data.calls || []).forEach(r => {
+if (_featOn('calllog')) (data.calls || []).forEach(r => {
 if (!r) return;
 const cid = r.cid || '';
 const out = r.outcome === 'answer' ? '通话 ' + (r.duration || '') : (r.outcome === 'miss' ? '未接来电' : '通话未接通');
 list.push({ ts: _chomeTsOf(r.date, r.time), cid, kind: 'call', text: nameOf(cid) + ' · ' + out });
 });
-(data.moments || []).forEach(m => {
+if (_featOn('moments')) (data.moments || []).forEach(m => {
 if (!m || !byId[m.author]) return;
 list.push({
 ts: Number(m.ts) || 0, cid: m.author, kind: 'moment',
 text: nameOf(m.author) + ' 发了一条动态' + (m.text ? '：' + _chomeOneLine(m.text, 36) : '')
 });
 });
-Object.keys(data.couple || {}).forEach(cid => {
+if (_featOn('couple')) Object.keys(data.couple || {}).forEach(cid => {
 if (!byId[cid]) return;
 const o = data.couple[cid];
 ((o && Array.isArray(o.ledger)) ? o.ledger : []).slice(-3).forEach(it => {
@@ -18955,7 +19235,7 @@ if (!it || !it.tx) return;
 list.push({ ts: Number(it.at) || 0, cid, kind: 'couple', text: nameOf(cid) + ' 记下了：' + _chomeOneLine(it.tx, 38) });
 });
 });
-Object.keys(data.home || {}).forEach(cid => {
+if (_featOn('home')) Object.keys(data.home || {}).forEach(cid => {
 if (!byId[cid]) return;
 const o = data.home[cid];
 ((o && Array.isArray(o.notes)) ? o.notes : []).slice(-3).forEach(it => {
@@ -19098,7 +19378,10 @@ if (_addContactBtn) _addContactBtn.addEventListener('click', _openSheet);
 const _chatsEmptyAdd = $('#chatsEmptyAdd');
 if (_chatsEmptyAdd) _chatsEmptyAdd.addEventListener('click', _openSheet);
 const _chatsEmptyGuide = $('#chatsEmptyGuide');
-if (_chatsEmptyGuide) _chatsEmptyGuide.addEventListener('click', () => showView('onboard'));
+if (_chatsEmptyGuide) _chatsEmptyGuide.addEventListener('click', () => {
+if (typeof featOff === 'function' && featOff('onboard')) return;
+showView('onboard');
+});
 const _chatEmptyGo = $('#chatEmptyGo');
 if (_chatEmptyGo) _chatEmptyGo.addEventListener('click', () => {
 showView('chats');
@@ -19785,6 +20068,7 @@ if (!viewingThis && !opts.deferRender && typeof refreshChatsAfterMsg === 'functi
 return isActive;
 }
 function coupleMaybeLog(cid, text) {
+if (typeof featOff === 'function' && featOff('couple')) return;
 if (!cid || typeof text !== 'string') return;
 const c = (data.contacts || []).find(x => x.id === cid) || null;
 if (!c || c.kind === 'group') return;
@@ -19820,6 +20104,7 @@ if (typeof _deliverToChat === 'function') _deliverToChat({ id: nextId(), from: '
 }, 900 + Math.floor(Math.random() * 1200));
 }
 function coupleMaybePropose(cid) {
+if (typeof featOff === 'function' && featOff('couple')) return;
 if (!cid) return;
 const c = (data.contacts || []).find(x => x.id === cid) || null;
 if (!c || c.kind === 'group') return;
@@ -19852,6 +20137,7 @@ if (typeof _deliverToChat === 'function') _deliverToChat({ id: nextId(), from: '
 }, 1400 + Math.floor(Math.random() * 1200));
 }
 function coupleCheckReply(cid, tx) {
+if (typeof featOff === 'function' && featOff('couple')) return;
 const t = String(tx || '').trim().slice(0, 60);
 if (!cid || !t) return;
 setTimeout(() => {
@@ -21148,6 +21434,7 @@ return out;
 function _favEchoMsgOf(cid) { const l = _favEchoMsgsOf(cid, 1); return l[0] || null; }
 function _maybeFavEchoMsg(cid) { const l = _maybeFavEchoMsgs(cid); return l[0] || null; }
 function _maybeFavEchoMsgs(cid) {
+if (typeof featOff === 'function' && featOff('collect')) return [];
 const _favProb = (typeof collectProbOf === 'function')
 ? collectProbOf(cid, 'taSendProb')
 : (function () {
@@ -21327,6 +21614,7 @@ const calcard = e.target.closest && e.target.closest('.bubble.cal-card[data-cal-
 if (calcard) {
 if (activeMsg) { closeMsgActions(); return; }
 if (_selMode) return;
+if (typeof featOff === 'function' && featOff('calendar')) { if (typeof showView === 'function') showView('calendar'); return; }
 const calId = calcard.getAttribute('data-cal-card');
 const cm = (data.messages || []).find(x => String(x.id) === String(calId));
 if (cm && cm.cal && typeof calJumpToDay === 'function') {
@@ -21391,6 +21679,7 @@ const _lpMsg = st.el.closest('.message');
 const _lpWho = _lpMsg ? (_lpMsg.dataset.pokeWho || '') : '';
 if (typeof runShortcut === 'function') { runShortcut(st.mine ? 'me' : 'ta', { who: _lpWho, el: st.el }); return; }
 if (st.mine) {
+if (typeof featOff === 'function' && featOff('xinxun')) { if (typeof showView === 'function') showView('xinxun'); return; }
 if (typeof xnOpenForChat === 'function') xnOpenForChat(data.activeChat);
 else if (typeof ensureChunk === 'function') ensureChunk('xinxun').then(ok => { if (ok && typeof xnOpenForChat === 'function') xnOpenForChat(data.activeChat); else if (typeof showView === 'function') showView('xinxun'); });
 else if (typeof showView === 'function') showView('xinxun');
@@ -21518,6 +21807,7 @@ return;
 const cocard = e.target.closest('.cl-card[data-co]');
 if (cocard) {
 closeMsgActions();
+if (typeof featOff === 'function' && featOff('player')) { if (typeof showView === 'function') showView('player'); return; }
 const coTap = () => {
 const v = (typeof plInviteOf === 'function') ? plInviteOf(cocard.dataset.co) : null;
 if (!v) { showToast('这条邀请已经不在了'); return; }
@@ -21553,6 +21843,7 @@ return;
 const pinv = e.target.closest('.sys-msg-player');
 if (pinv) {
 closeMsgActions();
+if (typeof featOff === 'function' && featOff('player')) { if (typeof showView === 'function') showView('player'); return; }
 const invTap = () => {
 if (typeof openPlayerInvite === 'function') openPlayerInvite(pinv.dataset.player);
 };
@@ -21572,6 +21863,7 @@ return;
 const mnote = e.target.closest('.sys-msg-moment');
 if (mnote) {
 closeMsgActions();
+if (typeof featOff === 'function' && featOff('moments')) { if (typeof showView === 'function') showView('moments'); return; }
 if (typeof showView === 'function') showView('moments');
 _chatViaChunk(() => typeof openMomentById === 'function' && (openMomentById(mnote.dataset.moment), true), '动态这会儿开不了，网络好了再点一次');
 return;
@@ -21674,6 +21966,7 @@ return (data.messages || []).find(x => String(x.id) === String(id)) || null;
 function _selEligible(m) {
 if (!m) return false;
 if (_selMode === 'delete') return !!data.delMsgOn;
+if (typeof featOff === 'function' && featOff('collect')) return false;
 return !m.recalled && typeof collectOK === 'function' && collectOK(m);
 }
 function _selSync() {
@@ -21705,6 +21998,7 @@ _selIds.add(id); el.classList.add('sel-on'); _selSync();
 function chatSelEnter(mode, el) {
 if (!data.activeChat) return;
 if (mode === 'delete' && !data.delMsgOn) { showToast('删除消息在设置里开启后才能用'); closeMsgActions(); return; }
+if (mode === 'collect' && typeof featOff === 'function' && featOff('collect')) { showToast('收藏已在「功能管理」里收起'); closeMsgActions(); return; }
 closeMsgActions();
 try { const ae = document.activeElement; if (ae && ae.id === 'messageInput') ae.blur(); } catch (e) {}
 if (typeof closeStickerDrawer === 'function') closeStickerDrawer();
@@ -21740,6 +22034,7 @@ _selSync();
 if (!n) showToast(_selMode === 'collect' ? '这一屏没有可收藏的消息' : '这一屏没有可删除的消息');
 }
 async function _selDoCollect() {
+if (typeof featOff === 'function' && featOff('collect')) { showToast('收藏已在「功能管理」里收起'); chatSelExit(); return; }
 const ids = new Set(_selIds);
 const book = data.activeChat || '';
 const items = [];
@@ -27301,6 +27596,7 @@ if (s && s.voice && (s.voice.src || Number(s.voice.dur) > 0)) return 'voice';
 return 'text';
 }
 function collectOK(m) {
+if (typeof featOff === 'function' && featOff('collect')) return false;
 const s = collectSnapOf(m);
 return !!((s.text || '').trim() || s.imgs.length || s.ask || s.card || (s.voice && (s.voice.src || s.voice.dur)));
 }
@@ -27312,6 +27608,7 @@ const mem = (m.sender && typeof memberContactOf === 'function') ? memberContactO
 return (mem && mem.id) ? mem.id : cur;
 }
 window.collectChatMsg = async function (m) {
+if (typeof featOff === 'function' && featOff('collect')) { showToast('收藏已在「功能管理」里收起'); return; }
 if (!m || m.recalled) { showToast('已撤回的消息不能收藏'); return; }
 if (!collectOK(m)) { showToast('这条没有文字可抄：存不进收藏夹'); return; }
 const book = _collectBookFor(m);
@@ -27321,6 +27618,7 @@ const r = await window.addCollectItem(snap, book);
 showToast(r === 'saved' ? '已收藏到我的收藏' : (r === 'dup' ? '已收藏过这条消息' : COLLECT_LOST_TEXT));
 };
 window.collectMail = async function (mailType, title, text) {
+if (typeof featOff === 'function' && featOff('collect')) { showToast('收藏已在「功能管理」里收起'); return; }
 const r = await window.addCollectItem({ kind: 'mail', mailType, title: String(title || ''), text: String(text || ''), ck: 'text' });
 showToast(r === 'saved' ? '已收藏这封信' : (r === 'dup' ? '已收藏过这封信' : COLLECT_LOST_TEXT));
 };
@@ -27338,6 +27636,7 @@ const v = by ? Number(by[key]) : NaN;
 return Number.isFinite(v) ? Math.max(0, Math.min(100, v)) : _collectProbDefault(key);
 }
 function maybeCollectByTa(f, prob, cid) {
+if (typeof featOff === 'function' && featOff('collect')) return;
 const p = Number(prob); if (!(p > 0)) return;
 if (!_colSetOn((f && f.kind === 'mail') ? 'taMailOn' : 'taMsgOn')) return;
 const at = cid || (typeof data !== 'undefined' && data.activeChat) || 'c0';
@@ -27355,11 +27654,13 @@ if (typeof showToast === 'function') showToast('TA 想收藏你这条' + noun + 
 }, 1200);
 }
 function taCollectOutMsg(msg, cid) {
+if (typeof featOff === 'function' && featOff('collect')) return;
 if (!msg || !collectOK(msg)) return;
 const at = cid || (typeof data !== 'undefined' && data.activeChat) || 'c0';
 maybeCollectByTa(collectSnapOf(msg), collectProbOf(at, 'taMsgProb'), at);
 }
 window.collectFeed = async function (m) {
+if (typeof featOff === 'function' && featOff('collect')) { showToast('收藏已在「功能管理」里收起'); return; }
 if (!m) return;
 const id = m.id;
 if (feedCollected(id)) { uncollectFeed(id); return; }
@@ -27748,14 +28049,15 @@ const shownL = (!isSent && typeof taFit === 'function') ? taFit(m.text || '', m.
 letterRows.push(_simpleRowHTML('letter', 'data-idx="' + arr.indexOf(m) + '" data-sent="' + (isSent ? 1 : 0) + '"',
 escapeHTML(label), escapeHTML(m.postmark || ''), _searchHlHTML(shownL, q)));
 };
-const recv = _searchAll ? (data.receivedLetters || []).slice().reverse() : [];
+const _mbSearch = _searchAll && !(typeof featOff === 'function' && featOff('mailbox'));
+const recv = _mbSearch ? (data.receivedLetters || []).slice().reverse() : [];
 for (const m of recv) if (m && m.text && m.text.toLowerCase().includes(lq)) addLetter(data.receivedLetters || [], m, false, _mbOwnerName(m.cid || mainChatId()) + ' 的来信');
-const sent = _searchAll ? (data.sentLetters || []).slice().reverse() : [];
+const sent = _mbSearch ? (data.sentLetters || []).slice().reverse() : [];
 for (const m of sent) if (m && m.text && m.text.toLowerCase().includes(lq)) addLetter(data.sentLetters || [], m, true, '寄给 ' + _mbOwnerName(m.cid || mainChatId()));
 if (letterN) { counts.push('信件 ' + letterN); html.push(_searchGroupHTML('信件', letterN)); html.push(letterRows.join('')); }
 const collectRows = []; let collectN = 0;
 try {
-for (const b of (_searchAll ? collectBooks() : [])) {
+for (const b of ((_searchAll && !(typeof featOff === 'function' && featOff('collect'))) ? collectBooks() : [])) {
 const cid = b.cid;
 const list = collectBookAt(b.key);
 for (const f of list.slice().reverse()) {
@@ -28234,6 +28536,8 @@ setTimeout(() => finish(true), 260);
 function _bindRecvList(sel) {
 const _recvEl = $(sel); if (!_recvEl) return;
 _recvEl.onclick = e => {
+const _fh = e.target.closest('.mb-mg[data-mbfold]');
+if (_fh) { if (typeof _mbFoldToggle === 'function') _mbFoldToggle(_recvEl, _fh); return; }
 const row = e.target.closest('.mailbox-row');
 if (row && row.dataset.type === 'received') {
 if (row.dataset.animated === 'true') return;
@@ -28259,6 +28563,8 @@ renderMailbox();
 openLetterView(m);
 }
 function openLetterByLid(lid) {
+if (typeof featGuard === 'function' && !featGuard('mailbox')) return;
+if (typeof featOff === 'function' && featOff('mailbox')) return;
 const m = (data.receivedLetters || []).find(x => x && x.lid === lid);
 if (!m) { showToast('这封信已经不在信箱里了'); return; }
 if (m.read) openLetterView(m); else _openReceivedLetter(m);
@@ -28491,6 +28797,7 @@ return next.getTime();
 return nextWriteTimestamp(cid);
 }
 function _mbLand(m) {
+if (typeof featOff === 'function' && featOff('mailbox')) return;
 const who = m.cid || mainChatId();
 updateHomeIndex();
 if (typeof m.lid !== 'string') m.lid = mbLetterId();
@@ -28528,6 +28835,7 @@ const a = $('#letterViewMask'), b = $('#letterModalMask');
 return !!((a && !a.hidden) || (b && !b.hidden));
 }
 function mbMaybePushOpen(cid, delay) {
+if (typeof featOff === 'function' && featOff('mailbox')) return;
 const who = cid || data.activeChat;
 if (!who) return;
 const c = (data.contacts || []).find(x => x && x.id === who);
@@ -28562,6 +28870,7 @@ function _mbNoticeText(m, who) {
 return `${_mbOwnerName(who)} ${m.kind === 'reply' ? '回了你一封信' : '给你寄来了一封信'} · 点开看`;
 }
 function maybeDeliverLetter() {
+if (typeof featOff === 'function' && featOff('mailbox')) return;
 if (!isSchedulerLeader()) return;
 if (!data._nextWriteAtBy || typeof data._nextWriteAtBy !== 'object' || Array.isArray(data._nextWriteAtBy)) {
 const seed = typeof data._nextWriteAt === 'number' && data._nextWriteAt > Date.now() ? data._nextWriteAt : nextWriteTimestamp();
@@ -28611,6 +28920,7 @@ renderMailbox();
 if (dirty) save();
 }
 function schedulePartnerReply(cid) {
+if (typeof featOff === 'function' && featOff('mailbox')) return;
 const who = cid || mainChatId();
 if (!who) return;
 const m = _mbCfg(who);
@@ -28626,6 +28936,7 @@ data._scheduledReplyAtBy[who] = arr.filter(t => typeof t === 'number' && isFinit
 save();
 }
 function _deliverScheduledReply(who) {
+if (typeof featOff === 'function' && featOff('mailbox')) return false;
 const text = composeLetterText(who);
 if (!text) return false;
 if (!data.receivedLetters) data.receivedLetters = [];
@@ -28652,6 +28963,7 @@ _mbLand(m);
 return true;
 }
 function maybeDeliverReply() {
+if (typeof featOff === 'function' && featOff('mailbox')) return;
 if (!isSchedulerLeader()) return;
 if (typeof data._scheduledReplyAt === 'number' && data._scheduledReplyAt) {
 const oldWho = data._scheduledReplyCid || mainChatId();
@@ -28824,6 +29136,7 @@ clearTimeout(p.timer);
 saveMbSettingsNow(p.who, now ? { now: true } : null);
 }
 function openMbSettings() {
+if (typeof featOff === 'function' && featOff('mailbox')) { if (typeof showToast === 'function') showToast('信箱已在「功能管理」里关闭'); return; }
 const mask = $('#mbSetMask');
 if (!mask) return;
 _mbSetTarget = _mbSetTargetNow();
@@ -28851,8 +29164,9 @@ if (btn && btn.dataset.mbBound !== '1') { btn.dataset.mbBound = '1'; btn.onclick
 const stats = $('#mbStatsBtn');
 if (stats && stats.dataset.mbBound !== '1') {
 stats.dataset.mbBound = '1';
-stats.onclick = () => showView('letterstats');
+stats.onclick = () => { if (typeof featOff === 'function' && featOff('letterstats')) return; showView('letterstats'); };
 }
+_mbSearchBind();
 const close = $('#mbSetClose');
 if (close && close.dataset.mbBound !== '1') { close.dataset.mbBound = '1'; close.onclick = closeMbSettings; }
 const mask = $('#mbSetMask');
@@ -28907,6 +29221,8 @@ const sl = $('#sentList');
 if (sl && sl.dataset.mbBound !== '1') {
 sl.dataset.mbBound = '1';
 sl.onclick = e => {
+const _fh = e.target.closest('.mb-mg[data-mbfold]');
+if (_fh) { if (typeof _mbFoldToggle === 'function') _mbFoldToggle(sl, _fh); return; }
 const row = e.target.closest('.mailbox-row');
 if (!row) return;
 if (row.dataset.draftCid) { openLetterCompose(row.dataset.draftCid); return; }
@@ -28936,6 +29252,171 @@ renderMailbox();
 }
 try { (window.__shellBinds = window.__shellBinds || {})['mailboxView'] = _mailboxBindShell; } catch (e) {}
 try { if (document.getElementById('mailboxView')) _mailboxBindShell(); } catch (e) {}
+const MB_BOOK_NAME = { proactive: 'TA 的来信', reply: 'TA 的回信', sent: '我的写信' };
+const MB_SEARCH_MAX = 200;
+const _mbSearchState = { q: '', book: 'all', time: 'all', from: '', to: '', exact: false };
+let _mbSearchTimer = null;
+function _mbSearchTsOf(m) {
+if (!m) return 0;
+const p = typeof _mbParsePostmark === 'function' ? _mbParsePostmark(m.postmark) : null;
+if (!p) return 0;
+return new Date(p.y, p.m - 1, p.d, 12, 0, 0, 0).getTime();
+}
+function _mbSearchAllRows() {
+const out = [];
+(data.receivedLetters || []).forEach((m, idx) => {
+if (!m || !m.text) return;
+out.push({ m, idx, sent: false, book: (m.kind || 'proactive') === 'reply' ? 'reply' : 'proactive', ts: _mbSearchTsOf(m) });
+});
+(data.sentLetters || []).forEach((m, idx) => {
+if (!m || !m.text) return;
+out.push({ m, idx, sent: true, book: 'sent', ts: _mbSearchTsOf(m) });
+});
+return out;
+}
+function _mbSearchSyncUI() {
+const st = _mbSearchState;
+const mask = $('#mbSearchMask'); if (!mask) return;
+const inp = $('#mbSearchInput'); if (inp && inp.value !== st.q) inp.value = st.q;
+const clr = $('#mbSearchClear'); if (clr) clr.hidden = !st.q;
+mask.querySelectorAll('[data-mb-sbook]').forEach(b => b.classList.toggle('on', b.dataset.mbSbook === st.book));
+mask.querySelectorAll('[data-mb-stime]').forEach(b => b.classList.toggle('on', b.dataset.mbStime === st.time));
+const ex = $('#mbSearchExact');
+if (ex) { ex.classList.toggle('on', !!st.exact); ex.setAttribute('aria-pressed', st.exact ? 'true' : 'false'); }
+const dates = $('#mbSearchDates'); if (dates) dates.hidden = st.time !== 'custom';
+const fr = $('#mbSearchFrom'); if (fr && fr.value !== st.from) fr.value = st.from || '';
+const to = $('#mbSearchTo'); if (to && to.value !== st.to) to.value = st.to || '';
+}
+function _mbSearchRun() {
+const st = _mbSearchState;
+const box = $('#mbSearchResults');
+const note = $('#mbSearchNote');
+if (!box) return;
+const terms = _srchTermsOf(st.q, st.exact);
+const hasQ = terms.length > 0;
+const hasFilter = st.book !== 'all' || st.time !== 'all';
+if (!hasQ && !hasFilter) {
+box.innerHTML = '<div class="mb-sr-empty">输入关键词开始找信；也可以先选册别或时间范围。</div>';
+if (note) note.textContent = '输入关键词，或按册别、时间范围筛选；空格分开多个词＝每个词都要命中，「整句」＝按原样精确匹配。';
+return;
+}
+const rows = _mbSearchAllRows().filter(r => {
+if (st.book !== 'all' && r.book !== st.book) return false;
+if (!_srchTimeHit(r.ts, st.time, st.from, st.to)) return false;
+if (!hasQ) return true;
+const owner = _mbOwnerName(r.m.cid || mainChatId());
+const hay = [r.m.text || '', owner, r.m.postmark || '', r.m.time || '', r.m.replyTo || ''].join('\n').toLowerCase();
+return _srchHit(hay, terms);
+}).sort((a, b) => (b.ts || 0) - (a.ts || 0) || (b.idx - a.idx));
+const total = rows.length;
+const capped = total > MB_SEARCH_MAX ? rows.slice(0, MB_SEARCH_MAX) : rows;
+if (!total) {
+box.innerHTML = '<div class="mb-sr-empty">没有匹配的信，换个词或放宽筛选试试。</div>';
+if (note) note.textContent = '没有匹配的信。';
+return;
+}
+const parts = [];
+['proactive', 'reply', 'sent'].forEach(book => {
+const list = capped.filter(r => r.book === book);
+if (!list.length) return;
+const allN = rows.filter(r => r.book === book).length;
+parts.push(`<div class="mb-sr-group" data-mb-book="${book}">`
++ `<div class="mb-sr-gh"><b>${MB_BOOK_NAME[book]}</b><span>${allN} 封</span></div>`
++ list.map(r => {
+const owner = _mbOwnerName(r.m.cid || mainChatId());
+const tag = r.book === 'sent' ? '寄出' : (r.book === 'reply' ? '回信' : '来信');
+const pm = r.m.postmark || '';
+const snippet = _srchHlHtml(typeof screenSafeText === 'function' ? screenSafeText(r.m.text) : r.m.text, terms, 'mb-hl');
+return `<button type="button" class="mb-sr-row" data-mbsent="${r.sent ? 1 : 0}" data-mbidx="${r.idx}">`
++ `<span class="mb-sr-date">${escapeHTML(pm || '无日期')}</span>`
++ `<span class="mb-sr-main"><span class="mb-sr-meta"><span class="mb-sr-tag">${tag}</span><b>${escapeHTML(owner)}</b>${r.m.time ? '<span>· ' + escapeHTML(r.m.time) + '</span>' : ''}</span>`
++ `<p class="mb-sr-text">${snippet}</p></span></button>`;
+}).join('') + '</div>');
+});
+box.innerHTML = parts.join('');
+if (note) {
+note.textContent = '找到 ' + total + ' 封' + (total > capped.length ? '（显示前 ' + capped.length + ' 封，再细化筛选可缩小范围）' : '') + ' · 点一条直接打开';
+}
+}
+function _mbSearchOpen() {
+const mask = $('#mbSearchMask'); if (!mask) return;
+_mbSearchSyncUI();
+_mbSearchRun();
+mask.hidden = false;
+setTimeout(() => { const inp = $('#mbSearchInput'); if (inp) { try { inp.focus(); } catch (e) {} } }, 40);
+}
+function _mbSearchClose() {
+const mask = $('#mbSearchMask'); if (mask) mask.hidden = true;
+if (_mbSearchTimer) { clearTimeout(_mbSearchTimer); _mbSearchTimer = null; }
+}
+function _mbSearchOpenResult(sent, idx) {
+const arr = sent ? (data.sentLetters || []) : (data.receivedLetters || []);
+const m = arr[idx];
+if (!m) { showToast('这封信已经不在信箱里了'); return; }
+_mbSearchClose();
+if (sent) { _openSentLetter(m); return; }
+if (!m.read) { _openReceivedLetter(m); return; }
+openLetterView(m);
+}
+function _mbSearchBind() {
+const btn = $('#mbSearchBtn');
+if (btn && btn.dataset.mbBound !== '1') { btn.dataset.mbBound = '1'; btn.onclick = _mbSearchOpen; }
+const mask = $('#mbSearchMask');
+if (!mask || mask.dataset.mbBound === '1') return;
+mask.dataset.mbBound = '1';
+mask.addEventListener('click', e => {
+if (e.target === mask) { _mbSearchClose(); return; }
+if (e.target.closest('#mbSearchClose')) { _mbSearchClose(); return; }
+if (e.target.closest('#mbSearchClear')) {
+_mbSearchState.q = '';
+const inp = $('#mbSearchInput'); if (inp) inp.value = '';
+_mbSearchSyncUI();
+_mbSearchRun();
+if (inp) { try { inp.focus(); } catch (e) {} }
+return;
+}
+const bk = e.target.closest('[data-mb-sbook]');
+if (bk) { _mbSearchState.book = bk.dataset.mbSbook || 'all'; _mbSearchSyncUI(); _mbSearchRun(); return; }
+const tm = e.target.closest('[data-mb-stime]');
+if (tm) { _mbSearchState.time = tm.dataset.mbStime || 'all'; _mbSearchSyncUI(); _mbSearchRun(); return; }
+if (e.target.closest('#mbSearchExact')) {
+_mbSearchState.exact = !_mbSearchState.exact;
+_mbSearchSyncUI(); _mbSearchRun(); return;
+}
+if (e.target.closest('#mbSearchReset')) {
+_mbSearchState.q = ''; _mbSearchState.book = 'all'; _mbSearchState.time = 'all';
+_mbSearchState.from = ''; _mbSearchState.to = ''; _mbSearchState.exact = false;
+const inp = $('#mbSearchInput'); if (inp) inp.value = '';
+_mbSearchSyncUI(); _mbSearchRun(); return;
+}
+const row = e.target.closest('.mb-sr-row[data-mbidx]');
+if (row) {
+_mbSearchOpenResult(row.dataset.mbsent === '1', Number(row.dataset.mbidx));
+}
+});
+const inp = $('#mbSearchInput');
+if (inp) {
+const kick = () => {
+_mbSearchState.q = inp.value || '';
+const clr = $('#mbSearchClear'); if (clr) clr.hidden = !_mbSearchState.q;
+if (_mbSearchTimer) clearTimeout(_mbSearchTimer);
+_mbSearchTimer = setTimeout(() => { _mbSearchTimer = null; _mbSearchRun(); }, 140);
+};
+inp.addEventListener('input', kick);
+inp.addEventListener('compositionstart', () => { inp.__mbComp = true; });
+inp.addEventListener('compositionend', () => { inp.__mbComp = false; kick(); });
+inp.addEventListener('keydown', e => { if (e.key === 'Escape') _mbSearchClose(); });
+}
+['#mbSearchFrom', '#mbSearchTo'].forEach(sel => {
+const el = $(sel); if (!el) return;
+el.addEventListener('change', () => {
+_mbSearchState.from = ($('#mbSearchFrom') || {}).value || '';
+_mbSearchState.to = ($('#mbSearchTo') || {}).value || '';
+_mbSearchState.time = 'custom';
+_mbSearchSyncUI(); _mbSearchRun();
+});
+});
+}
 const AV_INVITE_PROB = 50;
 const AV_AGREE_PROB = 70;
 const AV_RATES = {
@@ -30076,6 +30557,11 @@ return '';
 document.addEventListener('click', function (e) {
 const b = e.target && e.target.closest ? e.target.closest('[data-gbtn]') : null;
 if (!b || b.__gReplay) return;
+if (typeof featOff === 'function' && featOff('games')) {
+e.preventDefault(); e.stopPropagation();
+if (typeof showToast === 'function') showToast('小游戏已在「功能管理」里收起');
+return;
+}
 if (typeof _gSetPhase === 'function') return;
 const cid = (typeof chunkOfView === 'function') ? chunkOfView('games') : '';
 if (!cid) return;
@@ -30308,7 +30794,7 @@ name: '外观', sub: '长得怎么样', rows: [
 { where: '设置 → 外观 → 最上面', ico: '<path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/><path d="M17 5.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" opacity=".55"/>', name: '深色模式', desc: '整站调暗：画布、卡片、气泡、输入框、弹层一起转深，字与图标翻白，影换成黑色，壁纸跟着压暗一档；顶栏底栏与聊天气泡的分层照旧。设置 → 外观最上面那张卡一枚开关，拨一下当场生效、重启仍记得；关掉逐字节回到浅色。它只动颜色——不换版式、不换字族、不动圆角，与主题颜色（主色/画布色）可以叠加，与桌面背景的「压暗/提亮」两根杆也互不冲突（那两根管壁纸本身）', nav: '#desk' },
 { where: '设置 → 外观 → 主题颜色', ico: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/><circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" opacity=".55"/>', name: '主题颜色', desc: '设置 → 外观 → 主题颜色：主色管原来用墨色做强调的那一批——选中页签、未读角标、日历/统计里的大数字、勾、选中 chip 的字与边；跟随墨色之外有靛蓝/赭石/松绿/玫瑰/天青/琥珀/紫藤七色，也能自己取一枚（选浅色会自动压深到白字对得上 4.5:1）。同一张卡还有画布色，管整页底色；卡顶一帧小聊天页缩影和一行读数边走边看。', nav: '#vibe' },
 { where: '设置 → 外观 → 卡片玻璃', ico: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h5M7 12h8" opacity=".55"/><path d="M16.5 15.5l1.2 1.2 2.3-2.6" opacity=".55"/>', name: '卡片玻璃', desc: '设置 → 外观 → 卡片玻璃：纯全站毛玻璃卡——开关打开＝卡片半透明白玻璃（背后图案透出并被糊开），关掉＝实心白卡；三根杆：磨砂强度、磨砂浓度、卡片浓度（列表磨砂关时用卡片浓度，省电不实时糊）。它不依赖壁纸，动的是全站卡片；恢复默认外观会连它一起交回出厂', nav: '#desk' },
-{ where: '设置 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '设置 → 外观那一整格：夜间模式 ∶ 主题颜色（主色 ∶ 画布色）∶ 背景图片（上传/清除，有图时铺到哪几页、压暗/提亮/模糊）∶ 卡片玻璃 ∶ 字号 ∶ 界面布局 ∶ 图标 ∶ 去独立页改（单人框 ∶ 引用框 ∶ 美化库）∶ 全站字体 ∶ 全屏模式 ∶ 更多页说明。这一格改的是全站，按人的外观在 TA 的设置 → 外观', nav: '#desk' },
+{ where: '设置 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '设置 → 外观那一整格：夜间模式 ∶ 主题颜色（主色 ∶ 画布色）∶ 背景图片（上传/清除，有图时铺到哪几页、压暗/提亮/模糊）∶ 卡片玻璃 ∶ 界面布局 ∶ 图标 ∶ 去独立页改（单人框 ∶ 引用框 ∶ 美化库）∶ 全站字体 ∶ 全屏模式 ∶ 更多页说明。这一格改的是全站，按人的外观在 TA 的设置 → 外观', nav: '#desk' },
 { where: 'TA 的设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '会话外观 · 气泡背景', desc: 'TA 的设置 → 外观 那一档：气泡底色 ∶ 圆角 ∶ 描边阴影 ∶ 聊天背景图，连聊天页顶部栏与输入栏那一整条也归它（材质四款＝液态玻璃 ∶ 清透 ∶ 磨砂 ∶ 素色∶图标色与图标外框∶顶部栏可透出背景或整条收起）；那一档最前那枚黑底条＝「边看边调」，把控件搬进真实聊天页上头拖着看', nav: 'mate' },
 { where: 'TA 的设置 → 外观最前黑底条', ico: '<rect x="3" y="3" width="18" height="10" rx="2"/><rect x="3" y="15" width="18" height="6" rx="2" opacity=".55"/><path d="M7 6h6M7 18h9"/>', name: '边看边调', desc: '外观页最前那枚黑底条：把控件搬进真实聊天页下半屏，上半屏看消息、下半屏改，改哪看哪；按住标题行能整体上移让位。控件本体仍是外观页那几张卡，托盘只是搬来搬去，不是第二套实现（离页即收）', nav: 'mate' },
 { where: 'TA 的设置 → 外观 → 气泡尺寸', ico: '<rect x="3" y="4" width="10" height="6" rx="3"/><rect x="6" y="12" width="14" height="7" rx="3.5" opacity=".55"/>', name: '气泡尺寸', desc: '气泡尺寸那一张（所有会话共用）：字号/内距那几档跟形状走，可单独调大调小；与「气泡版式」那张只给这一位的形状/圆角/行距各管一层。改完当场生效，切会话也照这一套', nav: 'mate' },
@@ -30328,8 +30814,8 @@ name: '外观', sub: '长得怎么样', rows: [
 { where: '设置 → 外观 → 引用框', ico: '<path d="M4 5h16M4 12h10M4 19h13"/><rect x="3" y="3" width="18" height="18" rx="3"/>', name: '引用框美化', desc: '消息里那块「引用：…」归你调：摆在哪儿（嵌进气泡里∕与气泡连成一块∕浮在上方）∶ 底色边框竖条圆角内距阴影 ∶ 字号字色行高 ∶ 宽度行数缩略图；「跟着这位 TA 的气泡 CSS 走」拆三枚分开关（形状 ∶ 底色 ∶ 字色）——自己上传过气泡 css 的，那一块最治突兀。顶上是一帧真消息结构的活预览，聊天里点那块引用会跳回原消息；写完一键「存进美化库」。也会写 CSS 的，单独有一段写给它的', nav: 'quoteframe' },
 { where: '设置 → 外观 → 单人框', ico: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8.5h8M8 12h5"/><path d="M14.5 15.5h3.5" opacity=".55"/>', name: '单人框美化', desc: '单人模式首页那块框的门面，按这一位各存一份、不动别人：背景与纸纹 ∶ 暖光 ∶ 底板色（含四枚暖色快选）∶ 圆角描边 ∶ 框宽 70~100 ∶ 高度两档（随内容 ∶ 固定满格）∶ 框头副题与进去那枚钮的文案 ∶ 框内字号行距 ∶ 框里两只气泡各自配色 ∶ 三套预设。顶上是一帧按真比例缩放的活预览，控件还能搬进聊天页那台「边看边调」', nav: 'soloframe' },
 { where: '设置 → 外观 → 气泡 CSS', ico: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 6.5l-3 11"/>', name: '气泡 CSS', desc: '给这一位 TA 自己写一段 CSS：预览用的是真类名（两枚普通气泡 ＋ 问问TA ∶ 占卜牌 ∶ 一起听 ∶ 歌词 ∶ 纸牌 ∶ 收藏 ∶ 世界感知 ∶ 日历那几张卡），改哪一行屏上立刻是哪一行。卡片跟不跟气泡一起被改是八枚独立开关（两张互动卡 ∶ 占卜牌 ∶ 一起听 ∶ 摘一句 ∶ 纸牌 ∶ 收藏回响 ∶ 世界感知 ∶ 日历），另有「减弱动态效果时也保留这段动效」一枚；存下来的整套方案在【美化库】那一页管', nav: 'apcss' },
-{ where: '设置 → 外观 → 全站字体 / 更多 → 设置与 AI', ico: '<path d="M6 4h12M9 4v16M15 4v16"/><path d="M4 9h4M16 9h4" opacity=".55"/>', name: '全站字体', desc: '全站一份，对每位 TA 与每个页面都生效：上传字体文件（进料上限 50MB——简体中文字体常见 8~20MB，压不动、原样进档）＋ 一段字体 CSS，配真字渲染的预览 ＋ 字体样式库（可存多份 .css 一键切换，2026-12-16 整本从美化库搬来这页，数据仍住 data.apAssets.font）；想让某个 TA 只改气泡里的字去【气泡 CSS】。入口＝更多 → 设置与 AI、设置 → 外观、TA 的设置 → 外观', nav: 'fontcss', more: { o: 41, tool: true, d: '字体文件 · 全站预览' } },
-{ where: '设置 → 外观 → 字号', ico: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>', name: '字号', desc: '全站文字 80~140% 拖杆调节，拖到哪当场变多大（住在外观 →「字号」那一节）', nav: '#uifont' },
+{ where: '更多 → 设置与 AI → 全站字体', ico: '<path d="M6 4h12M9 4v16M15 4v16"/><path d="M4 9h4M16 9h4" opacity=".55"/>', name: '全站字体', desc: '全站一份，对每位 TA 与每个页面都生效：全站字号 80~140% ∶ 上传字体文件（进料上限 50MB——简体中文字体常见 8~20MB，压不动、原样进档）＋ 一段字体 CSS，配真字渲染的预览 ＋ 字体样式库（可存多份 .css 一键切换，2026-12-16 整本从美化库搬来这页，数据仍住 data.apAssets.font）；想让某个 TA 只改气泡里的字去【气泡 CSS】。入口＝更多 → 设置与 AI → 全站字体', nav: 'fontcss', more: { o: 41, tool: true, d: '字号 · 字体文件 · 预览' } },
+{ where: '更多 → 设置与 AI → 全站字体', ico: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>', name: '字号', desc: '全站文字 80~140% 拖杆调节，拖到哪当场变多大（住在全站字体页「字号」那一格）', nav: 'fontcss' },
 { where: '设置 → 外观 → 全屏模式', ico: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', name: '全屏模式', desc: '隐藏系统状态栏与浏览器工具栏，内容铺满整屏：安卓与电脑上即时生效、重启仍记得；iPhone 受系统限制拿不到。同一张卡里还有「添加到主屏幕 / 安装应用」——从桌面图标打开＝没有浏览器工具栏，是手机上最接近全屏的形态。⚠ 换用法（浏览器 ↔ 桌面图标）多数浏览器共用同一份存储，但不保证：动手前先导出备份', nav: '#fullscreen' },
 { where: 'TA 的设置 → 外观最底', ico: '<path d="M4 4v6h6"/><path d="M3.5 13a8.5 8.5 0 1015-6.5L20 9"/>', name: '恢复默认外观', desc: 'TA 的设置 → 外观底部那枚「恢复默认」：把这一位的气泡/文字/时间/背景/两栏与 CSS，连同全站外观（排版 ∶ 毛玻璃 ∶ 头像形状 ∶ 全站字体）一起交回出厂。桌面壁纸图与朋友圈头像形状刻意不动', nav: 'mate' },
 { where: '更多 → 头像昵称', ico: '<path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>', name: '头像昵称', desc: '互相换形象（TA 的 ∶ 你的，头像池与昵称池都在这一页），TA 会留下印象；多久换一次两档＝按聊天热度攒够才换（出厂）∶ 按时间（每换一次重抽 1~8 小时，夜里仍不换）', nav: 'avatarlib' },
@@ -30366,7 +30852,7 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: 'TA 的设置页头', ico: '<path d="M6 4h12v16H6z"/><path d="M9 8.5h6M9 12h4"/><path d="M15.5 15.5h4"/>', name: '固定昵称', desc: 'TA 的设置页头：「其他功能用的名字」——字卡库、信箱、世界感知、纪念日、主动消息这些牌子读这一格；留空＝跟着聊天昵称走。填了就钉住，聊天里换昵称不牵连其他页', nav: 'mate' },
 { where: '聊天页右上 ⋯', ico: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2.2" fill="currentColor" stroke="none"/>', name: 'TA 的设置', desc: '一位 TA 一整本：形象（切换 TA ∶ 单人模式 ∶ 称呼）∶ 回话（快慢与条数 ∶ 已读不回 ∶ 话没挤过来 ∶ 抽牌）∶ 主动（主动找你 ∶ 收藏回响概率）∶ 外观（气泡、背景、两栏、引用框、单人框）∶ 声音（音色、四种提示音、MiniMax）∶ 通话（共用 ∶ 语音 ∶ 视频 ∶ 通话美化）∶ 记录（聊天记录导出导入清空）∶ 我的（回车发送、批量发送、发语音、发视频、合并气泡、允许删除）。入口＝聊天页名字/头像那一块，或「更多」那一列', nav: 'mate' },
 { where: '底部导航 → 更多 → 设置', ico: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', name: '设置', desc: '四格：通知 · 音效 · AI · 功能（外观与数据已各自独立成页）', nav: 'settings', more: { o: 20, d: '通知 · 音效 · AI · 功能', i: '<line x1="3" y1="6" x2="5.5" y2="6"/><line x1="10.5" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="12.5" y2="12"/><line x1="17.5" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="7.5" y2="18"/><line x1="12.5" y1="18" x2="21" y2="18"/><circle cx="8" cy="6" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="10" cy="18" r="2.5"/>' } },
-{ where: '更多 → 功能管理', ico: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M6.2 7.5l1.2 1.2 2-2.2" opacity=".65"/>', name: '功能管理', desc: '一页看全所有能收起的功能：不用的收起来——入口从「更多」、底栏和功能大全里一起消失，独享的那一片代码也不再下载；想用时点「装回来」原样还在。聊天记录、字卡、信件这些数据一分不动。核心几页（会话 · 字卡库 · 聊天 · 设置 · 更新公告 · 反馈 …）不在这张单子里，收不起来——收掉就再没地方把它们放回来了', nav: 'feat', more: { o: 38, tool: true, d: '收起不用 · 数据不动' } },
+{ where: '更多 → 功能管理', ico: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M6.2 7.5l1.2 1.2 2-2.2" opacity=".65"/>', name: '功能管理', desc: '一页看全所有功能，逐项开关：关掉＝这项功能对你和 TA 一起停用——入口从「更多」、底栏和功能大全里一起消失，聊天里不再触发，TA 也不再自己用它；想用时再打开就恢复。聊天记录、字卡、信件这些数据一分不动。核心几页（会话 · 字卡库 · 聊天 · 设置 · 更新公告 · 反馈 …）不在这张单子里——关掉就再没地方把自己打开', nav: 'feat', more: { o: 38, tool: true, d: '关掉停用 · 数据不动' } },
 { where: '更多 → 更新公告', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/>', name: '更新公告', desc: '每一版的更新与说明；2026-12-19 页顶新增版本与更新卡：显示当前版号与更新状态，可点「检查更新」比对线上版号，发现新版出现「立即更新」，也可点「强制拉取」忽略缓存重新下载最新版；下载期间开屏「确认进入」暂时锁住、拉齐自动重开（下不下去可看进度条与再试一次）。卡片版式照 12-16 收拢：卡头一行（日期／年份／字数／版号）＋衬线标题＋kicker，最新一条展开在最上面；「怎么更新到最新版」是一条折叠说明；开屏公告弹层与这里同一套卡面', nav: 'update', more: { o: 17, tool: true, d: '每版更新 · 最新置顶' } },
 { where: '使用大全 → 新手引导', ico: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>', name: '新手引导', desc: '第一次怎么开始：添加联系人 ∶ 字卡库加字卡 ∶ 回复节奏怎么调 ∶ 聊天三处长按各开什么；「已读不回」按 TA 此刻在做什么浮动的那张表也在这一页', nav: 'onboard', more: { o: 21, d: '第一次怎么开始 · 三步' }, moreHide: true },
 { where: '更多 → 回复节奏说明', ico: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M7.5 4.5l1.2 2M16.5 4.5l-1.2 2"/>', name: '回复节奏说明', desc: '把「TA 多久回、回几条」那套概率讲清楚的一页：每一轮回复前先掷两枚骰子——一枚「话没挤过来」∶ 一枚「已读不回」，哪一枚中了这一轮就不发正文，两枚都没中才回你；条数与间隔按你填的那几格现算，TA 此刻在做什么还会把「已读不回」往上抬（睡着 ×3）。页上的数字按这一本现算，不是抄来的；三处（这一册 ∶ 新手引导 ∶ TA 的设置）都指到同一页', nav: 'replyhelp' },
@@ -30399,6 +30885,7 @@ if (want && typeof window._npTabSet === 'function') window._npTabSet(want);
 }
 const card = document.querySelector(`.setting-card[data-fold="${fold}"]`);
 if (!card) return;
+if (tab === 'desk' && typeof _lookTabReveal === 'function') { try { _lookTabReveal(card); } catch (e0) {} }
 card.classList.add('open');
 setTimeout(() => card.scrollIntoView({ block: 'center' }), 60);
 }
@@ -30593,7 +31080,11 @@ if (nav === '#vibe') {
 showView('look');
 setTimeout(() => {
 const c = document.getElementById('vibeCard');
-if (c) { c.classList.add('open'); if (c.scrollIntoView) c.scrollIntoView({ block: 'center' }); }
+if (c) {
+if (typeof _lookTabReveal === 'function') { try { _lookTabReveal(c); } catch (e0) {} }
+c.classList.add('open');
+if (c.scrollIntoView) c.scrollIntoView({ block: 'center' });
+}
 }, 80);
 return;
 }
@@ -30658,7 +31149,7 @@ return;
 }
 if (nav === '#night') { _hubGoFold('notify', 'night'); return; }
 if (nav === '#solo') { _hubGoFold('notify', 'solo'); return; }
-if (nav === '#uifont') { _hubGoFold('desk', 'skinflat'); return; }
+if (nav === '#uifont') { showView('fontcss'); return; }
 if (nav === '#diag') { _hubGoDataFold('diag'); return; }
 if (nav === '#cjset') {
 const open = () => { if (typeof _cjOpenSet === 'function') _cjOpenSet(); };
@@ -30790,11 +31281,11 @@ const offRows = [];
 if (typeof FEAT_REGS !== 'undefined' && FEAT_REGS && FEAT_REGS.length && typeof featOff === 'function') {
 FEAT_REGS.forEach(f => { if (featOff(f.key)) offRows.push(f); });
 }
-if (sum) sum.textContent = (offRows.length && !on) ? ('已收起 ' + offRows.length + ' 项') : '';
+if (sum) sum.textContent = (offRows.length && !on) ? ('已关闭 ' + offRows.length + ' 项') : '';
 if (!park) return;
 if (!on || !offRows.length) { park.hidden = true; park.innerHTML = ''; return; }
 park.hidden = false;
-park.innerHTML = '<div class="more-park-hd">已收起 ' + offRows.length + ' 项 · 点一下放回（数据一直在）</div>'
+park.innerHTML = '<div class="more-park-hd">已关闭 ' + offRows.length + ' 项 · 点一下打开（数据一直在）</div>'
 + offRows.map(f => '<button type="button" class="more-park-line" data-more-on="' + _moreEscName(f.key) + '">'
 + '<span class="more-park-plus" aria-hidden="true">＋</span><span class="more-park-tx">' + _moreEscName(f.name) + '</span></button>').join('');
 }
@@ -30855,7 +31346,7 @@ else {
 const mainHost = $('#moreMainTiles');
 const mainHtml = sp.main.length
 ? `<div class="more-grp" data-more-grp="全部">${sp.main.map(r => _moreLineHTML(r, false, true)).join('')}</div>`
-: `<div class="more-empty">${mg ? '能收的都收起来了——进「功能管理」能放回。' : '这一页暂时没有可列的功能。'}</div>`;
+: `<div class="more-empty">${mg ? '能关的都关掉了——进「功能管理」能打开。' : '这一页暂时没有可列的功能。'}</div>`;
 if (mainHost) mainHost.innerHTML = mainHtml;
 else list.innerHTML = mainHtml;
 }
@@ -30864,7 +31355,7 @@ const grid = $('#moreMainGrid');
 if (grid) {
 const stale = grid.querySelector('.more-empty');
 if (!sp.main.length) {
-if (!stale) grid.insertAdjacentHTML('beforeend', `<div class="more-empty">${mg ? '能收的都收起来了——进「功能管理」能放回。' : '这一页暂时没有可列的功能。'}</div>`);
+if (!stale) grid.insertAdjacentHTML('beforeend', `<div class="more-empty">${mg ? '能关的都关掉了——进「功能管理」能打开。' : '这一页暂时没有可列的功能。'}</div>`);
 } else if (stale) stale.remove();
 }
 updateHomeIndex();
@@ -30898,7 +31389,7 @@ if (_moreManageOn()) {
 const f = (typeof featRegOf === 'function') ? featRegOf(v) : null;
 if (f) {
 if (typeof featSet === 'function' && featSet(f.key, true)) {
-if (typeof showToast === 'function') showToast('已收起「' + f.name + '」· 下面那片能放回');
+if (typeof showToast === 'function') showToast('已关闭「' + f.name + '」· 你和 TA 都用不了 · 下面那片能打开');
 } else if (typeof showToast === 'function') {
 showToast('这一项收不起来——它是核心页面');
 }
@@ -32431,6 +32922,7 @@ var _haTab = 'dir';
 function _haTabOf() { return _haTab; }
 function _haTabPreset(t) {
 if (t !== 'dir' && t !== 'check') return;
+if (t === 'check' && typeof featOff === 'function' && featOff('check')) t = 'dir';
 _haTab = t;
 try { localStorage.setItem(HA_TAB_KEY, t); } catch (e) {}
 }
@@ -32440,6 +32932,7 @@ if (typeof CK_TRIALS !== 'undefined' && typeof _ckRunAll === 'function') { cb();
 if (typeof ensureChunk === 'function') ensureChunk('ptools').then(function () { cb(); });
 }
 function _haApplyTab() {
+if (_haTab === 'check' && typeof featOff === 'function' && featOff('check')) _haTab = 'dir';
 document.querySelectorAll('[data-ha-pane]').forEach(p => { p.hidden = p.dataset.haPane !== _haTab; });
 document.querySelectorAll('[data-ha-tab]').forEach(c => {
 const on = c.dataset.haTab === _haTab;
@@ -32465,7 +32958,7 @@ _haBindShell();
 (function _haBoot() {
 try {
 const t = localStorage.getItem(HA_TAB_KEY);
-if (t === 'dir' || t === 'check') _haTab = t;
+if (t === 'dir' || (t === 'check' && !(typeof featOff === 'function' && featOff('check')))) _haTab = t;
 else if (t === 'ask') {
 _haTab = 'dir';
 try { localStorage.setItem(HA_TAB_KEY, 'dir'); } catch (e2) {}
@@ -33573,7 +34066,7 @@ const SC_SLOTS = [
 ];
 const SC_ACTS = [
 {
-id: 'deal', name: '抽一张字卡', hint: '半屏推一张牌，从字卡库里抽',
+id: 'deal', name: '抽一张字卡', hint: '半屏推一张牌，从字卡库里抽', feat: 'deal',
 run: (ctx) => {
 if (ctx.toggle && typeof _dlHalfOpen === 'function' && _dlHalfOpen()) {
 if (typeof dealHalfLeave === 'function') { dealHalfLeave(); return true; }
@@ -33584,11 +34077,11 @@ return true;
 }
 },
 {
-id: 'divine', name: '占卜', hint: '打开占卜页，这一位陪你抽一次',
+id: 'divine', name: '占卜', hint: '打开占卜页，这一位陪你抽一次', feat: 'divine',
 run: () => _scShowView('divine')
 },
 {
-id: 'xinxun', name: '心讯', hint: '只用字卡说话的那一页，跟着这一本会话',
+id: 'xinxun', name: '心讯', hint: '只用字卡说话的那一页，跟着这一本会话', feat: 'xinxun',
 run: () => {
 const cid = (typeof data !== 'undefined' && data) ? data.activeChat : '';
 if (typeof xnOpenForChat === 'function') {
@@ -33611,10 +34104,10 @@ id: 'poke', name: '拍一拍', hint: '打开拍一拍面板；群里会锁定这
 run: (ctx) => { if (typeof openPokePanel !== 'function') return false; openPokePanel(ctx.who || ''); return true; }
 },
 { id: 'cards', name: '字卡库', hint: '看／改自己的字卡分组', run: () => _scShowView('cards') },
-{ id: 'mailbox', name: '信箱', hint: '写信、拆信、按联系人分册', run: () => _scShowView('mailbox') },
-{ id: 'collect', name: '收藏', hint: '聊天与信里存下的句子', run: () => _scShowView('collect') },
-{ id: 'stats', name: '聊天统计', hint: '句数 / 常用字卡 / 二十四小时分布', run: () => _scShowView('stats') },
-{ id: 'moments', name: '朋友圈', hint: '大家按各自的节奏冒一条动态', run: () => _scShowView('moments') },
+{ id: 'mailbox', name: '信箱', hint: '写信、拆信、按联系人分册', feat: 'mailbox', run: () => _scShowView('mailbox') },
+{ id: 'collect', name: '收藏', hint: '聊天与信里存下的句子', feat: 'collect', run: () => _scShowView('collect') },
+{ id: 'stats', name: '聊天统计', hint: '句数 / 常用字卡 / 二十四小时分布', feat: 'stats', run: () => _scShowView('stats') },
+{ id: 'moments', name: '朋友圈', hint: '大家按各自的节奏冒一条动态', feat: 'moments', run: () => _scShowView('moments') },
 { id: 'call', name: '打电话（语音）', hint: '直接给这一位拨一通语音；群聊不拨', run: () => { if (typeof startCall === 'function') { startCall('voice'); return true; } if (typeof ensureChunk !== 'function') return false; ensureChunk('call').then(ok => { if (ok && typeof startCall === 'function') startCall('voice'); else if (typeof showToast === 'function') showToast('电话没拨出去，网络好了再试'); }); return true; } },
 { id: 'hub', name: '使用大全', hint: '整册功能目录，一页看全', run: () => _scShowView('hub') },
 { id: 'none', name: '不启用', hint: '这一处长按什么也不做', run: () => true }
@@ -33639,18 +34132,24 @@ data.shortcut = Object.assign({}, SC_DEFAULT);
 }
 return data.shortcut;
 }
+function scActOff(a) {
+return !!(a && a.feat && typeof featOff === 'function' && featOff(a.feat));
+}
 function scActOf(slot) {
 const c = scCfg();
 const raw = c ? c[slot] : '';
 const def = scActDef(raw);
-if (def && (!def.slots || def.slots.indexOf(slot) >= 0)) return def.id;
-return SC_DEFAULT[slot] || 'none';
+if (def && (!def.slots || def.slots.indexOf(slot) >= 0) && !scActOff(def)) return def.id;
+const d2 = scActDef(SC_DEFAULT[slot]);
+if (d2 && (!d2.slots || d2.slots.indexOf(slot) >= 0) && !scActOff(d2)) return d2.id;
+return 'none';
 }
 function scSetAct(slot, id) {
 const c = scCfg();
 const def = scActDef(id);
 if (!c || !scSlotDef(slot) || !def) return false;
 if (def.slots && def.slots.indexOf(slot) < 0) return false;
+if (scActOff(def)) return false;
 if (c[slot] === id) return false;
 c[slot] = id;
 save();
@@ -33659,6 +34158,12 @@ showToast('长按' + scSlotDef(slot).name + ' → ' + def.name);
 return true;
 }
 function runShortcut(slot, ctx) {
+const c0 = scCfg();
+const rawDef = scActDef(c0 ? c0[slot] : '');
+if (rawDef && scActOff(rawDef)) {
+if (typeof showToast === 'function') showToast('这个功能已在「功能管理」里收起');
+return true;
+}
 const def = scActDef(scActOf(slot));
 if (!def) return false;
 const c = Object.assign({ slot: slot, toggle: slot === 'send' }, ctx || {});
@@ -33690,7 +34195,7 @@ if (!s) return;
 const old = document.getElementById('scPickMask');
 if (old) old.remove();
 const cur = scActOf(slot);
-const acts = SC_ACTS.filter(a => !a.slots || a.slots.indexOf(slot) >= 0);
+const acts = SC_ACTS.filter(a => (!a.slots || a.slots.indexOf(slot) >= 0) && !scActOff(a));
 const m = document.createElement('div');
 m.className = 'sheet-mask';
 m.id = 'scPickMask';
@@ -37716,7 +38221,16 @@ b.dataset.apFontfamily = 'custom';
 }
 const _cf = a.chatFont === 'custom' && !a.customFontCss ? 'inherit' : a.chatFont;
 if (_cf && _cf !== 'inherit') b.dataset.apChatfont = _cf; else delete b.dataset.apChatfont;
+const _cfsPx = (function () { const v = Number(a.chatFontPx); return (Number.isFinite(v) && v >= 12 && v <= 22) ? Math.round(v * 2) / 2 : 0; })();
+if (_cfsPx > 0) {
+b.dataset.apChatfsc = 'on';
+b.style.setProperty('--ap-chat-bubble-fs', _cfsPx + 'px');
+delete b.dataset.apChatfs;
+} else {
+delete b.dataset.apChatfsc;
+b.style.removeProperty('--ap-chat-bubble-fs');
 if (a.chatFontSize === 'small' || a.chatFontSize === 'large') b.dataset.apChatfs = a.chatFontSize; else delete b.dataset.apChatfs;
+}
 b.dataset.apGlass = a.glass ? 'on' : 'off';
 b.dataset.apGlasslite = (a.glassLite === true || _glassLiteAuto(a)) ? 'on' : 'off';
 b.dataset.apDepth = _apDepth();
@@ -37725,7 +38239,8 @@ b.dataset.apCorner = _apCorner();
 const _sk = _apSkin();
 if (_sk) b.dataset.apSkin = _sk; else delete b.dataset.apSkin;
 const _acc = _accentEnsure(_apAccent());
-if (_acc) b.style.setProperty('--accent', _acc); else b.style.removeProperty('--accent');
+if (_acc) { b.dataset.apAccent = 'on'; b.style.setProperty('--accent', _acc); }
+else { delete b.dataset.apAccent; b.style.removeProperty('--accent'); }
 const _sdir = _apShadowDir();
 if (_sdir) {
 b.dataset.apShadow = 'on';
@@ -38482,6 +38997,7 @@ if (name === 'look') {
 document.body.dataset.settingsTab = 'desk';
 document.body.dataset.settingsSolo = '1';
 if (typeof _lookSlimApply === 'function') { try { _lookSlimApply(); } catch (e) {} }
+if (typeof _lookTabRestore === 'function') { try { _lookTabRestore(); } catch (e) {} }
 } else {
 delete document.body.dataset.settingsSolo;
 if (name === 'settings' && document.body.dataset.settingsTab === 'desk') document.body.dataset.settingsTab = 'notify';
@@ -38557,6 +39073,7 @@ if (name === 'looklib' && typeof renderLookLibPage === 'function') requestAnimat
 if (name === 'soloframe' && typeof renderSoloFramePage === 'function') requestAnimationFrame(renderSoloFramePage);
 if (name === 'quoteframe' && typeof renderQuoteFramePage === 'function') requestAnimationFrame(renderQuoteFramePage);
 if (name === 'fontcss') requestAnimationFrame(() => {
+if (typeof _bindUiFontScales === 'function') _bindUiFontScales();
 if (typeof renderApSettings === 'function') renderApSettings();
 if (typeof renderFontLibPage === 'function') renderFontLibPage();
 });
@@ -38907,16 +39424,7 @@ const _gsVol = $('#gameSfxVol');
 if (_gsVol) _gsVol.addEventListener('input', e => { setGameSfx({ vol: +e.target.value }); renderGameSfx(); });
 const _gsTest = $('#gameSfxTest');
 if (_gsTest) _gsTest.addEventListener('click', () => { gameSfxAudition(); renderGameSfx(); });
-const _uiFontRange = $('#uiFontScaleRange');
-if (_uiFontRange) {
-_uiFontRange.addEventListener('input', () => {
-const v = Math.min(140, Math.max(80, Math.round(Number(_uiFontRange.value)) || 100));
-data.appearance = data.appearance || {};
-data.appearance.uiFontScale = v;
-_apFrame(_echoUiFontScale);
-});
-_uiFontRange.addEventListener('change', () => save());
-}
+_bindUiFontScales();
 _bindFrostBlur();
 const _soloModeEl = $('#soloModeOn');
 if (_soloModeEl) _soloModeEl.addEventListener('change', e => { setSoloMode(e.target.checked === true); });
@@ -39831,20 +40339,65 @@ if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
 await flushSave();
 });
 })();
-[['#apChatFont', 'chatFont'], ['#apChatFontSize', 'chatFontSize']].forEach(([sel, key]) => {
-const row = $(sel);
-if (!row) return;
-row.addEventListener('click', async e => {
+const AP_CHAT_FS_CHIPS = { small: 13, medium: 14.5, large: 17 };
+function _apChatFontPxCur(a) {
+const v = Number(a && a.chatFontPx);
+if (Number.isFinite(v) && v >= 12 && v <= 22) return Math.round(v * 2) / 2;
+return AP_CHAT_FS_CHIPS[a && a.chatFontSize] || 14.5;
+}
+const _apChatFontRow = $('#apChatFont');
+if (_apChatFontRow) {
+_apChatFontRow.addEventListener('click', async e => {
 const chip = e.target.closest('.contact-chip');
 if (!chip) return;
-if (_caSh()[key] === chip.dataset.v) return;
-_caSh()[key] = chip.dataset.v;
-row.querySelectorAll('.contact-chip').forEach(c => c.classList.toggle('active', c === chip));
+if (_caSh().chatFont === chip.dataset.v) return;
+_caSh().chatFont = chip.dataset.v;
+_apChatFontRow.querySelectorAll('.contact-chip').forEach(c => c.classList.toggle('active', c === chip));
 applyAppearance();
 if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
 await flushSave();
 });
+}
+const _apChatFsRow = $('#apChatFontSize');
+if (_apChatFsRow) {
+_apChatFsRow.addEventListener('click', async e => {
+const chip = e.target.closest('.contact-chip');
+if (!chip) return;
+const px = AP_CHAT_FS_CHIPS[chip.dataset.v];
+if (!px) return;
+const o = _caSh();
+o.chatFontSize = chip.dataset.v; o.chatFontPx = px;
+_apChatFsRow.querySelectorAll('.contact-chip').forEach(c => c.classList.toggle('active', c === chip));
+_apChatFontPxEcho(o);
+applyAppearance();
+if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
+await flushSave();
 });
+}
+function _apChatFontPxEcho(a) {
+const px = _apChatFontPxCur(a);
+const rng = $('#apChatFontPx');
+if (rng) rng.value = px;
+const out = $('#apChatFontPxOut');
+if (out) out.textContent = px + 'px';
+const row = $('#apChatFontSize');
+if (row) row.querySelectorAll('.contact-chip').forEach(c => c.classList.toggle('active', AP_CHAT_FS_CHIPS[c.dataset.v] === px));
+}
+const _apChatFontPxRange = $('#apChatFontPx');
+if (_apChatFontPxRange) {
+_apChatFontPxRange.addEventListener('input', () => {
+const px = Math.min(22, Math.max(12, Math.round(Number(_apChatFontPxRange.value) * 2) / 2));
+if (!Number.isFinite(px)) return;
+const o = _caSh();
+o.chatFontPx = px;
+const out = $('#apChatFontPxOut');
+if (out) out.textContent = px + 'px';
+const row = $('#apChatFontSize');
+if (row) row.querySelectorAll('.contact-chip').forEach(c => c.classList.toggle('active', AP_CHAT_FS_CHIPS[c.dataset.v] === px));
+_apFrame(() => { if (typeof renderFoldSummaries === 'function') renderFoldSummaries(); });
+});
+_apChatFontPxRange.addEventListener('change', () => save());
+}
 [['#apBarsSee', 'barsSee']].forEach(([sel, key]) => {
 const row = $(sel);
 if (!row) return;
@@ -40494,6 +41047,10 @@ const t = (typeof _mateTarget === 'function') ? _mateTarget() : null;
 return (t && t.id) ? t.id : data.activeChat;
 }
 function renderDvTa() {
+if (typeof featOff === 'function' && featOff('divine')) {
+const card0 = $('#mateDvTaCard'); if (card0) card0.hidden = true;
+return;
+}
 if (typeof dvTaCfg !== 'function') {
 if ((document.body ? (document.body.dataset.view || '') : '') !== 'mate') return;
 if (typeof ensureChunk === 'function') {
@@ -40666,12 +41223,15 @@ return (t && t.id) ? t.id : data.activeChat;
 }
 function renderDlTa() {
 const card = $('#mateDlTaCard');
+if (typeof featOff === 'function' && featOff('deal')) { if (card) card.hidden = true; return; }
 if (card) {
 const cc = (typeof currentContact === 'function') ? currentContact() : null;
 card.hidden = !!(cc && cc.kind === 'group' && !(typeof _mateScopeOn === 'function' && _mateScopeOn()));
 }
 if (typeof dlTaCfg !== 'function') {
-if (typeof ensureChunk === 'function') ensureChunk('deal').then((ok) => { if (ok && card && card.isConnected) renderDlTa(); });
+if (typeof ensureChunk === 'function' && !(typeof featOff === 'function' && featOff('deal'))) {
+ensureChunk('deal').then((ok) => { if (ok && typeof dlTaCfg === 'function' && card && card.isConnected) renderDlTa(); });
+}
 return;
 }
 const c = dlTaCfg(_dlTaCid());
@@ -40685,13 +41245,14 @@ const sum = $('#sumDlTa');
 if (sum) sum.textContent = (c.on && c.prob > 0) ? ('开 · ' + c.nMin + '~' + c.nMax + ' 张 · ' + c.prob + '%') : '关';
 }
 function _dlTaWrite(patch) {
+if (typeof featOff === 'function' && featOff('deal')) return;
 const cid = _dlTaCid();
 if (!cid) return;
 const by = (data.dlTaBy && typeof data.dlTaBy === 'object') ? data.dlTaBy : (data.dlTaBy = {});
 const cur = (by[cid] && typeof by[cid] === 'object') ? by[cid] : (by[cid] = {});
 if (typeof dlTaCfg !== 'function') {
-if (typeof ensureChunk === 'function') {
-ensureChunk('deal').then((ok) => { if (ok) _dlTaWrite(patch); });
+if (typeof ensureChunk === 'function' && !(typeof featOff === 'function' && featOff('deal'))) {
+ensureChunk('deal').then((ok) => { if (ok && typeof dlTaCfg === 'function') _dlTaWrite(patch); });
 }
 return;
 }
@@ -40755,14 +41316,24 @@ _dlTaProbCommit();
 });
 _dlTaProbEl.addEventListener('focus', () => { if (_dlTaProbEl.value) { try { _dlTaProbEl.select(); } catch (e) {} } });
 }
+function _bindUiFontScales() {
+const rng = document.getElementById('fontPageFontScaleRange');
+if (!rng || rng.dataset.uiFsBound === '1') return;
+rng.dataset.uiFsBound = '1';
+rng.addEventListener('input', () => {
+const v = Math.min(140, Math.max(80, Math.round(Number(rng.value)) || 100));
+data.appearance = data.appearance || {};
+data.appearance.uiFontScale = v;
+_apFrame(_echoUiFontScale);
+});
+rng.addEventListener('change', () => save());
+}
 function _echoUiFontScale() {
-const rng = $('#uiFontScaleRange');
 const v = Math.min(140, Math.max(80, Math.round(Number((data.appearance || {}).uiFontScale)) || 100));
+const rng = document.getElementById('fontPageFontScaleRange');
 if (rng) rng.value = v;
-const out = $('#uiFontScaleOut');
+const out = document.getElementById('fontPageFontScaleOut');
 if (out) out.textContent = v + '%';
-const sum = $('#sumUiFontScale');
-if (sum) sum.textContent = v === 100 ? '标准' : (v + '%');
 }
 function _bindFrostPct(rangeSel, outSel, key, def) {
 const rng = $(rangeSel);
@@ -41800,7 +42371,7 @@ _mark('#apSysText', a.sysText || 'auto');
 echoApPreset();
 const _markChip = (sel, v) => { const g = $(sel); if (g) g.querySelectorAll('.contact-chip').forEach(c => c.classList.toggle('active', c.dataset.v === v)); };
 _markChip('#apChatFont', a.chatFont || 'inherit');
-_markChip('#apChatFontSize', a.chatFontSize || 'medium');
+if (typeof _apChatFontPxEcho === 'function') _apChatFontPxEcho(a);
 _markChip('#apHeadLine', a.headLine === 'off' ? 'off' : 'on');
 _markChip('#apCompLine', a.compLine === 'off' ? 'off' : 'on');
 _markChip('#apQuoteBarShow', a.quoteBarShow === 'off' ? 'off' : 'on');
@@ -42983,6 +43554,51 @@ try { inp.focus(); inp.select(); } catch (err) { }
 );
 })();
 _bxUsagePageBind();
+var _lookTabCur = 'theme';
+var _LOOK_TABS = [
+['theme', '主题'],
+['background', '背景与卡片'],
+['interface', '界面'],
+['beauty', '字体与美化']
+];
+function _lookTabValid(t) {
+return t === 'theme' || t === 'background' || t === 'interface' || t === 'beauty';
+}
+function _lookTabStored() {
+try {
+var t = localStorage.getItem('ordinal-look-tab');
+if (_lookTabValid(t)) return t;
+} catch (e) {}
+return _lookTabValid(_lookTabCur) ? _lookTabCur : 'theme';
+}
+function _lookTabSet(t, noScroll) {
+if (!_lookTabValid(t)) t = 'theme';
+_lookTabCur = t;
+try { localStorage.setItem('ordinal-look-tab', t); } catch (e) {}
+var list = document.getElementById('settingsList');
+if (!list) return;
+list.dataset.lookTab = t;
+var btns = document.querySelectorAll('#lookTabs .look-tab');
+for (var i = 0; i < btns.length; i++) {
+var on = btns[i].dataset.lookTab === t;
+btns[i].classList.toggle('on', on);
+btns[i].setAttribute('aria-selected', on ? 'true' : 'false');
+}
+if (!noScroll) { try { list.scrollTop = 0; } catch (e) {} }
+}
+function _lookTabRestore() {
+if (document.body.dataset.settingsSolo !== '1') return;
+var list = document.getElementById('settingsList');
+if (!list || !list.dataset.lookSlim) return;
+_lookTabSet(_lookTabStored(), true);
+}
+function _lookTabReveal(el) {
+var card = el && el.closest ? (el.closest('.setting-card') || el) : el;
+if (!card || !card.dataset) return '';
+var t = card.dataset.lookTab || '';
+if (t) _lookTabSet(t, true);
+return t;
+}
 function _lookSlimApply() {
 if (document.body.dataset.settingsSolo !== '1') return;
 const list = document.getElementById('settingsList');
@@ -42995,8 +43611,6 @@ if (f0) f0.classList.add('open');
 return;
 }
 list.dataset.lookSlim = '1';
-const sub = list.querySelector('.look-solo-head .g-sub') || document.querySelector('.look-solo-head .g-sub');
-if (sub) sub.textContent = '夜间模式 · 主题颜色 · 背景图片 · 卡片玻璃 · 字号 · 界面布局 · 图标 · 去独立页改 · 全站字体 · 全屏模式 · 更多页';
 const vibe = document.getElementById('vibeCard');
 const desk = list.querySelector('.setting-card[data-fold="deskbg"]');
 const frost = list.querySelector('.setting-card[data-fold="light"]');
@@ -43010,22 +43624,18 @@ const fullscreenCard = list.querySelector('.setting-card[data-fold="fullscreen"]
 const soloCard = (function () { const b = document.getElementById('soloFramePageBtn'); return b ? b.closest('.setting-card') : null; })();
 const quoteCard = (function () { const b = document.getElementById('quoteFramePageBtn'); return b ? b.closest('.setting-card') : null; })();
 const lookLibCard = (function () { const b = document.getElementById('globalLookLibBtn'); return b ? b.closest('.setting-card') : null; })();
-const skinFlat = list.querySelector('.setting-card[data-fold="skinflat"]');
 if (!vibe || !desk) return;
-vibe.classList.add('look-keep');
-desk.classList.add('look-keep');
-if (darkCard) darkCard.classList.add('look-keep');
-if (frost) frost.classList.add('look-keep');
-if (moreDescCard) moreDescCard.classList.add('look-keep');
-if (resetCard) resetCard.classList.add('look-keep');
-if (layoutCard) layoutCard.classList.add('look-keep');
-if (iconCard) iconCard.classList.add('look-keep');
-if (fontCard) fontCard.classList.add('look-keep');
-if (skinFlat) skinFlat.classList.add('look-keep');
-if (fullscreenCard) fullscreenCard.classList.add('look-keep');
-if (soloCard) soloCard.classList.add('look-keep');
-if (quoteCard) quoteCard.classList.add('look-keep');
-if (lookLibCard) lookLibCard.classList.add('look-keep');
+function keep(card, tab) {
+if (!card) return;
+card.classList.add('look-keep');
+if (tab) card.dataset.lookTab = tab;
+}
+keep(darkCard, 'theme'); keep(vibe, 'theme');
+keep(desk, 'background'); keep(frost, 'background');
+keep(layoutCard, 'interface'); keep(iconCard, 'interface');
+keep(fullscreenCard, 'interface'); keep(moreDescCard, 'interface');
+keep(fontCard, 'beauty'); keep(soloCard, 'beauty'); keep(quoteCard, 'beauty'); keep(lookLibCard, 'beauty');
+keep(resetCard, '');
 const vti = vibe.querySelector('.fold-ti'); if (vti) vti.textContent = '主题颜色';
 const vsum = vibe.querySelector('.fold-sum'); if (vsum) vsum.textContent = '主色 · 画布色';
 const dti = desk.querySelector('.fold-ti'); if (dti) dti.textContent = '背景图片';
@@ -43037,13 +43647,6 @@ const row = el.closest('.ds-knob') || el;
 row.classList.add('look-bg-opt');
 });
 desk.classList.toggle('look-bg-empty', !((data.appearance || {}).deskBg));
-if (!desk.querySelector('.look-bg-empty-note')) {
-const p = document.createElement('p');
-p.className = 'data-note look-bg-empty-note';
-p.textContent = '先选一张图；铺到哪几页、压暗／提亮／模糊都在有图之后出现。';
-const btns = desk.querySelector('.ds-btns');
-if (btns) btns.parentNode.insertBefore(p, btns.nextSibling);
-}
 if (frost) {
 frost.classList.add('open');
 const fti = frost.querySelector('.fold-ti'); if (fti) fti.textContent = '卡片玻璃';
@@ -43052,67 +43655,25 @@ frost.querySelectorAll('details.set-adv').forEach(function (el) { el.style.displ
 }
 if (resetCard) {
 const tx = resetCard.querySelector('.ap-reset-tx');
-if (tx) tx.innerHTML = '恢复默认外观<small>把本页改过的全站美化交回出厂：主色 · 画布色 · 卡片玻璃 · 字号 · 壁纸调法；每位 TA 自己的聊天气泡不在这管</small>';
-}
-const head = list.querySelector('.look-solo-head') || list.firstChild;
-let cur = head;
-function place(node) {
-if (!node) return;
-list.insertBefore(node, cur.nextSibling);
-cur = node;
-}
-function sec(t, s) {
-const d = document.createElement('div');
-d.className = 'set-sec look-sec';
-d.setAttribute('data-tab', 'desk');
-d.innerHTML = '<span>' + t + '</span><small>' + s + '</small>';
-return d;
+if (tx) tx.innerHTML = '恢复默认外观<small>把本页改过的全站美化交回出厂：主色 · 画布色 · 卡片玻璃 · 壁纸调法；每位 TA 自己的聊天气泡不在这管</small>';
 }
 if (darkCard) {
 Array.from(darkCard.querySelectorAll('.data-note')).forEach(function (el) { el.style.display = 'none'; });
-place(sec('夜间模式', '深色玻璃 / 浅色玻璃'));
-place(darkCard);
 }
-place(sec('主题颜色', '主色 · 画布色'));
-place(vibe);
-place(sec('背景图片', '上传一张图，铺到你要的页面'));
-place(desk);
-if (frost) {
-place(sec('卡片玻璃', '透多少 · 糊多强'));
-place(frost);
+[darkCard, vibe,
+desk, frost,
+layoutCard, iconCard, fullscreenCard, moreDescCard,
+fontCard, soloCard, quoteCard, lookLibCard,
+resetCard].forEach(function (node) { if (node) list.appendChild(node); });
+_lookTabSet(_lookTabStored(), true);
 }
-if (skinFlat) {
-place(sec('字号', '全站文字与间距整体缩放'));
-place(skinFlat);
-}
-if (layoutCard) {
-place(sec('界面布局', '底部导航 · 聊天页顶栏快捷位'));
-place(layoutCard);
-}
-if (iconCard) {
-place(sec('图标', '底栏 · 更多页 · 聊天页顶栏'));
-place(iconCard);
-}
-if (soloCard || quoteCard || lookLibCard) {
-place(sec('去独立页改', '单人框美化 · 引用框美化 · 美化库'));
-place(soloCard);
-place(quoteCard);
-place(lookLibCard);
-}
-if (fontCard) {
-place(sec('全站字体', '字体文件 · 字体样式 · 字体 CSS · 全站预览'));
-place(fontCard);
-}
-if (fullscreenCard) {
-place(sec('全屏模式', '隐藏状态栏 · 添加到主屏幕'));
-place(fullscreenCard);
-}
-if (moreDescCard) {
-place(sec('更多页', '功能与设置行下面那行说明'));
-place(moreDescCard);
-}
-if (resetCard) place(resetCard);
-}
+document.addEventListener('click', function (e) {
+const t = e.target;
+const b = t && t.closest ? t.closest('.look-tab') : null;
+if (!b) return;
+const k = b.dataset.lookTab;
+if (k) _lookTabSet(k);
+});
 const BC_SKINS = {
 liquid: { veil: 55, blur: 22, sat: 165, glow: 72, edge: 55, radius: 18, shadow: 28 },
 clear: { veil: 75, blur: 14, sat: 145, glow: 55, edge: 45, radius: 18, shadow: 16 },
@@ -43961,7 +44522,9 @@ if (_vd) _veilTxt += (_veilTxt ? '·' : '') + '压暗' + _vd;
 if (_vw) _veilTxt += (_veilTxt ? '·' : '') + '提亮' + _vw;
 const _fontLbl = { system: '系统', serif: '衬线', round: '圆体', custom: '字体文件' };
 const _fL = (ca.chatFont && ca.chatFont !== 'inherit') ? ('字体' + (_fontLbl[ca.chatFont] || ca.chatFont)) : '';
-const _fS = (ca.chatFontSize === 'small' || ca.chatFontSize === 'large') ? ('字号' + (ca.chatFontSize === 'small' ? '小' : '大')) : '';
+const _fPx = Number(ca.chatFontPx) || 0;
+const _fS = (_fPx > 0) ? ('字号' + _fPx + 'px')
+: ((ca.chatFontSize === 'small' || ca.chatFontSize === 'large') ? ('字号' + (ca.chatFontSize === 'small' ? '小' : '大')) : '');
 const _txtAdj = [_fL, _fS].filter(Boolean).join('·');
 _set('#mateApSum', '我方 ' + _dotLabel('#apMineColor') + ' · 对方 ' + _dotLabel('#apPartnerColor'));
 _set('#sumApFrost', ((data.appearance || {}).frostBubble === false) ? '关' : '开');
@@ -47824,6 +48387,7 @@ ans = parts.length ? 'TA 抽了 ' + parts.join(' · ') : 'TA 没答上来';
 return a.say ? ans + ' · ' + a.say : ans;
 }
 function _askHistHTML() {
+if (typeof featOff === 'function' && featOff('askhist')) return '';
 const all = _askHistItems().slice().reverse();
 const items = _askHistFilter(all);
 const q = String(_askHistQuery || '').trim();
@@ -47848,6 +48412,10 @@ return out;
 function _askHistSync() {
 const box = $('#askHistBox');
 if (!box) return;
+if (typeof featOff === 'function' && featOff('askhist')) {
+box.hidden = true; box.innerHTML = '';
+return;
+}
 const n = _askHistItems().length;
 box.hidden = !n;
 const cnt = $('#askHistCount');
@@ -47979,6 +48547,7 @@ const _askMaskEl = $('#askMask');
 if (_askMaskEl) _askMaskEl.addEventListener('click', e => { if (e.target === _askMaskEl) closeAsk(); });
 const _askBankEl = $('#askBankOpen');
 if (_askBankEl) _askBankEl.addEventListener('click', () => {
+if (typeof featOff === 'function' && featOff('taask')) return;
 closeAsk();
 if (typeof showView === 'function') showView('taask');
 });
@@ -48113,6 +48682,7 @@ const _askReaskEl = $('#askReask');
 if (_askReaskEl) _askReaskEl.addEventListener('click', submitAskReask);
 const _askHistAllEl = $('#askHistAll');
 if (_askHistAllEl) _askHistAllEl.addEventListener('click', () => {
+if (typeof featOff === 'function' && featOff('askhist')) return;
 closeAsk();
 if (typeof showView === 'function') showView('askhist');
 });
@@ -48843,6 +49413,7 @@ if (typeof featChunkOff === 'function' && featChunkOff('divine')) return false;
 return !!(cand && cand.c && cand.c.id);
 }
 function _agWordAllowed(cand) {
+if (typeof featOff === 'function' && featOff('deal')) return false;
 return _agDrawCfg().word && !!(cand && cand.wordOk);
 }
 function _agDrawBail(why) {
@@ -48892,6 +49463,7 @@ setTimeout(tick, 200);
 })();
 }
 function _agBuildWord(cand) {
+if (typeof featOff === 'function' && featOff('deal')) return null;
 if (!cand || !cand.c || !cand.c.id) return null;
 var pool = [];
 try { pool = (typeof _categoryCards === 'function') ? _categoryCards('主字卡', cand.c.id) : (cand.pool || []); }
@@ -49225,6 +49797,7 @@ var st = _agDrawState;
 if (!st || st.busy) return;
 var _mc = _agDrawCfg();
 if (!_mc.on) return;
+if (kind === 'word' && typeof featOff === 'function' && featOff('deal')) { _agDrawToast('抽纸牌已在「功能管理」里关闭'); return; }
 if (kind === 'word' && !_agWordAllowed(st.cand)) { _agDrawToast('抽字卡已在设置里关闭'); return; }
 if (kind !== 'word' && !_agDvAllowed(st.cand)) { _agDrawToast('开屏的塔罗牌 / 雷诺曼已在设置里关闭'); return; }
 var box = document.getElementById('agDraw');
@@ -51644,6 +52217,7 @@ try { _srBedTickReal(); } catch (e) {}
 _ticking = false;
 }
 function _srBedTickReal() {
+if (typeof featOff === 'function' && featOff('sleeproom')) return;
 var b = _bedRead();
 if (!b.on) return;
 var today = _dayKey();
@@ -51693,8 +52267,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v34.9.0';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.9.0' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v34.9.3';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.9.3' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();

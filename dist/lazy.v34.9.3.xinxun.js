@@ -1012,6 +1012,7 @@ if (fan.scrollTop + fan.clientHeight >= fan.scrollHeight - XN_FAN_EDGE) xnFanApp
 });
 }
 function xnPlayCards(list) {
+if (typeof featOff === 'function' && featOff('xinxun')) { if (typeof showToast === 'function') showToast('心讯已在「功能管理」里收起'); return false; }
 const cards = (list || []).filter(Boolean);
 if (!cards.length) return false;
 if (_xnBusy) return false;
@@ -1423,6 +1424,160 @@ st.setProperty('--xn-veil', String(v.veil / 100));
 st.setProperty('--xn-blur', v.blur + 'px');
 st.setProperty('--xn-zoom', String(v.zoom / 100));
 }
+var XN_FREE_FALLBACK = { page: '#fcfcfc', cardBg: '#ffffff', cardLine: '#e6e6ea', cardInk: '#2c2c2e', meta: '#8e8e93' };
+var XN_FREE_FONTS = {
+song: '"Songti SC","SimSun",serif',
+kai: '"Kaiti SC","KaiTi",STKaiti,serif',
+mono: 'ui-monospace,"SF Mono",Consolas,Menlo,monospace'
+};
+function _xnFreeHex(v) {
+return (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v)) ? v.toLowerCase() : '';
+}
+function _xnFreeRgb(hex) {
+const n = parseInt(hex.slice(1), 16);
+return ((n >> 16) & 255) + ',' + ((n >> 8) & 255) + ',' + (n & 255);
+}
+function xnFreeView() {
+const live = (typeof data !== 'undefined' && data && typeof data === 'object');
+const f = (live && data.xinxun && typeof data.xinxun === 'object' && data.xinxun.free &&
+typeof data.xinxun.free === 'object' && !Array.isArray(data.xinxun.free)) ? data.xinxun.free : {};
+const dw = Number(f.deckW);
+return {
+page: _xnFreeHex(f.page),
+cardBg: _xnFreeHex(f.cardBg),
+cardLine: _xnFreeHex(f.cardLine),
+cardInk: _xnFreeHex(f.cardInk),
+meta: _xnFreeHex(f.meta),
+deckW: (f.deckW !== '' && f.deckW != null && isFinite(dw) && dw >= 120) ? Math.min(220, Math.round(dw)) : 0,
+font: (f.font === 'song' || f.font === 'kai' || f.font === 'mono') ? f.font : '',
+css: typeof f.css === 'string' ? f.css : ''
+};
+}
+function _xnFreeSplitSel(s) {
+const out = []; let cur = '', dep = 0, q = '';
+for (let i = 0; i < s.length; i++) {
+const c = s[i];
+if (q) { cur += c; if (c === q && s[i - 1] !== '\\') q = ''; continue; }
+if (c === '"' || c === "'") { q = c; cur += c; continue; }
+if (c === '(' || c === '[') dep++;
+else if (c === ')' || c === ']') dep = Math.max(0, dep - 1);
+if (c === ',' && dep === 0) { out.push(cur); cur = ''; continue; }
+cur += c;
+}
+out.push(cur);
+return out;
+}
+function _xnFreeScopeSel(sel) {
+const t = String(sel || '').trim();
+if (!t) return t;
+if (/^(:root|html|body)(?=[.:\[#\s>+~]|$)/.test(t)) return '#xinxunView' + t.replace(/^(:root|html|body)/, '');
+if (t.indexOf('#xinxunView') === 0) return t;
+return '#xinxunView ' + t;
+}
+function _xnFreeScopeCss(css) {
+const scan = s => {
+let res = '', out = '', i = 0;
+while (i < s.length) {
+const c = s[i];
+if (c === '"' || c === "'") {
+const q = c; out += c; i++;
+while (i < s.length) { out += s[i]; const hit = s[i] === q && s[i - 1] !== '\\'; i++; if (hit) break; }
+continue;
+}
+if (c === '/' && s[i + 1] === '*') {
+const e = s.indexOf('*/', i + 2);
+i = e < 0 ? s.length : e + 2;
+continue;
+}
+if (c === '{') {
+let dep = 1, j = i + 1;
+while (j < s.length && dep > 0) {
+if (s[j] === '"' || s[j] === "'") { const q = s[j]; j++; while (j < s.length && !(s[j] === q && s[j - 1] !== '\\')) j++; j++; continue; }
+if (s[j] === '/' && s[j + 1] === '*') { const e = s.indexOf('*/', j + 2); j = e < 0 ? s.length : e + 2; continue; }
+if (s[j] === '{') dep++; else if (s[j] === '}') dep--;
+j++;
+}
+if (dep !== 0) return null;
+const inner = s.slice(i + 1, j - 1);
+const pre = out.trim();
+if (pre.charAt(0) === '@') {
+const at = (pre.match(/^@([\w-]+)/) || ['', ''])[1].toLowerCase();
+const nests = at === 'media' || at === 'supports' || at === 'layer' || at === 'container' || at === 'scope' || at === 'document';
+const sub = nests ? scan(inner) : inner;
+res += pre + '{' + (sub === null ? inner : sub) + '}';
+} else {
+res += _xnFreeSplitSel(pre).map(_xnFreeScopeSel).join(', ') + '{' + inner + '}';
+}
+out = '';
+s = s.slice(j); i = 0; continue;
+}
+out += c; i++;
+}
+return res + out;
+};
+try { const r = scan(String(css || '')); return r === null ? String(css || '') : r; } catch (e) { return String(css || ''); }
+}
+function _xnFreeApplyCss(css) {
+if (typeof document === 'undefined' || !document.head) return;
+let el = document.getElementById('ordinal-xn-free-style');
+const src = String(css || '').trim();
+if (!src) { if (el && el.parentNode) el.parentNode.removeChild(el); return; }
+if (!el) { el = document.createElement('style'); el.id = 'ordinal-xn-free-style'; document.head.appendChild(el); }
+el.textContent = _xnFreeScopeCss(src);
+}
+function xnApplyFree() {
+const root = xn$('xinxunView');
+if (!root) return;
+const v = xnFreeView();
+const st = root.style;
+const put = (prop, val) => { if (val) st.setProperty(prop, val); else st.removeProperty(prop); };
+put('--xn-page-bg', v.page);
+put('--xn-card-bg', v.cardBg);
+put('--xn-card-line', v.cardLine);
+put('--xn-card-ink', v.cardInk);
+put('--xn-card-meta', v.meta);
+put('--xn-page-rgb', v.page ? _xnFreeRgb(v.page) : '');
+put('--xn-deck-w', v.deckW ? (v.deckW + 'px') : '');
+put('--xn-card-font', XN_FREE_FONTS[v.font] || '');
+_xnFreeApplyCss(v.css);
+}
+function xnFreeSet(patch) {
+if (typeof data === 'undefined' || !data || typeof data !== 'object') return;
+if (!data.xinxun || typeof data.xinxun !== 'object') data.xinxun = { sessions: [] };
+if (!data.xinxun.free || typeof data.xinxun.free !== 'object' || Array.isArray(data.xinxun.free)) data.xinxun.free = {};
+Object.assign(data.xinxun.free, patch || {});
+xnApplyFree();
+xnRenderFree();
+}
+function xnRenderFree() {
+const v = xnFreeView();
+const col = (id, key, fb) => {
+const e = xn$(id);
+if (e) e.value = v[key] || fb;
+const r = xn$(id + 'Rst');
+if (r) {
+r.classList.toggle('is-off', !v[key]);
+r.title = v[key] ? '恢复默认' : '正在跟随主题/牌面';
+}
+};
+col('xnFreePage', 'page', XN_FREE_FALLBACK.page);
+col('xnFreeCardBg', 'cardBg', XN_FREE_FALLBACK.cardBg);
+col('xnFreeCardLine', 'cardLine', XN_FREE_FALLBACK.cardLine);
+col('xnFreeCardInk', 'cardInk', XN_FREE_FALLBACK.cardInk);
+col('xnFreeMeta', 'meta', XN_FREE_FALLBACK.meta);
+const dw = xn$('xnFreeDeckW');
+if (dw) dw.value = String(v.deckW || 156);
+const dwo = xn$('xnFreeDeckWOut');
+if (dwo) dwo.textContent = (v.deckW || 156) + 'px';
+const fontHost = xn$('xnFreeFonts');
+if (fontHost) Array.prototype.forEach.call(fontHost.querySelectorAll('[data-xn-font]'), b => {
+const on = (b.getAttribute('data-xn-font') || '') === v.font;
+b.classList.toggle('active', on);
+b.setAttribute('aria-pressed', on ? 'true' : 'false');
+});
+const ta = xn$('xnFreeCss');
+if (ta && ta.dataset.dirty !== '1') ta.value = v.css;
+}
 var XN_RESET_LABEL = '恢复默认';
 var _xnResetArmed = false, _xnResetTimer = 0;
 function _xnResetDisarm() {
@@ -1439,8 +1594,10 @@ if (!x || typeof x !== 'object' || Array.isArray(x)) return;
 delete x.bg;
 delete x.bars;
 delete x.card;
+delete x.free;
 xnApplyLook();
 xnApplyCard();
+xnApplyFree();
 xnRenderLook();
 try { if (typeof flushSave === 'function') flushSave(); else if (typeof save === 'function') save(); } catch (e) {}
 if (typeof showToast === 'function') showToast('心讯美化已恢复默认');
@@ -1661,6 +1818,7 @@ pv.style.setProperty('--xn-pv-zoom', String(v.zoom / 100));
 }
 const knobs = xn$('xnLookKnobs'); if (knobs) knobs.hidden = !on;
 xnRenderCardLook();
+xnRenderFree();
 const clr = xn$('xnBgClear'); if (clr) clr.disabled = !on;
 const R = (id, val, unit) => {
 const e = xn$(id); if (e) e.value = val;
@@ -1695,7 +1853,7 @@ b.classList.toggle('active', on && v.img === _bgPresetURL(b.dataset.preset));
 }
 }
 function xnSetTabSet(k) {
-const list = ['mode', 'reply', 'display', 'bg', 'face'];
+const list = ['mode', 'reply', 'display', 'bg', 'face', 'free'];
 const key = list.indexOf(k) >= 0 ? k : 'mode';
 _xnSetTab = key;
 const tabs = xn$('xnSetTabs');
@@ -1710,7 +1868,7 @@ p.hidden = p.getAttribute('data-xn-pane') !== key;
 });
 const wrap = xn$('xnLookPrevWrap');
 const host = document.querySelector('#xnLookSheet [data-xn-pane="' + key + '"]');
-if (wrap && host && (key === 'bg' || key === 'face')) host.insertBefore(wrap, host.firstChild);
+if (wrap && host && (key === 'bg' || key === 'face' || key === 'free')) host.insertBefore(wrap, host.firstChild);
 const lookState = xn$('xnLookState');
 if (lookState) lookState.hidden = key !== 'bg';
 const body = document.querySelector('#xnLookSheet .fs-sheet-body');
@@ -1818,6 +1976,7 @@ xnReplyCfgPaint();
 }
 function xnTaTurn() {
 _xnBusy = false;
+if (typeof featOff === 'function' && featOff('xinxun')) return;
 const n = xnReplyCount();
 if (!_xnHis.length) {
 if (typeof showToast === 'function') showToast(_xnPool.length ? xnTaPhrase('那一叠没有能自动用的卡 · 那几张都停用了') : '字卡库里还没有能用的卡 · 先去字卡库存几张');
@@ -2378,6 +2537,7 @@ xnCloseSwitcher();
 xnPickModePaint();
 xnApplyLook();
 xnApplyCard();
+xnApplyFree();
 xnApplyTimeline();
 xnApplySideSwap();
 xnRenderSwitcher();
@@ -2389,6 +2549,7 @@ xnSrcPaintDrawer();
 xnPaintBack();
 }
 function xnOpenForChat(cid) {
+if (typeof featOff === 'function' && featOff('xinxun')) { if (typeof showToast === 'function') showToast('心讯已在「功能管理」里收起'); return; }
 _xnFrom = 'chat';
 const c = ((typeof data !== 'undefined' && data && data.contacts) || []).find(x => x && x.id === cid && x.kind !== 'group');
 if (c) {
@@ -2692,6 +2853,50 @@ xnBarSet({ [key]: val });
 el.addEventListener('input', put);
 el.addEventListener('change', () => { flushSave(); });
 });
+[['xnFreePage', 'page'], ['xnFreeCardBg', 'cardBg'], ['xnFreeCardLine', 'cardLine'],
+['xnFreeCardInk', 'cardInk'], ['xnFreeMeta', 'meta']].forEach(([id, key]) => {
+const el = xn$(id);
+if (el) {
+el.addEventListener('input', () => xnFreeSet({ [key]: _xnFreeHex(el.value) }));
+el.addEventListener('change', () => { flushSave(); });
+}
+const rst = xn$(id + 'Rst');
+if (rst) rst.addEventListener('click', () => { xnFreeSet({ [key]: '' }); flushSave(); });
+});
+const freeDw = xn$('xnFreeDeckW');
+if (freeDw) {
+const put = () => {
+const val = Math.max(120, Math.min(220, Math.round(Number(freeDw.value) || 156)));
+const out = xn$('xnFreeDeckWOut');
+if (out) out.textContent = val + 'px';
+xnFreeSet({ deckW: val });
+};
+freeDw.addEventListener('input', put);
+freeDw.addEventListener('change', () => { flushSave(); });
+}
+const freeFonts = xn$('xnFreeFonts');
+if (freeFonts) freeFonts.addEventListener('click', e => {
+const b = e.target.closest ? e.target.closest('[data-xn-font]') : null;
+if (!b) return;
+xnFreeSet({ font: b.getAttribute('data-xn-font') || '' });
+flushSave();
+});
+const freeCss = xn$('xnFreeCss');
+if (freeCss) freeCss.addEventListener('input', () => { freeCss.dataset.dirty = '1'; });
+const freeApply = xn$('xnFreeCssApply');
+if (freeApply) freeApply.addEventListener('click', () => {
+const text = freeCss ? freeCss.value.trim() : '';
+if (freeCss) freeCss.dataset.dirty = '';
+xnFreeSet({ css: text });
+flushSave();
+if (typeof showToast === 'function') showToast(text ? '心讯自定义 CSS 已应用' : '心讯自定义 CSS 已清空');
+});
+const freeClear = xn$('xnFreeCssClear');
+if (freeClear) freeClear.addEventListener('click', () => {
+if (freeCss) { freeCss.value = ''; freeCss.dataset.dirty = ''; }
+xnFreeSet({ css: '' });
+flushSave();
+});
 window.addEventListener('resize', xnMaybeAppendFan);
 xnRenderWishChips();
 xnRenderWishMode();
@@ -2701,6 +2906,7 @@ xnPickModePaint();
 xnApplyTimeline();
 xnApplySideSwap();
 xnApplyBars();
+xnApplyFree();
 xnRenderBars();
 xnRenderSwitcher();
 const srcChange = e => {

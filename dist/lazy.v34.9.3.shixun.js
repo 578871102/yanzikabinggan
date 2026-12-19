@@ -11,6 +11,11 @@ var SX_THEMES = ['white', 'gray', 'paper', 'custom'];
 var SX_THEME_NAME = { white: '素白', gray: '雾灰', paper: '米纸', custom: '自定义' };
 var SX_RADS = ['sharp', 'soft', 'round'];
 var SX_RAD_NAME = { sharp: '锐', soft: '柔', round: '圆' };
+var SX_FINE_KEYS = ['bw', 'fs', 'lh', 'pad'];
+var SX_FINE_LIM = { bw: [45, 95], fs: [80, 150], lh: [80, 150], pad: [70, 150] };
+var SX_FINE_SHADOW_NAME = { none: '无', soft: '轻', deep: '深' };
+var SX_FINE_BODY_ATTRS = ['data-sx-fine-bw', 'data-sx-fine-fs', 'data-sx-fine-lh', 'data-sx-fine-pad', 'data-sx-fine-shadow'];
+var SX_FINE_BODY_VARS = ['--sx-bw', '--sx-fsk', '--sx-lhk', '--sx-pk'];
 var SX_PALETTES = [
 { k: 'cedar', name: '雪松', bg: '#f3f6f2', ta: '#ffffff', me: '#dfe7dd' },
 { k: 'indigo', name: '墨兰', bg: '#eef1f6', ta: '#fbfcff', me: '#ccd7e6' },
@@ -99,6 +104,9 @@ b.punct = b.punct === undefined ? true : b.punct === true;
 b.punctKeys = Array.isArray(b.punctKeys)
 ? b.punctKeys.filter(k => SX_PUNCT_KEYS.indexOf(k) >= 0)
 : SX_PUNCT_KEYS.slice();
+b.bg = (typeof b.bg === 'string' && /^data:image\//.test(b.bg)) ? b.bg : '';
+b.bgVeil = _sxInt(b.bgVeil === undefined ? 35 : b.bgVeil, 0, 85, 35);
+b.css = typeof b.css === 'string' ? b.css.slice(0, 20000) : '';
 if (!Array.isArray(b.msgs)) b.msgs = [];
 else {
 const out = [];
@@ -209,6 +217,7 @@ const d = Math.floor(n / 86400000), h = Math.round((n % 86400000) / 3600000);
 return d + ' 天' + (h ? ' ' + h + ' 小时' : '');
 }
 function sxTick() {
+if (typeof featOff === 'function' && featOff('shixun')) return;
 if (typeof data === 'undefined' || !data) return;
 if (document.hidden && !(data.appearance && data.appearance.bgKeepAlive)) return;
 const by = _sxBy();
@@ -471,6 +480,9 @@ const b = sxBook(cid, true);
 if (!b) return;
 $$('#sxThemeChips .sx-chip').forEach(el => el.classList.toggle('on', el.dataset.sxTheme === b.theme));
 _sxCstPaintRow();
+_sxFinePaint();
+_sxBgPaint();
+_sxCssPaint();
 const put = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
 put('sxPerLoShow', b.perMin); put('sxPerHiShow', b.perMax);
 put('sxCrdLoShow', b.cardMin); put('sxCrdHiShow', b.cardMax);
@@ -820,6 +832,7 @@ _sxFindClose();
 _sxWin = SX_PAGE;
 sxApplyStyle();
 sxApplyRad();
+_sxApplyFine();
 const cid = sxCid();
 const list = document.getElementById('sxList');
 const input = document.getElementById('sxInput');
@@ -842,6 +855,7 @@ const b = sxEnsure(cid);
 if (!b) return;
 if (b.unread) { b.unread = 0; save(); }
 _sxThemeSet(b.theme);
+_sxApplyCss();
 _sxPaintHead(cid);
 if (input) input.disabled = false;
 _sxPaintList(true);
@@ -850,6 +864,7 @@ _sxPaintSet();
 sxBadge();
 }
 function sxSend() {
+if (typeof featOff === 'function' && featOff('shixun')) return;
 const cid = sxCid();
 if (!cid) return;
 const el = document.getElementById('sxInput');
@@ -900,6 +915,9 @@ if (th === 'custom') _sxPaintCustom(); else _sxClearCustom();
 }
 const view = document.getElementById('shixunView');
 if (view) view.dataset.sxTheme = th;
+const pv = document.getElementById('sxPv');
+if (pv) pv.dataset.sxTheme = th;
+if (typeof _sxApplyBg === 'function') _sxApplyBg();
 }
 function _sxHex(v) { return /^#[0-9a-fA-F]{6}$/.test(v || '') ? v.toLowerCase() : ''; }
 function _sxBytes(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
@@ -1097,6 +1115,10 @@ if (!pv) return;
 const st = sxStyleView(), rd = sxRadView();
 pv.classList.toggle('slip', st === 'slip');
 pv.classList.toggle('letter', st === 'letter');
+if (document.body) {
+pv.dataset.sxTheme = document.body.dataset.sxTheme || '';
+pv.dataset.sxRad = document.body.dataset.sxRad || '';
+}
 const note = document.getElementById('sxPvNote');
 if (note) {
 let th = '素白';
@@ -1107,6 +1129,236 @@ if (cur === 'custom') { const p = _sxPalMatch(); th = p ? p.name : '自定义'; 
 else th = SX_THEME_NAME[cur] || '素白';
 note.textContent = (SX_STYLE_NAME[st] || '纸笺') + ' · ' + th + ' · ' + SX_RAD_NAME[rd] + '角';
 }
+}
+function _sxFineRaw() {
+const sx = (typeof data !== 'undefined' && data && data.shixun && typeof data.shixun === 'object') ? data.shixun : null;
+const f = (sx && sx.fine && typeof sx.fine === 'object' && !Array.isArray(sx.fine)) ? sx.fine : {};
+const out = {};
+SX_FINE_KEYS.forEach(k => {
+const v = f[k];
+out[k] = (v === undefined || v === null || v === '') ? null
+: _sxInt(v, SX_FINE_LIM[k][0], SX_FINE_LIM[k][1], null);
+});
+out.shadow = (f.shadow === 'soft' || f.shadow === 'deep') ? f.shadow : null;
+return out;
+}
+function _sxApplyFine() {
+const b = document.body;
+if (!b) return;
+SX_FINE_BODY_ATTRS.forEach(a => { try { b.removeAttribute(a); } catch (e) {} });
+SX_FINE_BODY_VARS.forEach(k => { try { b.style.removeProperty(k); } catch (e) {} });
+const f = _sxFineRaw();
+if (f.bw != null) { b.setAttribute('data-sx-fine-bw', '1'); b.style.setProperty('--sx-bw', f.bw + '%'); }
+if (f.fs != null) { b.setAttribute('data-sx-fine-fs', '1'); b.style.setProperty('--sx-fsk', String(f.fs / 100)); }
+if (f.lh != null) { b.setAttribute('data-sx-fine-lh', '1'); b.style.setProperty('--sx-lhk', String(f.lh / 100)); }
+if (f.pad != null) { b.setAttribute('data-sx-fine-pad', '1'); b.style.setProperty('--sx-pk', String(f.pad / 100)); }
+if (f.shadow) b.setAttribute('data-sx-fine-shadow', f.shadow);
+}
+function _sxClearFine() {
+const b = document.body;
+if (!b) return;
+SX_FINE_BODY_ATTRS.forEach(a => { try { b.removeAttribute(a); } catch (e) {} });
+SX_FINE_BODY_VARS.forEach(k => { try { b.style.removeProperty(k); } catch (e) {} });
+}
+function _sxFinePaint() {
+const f = _sxFineRaw();
+const st = sxStyleView();
+const any = SX_FINE_KEYS.some(k => f[k] != null) || !!f.shadow;
+const sum = document.getElementById('sxFineSum');
+if (sum) sum.textContent = any ? '已自定义' : '默认';
+const setRange = (id, outId, v) => {
+const el = document.getElementById(id), out = document.getElementById(outId);
+if (el) el.value = String(v);
+if (out) out.textContent = v + '%';
+};
+const bwDef = st === 'letter' ? 95 : (st === 'slip' ? 78 : 77);
+setRange('sxFineBw', 'sxFineBwOut', f.bw != null ? f.bw : bwDef);
+setRange('sxFineFs', 'sxFineFsOut', f.fs != null ? f.fs : 100);
+setRange('sxFineLh', 'sxFineLhOut', f.lh != null ? f.lh : 100);
+setRange('sxFinePad', 'sxFinePadOut', f.pad != null ? f.pad : 100);
+const bwRow = document.getElementById('sxFineBwRow');
+if (bwRow) bwRow.hidden = st === 'letter';
+const shOut = document.getElementById('sxFineShOut');
+if (shOut) shOut.textContent = SX_FINE_SHADOW_NAME[f.shadow || 'none'] || '无';
+const row = document.getElementById('sxFineShadowRow');
+if (row) Array.prototype.forEach.call(row.querySelectorAll('[data-sx-fshadow]'), el => {
+const on = (f.shadow || 'none') === el.getAttribute('data-sx-fshadow');
+el.classList.toggle('on', on);
+el.setAttribute('aria-pressed', on ? 'true' : 'false');
+});
+const reset = document.getElementById('sxFineReset');
+if (reset) reset.hidden = !any;
+}
+function _sxFineSet(key, val, persist) {
+if (typeof data === 'undefined' || !data) return;
+if (!data.shixun || typeof data.shixun !== 'object' || Array.isArray(data.shixun)) data.shixun = { by: {} };
+if (!data.shixun.fine || typeof data.shixun.fine !== 'object' || Array.isArray(data.shixun.fine)) data.shixun.fine = {};
+const f = data.shixun.fine;
+if (key === 'shadow') {
+if (val === 'soft' || val === 'deep') f.shadow = val; else delete f.shadow;
+} else if (SX_FINE_LIM[key]) {
+const v = _sxInt(val, SX_FINE_LIM[key][0], SX_FINE_LIM[key][1], null);
+if (v == null) delete f[key]; else f[key] = v;
+}
+if (!Object.keys(f).length) { try { delete data.shixun.fine; } catch (e) {} }
+_sxApplyFine(); _sxFinePaint(); _sxPvPaint();
+if (persist && typeof save === 'function') save();
+}
+function _sxFineReset() {
+if (typeof data !== 'undefined' && data && data.shixun && typeof data.shixun === 'object') {
+try { delete data.shixun.fine; } catch (e) {}
+}
+_sxApplyFine(); _sxFinePaint(); _sxPvPaint();
+if (typeof save === 'function') save();
+}
+function _sxBgView() {
+const cid = (typeof sxCid === 'function') ? sxCid() : '';
+const b = cid ? sxBook(cid, true) : null;
+const img = (b && typeof b.bg === 'string' && /^data:image\//.test(b.bg)) ? b.bg : '';
+const veil = b ? _sxInt(b.bgVeil === undefined ? 35 : b.bgVeil, 0, 85, 35) : 35;
+return { img: img, veil: veil };
+}
+function _sxColorRgba(str, a) {
+a = Math.max(0, Math.min(1, Number(a) || 0));
+const s = String(str || '');
+let m = s.match(/^rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)/i);
+if (m) return 'rgba(' + Math.round(+m[1]) + ',' + Math.round(+m[2]) + ',' + Math.round(+m[3]) + ',' + a + ')';
+m = s.match(/^color\(srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)/i);
+if (m) return 'rgba(' + Math.round(+m[1] * 255) + ',' + Math.round(+m[2] * 255) + ',' + Math.round(+m[3] * 255) + ',' + a + ')';
+if (/^#[0-9a-f]{6}$/i.test(s) && typeof _sxBytes === 'function') {
+const p = _sxBytes(s);
+return 'rgba(' + p.join(',') + ',' + a + ')';
+}
+return 'rgba(255,255,255,' + a + ')';
+}
+function _sxApplyBg() {
+const view = document.getElementById('shixunView');
+const pv = document.getElementById('sxPv');
+const bg = _sxBgView();
+const bgc = view ? getComputedStyle(view).backgroundColor : '';
+const put = (el, on) => {
+if (!el) return;
+if (on && bg.img) {
+el.classList.add(on);
+el.style.setProperty('--sx-bg-img', 'url("' + bg.img.replace(/"/g, '%22') + '")');
+el.style.setProperty('--sx-bg-veil-c', _sxColorRgba(bgc, bg.veil / 100));
+} else {
+el.classList.remove(on);
+el.style.removeProperty('--sx-bg-img');
+el.style.removeProperty('--sx-bg-veil-c');
+}
+};
+put(view, 'sx-hasbg');
+put(pv, 'hasbg');
+}
+function _sxBgPaint() {
+const bg = _sxBgView();
+const st = document.getElementById('sxBgState');
+if (st) st.textContent = bg.img ? '已设置' : '没有背景图';
+const range = document.getElementById('sxBgVeil');
+if (range) { range.value = String(bg.veil); range.disabled = !bg.img; }
+const out = document.getElementById('sxBgVeilOut');
+if (out) out.textContent = bg.veil + '%';
+const clr = document.getElementById('sxBgClear');
+if (clr) clr.disabled = !bg.img;
+}
+function _sxCleanUserCss(css) {
+let s = String(css || '').slice(0, 20000);
+s = s.replace(/@import\b[^;]*;?/gi, '');
+s = s.replace(/url\(\s*(['"]?)\s*(?:https?:)?\/\/[^)]*\)/gi, 'url("")');
+return s;
+}
+function _sxCssScope(css) {
+const src = _sxCleanUserCss(css);
+if (!src.trim()) return '';
+const mapOne = (t, root) => {
+const m = /^(body|html|:root)(?=$|[\s>+~.:#\[])/.exec(t);
+if (m) return root + t.slice(m[1].length);
+if (/^#shixunView(?=$|[\s>+~.:#\[])/.test(t)) return root + t.slice('#shixunView'.length);
+return root + ' ' + t;
+};
+const _sel = s => {
+const out = [];
+String(s).split(',').forEach(p => {
+const t = p.trim();
+if (!t) return;
+out.push(mapOne(t, '#shixunView'));
+out.push(mapOne(t, '#sxPv'));
+});
+return out.join(', ');
+};
+const _scan = s => {
+let res = '', out = '', i = 0;
+while (i < s.length) {
+const c = s[i];
+if (c === '"' || c === "'") {
+const q = c; out += c; i++;
+while (i < s.length) { out += s[i]; const hit = s[i] === q && s[i - 1] !== '\\'; i++; if (hit) break; }
+continue;
+}
+if (c === '/' && s[i + 1] === '*') {
+const e = s.indexOf('*/', i + 2);
+i = e < 0 ? s.length : e + 2;
+continue;
+}
+if (c === '{') {
+let dep = 1, j = i + 1;
+while (j < s.length && dep > 0) {
+if (s[j] === '"' || s[j] === "'") {
+const q = s[j]; j++;
+while (j < s.length && !(s[j] === q && s[j - 1] !== '\\')) j++;
+j++; continue;
+}
+if (s[j] === '/' && s[j + 1] === '*') { const e = s.indexOf('*/', j + 2); j = e < 0 ? s.length : e + 2; continue; }
+if (s[j] === '{') dep++; else if (s[j] === '}') dep--;
+j++;
+}
+if (dep !== 0) return null;
+const inner = s.slice(i + 1, j - 1);
+if (out.trim().charAt(0) === '@') {
+const at = (out.trim().match(/^@([\w-]+)/) || ['', ''])[1].toLowerCase();
+const nests = at === 'media' || at === 'supports' || at === 'layer' || at === 'container' || at === 'scope' || at === 'document';
+const sub = nests ? _scan(inner) : inner;
+res += out + '{' + (sub === null ? inner : sub) + '}';
+} else {
+res += _sel(out) + '{' + inner + '}';
+}
+out = ''; s = s.slice(j); i = 0; continue;
+}
+out += c; i++;
+}
+return res + out;
+};
+try { const r = _scan(src); return r === null ? src : r; } catch (e) { return src; }
+}
+function _sxUserCssOf() {
+const cid = (typeof sxCid === 'function') ? sxCid() : '';
+const b = cid ? sxBook(cid, true) : null;
+return (b && typeof b.css === 'string') ? b.css : '';
+}
+function _sxApplyCss() {
+const scoped = _sxCssScope(_sxUserCssOf());
+let el = document.getElementById('sxUserCssStyle');
+if (!scoped.trim()) {
+if (el) el.remove();
+if (document.body) { try { delete document.body.dataset.sxUserCss; } catch (e) {} }
+return;
+}
+if (!el) { el = document.createElement('style'); el.id = 'sxUserCssStyle'; document.head.appendChild(el); }
+el.textContent = scoped;
+if (document.body) document.body.dataset.sxUserCss = 'on';
+}
+function _sxCssPaint() {
+const css = _sxUserCssOf();
+const ta = document.getElementById('sxCssText');
+if (ta && ta.value !== css) ta.value = css;
+const st = document.getElementById('sxCssState');
+if (st) st.textContent = css.trim() ? '已启用' : '未启用';
+}
+function _sxCssClearDom() {
+const el = document.getElementById('sxUserCssStyle');
+if (el) el.remove();
+if (document.body) { try { delete document.body.dataset.sxUserCss; } catch (e) {} }
 }
 function _sxBindShell() {
 if (_sxBindShell.done || !document.getElementById('shixunView')) return;
@@ -1262,6 +1514,96 @@ if (radRow) radRow.addEventListener('click', e => {
 const btn = e.target.closest && e.target.closest('[data-sx-rad]');
 if (btn) sxRadSet(btn.getAttribute('data-sx-rad'));
 });
+[['sxFineBw', 'bw', 'sxFineBwOut'], ['sxFineFs', 'fs', 'sxFineFsOut'],
+['sxFineLh', 'lh', 'sxFineLhOut'], ['sxFinePad', 'pad', 'sxFinePadOut']].forEach(a => {
+const el = document.getElementById(a[0]);
+if (!el) return;
+const upd = persist => {
+const v = parseInt(el.value, 10);
+_sxFineSet(a[1], v, persist);
+const out = document.getElementById(a[2]);
+if (out) out.textContent = v + '%';
+};
+el.addEventListener('input', () => upd(false));
+el.addEventListener('change', () => upd(true));
+});
+const shRow = document.getElementById('sxFineShadowRow');
+if (shRow) shRow.addEventListener('click', e => {
+const btn = e.target.closest && e.target.closest('[data-sx-fshadow]');
+if (btn) _sxFineSet('shadow', btn.getAttribute('data-sx-fshadow'), true);
+});
+const fineReset = document.getElementById('sxFineReset');
+if (fineReset) fineReset.addEventListener('click', () => {
+_sxFineReset();
+if (typeof showToast === 'function') showToast('气泡细节已恢复默认');
+});
+const bgPick = document.getElementById('sxBgPick');
+const bgFile = document.getElementById('sxBgFile');
+if (bgPick && bgFile) bgPick.addEventListener('click', () => bgFile.click());
+if (bgFile) bgFile.addEventListener('change', async e => {
+const f = e.target.files && e.target.files[0];
+e.target.value = '';
+if (!f || typeof fileData !== 'function') return;
+const cid = sxCid();
+const b = cid ? sxBook(cid, true) : null;
+if (!b) return;
+const img = await fileData(f, (typeof _bgUploadEdge === 'function' ? _bgUploadEdge() : 1200), 0.82);
+if (!img) return;
+b.bg = img;
+if (b.bgVeil === undefined) b.bgVeil = 35;
+_sxApplyBg(); _sxBgPaint(); _sxPvPaint();
+if (typeof save === 'function') save();
+if (typeof showToast === 'function') showToast('背景图已换上');
+});
+const bgClear = document.getElementById('sxBgClear');
+if (bgClear) bgClear.addEventListener('click', () => {
+const cid = sxCid();
+const b = cid ? sxBook(cid, true) : null;
+if (!b || !b.bg) return;
+b.bg = '';
+_sxApplyBg(); _sxBgPaint(); _sxPvPaint();
+if (typeof save === 'function') save();
+if (typeof showToast === 'function') showToast('背景图已移除');
+});
+const bgVeil = document.getElementById('sxBgVeil');
+if (bgVeil) {
+const upd = persist => {
+const cid = sxCid();
+const b = cid ? sxBook(cid, true) : null;
+if (!b) return;
+b.bgVeil = _sxInt(bgVeil.value, 0, 85, 35);
+_sxApplyBg();
+const out = document.getElementById('sxBgVeilOut');
+if (out) out.textContent = b.bgVeil + '%';
+if (persist && typeof save === 'function') save();
+};
+bgVeil.addEventListener('input', () => upd(false));
+bgVeil.addEventListener('change', () => upd(true));
+}
+const cssTa = document.getElementById('sxCssText');
+if (cssTa) {
+cssTa.addEventListener('input', () => {
+const cid = sxCid();
+const b = cid ? sxBook(cid, true) : null;
+if (!b) return;
+b.css = String(cssTa.value || '').slice(0, 20000);
+_sxApplyCss();
+const st = document.getElementById('sxCssState');
+if (st) st.textContent = b.css.trim() ? '已启用' : '未启用';
+if (typeof save === 'function') save();
+});
+}
+const cssClear = document.getElementById('sxCssClear');
+if (cssClear) cssClear.addEventListener('click', () => {
+const cid = sxCid();
+const b = cid ? sxBook(cid, true) : null;
+if (!b) return;
+b.css = '';
+if (cssTa) cssTa.value = '';
+_sxApplyCss(); _sxCssPaint();
+if (typeof save === 'function') save();
+if (typeof showToast === 'function') showToast('自定义 CSS 已清空');
+});
 function bump(which, delta) {
 const cid = sxCid();
 const b = sxBook(cid, true);
@@ -1387,6 +1729,8 @@ _sxFindClose();
 try { delete document.body.dataset.sxTheme; } catch (e) {}
 try { delete document.body.dataset.sxRad; } catch (e) {}
 _sxClearCustom();
+_sxClearFine();
+_sxCssClearDom();
 }).observe(document.body, { attributes: true, attributeFilter: ['data-view'] });
 } catch (e) {}
 }

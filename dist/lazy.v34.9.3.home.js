@@ -1637,7 +1637,7 @@ _hmRoomTagT = setTimeout(() => { el.hidden = true; el.classList.remove('is-on');
 function _hmActsHTML(cid) {
 return [
 (roomAct ? _hmActBtn('roomact', roomAct.n, 'data-hmdo="roomact"') : ''),
-_hmActBtn('deal', '递一张牌', 'data-hmdo="deal"'),
+(typeof featOff === 'function' && featOff('deal')) ? '' : _hmActBtn('deal', '递一张牌', 'data-hmdo="deal"'),
 _hmActBtn('card', '放一张字卡', 'data-hmdo="card"'),
 _hmActBtn('sit', '坐一会儿', 'data-hmdo="sit"' + (_hmSitOn ? ' hidden' : '')),
 _hmActBtn('note', '贴一张纸条', 'data-hmdo="note"'),
@@ -1681,6 +1681,7 @@ const ta = _hmPsPick('屋里 TA 的话', rmL);
 if (ta && _hmDailyFlag('roomact-' + rk)) _hmSayTA(cid, ta);
 }
 function _hmSayTA(cid, text) {
+if (typeof featOff === 'function' && featOff('home')) return false;
 if (!cid || !text || typeof _deliverToChat !== 'function' || typeof nextId !== 'function') return false;
 try { return _deliverToChat({ id: nextId(), from: 'partner', text: String(text), unread: true, src: 'cjian', cjLine: 'home' }, cid); } catch (e) { return false; }
 }
@@ -1747,6 +1748,7 @@ return '<button type="button" class="hm-ev-line" data-hmdo="evreply">'
 + '<em class="hm-ev-go">回应 ›</em></button>';
 }
 function _hmEventTick() {
+if (typeof featOff === 'function' && featOff('home')) return;
 if (document.hidden || document.body.dataset.view !== 'home') {
 if (_hmEvT) { hb30Del(_hmEventTick); _hmEvT = 0; }
 return;
@@ -1807,6 +1809,7 @@ for (let i = 0; i < bs.length; i++) bs[i].classList.toggle('on', !bs[i].getAttri
 }
 }
 function _hmAmbSet(cid, kind) {
+if (typeof featOff === 'function' && featOff('sleeproom')) { showToast('助眠频道已在「功能管理」里收起'); return; }
 kind = (kind === 'rain' || kind === 'fire') ? kind : '';
 if (kind && kind === _hmRoomSound) kind = '';
 const apply = () => {
@@ -1864,6 +1867,7 @@ _hmSitLast = Date.now();
 _hmSayTA(cid, say);
 }
 function _hmSitTick(cid) {
+if (typeof featOff === 'function' && featOff('home')) { _hmSitEnd(true); return; }
 if (!_hmSitOn || document.body.dataset.view !== 'home') { _hmSitEnd(true); return; }
 if (Date.now() - _hmSitLast < 45000 || _hmSitSaid >= 2) return;
 if (Math.random() < 0.25) _hmSitSay(cid);
@@ -1920,6 +1924,7 @@ return '<div class="hm-sec hm-sec-plain hm-day-sec"><div class="hm-sec-hd">' + _
 + '<em class="hm-day-more">最近七天 ›</em></p></div>';
 }
 function _hmCalNoteHTML(cid) {
+if (typeof featOff === 'function' && featOff('calendar')) return '';
 if (typeof calDayPeek !== 'function' || typeof calTodayKey !== 'function') return '';
 let day = null;
 try { day = calDayPeek(calTodayKey()); } catch (e) { return ''; }
@@ -2189,6 +2194,7 @@ if (o.talks.length > 30) o.talks = o.talks.slice(-30);
 save();
 }
 function _hmCareTick() {
+if (typeof featOff === 'function' && featOff('home')) return;
 const cid = (typeof data !== 'undefined' && data && data.activeChat) ? data.activeChat : '';
 if (!cid) return;
 if (typeof nightOn === 'function') { try { if (nightOn()) return; } catch (e) {} }
@@ -2332,6 +2338,7 @@ if (_hmNotesOf(cid).length) _hmNotesOpen(cid);
 else _hmNoteOpen(cid);
 }
 function _hmDiaryOpen(cid) {
+if (typeof featOff === 'function' && featOff('calendar')) { showToast('日历已在「功能管理」里关闭'); return; }
 if (typeof calTodayKey !== 'function' || typeof calDayOf !== 'function') return;
 const mask = document.getElementById('hmPickMask');
 const body = document.getElementById('hmPickBody');
@@ -2357,6 +2364,7 @@ showToast(v ? '日记收好了。' : '这一页留白了。');
 };
 }
 function _hmCheckin(cid) {
+if (typeof featOff === 'function' && featOff('calendar')) { showToast('日历已在「功能管理」里关闭'); return; }
 if (typeof calTodayKey !== 'function' || typeof calDayOf !== 'function') return;
 const d = calDayOf(calTodayKey());
 if (d.checkin) { showToast('今天已经打过卡了。'); return; }
@@ -2369,6 +2377,7 @@ if (typeof openModal === 'function') openModal('今天的一签', '', () => {}, 
 else showToast(text);
 }
 function _hmDraw(cid) {
+if (typeof featOff === 'function' && featOff('calendar')) { showToast('日历已在「功能管理」里关闭'); return; }
 if (typeof calTodayKey !== 'function' || typeof calDayOf !== 'function') return;
 const d = calDayOf(calTodayKey());
 if (d.draw && d.draw.text) { _hmDrawShow(d.draw.text); return; }
@@ -2381,6 +2390,7 @@ save(); _hmRepaint(cid);
 _hmDrawShow(d.draw.text);
 }
 function _hmNoteReplyTick(cid) {
+if (typeof featOff === 'function' && featOff('home')) return;
 const o = homeOf(cid);
 if (!o || !Array.isArray(o.notes) || !o.notes.length) return;
 const pending = o.notes.filter(n => n && !n.replied && Date.now() - (+n.at || 0) > 30 * 60000);
@@ -2392,6 +2402,7 @@ const say = _hmPsPick('门口的话', '纸条');
 if (say) _hmSayTA(cid, say);
 }
 function _hmDoDeal(cid) {
+if (typeof featOff === 'function' && featOff('deal')) { showToast('抽纸牌已在「功能管理」里收起'); return; }
 const go = ok => {
 if (!ok) { showToast('牌桌还没准备好。'); return; }
 if (typeof showView === 'function') showView('chat');
@@ -2414,6 +2425,7 @@ const owner = (typeof _collectOwnerName === 'function') ? _collectOwnerName(cid)
 return raw.map(f => (typeof _favSnapOf === 'function') ? _favSnapOf(f, owner) : null).filter(Boolean);
 };
 if (mode === 'fav') {
+if (typeof featOff === 'function' && featOff('collect')) { showToast('收藏已在「功能管理」里收起'); return; }
 const list = favSnaps().filter(s => s.text).slice(0, 60);
 if (!list.length) { showToast('收藏里还没有摘句。'); return; }
 if (title) title.textContent = '从收藏放一句';
@@ -2777,7 +2789,7 @@ const btn = (k, label) => '<button type="button" class="sheet-btn hm-more-btn" d
 + '<span class="hm-more-tx">' + label + '</span></button>';
 const live = [
 btn('note', '贴一张纸条'),
-btn('deal', '递一张牌'),
+(typeof featOff === 'function' && featOff('deal')) ? '' : btn('deal', '递一张牌'),
 btn('card', '放一张字卡'),
 btn('knock', '敲敲门')
 ].join('');
@@ -2940,17 +2952,15 @@ function _hmEvMake(cid, at) {
 let pick = null;
 try {
 const cards = (typeof presetSayList === 'function') ? presetSayList('屋里的事') : [];
+const evCat = (typeof HOME_EVENT_CATEGORY !== 'undefined') ? HOME_EVENT_CATEGORY : '小窝事件';
+if (typeof _categoryCards === 'function') {
+const own = _categoryCards(evCat, cid);
+if (own && own.length) cards.push.apply(cards, own);
+}
 const parsed = [];
 cards.forEach(t => {
-const s = String(t || '').trim();
-if (!s || /^格式/.test(s)) return;
-const p = s.split('｜').map(x => x.trim());
-if (p.length >= 4) {
-const m = /(\d+)\s*[~\-]\s*(\d+)/.exec(p[3]);
-parsed.push({ room: p[0], item: p[1], act: p[2], lo: m ? +m[1] : 3, hi: m ? +m[2] : 15 });
-} else if (p.length === 3) parsed.push({ room: p[0], item: p[1], act: p[2], lo: 3, hi: 15 });
-else if (p.length === 2) parsed.push({ room: p[0], item: '', act: p[1], lo: 3, hi: 15 });
-else parsed.push({ room: '', item: '', act: s, lo: 5, hi: 30 });
+const p = (typeof homeEventParse === 'function') ? homeEventParse(t) : null;
+if (p) parsed.push(p);
 });
 if (parsed.length) pick = parsed[Math.floor(Math.random() * parsed.length)];
 } catch (e) { pick = null; }
@@ -3274,7 +3284,7 @@ return '<div class="hm-dress hm-dress-set">'
 + '<div class="hm-dress-row"><span class="hm-dress-cap">那张卡</span><div class="hm-dress-main">'
 + (look.card ? '<span class="hm-card-cut">' + escapeHTML(String(look.card.text).slice(0, 22)) + '</span>' : '<span class="hm-plant-hint">桌上空着</span>')
 + '<button type="button" class="hm-btn" data-hmdo="card">放一张字卡</button>'
-+ '<button type="button" class="hm-btn" data-hmcmd="favcard">从收藏放一句</button>'
++ ((typeof featOff === 'function' && featOff('collect')) ? '' : '<button type="button" class="hm-btn" data-hmcmd="favcard">从收藏放一句</button>')
 + '</div></div>'
 + '<p class="hm-dress-note">' + (look.card && look.card.fav ? '这一句来自收藏，点桌上那张卡能回去看。' : '字卡与收藏摘句都行；桌上只放一张。') + '</p>'
 + '</div>'
@@ -3737,6 +3747,11 @@ page.scrollTop = st;
 function renderHomePage() { _hmPaint(_hmCid(), true); }
 var _hmLiveT = null;
 function _hmLiveTick() {
+if (typeof featOff === 'function' && featOff('home')) {
+if (_hmLiveT) { hb30Del(_hmLiveTick); _hmLiveT = 0; }
+_hmSitEnd(true);
+return;
+}
 if (document.body.dataset.view !== 'home') {
 if (_hmLiveT) { hb30Del(_hmLiveTick); _hmLiveT = 0; }
 _hmSitEnd(true);

@@ -28,6 +28,13 @@ var _mmCmtStkItems = [];
 var _mmFilter = 'all';
 var _mmBucket = 'all';
 var _mmQuery = '';
+var _mmQueryExact = false;
+var _mmQueryField = 'all';
+var _mmQueryTime = 'all';
+var _mmQueryFrom = '';
+var _mmQueryTo = '';
+var _mmQueryAuthor = 'all';
+var _mmClosedBuckets = {};
 var _mmLastTopId = '';
 var _mmLastSig = '';
 var _mmNewIds = [];
@@ -160,6 +167,43 @@ if (key === 'older') return '更早';
 const d = new Date(ts);
 return (d.getMonth() + 1) + ' 月' + (d.getFullYear() === new Date().getFullYear() ? '' : ' · ' + d.getFullYear());
 }
+function _mmBucketClosed(key, idx, autoFold, forceOpen) {
+if (forceOpen) return false;
+if (Object.prototype.hasOwnProperty.call(_mmClosedBuckets, key)) return !!_mmClosedBuckets[key];
+return !!(autoFold && idx > 0);
+}
+function _mmBucketToggle(root, btn) {
+const key = btn && btn.dataset && btn.dataset.mmbh;
+if (!key) return false;
+const bucket = btn.closest('.mm-bucket');
+const body = bucket ? bucket.querySelector('.mm-bucket-body') : null;
+const nextClosed = !(bucket && bucket.classList.contains('is-off'));
+_mmClosedBuckets[key] = nextClosed;
+if (bucket) bucket.classList.toggle('is-off', nextClosed);
+if (body) body.hidden = nextClosed;
+btn.classList.toggle('off', nextClosed);
+btn.setAttribute('aria-expanded', nextClosed ? 'false' : 'true');
+return true;
+}
+function _mmSearchMatch(m, terms, field) {
+if (!terms || !terms.length) return true;
+const txt = String((m && m.text) || '').toLowerCase();
+const cmt = ((m && m.comments) || []).map(c => String((c && c.text) || '')).join('\n').toLowerCase();
+const who = [momentName(m && m.author), String((m && m.author) || '')].join(' ').toLowerCase();
+let hay;
+if (field === 'text') hay = txt;
+else if (field === 'comment') hay = cmt;
+else if (field === 'author') hay = who;
+else hay = txt + '\n' + cmt + '\n' + who;
+return typeof _srchHit === 'function' ? _srchHit(hay, terms) : terms.every(t => hay.indexOf(t) >= 0);
+}
+function _mmSearchHl(raw) {
+const s = String(raw == null ? '' : raw);
+const rawQ = String(_mmQuery || '').trim();
+if (!rawQ) return escapeHTML(s);
+const terms = typeof _srchTermsOf === 'function' ? _srchTermsOf(_mmQuery, _mmQueryExact) : [rawQ.toLowerCase()];
+return typeof _srchHlHtml === 'function' ? _srchHlHtml(s, terms, 'mm-hl') : escapeHTML(s);
+}
 function composeMomentText(cid) {
 const s = _mmCfg(cid);
 const base = momentPool(_mmPostCategories(cid), cid);
@@ -251,6 +295,7 @@ if (m.author !== 'me' && typeof avlibFeed === 'function' && typeof AV_HEAT_MOMEN
 return m;
 }
 function maybeMomentTick() {
+if (typeof featOff === 'function' && featOff('moments')) return;
 if (!isSchedulerLeader()) return;
 flushMomentReactions();
 if (!data._nextMomentAtBy || typeof data._nextMomentAtBy !== 'object') data._nextMomentAtBy = {};
@@ -839,7 +884,7 @@ const cut = collapsed ? cs.length - MM_CMT_PREVIEW : 0;
 const rows = cs.slice(cut).map(c => {
 const who = momentName(c.author);
 const reply = c.replyTo ? (() => { const r = cs.find(x => String(x.id) === String(c.replyTo)); return r ? `<i>回复 ${escapeHTML(momentName(r.author))}</i>` : ''; })() : '';
-const body = (c.sticker ? `<img class="mp-cimg" src="${escapeHTML(c.sticker)}" alt="表情包" loading="lazy" decoding="async">` : '') + escapeHTML(screenSafeText(c.text || ''));
+const body = (c.sticker ? `<img class="mp-cimg" src="${escapeHTML(c.sticker)}" alt="表情包" loading="lazy" decoding="async">` : '') + _mmSearchHl(screenSafeText(c.text || ''));
 const ago = _mmAgo(c.ts);
 const when = (ago && ago !== '刚刚') ? `<span class="mp-cwhen">${escapeHTML(ago)}</span>` : '';
 const cl = Array.isArray(c.likes) ? c.likes : [];
@@ -862,7 +907,7 @@ const name = momentName(m.author);
 const liked = (m.likes || []).includes('me');
 const imgs = _mmImgsOf(m);
 const text = screenSafeText(m.text);
-const cap = escapeHTML(text);
+const cap = _mmSearchHl(text);
 const cmtN = (m.comments || []).length;
 const stkN = _mmStickersOf(m).length;
 const picking = _mmPicking(m);
@@ -932,12 +977,16 @@ function _mmCollected(m) {
 if (typeof feedCollected !== 'function') return false;
 return feedCollected(m.id);
 }
-function _mmBucketHtml(key, rows, showAll) {
+function _mmBucketHtml(key, rows, showAll, opts) {
+const o = opts || {};
 const shown = showAll ? rows.length : (_mmShown[key] || MM_FIRST);
 const body = rows.slice(0, shown);
 const more = (!showAll && rows.length > body.length)
 ? `<button type="button" class="mp-more-btn" data-more="${escapeHTML(key)}">显示更早的 ${rows.length - body.length} 条</button>` : '';
-return `<div class="mm-bucket" data-mmb="${escapeHTML(key)}">${body.map(_mmPostHtml).join('')}${more}</div>`;
+const closed = !showAll && !!o.closed;
+const label = o.label || '';
+const head = label ? `<button type="button" class="mm-bh${closed ? ' off' : ''}" data-mmbh="${escapeHTML(key)}" aria-expanded="${closed ? 'false' : 'true'}"><span class="mm-bh-t">${escapeHTML(label)}</span><span class="mm-bh-n">${rows.length} 条</span><span class="mm-bh-ar" aria-hidden="true">›</span></button>` : '';
+return `<div class="mm-bucket${closed ? ' is-off' : ''}" data-mmb="${escapeHTML(key)}">${head}<div class="mm-bucket-body"${closed ? ' hidden' : ''}>${body.map(_mmPostHtml).join('')}${more}</div></div>`;
 }
 function _mmNewTipPaint() {
 const tip = $('#mmNewTip');
@@ -983,14 +1032,47 @@ return people.filter(c => !momentPool(_mmPostCategories(c.id), c.id).length);
 function _mmSearchNote() {
 const note = $('#mmSearchNote');
 if (!note) return;
-const q = String(_mmQuery || '').trim();
-if (!q) { note.textContent = '按正文和评论里的字找。和「按谁/按时间」能叠着用。'; return; }
-const ql = q.toLowerCase();
+const raw = String(_mmQuery || '').trim();
+const has = !!raw || _mmQueryTime !== 'all' || _mmQueryAuthor !== 'all';
+if (!has) { note.textContent = '按正文、评论或作者找；空格分多个词＝都要命中，「整句」＝按原样匹配；可叠加时间和作者。'; return; }
+const terms = typeof _srchTermsOf === 'function' ? _srchTermsOf(_mmQuery, _mmQueryExact) : (raw ? [raw.toLowerCase()] : []);
 const n = (data.moments || []).filter(m => {
-const hay = String(m.text || '') + '\n' + (m.comments || []).map(c => String(c.text || '')).join('\n');
-return hay.toLowerCase().indexOf(ql) >= 0;
+if (_mmQueryAuthor !== 'all' && String(m.author) !== String(_mmQueryAuthor)) return false;
+if (typeof _srchTimeHit === 'function' && !_srchTimeHit(_mmTs(m), _mmQueryTime, _mmQueryFrom, _mmQueryTo)) return false;
+return terms.length ? _mmSearchMatch(m, terms, _mmQueryField) : true;
 }).length;
-note.textContent = n ? ('找到 ' + n + ' 条含「' + q + '」的动态。') : ('没有含「' + q + '」的动态，换个词试试。');
+note.textContent = n
+? ('找到 ' + n + ' 条动态' + (raw ? '（含「' + raw + '」）' : '') + '。')
+: ('没有符合条件的动态，换个词或放宽筛选试试。');
+}
+function _mmSearchAuthorsPaint() {
+const box = $('#mmSearchAuthors');
+if (!box) return;
+const seen = {}, rows = [{ id: 'all', name: '全部' }];
+(data.moments || []).forEach(m => {
+const id = String((m && m.author) || 'me');
+if (seen[id]) return;
+seen[id] = 1;
+rows.push({ id, name: momentName(id) || id });
+});
+if (!rows.some(x => x.id === String(_mmQueryAuthor))) _mmQueryAuthor = 'all';
+box.innerHTML = '<span class="mm-sf-lb">人</span>' + rows.map(a =>
+`<button type="button" class="mm-sf-chip${String(_mmQueryAuthor) === a.id ? ' on' : ''}" data-mm-sauthor="${escapeHTML(a.id)}">${escapeHTML(a.name)}</button>`).join('');
+}
+function _mmSearchSyncUI() {
+const sheet = $('#mmSearchSheet');
+if (!sheet) return;
+const inp = $('#mmSearchInput');
+if (inp && inp.value !== String(_mmQuery || '')) inp.value = String(_mmQuery || '');
+const clr = $('#mmSearchClear'); if (clr) clr.hidden = !String(_mmQuery || '').trim();
+sheet.querySelectorAll('[data-mm-sfield]').forEach(b => b.classList.toggle('on', (b.dataset.mmSfield || 'all') === _mmQueryField));
+sheet.querySelectorAll('[data-mm-stime]').forEach(b => b.classList.toggle('on', (b.dataset.mmStime || 'all') === _mmQueryTime));
+const ex = $('#mmSearchExact');
+if (ex) { ex.classList.toggle('on', !!_mmQueryExact); ex.setAttribute('aria-pressed', _mmQueryExact ? 'true' : 'false'); }
+const dts = $('#mmSearchDates'); if (dts) dts.hidden = _mmQueryTime !== 'custom';
+const fr = $('#mmSearchFrom'); if (fr && fr.value !== String(_mmQueryFrom || '')) fr.value = String(_mmQueryFrom || '');
+const to = $('#mmSearchTo'); if (to && to.value !== String(_mmQueryTo || '')) to.value = String(_mmQueryTo || '');
+_mmSearchAuthorsPaint();
 }
 function renderMmQuiet() {
 const row = $('#mmQuiet');
@@ -1040,13 +1122,14 @@ if (_mmFilter !== 'all' && !owners[_mmFilter]) _mmFilter = 'all';
 renderMmQuiet();
 list = list.filter(m => _mmFilter === 'all' || m.author === _mmFilter);
 const q = String(_mmQuery || '').trim().toLowerCase();
+const _terms = typeof _srchTermsOf === 'function' ? _srchTermsOf(_mmQuery, _mmQueryExact) : (q ? [q] : []);
 const searching = !!q;
 if (searching) {
-list = list.filter(m => {
-const hay = String(m.text || '') + '\n' + (m.comments || []).map(c => String(c.text || '')).join('\n');
-return hay.toLowerCase().indexOf(q) >= 0;
-});
+list = list.filter(m => _mmSearchMatch(m, _terms, _mmQueryField));
 }
+const _filteredSearch = searching || _mmQueryTime !== 'all' || _mmQueryAuthor !== 'all';
+if (_mmQueryTime !== 'all') list = list.filter(m => typeof _srchTimeHit === 'function' ? _srchTimeHit(_mmTs(m), _mmQueryTime, _mmQueryFrom, _mmQueryTo) : true);
+if (_mmQueryAuthor !== 'all') list = list.filter(m => String(m.author) === String(_mmQueryAuthor));
 list.sort((a, b) => _mmTs(b) - _mmTs(a));
 const _mmPinnedArr = list.filter(m => m.pin === true && m.author === 'me');
 if (_mmPinnedArr.length) list = list.filter(m => !(m.pin === true && m.author === 'me'));
@@ -1062,6 +1145,8 @@ if (_mmTs(m) > byKey[k].ts) byKey[k].ts = _mmTs(m);
 byKey[k].rows.push(m);
 });
 const keys = buckets.map(b => b.key);
+buckets.forEach((b, i) => { b.idx = i; });
+const _autoFold = buckets.length >= 5 || list.length >= 150;
 if (_mmBucket !== 'all' && keys.indexOf(_mmBucket) < 0) _mmBucket = keys.length ? keys[0] : 'all';
 const tlist = $('#mmTimeList');
 if (tlist) {
@@ -1073,12 +1158,12 @@ tlist.innerHTML = rows.map(o =>
 `<button type="button" class="mm-time-row${_mmBucket === o.k ? ' on' : ''}" data-bucket="${escapeHTML(o.k)}"><span class="mm-time-n">${escapeHTML(o.n)}</span><span class="mm-time-c">${o.c} 条</span></button>`).join('');
 }
 }
-const shown = searching ? buckets : buckets.filter(b => _mmBucket === 'all' || b.key === _mmBucket);
+const shown = _filteredSearch ? buckets : buckets.filter(b => _mmBucket === 'all' || b.key === _mmBucket);
 _mmRows = {};
 buckets.forEach(b => { _mmRows[b.key] = b.rows; });
 const keyRows = _mmPinnedArr.slice(0, 4);
 for (const b of shown) { for (const m of b.rows) { if (keyRows.length >= 16) break; keyRows.push(m); } if (keyRows.length >= 16) break; }
-const key = [list.length, _mmFilter, _mmBucket, q, JSON.stringify(_mmShown), JSON.stringify(_mmCmtOpen),
+const key = [list.length, _mmFilter, _mmBucket, q, _mmQueryField, _mmQueryExact ? 1 : 0, _mmQueryTime, _mmQueryFrom, _mmQueryTo, _mmQueryAuthor, JSON.stringify(_mmClosedBuckets), JSON.stringify(_mmShown), JSON.stringify(_mmCmtOpen),
 _mmPick ? _mmPick.id : '',
 _mmCmtDraft ? _mmCmtDraft.mid + ':' + (_mmCmtDraft.cid || '') + ':' + (_mmCmtDraft.sticker ? 1 : 0) : '',
 _mmPinnedArr.map(m => 'P' + m.id).join(','),
@@ -1087,15 +1172,21 @@ if (key === _momentsKey && root.children.length) return;
 _momentsKey = key;
 if (!list.length && !_mmPinnedArr.length) {
 root.innerHTML = searching
-? '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/></svg></span><p class="moments-empty-tz">没找到含「' + escapeHTML(_mmQuery.trim()) + '」的动态</p></div>'
-: '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></span><p class="moments-empty-tz">还没有人发过朋友圈<br>点右上角「＋」发第一条</p></div>';
+? '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/></svg></span><p class="moments-empty-tz">没找到含「' + escapeHTML((_mmQuery || '').trim()) + '」的动态</p></div>'
+: (_filteredSearch
+? '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.2"/><path d="M15.2 15.2l4.4 4.4"/></svg></span><p class="moments-empty-tz">当前筛选下没有动态<br>换个时间或作者看看</p></div>'
+: '<div class="moments-empty"><span class="moments-empty-ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="M21 15l-5-5-9 9"/></svg></span><p class="moments-empty-tz">还没有人发过朋友圈<br>点右上角「＋」发第一条</p></div>');
 return;
 }
 const pinHtml = _mmPinnedArr.length
 ? `<div class="mm-bucket mm-pin-bucket" data-mmb="pin">${_mmPinnedArr.map(_mmPostHtml).join('')}</div>` : '';
 const _mmView = $('#momentsView');
 const _mmPrevScroll = _mmView ? _mmView.scrollTop : 0;
-root.innerHTML = pinHtml + shown.map(b => _mmBucketHtml(b.key, b.rows, searching)).join('');
+const _forceOpen = _filteredSearch || _mmBucket !== 'all';
+root.innerHTML = pinHtml + shown.map(b => _mmBucketHtml(b.key, b.rows, searching, {
+label: _mmBucketLabel(b.key, b.ts),
+closed: _mmBucketClosed(b.key, b.idx, _autoFold, _forceOpen)
+})).join('');
 try {
 root.querySelectorAll('.mp-cell img[data-imk]').forEach(im => { if (typeof _imkImgPull === 'function') _imkImgPull(im); });
 } catch (e) {}
@@ -1138,14 +1229,15 @@ const next = Math.min(rows.length, shown + MM_PAGE);
 _mmShown[key] = next;
 const wrap = document.querySelector('#momentsList .mm-bucket[data-mmb="' + CSS.escape(String(key)) + '"]');
 if (!wrap) { _momentsKey = ''; renderMoments(); return; }
+const bodyWrap = wrap.querySelector('.mm-bucket-body') || wrap;
 const html = rows.slice(shown, next).map(_mmPostHtml).join('');
-const oldBtn = wrap.querySelector('.mp-more-btn');
-if (html) { if (oldBtn) oldBtn.insertAdjacentHTML('beforebegin', html); else wrap.insertAdjacentHTML('beforeend', html); }
+const oldBtn = bodyWrap.querySelector('.mp-more-btn');
+if (html) { if (oldBtn) oldBtn.insertAdjacentHTML('beforebegin', html); else bodyWrap.insertAdjacentHTML('beforeend', html); }
 const left = rows.length - next;
 if (left > 0) {
 const label = '显示更早的 ' + left + ' 条';
 if (oldBtn) oldBtn.textContent = label;
-else wrap.insertAdjacentHTML('beforeend', '<button type="button" class="mp-more-btn" data-more="' + escapeHTML(String(key)) + '">' + label + '</button>');
+else bodyWrap.insertAdjacentHTML('beforeend', '<button type="button" class="mp-more-btn" data-more="' + escapeHTML(String(key)) + '">' + label + '</button>');
 } else if (oldBtn) oldBtn.remove();
 if (typeof hydrateVideos === 'function' && html) { try { hydrateVideos(wrap); } catch (e) {} }
 }
@@ -1625,6 +1717,13 @@ if (ns) ns.addEventListener('click', e => { if (e.target === ns) ns.hidden = tru
 const tsh = $('#mmTimeSheet');
 if (tsh) tsh.addEventListener('click', e => {
 if (e.target === tsh || e.target.closest('.fs-sheet-close')) { tsh.hidden = true; return; }
+if (e.target.closest('#mmTimeExpand')) {
+_mmClosedBuckets = {}; _momentsKey = ''; renderMoments(); tsh.hidden = true; return;
+}
+if (e.target.closest('#mmTimeCollapse')) {
+(data.moments || []).forEach(m => { _mmClosedBuckets[_mmBucketKey(_mmTs(m))] = true; });
+_momentsKey = ''; renderMoments(); tsh.hidden = true; return;
+}
 const row = e.target.closest('[data-bucket]');
 if (row) { _mmBucket = row.dataset.bucket; tsh.hidden = true; _momentsKey = ''; renderMoments(); }
 });
@@ -1639,6 +1738,21 @@ ssh.hidden = true; _momentsKey = ''; renderMoments();
 _mmSearchNote();
 return;
 }
+const fld = e.target.closest('[data-mm-sfield]');
+if (fld) { _mmQueryField = fld.dataset.mmSfield || 'all'; _mmSearchSyncUI(); _momentsKey = ''; renderMoments(); _mmSearchNote(); return; }
+const tm = e.target.closest('[data-mm-stime]');
+if (tm) { _mmQueryTime = tm.dataset.mmStime || 'all'; _mmSearchSyncUI(); _momentsKey = ''; renderMoments(); _mmSearchNote(); return; }
+const au = e.target.closest('[data-mm-sauthor]');
+if (au) { _mmQueryAuthor = au.dataset.mmSauthor || 'all'; _mmSearchSyncUI(); _momentsKey = ''; renderMoments(); _mmSearchNote(); return; }
+if (e.target.closest('#mmSearchExact')) {
+_mmQueryExact = !_mmQueryExact; _mmSearchSyncUI(); _momentsKey = ''; renderMoments(); _mmSearchNote(); return;
+}
+if (e.target.closest('#mmSearchReset')) {
+_mmQuery = ''; _mmQueryExact = false; _mmQueryField = 'all'; _mmQueryTime = 'all';
+_mmQueryFrom = ''; _mmQueryTo = ''; _mmQueryAuthor = 'all';
+const inp = $('#mmSearchInput'); if (inp) inp.value = '';
+_mmSearchSyncUI(); _momentsKey = ''; renderMoments(); _mmSearchNote(); return;
+}
 });
 const sinp = $('#mmSearchInput');
 if (sinp) sinp.addEventListener('input', () => {
@@ -1647,6 +1761,16 @@ const clr = $('#mmSearchClear'); if (clr) clr.hidden = !sinp.value.trim();
 _momentsKey = '';
 renderMoments();
 _mmSearchNote();
+});
+['#mmSearchFrom', '#mmSearchTo'].forEach(sel => {
+const el = $(sel);
+if (!el) return;
+el.addEventListener('change', () => {
+_mmQueryFrom = ($('#mmSearchFrom') || {}).value || '';
+_mmQueryTo = ($('#mmSearchTo') || {}).value || '';
+_mmQueryTime = 'custom';
+_mmSearchSyncUI(); _momentsKey = ''; renderMoments(); _mmSearchNote();
+});
 });
 const nbox = $('#momentNotices');
 if (nbox) nbox.addEventListener('click', e => {
@@ -1791,6 +1915,8 @@ if (my) scheduleReplyResponse(momentId, my.id, commentId);
 };
 const list = host;
 if (list) list.addEventListener('click', e => {
+const bh = e.target.closest('[data-mmbh]');
+if (bh) { _mmBucketToggle(host, bh); return; }
 const cbarSend = e.target.closest('[data-cmt-send]');
 if (cbarSend) { submitMomentComment(); return; }
 const cbarClose = e.target.closest('[data-cmt-close]');
@@ -1947,7 +2073,7 @@ const sh = $('#mmSearchSheet'); if (!sh) return;
 sh.hidden = false;
 const inp = $('#mmSearchInput');
 if (inp) { inp.value = _mmQuery || ''; setTimeout(() => { try { inp.focus(); } catch (e) {} }, 30); }
-const clr = $('#mmSearchClear'); if (clr) clr.hidden = !String(_mmQuery || '').trim();
+_mmSearchSyncUI();
 _mmSearchNote();
 };
 const nb = $('#mmNoticeBtn');
