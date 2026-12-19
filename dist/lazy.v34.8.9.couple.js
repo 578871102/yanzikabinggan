@@ -392,7 +392,7 @@ const cells = list.slice().reverse().map(p =>
 + '</span>').join('');
 const addTile = '<button type="button" class="lo-album-cell lo-album-new" data-locmd="albumadd" aria-label="传一张照片"><i aria-hidden="true">＋</i><span>传照片</span></button>';
 return '<div class="lo-sec" id="loAlbum">'
-+ _loSecHd('相册', list.length ? list.length + ' 张' : '', '', '', '照片只存这一本；小窝相框从这儿挑', 'album')
++ _loSecHd('相册', list.length ? list.length + ' 张' : '', '', '', '照片只存这一本；你们一起存下的', 'album')
 + '<div class="lo-album">' + cells + addTile + '</div>'
 + '</div>';
 }
@@ -817,14 +817,15 @@ const g = cv.getContext('2d');
 const album = (typeof coupleAlbumOf === 'function') ? coupleAlbumOf(cid) : [];
 const picks = album.slice(-3).reverse();
 Promise.all(picks.map(p => _loShareImg(p.src))).then(imgs => {
-g.fillStyle = '#f3f0ea'; g.fillRect(0, 0, W, H);
-g.fillStyle = '#ffffff'; _loCanvasRound(g, 46, 46, W - 92, H - 92, 32); g.fill();
+g.fillStyle = '#e9f0f7'; g.fillRect(0, 0, W, H);
+g.fillStyle = '#fcfdff'; _loCanvasRound(g, 46, 46, W - 92, H - 92, 28); g.fill();
+g.fillStyle = '#4f7192'; g.fillRect(46, 46, W - 92, 8);
 g.textAlign = 'center';
-g.fillStyle = '#1d1b19';
+g.fillStyle = '#203a52';
 g.font = '700 42px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText('情侣空间', W / 2, 142);
 const nm = o.name || ((chatNameOf(ta) || 'TA') + ' 和我');
-g.fillStyle = '#3c3833'; g.font = '600 27px "Microsoft YaHei", system-ui, sans-serif';
+g.fillStyle = '#2d465d'; g.font = '600 27px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText(nm, W / 2, 192);
 const main = (typeof _loTogetherMain === 'function') ? _loTogetherMain(cid) : null;
 let days = 0;
@@ -836,16 +837,16 @@ g.font = '400 30px "Microsoft YaHei", system-ui, sans-serif';
 const tw = g.measureText('天').width;
 const start = W / 2 - (dw + 10 + tw) / 2;
 g.textAlign = 'left';
-g.fillStyle = '#1d1b19'; g.font = '800 112px "Microsoft YaHei", system-ui, sans-serif';
+g.fillStyle = '#203a52'; g.font = '800 112px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText(String(days), start, 342);
-g.fillStyle = '#5b564f'; g.font = '400 30px "Microsoft YaHei", system-ui, sans-serif';
+g.fillStyle = '#4f7192'; g.font = '400 30px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText('天', start + dw + 10, 342);
 g.textAlign = 'center';
 } else {
-g.fillStyle = '#5b564f'; g.font = '400 24px "Microsoft YaHei", system-ui, sans-serif';
+g.fillStyle = '#526a80'; g.font = '400 24px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText('还没有立「在一起」的日子', W / 2, 315);
 }
-g.fillStyle = '#5f5a53'; g.font = '400 23px "Microsoft YaHei", system-ui, sans-serif'; g.textAlign = 'center';
+g.fillStyle = '#526a80'; g.font = '400 23px "Microsoft YaHei", system-ui, sans-serif'; g.textAlign = 'center';
 _loCanvasWrap(g, o.sign || '愿所有平淡的日子都有回响', W / 2, days ? 396 : 362, 600, 34, 2);
 const phY = 452, ph = 220, gap = 18;
 if (picks.length) {
@@ -858,27 +859,27 @@ else { g.fillStyle = '#eeeae4'; _loCanvasRound(g, x, phY, ph, ph, 16); g.fill();
 x += ph + gap;
 });
 } else {
-g.fillStyle = '#f1eee8'; _loCanvasRound(g, W / 2 - 220, phY, 440, ph, 16); g.fill();
-g.fillStyle = '#8a857d'; g.font = '400 20px "Microsoft YaHei", system-ui, sans-serif';
+g.fillStyle = '#e7eff6'; _loCanvasRound(g, W / 2 - 220, phY, 440, ph, 16); g.fill();
+g.fillStyle = '#70879b'; g.font = '400 20px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText('相册里还没有照片', W / 2, phY + ph / 2 + 7);
 }
 const rows = _loTimelineRows(cid).slice(0, 5);
 let ty = 748;
 g.textAlign = 'left';
-g.fillStyle = '#8a857d'; g.font = '600 17px "Microsoft YaHei", system-ui, sans-serif';
+g.fillStyle = '#4f7192'; g.font = '600 17px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText('最近', 110, ty); ty += 34;
 if (rows.length) {
 rows.forEach(r => {
-g.fillStyle = '#9a948b'; g.font = '400 16px "Microsoft YaHei", system-ui, sans-serif';
+g.fillStyle = '#70879b'; g.font = '400 16px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText(_loTimeWhen(r.ts), 110, ty);
-g.fillStyle = '#2e2b27'; g.font = '400 18px "Microsoft YaHei", system-ui, sans-serif';
+g.fillStyle = '#263b4e'; g.font = '400 18px "Microsoft YaHei", system-ui, sans-serif';
 ty = _loCanvasWrap(g, r.text, 214, ty, 570, 26, 2) + 8;
 });
 } else {
-g.fillStyle = '#9a948b'; g.font = '400 18px "Microsoft YaHei", system-ui, sans-serif';
+g.fillStyle = '#70879b'; g.font = '400 18px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText('还没有动静', 110, ty);
 }
-g.textAlign = 'center'; g.fillStyle = '#a39d94'; g.font = '400 16px "Microsoft YaHei", system-ui, sans-serif';
+g.textAlign = 'center'; g.fillStyle = '#70879b'; g.font = '400 16px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText('言字卡 · 情侣空间', W / 2, H - 92);
 const n2 = new Date();
 g.fillText(n2.getFullYear() + '年' + (n2.getMonth() + 1) + '月' + n2.getDate() + '日', W / 2, H - 66);
@@ -922,7 +923,6 @@ return;
 }
 _loApplyLook();
 const cidLock = cid;
-if (typeof coupleAlbumMigrate === 'function' && coupleAlbumMigrate(cidLock)) save();
 host.classList.remove('lo-anim');
 host.innerHTML = _loBodyHTML(ta, cidLock);
 _loPaintDress(cidLock);
@@ -1339,17 +1339,9 @@ const id = cmd.dataset.album || '';
 if (!id || typeof openModal !== 'function') return;
 openModal('从相册删掉？', '', () => {
 if (typeof coupleAlbumDel === 'function') coupleAlbumDel(cid, id);
-const h = data.home && data.home[cid];
-if (h && h.look) {
-const strip = l => (Array.isArray(l) ? l.filter(t => t !== id) : l);
-if (Array.isArray(h.look.photos)) h.look.photos = strip(h.look.photos);
-if (h.look.photosBy && typeof h.look.photosBy === 'object' && !Array.isArray(h.look.photosBy)) {
-Object.keys(h.look.photosBy).forEach(k => { h.look.photosBy[k] = strip(h.look.photosBy[k]); });
-}
-}
 save(); _loRepaint(cid);
 showToast('从相册删掉了。');
-}, { noInput: true, staticText: '这张照片会从小窝所有墙上一起消失。', okText: '删掉' });
+}, { noInput: true, staticText: '删掉之后，这张照片在相册里就找不到了。', okText: '删掉' });
 return;
 }
 if (c === 'cal') { showView('calendar'); return; }

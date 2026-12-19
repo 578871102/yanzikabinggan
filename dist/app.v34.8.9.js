@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.6.8.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.6.8.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.6.8.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.6.8.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.6.8.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.6.8.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.6.8.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.6.8.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.6.8.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.6.8.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.6.8.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.6.8.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.6.8.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.6.8.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.6.8.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.6.8.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.6.8.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.6.8.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.6.8.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.6.8.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.6.8.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.6.8.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.6.8.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.6.8.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.6.8.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.8.9.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.8.9.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.8.9.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.8.9.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.8.9.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.8.9.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.8.9.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.8.9.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.8.9.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.8.9.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.8.9.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.8.9.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.8.9.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.8.9.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.8.9.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.8.9.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.8.9.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.8.9.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.8.9.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.8.9.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.8.9.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.8.9.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.8.9.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.8.9.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.8.9.update.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -1617,22 +1617,6 @@ const o = (data && data.couple && data.couple[cid]);
 if (!o || !Array.isArray(o.album)) return;
 o.album = o.album.filter(x => x && x.id !== id);
 }
-function coupleAlbumMigrate(cid) {
-const h = (data && data.home && data.home[cid]);
-const look = h && h.look;
-if (!look) return false;
-let changed = false;
-const conv = list => (Array.isArray(list) ? list.map(t => {
-if (typeof t !== 'string' || !t) return t;
-if (/^(data:|https?:|blob:)/.test(t)) { changed = true; return coupleAlbumAdd(cid, t); }
-return t;
-}) : list);
-if (Array.isArray(look.photos)) look.photos = conv(look.photos);
-if (look.photosBy && typeof look.photosBy === 'object' && !Array.isArray(look.photosBy)) {
-Object.keys(look.photosBy).forEach(k => { look.photosBy[k] = conv(look.photosBy[k]); });
-}
-return changed;
-}
 function pyJoinCards(segs, bh) {
 if (!Array.isArray(segs) || !segs.length) return '';
 if (segs.length === 1) return String(segs[0] == null ? '' : segs[0]);
@@ -1942,6 +1926,7 @@ chatAppearanceDefault: {
 mineColor: 'blue', mineText: 'auto',
 partnerColor: 'auto', partnerText: 'auto',
 dayStyle: 'auto', metaColor: 'auto', sysStyle: 'auto',
+timeLineColor: 'auto',
 chatBg: '',
 headVeil: 0, compVeil: 0,
 headLine: 'on', compLine: 'on',
@@ -2804,7 +2789,7 @@ mChat: {},
 listen: { all: 0, co: 0, days: {} },
 pos: {},
 settings: { reqProb: 5, cooldownMin: 12, taReserveProb: 6, taNextProb: 15, taRandProb: 10, taModeProb: 5, taFavProb: 20, invYesProb: 70, invLaterProb: 20, invNoProb: 10, taPauseEn: true, taChatNote: true,
-taListProb: 0, taDelProb: 0, taNewListProb: 0, taAddProb: 6, taListScope: 'ta',
+taOwnOn: true, taListProb: 0, taDelProb: 0, taNewListProb: 10, taAddProb: 20, taListScope: 'ta',
 taPushOn: true, randSrc: 'web',
 lyricProb: 60, lyricInviteProb: 35, lyricMax: 4 }
 },
@@ -3339,9 +3324,23 @@ tip.className = 'video-gone';
 tip.textContent = '这段视频不在这台设备上（备份只带首帧）';
 host.appendChild(tip);
 }
+function _videoBindErr(el) {
+if (!el || el._vErrBound) return;
+el._vErrBound = 1;
+el.addEventListener('error', () => {
+if (!el.isConnected) return;
+const host = el.parentElement;
+if (!host || host.querySelector('.video-err')) return;
+const tip = document.createElement('span');
+tip.className = 'video-gone video-err';
+tip.textContent = '这段视频这台设备放不出来（编码可能不支持，试试 H.264 的 MP4）';
+host.appendChild(tip);
+});
+}
 function hydrateVideos(root) {
 const box = (root && root.querySelectorAll) ? root : document;
 if (!box.querySelectorAll) return;
+try { box.querySelectorAll('video').forEach(_videoBindErr); } catch (eB) {}
 box.querySelectorAll('video[data-vsrc]').forEach(el => {
 const v = el.getAttribute('data-vsrc') || '';
 if (!videoIsIdb(v) || el._vHyd === v) return;
@@ -5067,11 +5066,12 @@ const PL_PERMS = [
 { k: 'taRandProb', g: 'act', t: '曲终随机挑', u: '%', min: 0, max: 100, d: 10, hint: '不照队列·随手挑一首' },
 { k: 'taModeProb', g: 'act', t: '曲终换模式', u: '%', min: 0, max: 100, d: 5, hint: '顺序∶单曲∶随机换一档' },
 { k: 'taFavProb', g: 'act', t: '帮你收藏', u: '%', min: 0, max: 100, d: 20, hint: 'TA 把你正听的收进他的歌单' },
+{ k: 'taOwnOn', g: 'act', t: '自己管歌单', u: '', min: 0, max: 1, d: 1, bool: true, hint: '开着＝每首歌放完按概率管自己的歌单（新建/添加/重排/删掉）·关掉＝他不动' },
 { k: 'taListProb', g: 'act', t: '重排歌单', u: '%', min: 0, max: 100, d: 0, hint: 'TA 按自己的口味把一份歌单的曲序打乱重排' },
 { k: 'taPushOn', g: 'act', t: '允许这位推歌', u: '', min: 0, max: 1, d: 1, bool: true, hint: '关掉＝曲终他不推新歌·你自己按「推一首」照推' },
 { k: 'taDelProb', g: 'act', t: '删掉一首', u: '%', min: 0, max: 100, d: 0, hint: 'TA 从作用域那份账里删掉一首（正在播的不动）' },
-{ k: 'taNewListProb', g: 'act', t: '新建歌单', u: '%', min: 0, max: 100, d: 0, hint: 'TA 起个名字建一份空歌单' },
-{ k: 'taAddProb', g: 'act', t: '添加歌曲', u: '%', min: 0, max: 100, d: 6, hint: 'TA 掷个口味词搜一批·挑一首收进作用域那份账' },
+{ k: 'taNewListProb', g: 'act', t: '新建歌单', u: '%', min: 0, max: 100, d: 10, hint: 'TA 起个名字建一份空歌单' },
+{ k: 'taAddProb', g: 'act', t: '添加歌曲', u: '%', min: 0, max: 100, d: 20, hint: 'TA 掷个口味词搜一批·挑一首收进作用域那份账' },
 { k: 'lyricProb', g: 'lyric', t: '摘一句', u: '%', min: 0, max: 100, d: 60, hint: '一首歌掷一次·0＝永不摘；两张之间至少隔 12 分钟' },
 { k: 'lyricMax', g: 'lyric', t: '摘一句 · 最多几句', u: '句', min: 1, max: 4, d: 4, hint: '1~4 句里随机取·每张卡最多这么多句' },
 { k: 'lyricInviteProb', g: 'invite', t: '邀你听·带一句', u: '%', min: 0, max: 100, d: 35, hint: '他邀你听某首时，紧跟一张这首的摘句' },
@@ -7042,6 +7042,7 @@ if (saveBlobToDevice(blob, '言字卡-备用副本.json') === 'none') return fal
 } catch (e) { return false; }
 return true;
 }
+function _idbErrSafe(x) { try { return x && x.error ? x.error : null; } catch (e) { return null; } }
 function _dbErrText(e) {
 const t = e && e.target && e.target.error ? e.target.error : null;
 const s = (e && (e.name || e.message)) || (t && (t.name || t.message)) || (e ? String(e) : '');
@@ -7061,8 +7062,11 @@ return Math.max(1, Math.round(n / 1048576)) + ' MB';
 }
 function dataGuardState() { return { readFail: _dbReadFail, writeFail: _dbWriteFail, mirrorUntrusted: _mirrorUntrusted, lsMode: _useLS === true, readDetail: _dbReadDetail, writeDetail: _dbWriteDetail, writeCause: _dbWriteCause, writeBytes: _dbWriteBytes, liteBytes: _dbLiteBytes, writeDismissed: !!_writeFailSeen && _writeFailSeen === _dbWriteFail, msgsAudit: _msgsAudit }; }
 function _dbGuardBar() {
+const _canRepairRead = (_dbReadFail === 'msgs-record-short' && !_useLS);
 const why = _dbReadFail
-? { msg: '这次没能读出你的数据（错误：' + _dbReadFail + '）：刚写的东西存不进本机，关掉页面就没了。请马上按「导出备份」，或刷新重进', act: 'reload' }
+? { msg: _canRepairRead
+? '这次没能读出你的数据（错误：' + _dbReadFail + '）：刚写的东西存不进本机，关掉页面就没了。请先按「导出备份」留底，再按「修复记录」重建本机记录（缺失的旧记录找不回）'
+: '这次没能读出你的数据（错误：' + _dbReadFail + '）：刚写的东西存不进本机，关掉页面就没了。请马上按「导出备份」，或刷新重进', act: 'reload' }
 : (_dbWriteFail && _writeFailSeen !== _dbWriteFail)
 ? { msg: _dbWriteFailText(), act: 'retry' }
 : _mirrorUntrusted
@@ -7076,6 +7080,7 @@ bar.id = 'dbGuardBar';
 bar.innerHTML = '<span id="dbGuardTxt"></span><span class="db-guard-acts">'
 + '<button type="button" id="dbGuardGo"></button>'
 + '<button type="button" id="dbGuardFix"></button>'
++ '<button type="button" id="dbGuardRepair"></button>'
 + '<button type="button" id="dbGuardAck"></button></span>';
 (document.body || document.documentElement).appendChild(bar);
 }
@@ -7117,6 +7122,36 @@ ack.hidden = false;
 ack.textContent = '知道了';
 ack.onclick = () => _dbWriteDismiss();
 } else { ack.hidden = true; ack.onclick = null; }
+}
+const rep = document.getElementById('dbGuardRepair');
+if (rep) {
+if (_canRepairRead) {
+rep.hidden = false;
+rep.textContent = '修复记录';
+rep.disabled = false;
+rep.onclick = () => {
+if (typeof _dbRepairReadGate !== 'function') return;
+let okGo = true;
+try { okGo = window.confirm('将用本机现有记录重建消息库（缺失的旧记录找不回）；继续前建议先按「导出备份」留一份。确定继续吗？'); } catch (e0) {}
+if (!okGo) return;
+rep.disabled = true;
+rep.textContent = '修复中…';
+Promise.resolve(_dbRepairReadGate()).then(ok => {
+if (ok) {
+try { if (typeof showToast === 'function') showToast('已重建本机记录，正在重开'); } catch (e) {}
+try { setTimeout(() => location.reload(), 400); } catch (e) {}
+} else {
+rep.disabled = false;
+rep.textContent = '修复记录';
+try { if (typeof showToast === 'function') showToast('修复没写成：请先按「导出备份」留一份，再试一次'); } catch (e) {}
+}
+}, () => {
+rep.disabled = false;
+rep.textContent = '修复记录';
+try { if (typeof showToast === 'function') showToast('修复没写成：请先按「导出备份」留一份，再试一次'); } catch (e) {}
+});
+};
+} else { rep.hidden = true; rep.disabled = false; rep.onclick = null; }
 }
 bar.hidden = false;
 }
@@ -7193,8 +7228,8 @@ let tx;
 try { tx = db.transaction(STORE, 'readwrite'); tx.objectStore(STORE).put({ __ckProbe: mark, at: Date.now() }, PROBE_KEY); }
 catch (e) { rej(e); return; }
 tx.oncomplete = () => res();
-tx.onerror = () => rej(tx.error || new Error('write-error'));
-tx.onabort = () => rej(tx.error || new Error('write-abort'));
+tx.onerror = () => rej(_idbErrSafe(tx) || new Error('write-error'));
+tx.onabort = () => rej(_idbErrSafe(tx) || new Error('write-abort'));
 });
 } catch (e) { return { mode: 'idb', ok: false, step: 'write', err: String((e && e.message) || e) }; }
 let back = null;
@@ -7203,8 +7238,8 @@ back = await new Promise((res, rej) => {
 const tx = db.transaction(STORE, 'readonly');
 const q = tx.objectStore(STORE).get(PROBE_KEY);
 q.onsuccess = () => res(q.result);
-q.onerror = () => rej(q.error || new Error('read-error'));
-tx.onerror = () => rej(tx.error || new Error('read-error'));
+q.onerror = () => rej(_idbErrSafe(q) || new Error('read-error'));
+tx.onerror = () => rej(_idbErrSafe(tx) || new Error('read-error'));
 });
 } catch (e) { return { mode: 'idb', ok: false, step: 'read', err: String((e && e.message) || e), left: true }; }
 const same = !!(back && back.__ckProbe === mark);
@@ -7284,7 +7319,7 @@ db.onclose = () => { if (_db === db) _db = null; };
 } catch (x) {}
 done(resolve, db);
 };
-r.onerror = () => done(reject, r.error || new Error('open-error'));
+r.onerror = () => done(reject, _idbErrSafe(r) || new Error('open-error'));
 r.onblocked = () => done(reject, new Error('open-blocked'));
 });
 }
@@ -8882,7 +8917,7 @@ nid: typeof t.nid === 'string' ? t.nid : '',
 pic: (typeof t.pic === 'string' && t.pic && !plPicDeadHost(t.pic)) ? t.pic : '',
 album: typeof t.album === 'string' ? t.album.slice(0, 120) : '',
 cover: Number(t.cover) === 1 ? 1 : 0,
-lrc: typeof t.lrc === 'string' ? t.lrc.slice(0, 200000) : '',
+lrc: typeof t.lrc === 'string' ? t.lrc.slice(0, 512 * 1024) : '',
 fsize: Number.isFinite(Number(t.fsize)) && Number(t.fsize) > 0 ? Math.floor(Number(t.fsize)) : 0,
 vip: Number(t.vip) === 1 ? 1 : Number(t.vip) === 0 ? 0 : -1,
 dur: Number.isFinite(Number(t.dur)) && Number(t.dur) > 0 ? Math.round(Number(t.dur)) : 0, added: Number(t.added) || 0 }));
@@ -9015,8 +9050,24 @@ if (_bumpLyric30 && Number(o.lyricProb) === 12) o.lyricProb = 30;
 if (_bumpLyric60 && Number(o.lyricProb) === 30) o.lyricProb = 60;
 const pick = {}; PL_PERMS.forEach(p => { if (o[p.k] !== undefined) pick[p.k] = o[p.k]; });
 if (o.randSrc !== undefined && ['web', 'lib', 'fav', 'ta'].indexOf(o.randSrc) < 0) delete o.randSrc;
+if (o.ownFavWords !== undefined) {
+if (Array.isArray(o.ownFavWords)) o.ownFavWords = o.ownFavWords.filter(w => typeof w === 'string' && w).slice(0, 30);
+else delete o.ownFavWords;
+}
+if (o.ownBlockWords !== undefined) {
+if (Array.isArray(o.ownBlockWords)) o.ownBlockWords = o.ownBlockWords.filter(w => typeof w === 'string' && w).slice(0, 30);
+else delete o.ownBlockWords;
+}
+if (o.ownBan !== undefined) {
+if (Array.isArray(o.ownBan)) o.ownBan = o.ownBan
+.map(b => b && { nid: String(b.nid || ''), name: String(b.name || '').slice(0, 80), artist: String(b.artist || '').slice(0, 80), at: Number(b.at) || 0 })
+.filter((b, i2, a2) => b && b.nid && a2.findIndex(x => x.nid === b.nid) === i2)
+.slice(0, 200);
+else delete o.ownBan;
+}
+const _ownPrefOk = ['ownFavWords', 'ownBlockWords', 'ownBan'].some(k => o[k] !== undefined);
 const _ownOk = Array.isArray(o.ownLists) && o.ownLists.length;
-if (!Object.keys(pick).length && !_ownOk && o.randSrc === undefined) { if (!o.favs || !o.favs.length) delete raw.playerBy[id]; return; }
+if (!Object.keys(pick).length && !_ownOk && !_ownPrefOk && o.randSrc === undefined) { if (!o.favs || !o.favs.length) delete raw.playerBy[id]; return; }
 if (_ownOk) {
 o.ownLists = o.ownLists.map(l => l && {
 id: String(l.id || ''), name: String(l.name || '').slice(0, 40), at: Number(l.at) || 0,
@@ -9198,7 +9249,7 @@ if (!['', 'inkbar', 'paper', 'tape', 'polaroid', 'plain'].includes(a.cardface)) 
 if (typeof a.dark !== 'boolean') a.dark = da.dark;
 if (typeof a.moreDesc !== 'boolean') a.moreDesc = da.moreDesc;
 delete a.tone; delete a.toneFollow;
-if (a.fontFamily !== 'system') a.fontFamily = da.fontFamily;
+if (!['system', 'serif', 'round'].includes(a.fontFamily)) a.fontFamily = da.fontFamily;
 if (typeof a.customFontName !== 'string') a.customFontName = da.customFontName;
 if (typeof a.customFontCss !== 'string') a.customFontCss = da.customFontCss;
 if (typeof a.customGlobalFontName !== 'string') a.customGlobalFontName = da.customGlobalFontName;
@@ -9297,7 +9348,6 @@ for (const k of Object.keys(_caEnums)) {
 if (_caHex(o[k])) { o[k] = o[k].toLowerCase(); continue; }
 if (_caEnums[k].indexOf(o[k]) < 0) o[k] = cad[k];
 }
-if (o.chatFont !== 'inherit') o.chatFont = cad.chatFont;
 const _caPicks = {
 mineColor: ['blue', 'ink', 'gray', 'wine', 'plum', 'forest', 'coffee', 'white', 'mist', 'blossom', 'mint', 'sakura', 'peach'],
 partnerColor: ['auto', 'ink', 'gray', 'wine', 'plum', 'forest', 'coffee', 'white', 'mist', 'blossom', 'mint'],
@@ -9310,6 +9360,7 @@ if (_caHex(v)) o[k] = v.toLowerCase();
 else if (_caPicks[k].indexOf(v) < 0) o[k] = cad[k];
 }
 o.emoInk = _caHex(o.emoInk) ? o.emoInk.toLowerCase() : 'auto';
+o.timeLineColor = _caHex(o.timeLineColor) ? o.timeLineColor.toLowerCase() : 'auto';
 o.recallInk = _caHex(o.recallInk) ? o.recallInk.toLowerCase() : 'auto';
 o.bareText = (typeof o.bareText === 'string' && /^#[0-9a-f]{6}$/i.test(o.bareText)) ? o.bareText.toLowerCase() : 'auto';
 ['sysAvBorder', 'sysBorder', 'quoteBg', 'quoteBar', 'quoteInk'].forEach(k => {
@@ -9493,7 +9544,7 @@ if (!src || typeof src !== 'object' || Array.isArray(src)) return o;
 Object.keys(src).forEach(k => {
 if (!ok(k)) return;
 const v = src[k];
-if (typeof v === 'string') o[k] = v.slice(0, 60000);
+if (typeof v === 'string') o[k] = v.slice(0, 8 * 1024 * 1024);
 else if (typeof v === 'number' && isFinite(v)) o[k] = v;
 else if (typeof v === 'boolean') o[k] = v;
 else if (v === null) o[k] = null;
@@ -9541,8 +9592,8 @@ out[id] = {
 id: id,
 name: (_str(p.name, 24).trim() || '未命名方案'),
 at: Math.max(0, Math.round(_n(p.at, 0))),
-css: _str(p.css, 200000),
-fontCss: _str(p.fontCss, 200000),
+css: _str(p.css, 5 * 1024 * 1024),
+fontCss: _str(p.fontCss, 5 * 1024 * 1024),
 cardCss: _flat(p.cardCss, k => /^[a-z]{2,12}$/.test(k)),
 sw: {
 cards: sw.cards !== false, divine: sw.divine !== false, listen: sw.listen !== false,
@@ -9602,7 +9653,7 @@ o.style = keep;
 o.img = _str(it.img, 4 * 1024 * 1024);
 if (!o.img || !_imgSlotOK(o.img)) return;
 } else {
-o.css = _str(it.css, 200000);
+o.css = _str(it.css, 5 * 1024 * 1024);
 if (!o.css.trim()) return;
 }
 out[kind][id] = o;
@@ -10116,76 +10167,7 @@ const o = raw.home[_hmCidK];
 if (!o || typeof o !== 'object' || Array.isArray(o)) { delete raw.home[_hmCidK]; continue; }
 if (!o.look || typeof o.look !== 'object' || Array.isArray(o.look)) o.look = {};
 const _hmL = o.look;
-if (typeof _hmL.bg !== 'string') _hmL.bg = '';
-if (_hmL.bgLuma !== null && !(typeof _hmL.bgLuma === 'number' && isFinite(_hmL.bgLuma))) _hmL.bgLuma = null;
-if (typeof _hmL.tone !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(_hmL.tone)) _hmL.tone = '';
-for (const _hmCK of ['wall', 'floor', 'wood', 'line']) if (typeof _hmL[_hmCK] !== 'string' || !/^#[0-9a-fA-F]{6}$/.test(_hmL[_hmCK])) _hmL[_hmCK] = '';
-if (!(typeof _hmL.glow === 'number' && isFinite(_hmL.glow))) _hmL.glow = 0;
-_hmL.glow = Math.min(30, Math.max(0, Math.round(_hmL.glow)));
-if (['', 'wood', 'lamp', 'rain', 'winter', 'fest'].indexOf(_hmL.skin) < 0) _hmL.skin = '';
-if (_hmL.props !== null && !Array.isArray(_hmL.props)) _hmL.props = null;
-if (Array.isArray(_hmL.props)) {
-_hmL.props = _hmL.props.map(it => {
-const p = (typeof it === 'string') ? { id: it } : (it && typeof it === 'object' && typeof it.id === 'string' ? it : null);
-if (!p || !p.id) return null;
-const out = { id: p.id.slice(0, 24) };
-if (typeof p.x === 'number' && isFinite(p.x)) out.x = Math.min(96, Math.max(2, Math.round(p.x * 10) / 10));
-if (typeof p.y === 'number' && isFinite(p.y)) out.y = Math.min(96, Math.max(2, Math.round(p.y * 10) / 10));
-if (typeof p.sc === 'number' && isFinite(p.sc)) out.sc = Math.min(1.6, Math.max(0.6, Math.round(p.sc * 100) / 100));
-return out;
-}).filter(Boolean).slice(0, 12);
-}
 if (['', 'bed', 'study', 'kitchen', 'dining', 'bath', 'balcony', 'entry'].indexOf(_hmL.room) < 0) _hmL.room = '';
-if (!_hmL.roomProps || typeof _hmL.roomProps !== 'object' || Array.isArray(_hmL.roomProps)) _hmL.roomProps = {};
-else {
-const _hmRP = {};
-for (const _hmRK of ['', 'bed', 'study', 'kitchen', 'dining', 'bath', 'balcony', 'entry']) {
-if (!Array.isArray(_hmL.roomProps[_hmRK])) continue;
-_hmRP[_hmRK] = _hmL.roomProps[_hmRK].map(it => {
-const p = (typeof it === 'string') ? { id: it } : (it && typeof it === 'object' && typeof it.id === 'string' ? it : null);
-if (!p || !p.id) return null;
-const out = { id: p.id.slice(0, 24) };
-if (typeof p.x === 'number' && isFinite(p.x)) out.x = Math.min(96, Math.max(2, Math.round(p.x * 10) / 10));
-if (typeof p.y === 'number' && isFinite(p.y)) out.y = Math.min(96, Math.max(2, Math.round(p.y * 10) / 10));
-return out;
-}).filter(Boolean).slice(0, 12);
-}
-_hmL.roomProps = _hmRP;
-}
-if (!_hmL.bigs || typeof _hmL.bigs !== 'object' || Array.isArray(_hmL.bigs)) _hmL.bigs = {};
-else {
-const _hmBG = {};
-for (const _hmBK of ['', 'bed', 'study', 'kitchen', 'dining', 'bath', 'balcony', 'entry']) {
-const _hmBR = _hmL.bigs[_hmBK];
-if (!_hmBR || typeof _hmBR !== 'object' || Array.isArray(_hmBR)) continue;
-const _hmBO = {};
-for (const _hmBP of Object.keys(_hmBR)) {
-const _hmBV = _hmBR[_hmBP];
-if (_hmBV && typeof _hmBV === 'object' && typeof _hmBV.x === 'number' && isFinite(_hmBV.x) && typeof _hmBV.y === 'number' && isFinite(_hmBV.y))
-_hmBO[String(_hmBP).slice(0, 24)] = { x: Math.min(98, Math.max(0, _hmBV.x)), y: Math.min(96, Math.max(0, _hmBV.y)), sc: (typeof _hmBV.sc === 'number' && isFinite(_hmBV.sc)) ? Math.min(1.6, Math.max(0.6, _hmBV.sc)) : 1 };
-}
-if (Object.keys(_hmBO).length) _hmBG[_hmBK] = _hmBO;
-}
-_hmL.bigs = _hmBG;
-}
-if (!Array.isArray(_hmL.photos)) _hmL.photos = [];
-else _hmL.photos = _hmL.photos.filter(x => typeof x === 'string' && x.length <= 4000000).slice(0, 3);
-if (_hmL.photosBy && typeof _hmL.photosBy === 'object' && !Array.isArray(_hmL.photosBy)) {
-const _hmPB2 = {};
-for (const _hmPBK2 of Object.keys(_hmL.photosBy)) {
-const _k2 = String(_hmPBK2);
-if (!['', 'bed', 'study', 'kitchen', 'dining', 'bath', 'balcony', 'entry'].includes(_k2)) continue;
-const _arr = Array.isArray(_hmL.photosBy[_hmPBK2])
-? _hmL.photosBy[_hmPBK2].filter(x => typeof x === 'string' && x.length <= 4000000).slice(0, 3) : [];
-if (_arr.length) _hmPB2[_k2] = _arr;
-}
-if (Object.keys(_hmPB2).length) _hmL.photosBy = _hmPB2; else delete _hmL.photosBy;
-} else if (_hmL.photosBy !== undefined) delete _hmL.photosBy;
-if (typeof _hmL.lampOn !== 'boolean') _hmL.lampOn = true;
-if (typeof _hmL.winOpen !== 'boolean') _hmL.winOpen = false;
-if (!['', 'wood', 'ink', 'warm'].includes(_hmL.propTone)) _hmL.propTone = '';
-if (!['', 'wood', 'polaroid'].includes(_hmL.photoFrame)) _hmL.photoFrame = '';
-_hmL.photoNote = (typeof _hmL.photoNote === 'string') ? _hmL.photoNote.replace(/\s+/g, ' ').trim().slice(0, 16) : '';
 if (!_hmL.plant || typeof _hmL.plant !== 'object' || Array.isArray(_hmL.plant)) _hmL.plant = { n: 0, day: '', at: 0, nm: '', born: '', kind: '', log: [] };
 else _hmPlantClean(_hmL.plant);
 if (_hmL.plantBy && typeof _hmL.plantBy === 'object' && !Array.isArray(_hmL.plantBy)) {
@@ -10200,13 +10182,6 @@ _hmPB[String(_hmPBK).slice(0, 12)] = _hmPBV;
 if (Object.keys(_hmPB).length) _hmL.plantBy = _hmPB;
 else delete _hmL.plantBy;
 } else if (_hmL.plantBy !== undefined) delete _hmL.plantBy;
-if (!o.ev || typeof o.ev !== 'object' || Array.isArray(o.ev)) o.ev = { on: true, freq: 'normal', chat: false };
-else {
-o.ev.on = o.ev.on !== false;
-o.ev.freq = ['quiet', 'normal', 'lively'].includes(o.ev.freq) ? o.ev.freq : 'normal';
-o.ev.chat = o.ev.chat === true;
-for (const _evK of Object.keys(o.ev)) if (!['on', 'freq', 'chat'].includes(_evK)) delete o.ev[_evK];
-}
 if (!_hmL.card || typeof _hmL.card !== 'object' || Array.isArray(_hmL.card) || typeof _hmL.card.text !== 'string') _hmL.card = null;
 else _hmL.card = {
 id: (typeof _hmL.card.id === 'string') ? _hmL.card.id : '',
@@ -10215,7 +10190,7 @@ cat: (typeof _hmL.card.cat === 'string') ? _hmL.card.cat.slice(0, 12) : '主字�
 at: (typeof _hmL.card.at === 'number' && isFinite(_hmL.card.at)) ? _hmL.card.at : 0,
 fav: _hmL.card.fav ? 1 : 0
 };
-for (const _hmK of Object.keys(_hmL)) if (!['bg', 'bgLuma', 'tone', 'glow', 'skin', 'props', 'photos', 'photosBy', 'photoFrame', 'photoNote', 'lampOn', 'winOpen', 'plant', 'plantBy', 'card', 'propTone', 'wall', 'floor', 'wood', 'line', 'room', 'roomProps', 'bigs'].includes(_hmK)) delete _hmL[_hmK];
+for (const _hmK of Object.keys(_hmL)) if (!['plant', 'plantBy', 'card', 'room'].includes(_hmK)) delete _hmL[_hmK];
 if (!Array.isArray(o.notes)) o.notes = [];
 else o.notes = o.notes.filter(n => n && typeof n === 'object' && !Array.isArray(n) && typeof n.t === 'string' && n.t.trim())
 .slice(-20).map(n => ({ t: n.t.trim().slice(0, 80), at: (typeof n.at === 'number' && isFinite(n.at)) ? n.at : 0, replied: n.replied ? 1 : 0 }));
@@ -10447,12 +10422,44 @@ if (add.length) { for (let i = 0; i < add.length; i++) _msgInsertByStamp(dst.msg
 }
 return added;
 }
+function _rescueMsgsExact(base, snap, cids, wantOf) {
+if (!base || !base.chats || !snap || !snap.chats || !Array.isArray(cids) || !cids.length) return 0;
+const plans = [];
+let added = 0;
+for (const cid of cids) {
+const dst = base.chats[cid];
+const src = snap.chats[cid];
+const want = Number(wantOf && wantOf[cid]) || 0;
+if (!dst || !Array.isArray(dst.msgs) || !src || !Array.isArray(src.msgs) || want <= 0) return 0;
+const need = want - dst.msgs.length;
+if (need <= 0) continue;
+const have = {};
+for (let i = 0; i < dst.msgs.length; i++) { const m = dst.msgs[i]; if (m && m.id != null) have[String(m.id)] = 1; }
+const add = [];
+for (let i = 0; i < src.msgs.length; i++) {
+const m = src.msgs[i];
+if (!m || m.id == null) continue;
+const k = String(m.id);
+if (have[k]) continue;
+have[k] = 1;
+add.push(m);
+}
+if (add.length !== need) return 0;
+plans.push([dst.msgs, add]);
+added += add.length;
+}
+if (!plans.length) return 0;
+for (const p of plans) { for (const m of p[1]) _msgInsertByStamp(p[0], m); }
+return added;
+}
 async function load() {
 _msgsAudit = null;
 try { window.__ltTag && window.__ltTag('读档'); } catch (e0) {}
 const _stamp = (o) => (o && typeof o._savedAt === 'number') ? o._savedAt : 0;
 _schemaFixed = 0;
 const _snap = lsSettingsGet();
+let _bigSnapLoaded = false, _bigSnapVal = null;
+const _getBigSnap = () => { if (!_bigSnapLoaded) { _bigSnapLoaded = true; _bigSnapVal = lsBigGet(); } return _bigSnapVal; };
 const _tail = lsMsgTailGet();
 const _jrn = lsMsgJournalGet();
 const _dvjrn = lsDvJournalGet();
@@ -10462,7 +10469,13 @@ if (_applyMsgJournal(raw, _jrn)) _schemaFixed += 1;
 if (_applyDvJournal(raw, _dvjrn)) _schemaFixed += 1;
 if (!raw || !_snap || !_snap.s) return raw;
 if (_stamp(_snap) <= _stamp(raw)) return raw;
-if (_mergeSettingsInto(raw, _snap.s)) _schemaFixed += 1;
+const _delFixed = _applySnapDeletes(raw, _snap._del);
+let _bigFixed = false;
+const _bigS = _getBigSnap();
+if (_bigS && _bigS.v && _snap._bigSig && _bigS._sig === _snap._bigSig) {
+if (_applyBigInto(raw, _bigS.v)) _bigFixed = true;
+}
+if (_mergeSettingsInto(raw, _snap.s) || _delFixed || _bigFixed) _schemaFixed += 1;
 return raw;
 };
 try {
@@ -10476,9 +10489,9 @@ const done = (fn, v) => { if (settled) return; settled = true; if (timer) { clea
 timer = setTimeout(() => done(reject, new Error('read-timeout')), ms);
 let rq;
 try { rq = dbx.transaction(STORE).objectStore(STORE).get('all'); } catch (e) { done(reject, e); return; }
-try { const tx0 = rq.transaction; if (tx0) tx0.onabort = () => done(reject, tx0.error || new Error('read-aborted')); } catch (e) {}
+try { const tx0 = rq.transaction; if (tx0) tx0.onabort = () => done(reject, _idbErrSafe(tx0) || new Error('read-aborted')); } catch (e) {}
 rq.onsuccess = () => done(resolve, rq.result);
-rq.onerror = () => done(reject, rq.error || new Error('read-error'));
+rq.onerror = () => done(reject, _idbErrSafe(rq) || new Error('read-error'));
 });
 try {
 result = await _readAllOnce(db, 15000);
@@ -10562,6 +10575,15 @@ _healed += _added;
 _schemaFixed += 1;
 try { fxLog && fxLog('msgs-record-rescue', { added: _added }, true); } catch (eR2) {}
 } else if (_added) { _recShort = _still; }
+} else if (_lsSeedR && _lsSeedR._lite === 1 && _lsSeedR.chats && _shortCids.length) {
+let _addedL = 0;
+try { _addedL = _rescueMsgsExact(result, _lsSeedR, _shortCids, _wantOf); } catch (eML) {}
+if (_addedL > 0) {
+_rescued = true;
+_healed += _addedL;
+_schemaFixed += 1;
+try { fxLog && fxLog('msgs-record-rescue', { added: _addedL, from: 'lite' }, true); } catch (eR3) {}
+}
 }
 if (!_rescued) {
 _msgsAudit = {
@@ -10771,8 +10793,8 @@ saveMsgTail();
 if (_useLS) { _scheduleLsSave(); return; }
 if (typeof document !== 'undefined' && document.visibilityState === 'hidden') { flushSave(); return; }
 _savePending = true;
-if (_saveTimer) return;
 saveSettingsSnap();
+if (_saveTimer) return;
 const _bigGap = _bigChatNow() && !_msgsActiveTouched();
 _saveTimer = setTimeout(() => {
 _saveTimer = null;
@@ -10784,6 +10806,7 @@ setTimeout(() => { _saveRoute = 'auto'; if (!_savePending) _doSave(); }, 0);
 }
 let _lsMirrorRev = -1;
 function _lsMirror(force) {
+if (_dbReadFail === 'msgs-record-short' && !_treeFull) return true;
 _stampNow();
 if (!_useLS && _lsMirrorNoRoomAt && Date.now() - _lsMirrorNoRoomAt < LS_MIRROR_NOROOM_RETRY) return true;
 const ok = lsSet(data, force === true);
@@ -10821,13 +10844,13 @@ const SETTINGS_SNAP_KEYS = [
 'shortcut',
 'chatDraft'
 ];
-function _snapVal(v) {
+function _snapVal(v, inArr) {
 if (v === null || v === undefined) return v;
 const t = typeof v;
-if (t === 'string') return v.length > SNAP_ASSET_MAX ? undefined : v;
+if (t === 'string') return v.length > SNAP_ASSET_MAX ? (inArr ? undefined : { __snapKeep: 1 }) : v;
 if (t !== 'object') return v;
-if (Array.isArray(v)) { const a = []; for (const x of v) { const s = _snapVal(x); if (s !== undefined) a.push(s); } return a; }
-const o = {}; for (const k in v) { const s = _snapVal(v[k]); if (s !== undefined) o[k] = s; } return o;
+if (Array.isArray(v)) { const a = []; for (const x of v) { const s = _snapVal(x, true); if (s !== undefined) a.push(s); } return a; }
+const o = {}; for (const k in v) { const s = _snapVal(v[k], inArr === true); if (s !== undefined) o[k] = s; } return o;
 }
 function _snapSettings() {
 const s = {};
@@ -10856,14 +10879,147 @@ try { localStorage.setItem(LS_KEY, rawS); return true; } catch (e3) {}
 } catch (e) {}
 return false;
 }
+function _snapDelDiff(oldV, newV, path, out) {
+if (!oldV || typeof oldV !== 'object' || Array.isArray(oldV) || oldV.__snapKeep === 1) return;
+if (!newV || typeof newV !== 'object' || Array.isArray(newV) || newV.__snapKeep === 1) return;
+Object.keys(oldV).forEach(k => {
+path.push(k);
+if (!Object.prototype.hasOwnProperty.call(newV, k)) {
+out.push(path.slice(0, 12));
+} else {
+const ov = oldV[k], nv = newV[k];
+if (ov && typeof ov === 'object' && !Array.isArray(ov) && ov.__snapKeep !== 1
+&& nv && typeof nv === 'object' && !Array.isArray(nv) && nv.__snapKeep !== 1) {
+_snapDelDiff(ov, nv, path, out);
+}
+}
+path.pop();
+});
+}
+function _snapBuild() {
+const ns = _snapSettings();
+try {
+const old = lsSettingsGet();
+if (!old || !old.s || typeof old.s !== 'object' || Array.isArray(old.s)) return ns;
+const del = [];
+_snapDelDiff(old.s, ns.s, [], del);
+if (Array.isArray(old._del)) old._del.forEach(p => {
+if (!Array.isArray(p) || !p.length) return;
+let cur = ns.s, absent = false;
+for (let i = 0; i < p.length; i++) {
+if (!cur || typeof cur !== 'object' || Array.isArray(cur) || !Object.prototype.hasOwnProperty.call(cur, p[i])) { absent = true; break; }
+cur = cur[p[i]];
+}
+if (absent && !del.some(q => q.length === p.length && q.every((v, j) => v === p[j]))) del.push(p.slice(0, 12));
+});
+if (del.length) ns._del = del.slice(0, 200);
+} catch (e) {}
+return ns;
+}
+function _applySnapDeletes(target, dels) {
+if (!target || typeof target !== 'object' || !Array.isArray(dels)) return false;
+let changed = false;
+for (let d = 0; d < dels.length; d++) {
+const p = dels[d];
+if (!Array.isArray(p) || !p.length) continue;
+let o = target;
+for (let i = 0; i < p.length - 1; i++) {
+o = (o && typeof o === 'object' && !Array.isArray(o)) ? o[p[i]] : null;
+if (!o) break;
+}
+if (o && typeof o === 'object' && !Array.isArray(o) && Object.prototype.hasOwnProperty.call(o, p[p.length - 1])) {
+delete o[p[p.length - 1]];
+changed = true;
+}
+}
+return changed;
+}
 function saveSettingsSnap() {
-try { localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(_snapSettings())); }
+try {
+const ns = _snapBuild();
+const big = _snapBigScan();
+if (big.sig) ns._bigSig = big.sig;
+localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(ns));
+_bigBackupWrite(ns, big);
+}
 catch (e) {
-try { if (_lsMakeRoom()) { localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(_snapSettings())); return; } } catch (e2) {}
+try {
+if (_lsMakeRoom()) {
+const _ns2 = _snapBuild();
+const _big2 = _snapBigScan();
+if (_big2.sig) _ns2._bigSig = _big2.sig;
+localStorage.setItem(LS_SETTINGS_KEY, JSON.stringify(_ns2));
+_bigBackupWrite(_ns2, _big2);
+return;
+}
+} catch (e2) {}
 _lsSay('设置快照没能存进本机存储：刚改的东西只存在主库里，若改完立刻关掉页面可能会丢，建议尽快在 更多→数据 导出一次备份');
 }
 }
 function lsSettingsGet() { try { const raw = localStorage.getItem(LS_SETTINGS_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; } }
+const LS_BIG_KEY = 'ordinal-settings-big';
+const BIG_SNAP_MAX = 1536 * 1024;
+let _bigBackupSigMem = null;
+function lsBigGet() { try { const raw = localStorage.getItem(LS_BIG_KEY); return raw ? JSON.parse(raw) : null; } catch (e) { return null; } }
+function _snapBigScan() {
+const acc = { total: 0, parts: [], tree: {} };
+const walk = (obj, path, depth) => {
+if (!obj || typeof obj !== 'object' || Array.isArray(obj) || depth > 8) return;
+const keys = Object.keys(obj);
+for (let i = 0; i < keys.length; i++) {
+const k = keys[i], v = obj[k];
+if (typeof v === 'string') {
+if (v.length > SNAP_ASSET_MAX) {
+acc.total += v.length;
+acc.parts.push(path.concat(k).join('\u0001') + '\u0002' + v.length + '\u0002' + v.slice(0, 48) + '\u0002' + v.slice(-48));
+if (acc.total <= BIG_SNAP_MAX) {
+let node = acc.tree; const np = path.concat(k);
+for (let j = 0; j < np.length - 1; j++) { if (!node[np[j]] || typeof node[np[j]] !== 'object') node[np[j]] = {}; node = node[np[j]]; }
+node[k] = v;
+}
+}
+} else if (v && typeof v === 'object' && !Array.isArray(v)) walk(v, path.concat(k), depth + 1);
+}
+};
+for (let i = 0; i < SETTINGS_SNAP_KEYS.length; i++) {
+const k = SETTINGS_SNAP_KEYS[i];
+if (k in data) walk(data[k], [k], 0);
+}
+let h = 2166136261;
+const p = acc.parts.join('\u0003');
+for (let i = 0; i < p.length; i++) { h ^= p.charCodeAt(i); h = Math.imul(h, 16777619); }
+return { total: acc.total, sig: acc.total ? ('b' + (h >>> 0).toString(36) + ':' + acc.total) : '', tree: acc.tree };
+}
+function _bigBackupWrite(ns, big) {
+try {
+const sig = (big && big.sig) || '';
+if (sig && big.total <= BIG_SNAP_MAX) {
+if (_bigBackupSigMem !== sig) {
+try {
+localStorage.setItem(LS_BIG_KEY, JSON.stringify({ _sig: sig, _savedAt: ns._savedAt, v: big.tree }));
+_bigBackupSigMem = sig;
+} catch (e) { _bigBackupSigMem = sig; try { localStorage.removeItem(LS_BIG_KEY); } catch (e2) {} }
+}
+return;
+}
+if (_bigBackupSigMem !== sig) _bigBackupSigMem = sig;
+try { if (localStorage.getItem(LS_BIG_KEY) !== null) localStorage.removeItem(LS_BIG_KEY); } catch (e3) {}
+} catch (e4) {}
+}
+function _applyBigInto(target, tree) {
+if (!target || typeof target !== 'object' || !tree || typeof tree !== 'object' || Array.isArray(tree)) return false;
+let changed = false;
+Object.keys(tree).forEach(k => {
+const v = tree[k];
+if (typeof v === 'string') {
+if (target[k] !== v) { target[k] = v; changed = true; }
+} else if (v && typeof v === 'object' && !Array.isArray(v)) {
+if (!target[k] || typeof target[k] !== 'object' || Array.isArray(target[k])) { target[k] = {}; changed = true; }
+if (_applyBigInto(target[k], v)) changed = true;
+}
+});
+return changed;
+}
 function _eqVal(a, b) {
 if (a === b) return true;
 if (Array.isArray(a) && Array.isArray(b)) {
@@ -10879,6 +11035,7 @@ let changed = false;
 for (const k of Object.keys(src)) {
 const sv = src[k];
 if (sv && typeof sv === 'object' && !Array.isArray(sv)) {
+if (sv.__snapKeep === 1) continue;
 if (!target[k] || typeof target[k] !== 'object' || Array.isArray(target[k])) { target[k] = {}; changed = true; }
 if (_mergeSettingsInto(target[k], sv)) changed = true;
 } else if (sv !== undefined) {
@@ -11884,6 +12041,111 @@ _msgsDirty = {};
 _msgsTouchSeq = {};
 _msgsDirtyAll = false;
 }
+function _idbRepairReadAll(db, ms) {
+return new Promise((resolve, reject) => {
+let settled = false, timer = null;
+const done = (fn, v) => { if (settled) return; settled = true; if (timer) { clearTimeout(timer); timer = null; } fn(v); };
+timer = setTimeout(() => done(reject, new Error('read-timeout')), ms || 15000);
+let rq;
+try { rq = db.transaction(STORE).objectStore(STORE).get('all'); } catch (e) { done(reject, e); return; }
+try { const tx0 = rq.transaction; if (tx0) tx0.onabort = () => done(reject, _idbErrSafe(tx0) || new Error('read-aborted')); } catch (e) {}
+rq.onsuccess = () => done(resolve, rq.result);
+rq.onerror = () => done(reject, _idbErrSafe(rq) || new Error('read-error'));
+});
+}
+function _mergeDiskTreeInto(tree, diskTree) {
+if (!tree || !diskTree || !tree.chats || !diskTree.chats) return 0;
+let added = 0;
+if (Array.isArray(diskTree.contacts)) {
+if (!Array.isArray(tree.contacts)) tree.contacts = [];
+const haveC = {};
+for (let i = 0; i < tree.contacts.length; i++) { const c = tree.contacts[i]; if (c && c.id) haveC[String(c.id)] = 1; }
+for (let i = 0; i < diskTree.contacts.length; i++) {
+const dc = diskTree.contacts[i];
+if (!dc || !dc.id || haveC[String(dc.id)]) continue;
+tree.contacts.push(Object.assign({}, dc));
+haveC[String(dc.id)] = 1;
+}
+}
+for (const cid in diskTree.chats) {
+const dch = diskTree.chats[cid];
+if (!dch || typeof dch !== 'object') continue;
+let tch = tree.chats[cid];
+if (!tch || typeof tch !== 'object') {
+const copy = Object.assign({}, dch, { msgs: Array.isArray(dch.msgs) ? dch.msgs.slice() : [] });
+delete copy._n;
+tree.chats[cid] = copy;
+added += copy.msgs.length;
+continue;
+}
+for (const k in dch) {
+if (k === 'msgs' || k === '_n') continue;
+if (tch[k] === undefined) tch[k] = dch[k];
+}
+if (!Array.isArray(tch.msgs)) tch.msgs = [];
+const dmsgs = Array.isArray(dch.msgs) ? dch.msgs : [];
+const byId = {};
+for (let i = 0; i < tch.msgs.length; i++) { const m = tch.msgs[i]; if (m && m.id != null) byId[String(m.id)] = m; }
+for (let i = 0; i < dmsgs.length; i++) {
+const dm = dmsgs[i];
+if (!dm || dm.id == null) continue;
+const k = String(dm.id);
+const mm = byId[k];
+if (mm) {
+for (const f in dm) { if (mm[f] === undefined && dm[f] !== undefined) mm[f] = dm[f]; }
+} else {
+const copy = Object.assign({}, dm);
+byId[k] = copy;
+_msgInsertByStamp(tch.msgs, copy);
+added++;
+}
+}
+}
+return added;
+}
+let _dbRepairing = false;
+async function _dbRepairReadGate() {
+if (_dbRepairing) return false;
+if (_dbReadFail !== 'msgs-record-short' || _useLS) return false;
+_dbRepairing = true;
+const _oldChunk = _msgsChunkSigs, _oldFull = _msgsFullAt;
+let _okOut = false;
+try {
+const db = await getDB();
+let diskTree = null;
+try { diskTree = await _idbRepairReadAll(db, 15000); }
+catch (eR) {
+if (!eR || eR.name !== 'NotFoundError') {
+await new Promise(r => setTimeout(r, 400));
+try { diskTree = await _idbRepairReadAll(db, 15000); } catch (e2) {}
+}
+}
+if (!diskTree || typeof diskTree !== 'object' || diskTree._split !== 1) return false;
+let recs = await _idbReadMsgsAll(db, MSGS_READ_TIMEOUT_MS);
+if (!recs) return false;
+_msgsChunkSigs = {}; _msgsFullAt = {};
+_reattachMsgs(diskTree, recs);
+const tree = ensureData(data);
+try { _mergeDiskTreeInto(tree, diskTree); } catch (eM) {}
+try { const _tR = lsMsgTailGet(); if (_tR) _applyMsgTail(tree, _tR, true); } catch (eT) {}
+try { const _jR = lsMsgJournalGet(); if (_jR) _applyMsgJournal(tree, _jR); } catch (eJ) {}
+_stampNow();
+const okW = await _idbWriteSplitTree(db, tree, false);
+if (!okW) return false;
+_sigsSeedTree(tree);
+_dbReadFail = '';
+_dbReadDetail = '';
+_msgsAudit = { at: Date.now(), split: true, fail: false, reason: 'repaired', checked: 0, records: (recs || []).length, healed: 0, short: [] };
+try { fxLog && fxLog('msgs-record-repair', { records: (recs || []).length }, true); } catch (eL) {}
+_okOut = true;
+return true;
+} catch (e) {
+return false;
+} finally {
+if (!_okOut) { _msgsChunkSigs = _oldChunk; _msgsFullAt = _oldFull; }
+_dbRepairing = false;
+}
+}
 function _fxBootScan(db, tree) {
 const _tok = [];
 try { if (!_imkOff) _imkWalkStr(tree || null, s => { if (_imkIsTok(s)) _tok.push(s.slice(IMK_PREFIX.length)); }); } catch (e) {}
@@ -11975,8 +12237,8 @@ fin(false);
 try { tx.abort(); } catch (e) {}
 }, WRITE_TX_TIMEOUT_MS);
 tx.oncomplete = () => fin(true);
-tx.onerror = () => { if (_txTimedOut) { fin(false); return; } console.error('保存失败:', tx.error); _lsSay('保存到本机主库失败：请检查本机的存储空间，并尽快在 更多→数据 导出一次备份'); fin(false); };
-tx.onabort = () => { if (_txTimedOut) { fin(false); return; } console.error('保存被中断:', tx.error); _lsSay('保存到本机主库时被中断：数据可能没存住，请检查存储空间并尽快导出备份'); fin(false); };
+tx.onerror = () => { if (_txTimedOut) { fin(false); return; } console.error('保存失败:', _idbErrSafe(tx)); _lsSay('保存到本机主库失败：请检查本机的存储空间，并尽快在 更多→数据 导出一次备份'); fin(false); };
+tx.onabort = () => { if (_txTimedOut) { fin(false); return; } console.error('保存被中断:', _idbErrSafe(tx)); _lsSay('保存到本机主库时被中断：数据可能没存住，请检查存储空间并尽快导出备份'); fin(false); };
 });
 try { if (typeof fxSaveDone === 'function') fxSaveDone({ ok: ok === true, src: _saveRoute,
 hidden: (typeof document !== 'undefined' && document.visibilityState === 'hidden'), ms: Date.now() - _fxT0,
@@ -11998,10 +12260,10 @@ if (_wasAll) { try { _sweepOrphanMsgs(db); } catch (e) {} }
 }
 if (ok && _imkNew && data && data._imkVer !== 1) data._imkVer = 1;
 if (!ok) {
-_dbWriteFail = _dbErrText(tx && tx.error) || (_txTimedOut ? '主库写事务超时' : '主库事务没走完');
+_dbWriteFail = _dbErrText(_idbErrSafe(tx)) || (_txTimedOut ? '主库写事务超时' : '主库事务没走完');
 _dbWriteDetail = _txTimedOut
 ? ('主库写事务 ' + Math.round(WRITE_TX_TIMEOUT_MS / 1000) + ' 秒没走完，已中止回滚：多半是设备存储忙/被冻结，稍后重试一次')
-: (_dbErrFull(tx && tx.error) || '事务没走完（浏览器没给出原因）');
+: (_dbErrFull(_idbErrSafe(tx)) || '事务没走完（浏览器没给出原因）');
 _dbGuardBar();
 try { _probeWriteCause(db); } catch (e) {}
 return false;
@@ -12105,7 +12367,7 @@ else rej(new Error('主库删除没等到确认：多半是别的标签页还开
 }
 const r = indexedDB.deleteDatabase(DB_NAME);
 r.onsuccess = () => fin(true);
-r.onerror = () => rej(r.error || new Error('主库删不掉'));
+r.onerror = () => rej(_idbErrSafe(r) || new Error('主库删不掉'));
 r.onblocked = () => rej(new Error('别的标签页还开着本站：把其他标签页关掉，回到这一页再试一次'));
 setTimeout(() => fin(false), 5000);
 });
@@ -15017,7 +15279,7 @@ cardDetail = dead.length
 ? `<div class="bubble card-recall-detail" data-card-detail hidden style="display:none!important">${dead.map(o => `<span class="card-recall-row">（已撤回）${escapeHTML(screenSafeText(o.s))}</span>`).join('')}</div>`
 : '';
 } else {
-body = `<div class="bubble">${kaomojiHTML(screenSafeText(m.text))}</div>`;
+body = `<div class="bubble${m.emojiBig ? ' emoji-big' : ''}">${kaomojiHTML(screenSafeText(m.text))}</div>`;
 }
 }
 if (!body) body = _cardEmptyNote();
@@ -15312,11 +15574,12 @@ if (el && next && el.nodeType === 1 && next.nodeType === 1 && el.dataset && el.d
 } catch (e) {}
 el.replaceWith(next);
 }
-function _trimTopToCap() {
+function _trimTopToCap(cap) {
 const list = $('#messageList');
 if (!list || _searchQuery || inLocateMode() || !_stickBottom || _msgBuilding) return false;
 if (typeof MSG_DOM_MAX !== 'number') return false;
-let excess = (_lastMsgCount - _msgStart) - MSG_DOM_MAX;
+const MAX = (typeof cap === 'number' && cap > 0) ? Math.floor(cap) : MSG_DOM_MAX;
+let excess = (_lastMsgCount - _msgStart) - MAX;
 if (excess <= 0) return false;
 let removed = 0;
 while (excess > 0 && list.firstElementChild) {
@@ -16612,6 +16875,7 @@ return out;
 }
 let _rgMemoKey = '';
 let _rgScrollCtx = '';
+let _rgRestoreTop = 0;
 function _unifiedCardSearchHits(q) {
 const out = [];
 if (!q) return out;
@@ -16660,7 +16924,8 @@ const _rgScrollCtxNow = [rootSel || '#groupList', subSel || '#cardsSub', !!prese
 (typeof cardsSort !== 'undefined' ? cardsSort : ''), selectedGroupGi,
 (typeof selectedGroupName !== 'undefined' ? selectedGroupName : '')].join('|');
 const _rgWasAt = _rgScrollHost ? Math.max(0, _rgScrollHost.scrollTop) : 0;
-const _rgKeepTop = (_rgScrollCtxNow === _rgScrollCtx) ? _rgWasAt : 0;
+const _rgKeepTop = (_rgRestoreTop > 0) ? _rgRestoreTop : ((_rgScrollCtxNow === _rgScrollCtx) ? _rgWasAt : 0);
+if (_rgRestoreTop > 0) _rgRestoreTop = 0;
 const _rgResetTop = (_rgScrollCtx !== '' && _rgScrollCtxNow !== _rgScrollCtx);
 const _rgVisH = (_rgScrollHost && _rgScrollHost.clientHeight) || 0;
 _rgScrollCtx = _rgScrollCtxNow;
@@ -17011,6 +17276,46 @@ if (root.dataset) delete root.dataset.rgKey;
 });
 _rgMemoKey = '';
 _rgScrollCtx = '';
+}
+let _bgMsgTrimmed = false, _cardsBgRestore = null;
+if (typeof document !== 'undefined') {
+document.addEventListener('visibilitychange', function () {
+if (!document.hidden) {
+if (_bgMsgTrimmed) {
+_bgMsgTrimmed = false;
+try { const l = $('#messageList'); if (l && _stickBottom) _stickSnap(); } catch (e) {}
+}
+if (_cardsBgRestore) {
+const r = _cardsBgRestore; _cardsBgRestore = null;
+try {
+const cur = (document.body && document.body.dataset.view) || '';
+if (cur === r.view) {
+_rgRestoreTop = Math.max(0, r.top | 0);
+if (r.view === 'syscards') renderGroups('#sysCardList', '#sysCardsSub', true);
+else renderGroups('#groupList', '#cardsSub', false);
+}
+} catch (e) {}
+}
+return;
+}
+try {
+const view = (document.body && document.body.dataset.view) || '';
+if (view !== 'cards' && view !== 'syscards') { if (typeof collapseCardsWall === 'function') collapseCardsWall(); }
+else {
+const n = document.querySelectorAll('#groupList .card-item, #sysCardList .card-item').length;
+if (n > 120) {
+const vEl = document.getElementById(view === 'syscards' ? 'sysCardsView' : 'cardsView');
+_cardsBgRestore = { view: view, top: vEl ? (vEl.scrollTop || 0) : 0 };
+if (typeof collapseCardsWall === 'function') collapseCardsWall();
+}
+}
+} catch (e) {}
+try {
+if (_searchQuery || (typeof inLocateMode === 'function' && inLocateMode()) || !_stickBottom || _msgBuilding) return;
+const l = $('#messageList'); if (!l) return;
+if (l.querySelectorAll('.message').length > 60 && _trimTopToCap(60)) _bgMsgTrimmed = true;
+} catch (e) {}
+});
 }
 const IMG_TAG = '<span class="mb-img-tag"><svg viewBox="0 0 24 24" width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="M21 15.5 16 10.5l-9 8.5"/></svg></span>';
 let _proactiveKey = '', _replyKey = '', _sentKey = '';
@@ -18393,12 +18698,16 @@ if (!row) return;
 const singles = _homeSingles();
 row.hidden = singles.length <= 1;
 if (row.hidden) { row.innerHTML = ''; return; }
+const sl = row.scrollLeft;
+const hadFocus = row.contains(document.activeElement);
 row.innerHTML = singles.map(c => {
 const on = c.id === cid;
 return `<button type="button" class="chome-pick-chip${on ? ' on' : ''}" role="tab" aria-selected="${on ? 'true' : 'false'}" data-home-pick="${escapeHTML(c.id)}">`
 + `<span class="avatar chome-pick-av" aria-hidden="true">${avatarHTML(chatAvatarOf(c))}</span>`
 + `<span class="chome-pick-name">${escapeHTML(chatNameOf(c) || 'TA')}</span></button>`;
 }).join('');
+row.scrollLeft = sl;
+if (hadFocus) { const on = row.querySelector('.chome-pick-chip.on'); if (on) on.focus(); }
 }
 function _chomeTsOf(dateStr, timeStr) {
 const dm = /(\d{4})[\/\-.](\d{1,2})[\/\-.](\d{1,2})/.exec(String(dateStr || ''));
@@ -18558,21 +18867,6 @@ last && last.tx ? '「' + _chomeOneLine(last.tx, 18) + '」' : ''
 ].filter(Boolean).join(' · ');
 }
 }
-function _chomePhotosOf(cid, o) {
-const look = (o && o.look) || {};
-const room = ['bed', 'study', 'kitchen', 'dining', 'bath', 'balcony', 'entry'].indexOf(look.room) >= 0 ? look.room : '';
-const by = (look.photosBy && typeof look.photosBy === 'object' && !Array.isArray(look.photosBy)) ? look.photosBy : null;
-let raw = [];
-if (by && Object.prototype.hasOwnProperty.call(by, room)) raw = Array.isArray(by[room]) ? by[room] : [];
-else if (room === '' && Array.isArray(look.photos)) raw = look.photos;
-const out = [];
-raw.forEach(t => {
-if (typeof t !== 'string' || !t) return;
-const src = (typeof coupleAlbumSrc === 'function') ? coupleAlbumSrc(cid, t) : t;
-if (src) out.push(src);
-});
-return out.slice(0, 3);
-}
 const CHOME_HOUSE_SVG = '<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 28 32 10l22 18"/><path d="M15 25v27h34V25"/><path d="M26 52V37h12v15"/><path d="M15 52h34"/></svg>';
 function _chomeRenderHome(cid) {
 const card = document.getElementById('homeHomeCard');
@@ -18593,23 +18887,12 @@ if (subEl) {
 subEl.textContent = look.bg ? '屋里已经铺了壁纸' : '推门进去看看 TA 住的地方';
 subEl.classList.add('is-empty');
 }
-const photos = _chomePhotosOf(cid, o);
-const pf = (look.photoFrame === 'wood' || look.photoFrame === 'polaroid') ? look.photoFrame : '';
-const photoNote = (typeof look.photoNote === 'string') ? look.photoNote : '';
-if (phEl) {
-phEl.setAttribute('data-pframe', pf);
-phEl.innerHTML = photos.length
-? photos.map((src, i) => `<span class="chome-photo chome-photo-${i}"><img src="${escapeHTML(src)}" alt="" decoding="async"></span>`).join('')
-+ ((pf === 'polaroid' && photoNote) ? `<span class="chome-photo-note">${escapeHTML(photoNote)}</span>` : '')
-: `<span class="chome-house">${CHOME_HOUSE_SVG}</span>`;
-}
+if (phEl) phEl.innerHTML = `<span class="chome-house">${CHOME_HOUSE_SVG}</span>`;
 const plant = look.plant || {};
-const photoN = photos.length;
 const notes = Array.isArray(o.notes) ? o.notes.length : 0;
 if (metaEl) {
 metaEl.textContent = [
 plant && plant.n ? '花浇过 ' + plant.n + ' 次' : '',
-photoN ? '照片 ' + photoN + ' 张' : '',
 notes ? '门口纸条 ' + notes + ' 张' : ''
 ].filter(Boolean).join(' · ') || '还没布置，进去添点东西';
 }
@@ -21678,7 +21961,7 @@ _chatDraftTimer = setTimeout(() => { try { saveSettingsSnap(); } catch (e) {} },
 const _scrollBtn = $('#scrollBottomBtn');
 $('#messageInput').addEventListener('keydown', e => {
 if (e.key !== 'Enter' || e.isComposing || e.keyCode === 229) return;
-if (!(data.behavior && data.behavior.enterSend)) { e.preventDefault(); return; }
+if (!(data.behavior && data.behavior.enterSend)) return;
 e.preventDefault();
 _composerSend();
 });
@@ -22517,7 +22800,19 @@ if (document.body.dataset.view === 'voice' && typeof renderVoiceView === 'functi
 })();
 let _scat = 'sticker';
 let _stab = 'partner';
-const _sgCur = { public: '', partner: '', mine: '' };
+const STICKER_CATS = ['sticker', 'kaomoji', 'emoji'];
+const _stGMem = {};
+function _stGBucket() {
+const c = STICKER_CATS.includes(_scat) ? _scat : 'sticker';
+if (!_stGMem[c]) _stGMem[c] = { public: '', partner: '', mine: '' };
+return _stGMem[c];
+}
+const _sgCur = {};
+['public', 'partner', 'mine'].forEach(k => Object.defineProperty(_sgCur, k, {
+get() { return _stGBucket()[k]; },
+set(v) { _stGBucket()[k] = v; },
+enumerable: true
+}));
 let _sBatch = false;
 const _sSel = new Set();
 let _pokeTab2 = 'partner';
@@ -22573,6 +22868,12 @@ const POKE_LAST_KEY = 'ordinal-poke-last';
 const STICKER_TEXT_DIRECT_KEY = 'ordinal-sticker-text-direct';
 function _stTextDirectMode() { try { return localStorage.getItem(STICKER_TEXT_DIRECT_KEY) === '1'; } catch (e) { return false; } }
 function _stTextDirectSet(on) { try { localStorage.setItem(STICKER_TEXT_DIRECT_KEY, on ? '1' : '0'); } catch (e) {} }
+const STICKER_AUTO_CLOSE_KEY = 'ordinal-sticker-autoclose';
+function _stAutoClose() { try { return localStorage.getItem(STICKER_AUTO_CLOSE_KEY) !== '0'; } catch (e) { return true; } }
+function _stAutoCloseSet(on) { try { localStorage.setItem(STICKER_AUTO_CLOSE_KEY, on ? '1' : '0'); } catch (e) {} }
+const STICKER_BIG_EMOJI_KEY = 'ordinal-sticker-big-emoji';
+function _stBigEmoji() { try { return localStorage.getItem(STICKER_BIG_EMOJI_KEY) === '1'; } catch (e) { return false; } }
+function _stBigEmojiSet(on) { try { localStorage.setItem(STICKER_BIG_EMOJI_KEY, on ? '1' : '0'); } catch (e) {} }
 const STICKER_IMG_MODE_KEY = 'ordinal-sticker-img-mode';
 function _stImgMode() { try { const v = localStorage.getItem(STICKER_IMG_MODE_KEY); return (v === 'insert' || v === 'direct') ? v : 'auto'; } catch (e) { return 'auto'; } }
 function _stImgModeSet(v) { try { localStorage.setItem(STICKER_IMG_MODE_KEY, v); } catch (e) {} }
@@ -22633,7 +22934,10 @@ try { if (typeof save === 'function') save(); } catch (e) {}
 return true;
 }
 function _stickerSaveLast() {
-try { localStorage.setItem(STICKER_LAST_KEY, JSON.stringify({ tab: _stab, cat: _scat, g: _sgCur })); } catch (e) {}
+try {
+_stGBucket();
+localStorage.setItem(STICKER_LAST_KEY, JSON.stringify({ tab: _stab, cat: _scat, g: _stGMem }));
+} catch (e) {}
 }
 function _stickerLoadLast() {
 let stickerMem = false;
@@ -22642,8 +22946,22 @@ const p = JSON.parse(localStorage.getItem(STICKER_LAST_KEY) || 'null');
 if (p && typeof p === 'object') {
 stickerMem = !!p.tab;
 if (['public', 'partner', 'mine'].includes(p.tab)) _stab = p.tab;
-if (['sticker', 'kaomoji', 'emoji'].includes(p.cat)) _scat = p.cat;
-if (p.g && typeof p.g === 'object') ['public', 'partner', 'mine'].forEach(k => { if (typeof p.g[k] === 'string') _sgCur[k] = p.g[k]; });
+if (STICKER_CATS.includes(p.cat)) _scat = p.cat;
+if (p.g && typeof p.g === 'object') {
+const g = p.g;
+if (typeof g.public === 'string' || typeof g.partner === 'string' || typeof g.mine === 'string') {
+const cat = STICKER_CATS.includes(p.cat) ? p.cat : 'sticker';
+const b = _stGMem[cat] || (_stGMem[cat] = { public: '', partner: '', mine: '' });
+['public', 'partner', 'mine'].forEach(k => { if (typeof g[k] === 'string') b[k] = g[k]; });
+} else {
+STICKER_CATS.forEach(cat => {
+const src = g[cat];
+if (!src || typeof src !== 'object') return;
+const b = _stGMem[cat] || (_stGMem[cat] = { public: '', partner: '', mine: '' });
+['public', 'partner', 'mine'].forEach(k => { if (typeof src[k] === 'string') b[k] = src[k]; });
+});
+}
+}
 }
 } catch (e) {}
 try {
@@ -22661,6 +22979,21 @@ try { localStorage.setItem(POKE_LAST_KEY, JSON.stringify({ tab: _pokeTab2, group
 const STICKER_SCROLL_KEY = 'ordinal-sticker-scroll';
 let _stScrollMap = null;
 function _stScrollKey() { return _scat + '|' + _stab + '|' + (_sgCur[_stab] || ''); }
+const STICKER_GSCROLL_KEY = 'ordinal-sticker-gscroll';
+let _stGScrollMap = null;
+function _stGScrollKey() { return _scat + '|' + _stab; }
+function _stGScrollGet() {
+if (!_stGScrollMap) {
+try { _stGScrollMap = JSON.parse(localStorage.getItem(STICKER_GSCROLL_KEY) || '{}') || {}; } catch (e) { _stGScrollMap = {}; }
+}
+const v = _stGScrollMap[_stGScrollKey()];
+return (typeof v === 'number' && v > 0) ? Math.floor(v) : 0;
+}
+function _stGScrollSet(k, left) {
+if (!_stGScrollMap) _stGScrollMap = {};
+if (left > 0) _stGScrollMap[k] = Math.floor(left); else delete _stGScrollMap[k];
+try { localStorage.setItem(STICKER_GSCROLL_KEY, JSON.stringify(_stGScrollMap)); } catch (e) {}
+}
 function _stScrollGet(k) {
 if (!_stScrollMap) {
 try { _stScrollMap = JSON.parse(localStorage.getItem(STICKER_SCROLL_KEY) || '{}') || {}; } catch (e) { _stScrollMap = {}; }
@@ -22780,6 +23113,7 @@ if (bar) {
 bar.innerHTML = groups.map(g => `<button type="button" class="sticker-g-chip${g.key === _sgCur[_stab] ? ' sel' : ''}" data-sgroup="${escapeHTML(g.key)}">${escapeHTML(g.label)}<i>${g.cards.length}</i></button>`).join('')
 + (_stab === 'mine' ? '<button type="button" class="sticker-g-chip sticker-g-add" id="stickerGroupAdd">＋ 分组</button>' : '');
 bar.hidden = !groups.length && _stab !== 'mine';
+bar.scrollLeft = _stGScrollGet();
 }
 const batchBar = $('#stickerBatch');
 if (batchBar) batchBar.hidden = !_sBatch;
@@ -22788,6 +23122,31 @@ const bcnt = $('#stickerBatchCount');
 if (bcnt) bcnt.textContent = `已选 ${_sSel.size} ${_stMineUnit()}`;
 }
 const cur = groups.find(g => g.key === _sgCur[_stab]);
+(function _syncStkHead() {
+const hdName = $('#stickerHeadName'), hdCount = $('#stickerHeadCount');
+const hdBig = $('#stickerBigEmoji'), hdAuto = $('#stickerAutoClose');
+const total = groups.filter(g => !g.recent).reduce((n, g) => n + ((g.cards && g.cards.length) || 0), 0);
+if (hdName) hdName.textContent = _stCatName();
+if (hdCount) hdCount.textContent = total + ' ' + (_scat === 'sticker' ? '张' : '条');
+if (hdBig) {
+const show = _scat === 'emoji';
+hdBig.hidden = !show;
+const on = _stBigEmoji();
+hdBig.textContent = on ? '大表情' : '小气泡';
+hdBig.classList.toggle('on', on);
+hdBig.setAttribute('aria-pressed', on ? 'true' : 'false');
+hdBig.title = on ? '当前：大透明表情（点击切回小气泡）' : '当前：小气泡（点击切换大透明表情）';
+hdBig.setAttribute('aria-label', hdBig.title);
+}
+if (hdAuto) {
+const on = _stAutoClose();
+hdAuto.textContent = on ? '发送后关闭' : '发送后保持';
+hdAuto.classList.toggle('on', on);
+hdAuto.setAttribute('aria-pressed', on ? 'true' : 'false');
+hdAuto.title = on ? '发送后自动关闭面板，点击切换为保持打开' : '发送后保持面板打开手动关闭，点击切换为自动关闭';
+hdAuto.setAttribute('aria-label', hdAuto.title);
+}
+})();
 if (!groups.length) {
 const cat = _stCatName();
 const icoPic = _scat === 'sticker' ? 'pic' : '';
@@ -22854,6 +23213,8 @@ if (wantTop) root.scrollTop = wantTop;
 function _stScrollReplay() {
 const root = $('#stickerBody');
 if (!root || _sBatch) return;
+const bar = $('#stickerGroups');
+if (bar && !bar.hidden) bar.scrollLeft = _stGScrollGet();
 const wantTop = _stScrollGet(_stScrollKey());
 if (wantTop) root.scrollTop = wantTop;
 }
@@ -22954,7 +23315,7 @@ if (typeof taCollectOutMsg === 'function') { try { taCollectOutMsg(msg, sentFrom
 if (typeof notifyMyMessage === 'function') notifyMyMessage();
 replyTo = null;
 const rt = $('#replyTarget'); if (rt) rt.hidden = true;
-closeStickerDrawer();
+if (_stAutoClose()) closeStickerDrawer();
 await saveThen('', '这张图没能存进本机（多半存储满了）：关掉页面就会丢');
 _animateNextRender = true;
 if (typeof inLocateMode === 'function' && inLocateMode()) jumpToLatest(); else renderMessages();
@@ -22963,6 +23324,7 @@ if (typeof partnerReply === 'function') partnerReply(sentFromChat, msg.text || '
 async function _stickerSendText(t) {
 if (!t) return;
 const msg = { id: nextId(), from: 'me', text: t, time: time(), date: new Date().toLocaleDateString('zh-CN') };
+if (_scat === 'emoji' && _stBigEmoji()) msg.emojiBig = 1;
 if (replyTo) {
 msg.quote = quoteBodyOf(replyTo);
 msg.quoteBy = quoteByOf(replyTo);
@@ -22975,7 +23337,7 @@ if (typeof taCollectOutMsg === 'function') { try { taCollectOutMsg(msg, sentFrom
 if (typeof notifyMyMessage === 'function') notifyMyMessage();
 replyTo = null;
 const rt = $('#replyTarget'); if (rt) rt.hidden = true;
-closeStickerDrawer();
+if (_stAutoClose()) closeStickerDrawer();
 await saveThen('', '这张图没能存进本机（多半存储满了）：关掉页面就会丢');
 _animateNextRender = true;
 if (typeof scrollChatToBottom === 'function') scrollChatToBottom();
@@ -23337,9 +23699,10 @@ return;
 }
 const _pkCfg = _pokeFmtCfg();
 const _pkWhoName = _pokeTargetName();
+const _pkFrom = _pokeTab2 === 'partner' ? 'ta' : 'me';
 list.innerHTML = cur.cards.map((c, i) => {
 const editable = _pokeTab2 === 'mine' && cur.user;
-const say = _pokeSay('me', c, _pkWhoName, _pkCfg.fmt, _pkCfg.tpl, false);
+const say = _pokeSay(_pkFrom, c, _pkWhoName, _pkCfg.fmt, _pkCfg.tpl, false);
 const sub = say !== c ? `<span class="poke-card-sub">${escapeHTML(say)}</span>` : '';
 return `<button type="button" class="poke-card" data-poke-card="${escapeHTML(c)}"><span class="poke-card-txt">${escapeHTML(c)}</span>${sub}${editable ? `<span class="poke-card-ops"><i class="poke-op-edit" data-pedit="${i}" title="修改">✎</i><i class="poke-op-del" data-pdel="${i}" title="删除">×</i></span>` : ''}</button>`;
 }).join('');
@@ -23436,11 +23799,28 @@ setTimeout(partnerReply, 1200 + Math.random() * 2400);
 (function _stickersBind() {
 const drawer = $('#stickerDrawer');
 if (!drawer) return;
+const gbar = $('#stickerGroups');
+const _stGScrollFlush = () => { if (gbar && !gbar.hidden) _stGScrollSet(_stGScrollKey(), gbar.scrollLeft); };
 $('#openStickers').onclick = () => openStickerDrawer();
 $('#closeStickers').onclick = closeStickerDrawer;
+const autoBtn = $('#stickerAutoClose');
+if (autoBtn) autoBtn.onclick = () => {
+const next = !_stAutoClose();
+_stAutoCloseSet(next);
+renderStickers();
+showToast(next ? '已切换：发完自动收起表情包面板' : '已切换：发完保持表情包面板打开');
+};
+const bigBtn0 = $('#stickerBigEmoji');
+if (bigBtn0) bigBtn0.onclick = () => {
+const next = !_stBigEmoji();
+_stBigEmojiSet(next);
+renderStickers();
+showToast(next ? '已切换：点 emoji 发成不带气泡的大表情' : '已切换：点 emoji 发成小气泡文字');
+};
 $('#stickerTabs').addEventListener('click', e => {
 const b = e.target.closest('.sticker-tab');
 if (!b || b.dataset.stickerTab === _stab) return;
+_stGScrollFlush();
 _stab = b.dataset.stickerTab;
 _sBatch = false; _sSel.clear();
 _stickerSaveLast();
@@ -23449,6 +23829,7 @@ renderStickers();
 $('#stickerCats').addEventListener('click', e => {
 const b = e.target.closest('.sticker-cat-chip');
 if (!b || b.dataset.scat === _scat) return;
+_stGScrollFlush();
 _scat = b.dataset.scat;
 _sBatch = false; _sSel.clear();
 _stickerSaveLast();
@@ -23458,11 +23839,22 @@ $('#stickerGroups').addEventListener('click', e => {
 if (e.target.closest('#stickerGroupAdd')) { _stickerNewGroup(); return; }
 const b = e.target.closest('.sticker-g-chip[data-sgroup]');
 if (!b) return;
+_stGScrollFlush();
 _sgCur[_stab] = b.dataset.sgroup;
 _sBatch = false; _sSel.clear();
 _stickerSaveLast();
 renderStickers();
 });
+if (gbar) {
+let _stGScrollSaveT = 0;
+gbar.addEventListener('scroll', () => {
+if (_stGScrollSaveT) return;
+_stGScrollSaveT = setTimeout(() => {
+_stGScrollSaveT = 0;
+_stGScrollSet(_stGScrollKey(), gbar.scrollLeft);
+}, 200);
+}, { passive: true });
+}
 const root = $('#stickerBody');
 let _stScrollSaveT = 0;
 root.addEventListener('scroll', () => {
@@ -25568,6 +25960,21 @@ try { S.rec.abort(); } catch (e) { try { S.rec.stop(); } catch (e2) {} }
 if (done) done('');
 }
 let _toastTimer = null;
+function _toastSay(msg) {
+try {
+if (!document.body) return;
+let el = document.getElementById('toastLive');
+if (!el) {
+el = document.createElement('div');
+el.id = 'toastLive';
+el.setAttribute('aria-live', 'polite');
+el.setAttribute('aria-atomic', 'true');
+el.style.cssText = 'position:fixed;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap';
+document.body.appendChild(el);
+}
+el.textContent = String(msg || '');
+} catch (e) {}
+}
 function showToast(msg, ms, tone){
 const life = Math.max(1200, Number(ms) > 0 ? Number(ms) : 2000);
 try { document.body.style.setProperty('--toast-life', life + 'ms'); } catch (e) {}
@@ -25576,10 +25983,12 @@ document.body.removeAttribute('data-toast-tone');
 void document.body.offsetWidth;
 document.body.setAttribute('data-toast', msg);
 if (tone === 'ink') { try { document.body.setAttribute('data-toast-tone', 'ink'); } catch (e) {} }
+_toastSay(msg);
 clearTimeout(_toastTimer);
 _toastTimer = setTimeout(() => {
 document.body.removeAttribute('data-toast');
 document.body.removeAttribute('data-toast-tone');
+_toastSay('');
 }, life);
 }
 let _autoSaveToastTimer = null;
@@ -28321,11 +28730,6 @@ if (m && typeof collectMail === 'function') collectMail(type, m.postmark || '', 
 }, { passive: true });
 ['touchend','touchmove','touchcancel'].forEach(ev => list.addEventListener(ev, () => clearTimeout(t), { passive: true }));
 }
-const dl = $('#sentList');
-if (dl) dl.addEventListener('click', e => {
-const row = e.target.closest('[data-draft-cid]');
-if (row) openLetterCompose(row.dataset.draftCid);
-});
 let _mbSetTarget = '';
 let _mbSetPending = null;
 function _mbSetTargetNow() {
@@ -28504,7 +28908,9 @@ if (sl && sl.dataset.mbBound !== '1') {
 sl.dataset.mbBound = '1';
 sl.onclick = e => {
 const row = e.target.closest('.mailbox-row');
-if (row && row.dataset.type === 'sent') {
+if (!row) return;
+if (row.dataset.draftCid) { openLetterCompose(row.dataset.draftCid); return; }
+if (row.dataset.type === 'sent') {
 const idx = Number(row.dataset.idx);
 const m = data.sentLetters[idx];
 if (m) _openSentLetter(m);
@@ -29698,7 +30104,7 @@ name: '陪伴', sub: 'TA 会主动的', rows: [
 { where: '世界感知 → 此刻卡 · 多远', ico: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.5"/><path d="M12 4v2M12 18v2M4 12h2M18 12h2" opacity=".55"/>', name: '距离感知', desc: '此刻卡里「你离 TA 多远」：出近/中/远几档，读的是模糊感觉不是定位；距离决定方位可判性（越远越常读不到），方位不反推距离。状态暂隐时不显示', nav: 'cjian' },
 { where: '世界感知 → 靠近那一刻', ico: '<path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/><path d="M8.5 11.5h2l1-1.5 1.5 3 1-1.5h2" opacity=".75"/>', name: '体感与触碰', desc: '他停了很久后靠近你那一刻：40% 读一次体感（身体那几档，词在【TA心里话·体感的话】）；感知命中时约 4% 触发一次触碰，动作词住在【TA心里话·触感】。随「靠近感知」总闸，不另设开关', nav: 'cjian' },
 { where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.6-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/>', name: '世界感知设置', desc: '「更多 → 设置与 AI → 世界感知设置」那一页：TA 那边的时间（按联系人各记）∶ 感知卡四档（关/少/适中/勤）＋「现在发一张」∶ 状态暂隐 ∶ TA 开口时状态可能变 ∶ 自设池入口。这一页只调读数与开口，不替 TA 编内容', nav: '#cjset', more: { o: 39, tool: true, d: '时间状态 · 感知卡档' } },
-{ where: '更多 → 设置与 AI', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9.5h7M7 13h4"/><path d="M16.5 12.5l2.5 2.5-2.5 2.5" opacity=".55"/>', name: '开屏连接留言', desc: '打开网站停在开屏公告时抽不抽：总闸关＝不抽牌、不播放抽卡动画、也不发送连接留言；「抽字卡」与「抽塔罗牌 / 雷诺曼」可单独关，只剩一类。这一页只调开关，聊天里已有的记录一条不动', nav: '#connectdraw', more: { o: 40, tool: true, d: '开屏抽卡 · 字卡塔罗' } },
+{ where: '开屏公告 / 更多 → 设置与 AI', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M7 9.5h7M7 13h4"/><path d="M16.5 12.5l2.5 2.5-2.5 2.5" opacity=".55"/>', name: '开屏连接留言', desc: '打开网站停在开屏公告时真抽一手：随机一位单聊联系人（头像＋聊天昵称），从主字卡抽 2~5 张或按这位 TA 的牌面设置抽塔罗／雷诺曼一手，点牌翻面后整手真投进那一位的聊天（不响铃不弹横幅，未读照算）；多数由 TA 自己抽，小概率让给你点一张抽一张，也能手动再抽一档或换一位。「更多 → 设置与 AI → 开屏连接留言」调开关：总闸、抽字卡、抽塔罗牌／雷诺曼可分别关；关掉不抽牌也不投递，聊天里已有记录不动', nav: '#connectdraw', more: { o: 40, tool: true, d: '开屏抽卡 · 字卡塔罗' } },
 { where: '世界感知 → 方位卡', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 5.5l1.8 5.2 5.2 1.8-5.2 1.8L12 19.5l-1.8-5.2L5 12.5l5.2-1.8z"/><path d="M12 9.5v5M9.5 12h5"/>', name: '方位感知', desc: '世界感知页的罗盘卡：八方向＋身边＋读不到，读的是「模糊感觉」不是定位；距离越远越常读不到。与距离档只单向联动（距离决定方位可判性，方位不反推距离）；按「感知方位」当场重掷一次，平时走 15 分钟线', nav: 'cjian' },
 { where: '头像昵称 → 印象簿', ico: '<path d="M4 5h16v11H9l-5 4z"/><circle cx="12" cy="10" r="2.2"/><path d="M12 12.2v1.6"/>', name: 'TA 的印象', desc: '头像昵称页里 TA 的那本印象簿：你换一次头像或昵称，TA 会攒一句自己的看法；攒够后按概率在聊天里说出口，那句带「印象」小签。每人一本、按头像内容与昵称分开记，群聊不记；池子在【TA心里话 · 印象】。换一次到底留不留下这条印象＝TA 的设置 → 形象 →「TA 的印象」那格概率（按人一份，出厂 50%，填 0 ＝从不记也从不提）', nav: 'avatarlib' },
 { where: '世界感知 → 右上设置', ico: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/><path d="M12 3v1M21 12h-1M12 21v-1M3 12h1" opacity=".55"/>', name: '时间感知', desc: 'TA 那边的时间：此刻几点、哪一段天、日期星期，以及按时辰说出口的那句「时辰的话」。关掉＝这一位的世界感知时间卡只留一张「已关闭」说明、顶栏那枚「TA那边 HH:MM」、速览小框那行的时间与时段、TA 按时辰开口的那条线一并停；天气与其余读数不受影响（重开即原样回来）。按联系人各记各的：这一行改的是当前聊天这一位，开关本体在「更多 → 更多 → 设置与 AI → 世界感知设置」→「TA 那边的时间」（那里点开就是页面里选中的那一位）', sw: () => (typeof cjTimeOnOf === 'function' ? cjTimeOnOf(data.activeChat) : (data.cjian || {}).timeOn !== false), set: v => (typeof cjSetTimeOn === 'function' ? cjSetTimeOn(v, data.activeChat) : (data.cjian.timeOn = v)) },
@@ -29741,7 +30147,7 @@ name: '聊天', sub: '你们之间', rows: [
 { where: '接通后那一排', ico: '<rect x="2.5" y="6" width="13" height="12" rx="2.5"/><path d="M15.5 10.5l5-3v9l-5-3z"/>', name: '视频通话', desc: '接通后点那一排里的「视频通话」＝整面换成视频：上方 TA 的脸与实时表情，中间是这一通的消息流（主字卡·颜文字·emoji 与文字，和聊天页一样；TA 主动递来的那一族卡——占卜牌面 ∶ 一起听邀请 ∶ 摘一句——通话里不递这一类，要收牌去聊天页），下方能打字、发语音；TA 的话默认自动用 MiniMax 念，可在那一面自己的 ⚙ 里关。开免提后说完一句自动切一段，TA 在念时让开；我的语音还能自动转成文字压在语音条下（浏览器听写，可关，听错长按那行改）；气泡默认跟聊天页一样（含你写的气泡 CSS，可在 ⚙ 里关）；错过的表情在「错过的表情 N ▾」里回看。收成小框后 TA 还会偶尔自己说一句，字幕贴在小框下沿；停录即发，整通都记进【通话记录】', nav: '#call' },
 { where: 'TA 的设置 → 通话 → 美化', ico: '<path d="M12 3a9 9 0 100 18 2 2 0 002-2v-1a2 2 0 012-2h1a4 4 0 004-4 9 9 0 00-9-9z"/><circle cx="7.5" cy="10" r="1.2"/><circle cx="12" cy="7" r="1.2"/><circle cx="16.5" cy="10" r="1.2"/>', name: '通话美化', desc: '视频通话那一面的五件事各存一份：背景图 ∶ 气泡颜色 ∶ 气泡文字 ∶ 气泡与版式（形状／圆角／留白／透明度／小头像／时间／行距）∶ 气泡 CSS，每一项都能选「跟随聊天」；一项都不设＝视频面与出厂逐字节相同。（第六件「占卜卡片 CSS」已撤，不再单列）', nav: '#calllook' },
 { where: '点 TA 的头像', ico: '<path d="M18 11V6a2 2 0 00-4 0v5"/><path d="M14 10V4a2 2 0 00-4 0v6"/><path d="M10 10.5V6a2 2 0 00-4 0v8"/><path d="M18 8a2 2 0 114 0v6a8 8 0 01-8 8h-2a8 8 0 01-8-8v-3a2 2 0 014 0"/>', name: '拍一拍', desc: '点一下 TA 的头像，轻轻拍一拍；群聊里能选拍谁（默认拍整个群，也能点名某位成员）。动作文案可自定义（面板里那格「拍一拍文字」），也能在字卡库里按人绑定自己的那一份', nav: '#poke' },
-{ where: '输入栏那枚笑脸', ico: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/>', name: '表情包 · 颜文字', desc: '抽屉三 tab（公用 ∶ 这一位 TA 的 ∶ 我的）＋分类（表情包 ∶ 颜文字 ∶ emoji）＋分组 chips；「我的」那一 tab 有添加、链接导入、批量管理、管理分组与批量删除。格子一次只画一屏，滚到底再补后面那些', nav: '#stickers' },
+{ where: '输入栏那枚笑脸', ico: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/>', name: '表情包 · 颜文字', desc: '抽屉三 tab（公用 ∶ 这一位 TA 的 ∶ 我的）＋分类（表情包 ∶ 颜文字 ∶ emoji）＋分组 chips；「我的」那一 tab 有添加、链接导入、批量管理、管理分组与批量删除。格子一次只画一屏，滚到底再补后面那些；切换分类后各分类各记各的上次分组与横滑位置，再切回来还停在原处', nav: '#stickers' },
 { where: '群聊输入 @ 或点名钮', ico: '<circle cx="12" cy="12" r="9"/><path d="M16 12a4 4 0 11-1.2-2.8"/><circle cx="12" cy="12" r="1.4"/>', name: '群里点名', desc: '群聊里输入 @ 或点输入栏那枚点名钮，弹出成员名单点名；被点名的那位这一轮会优先接话。单聊没有这一行', nav: '#chat' },
 { where: '长按一条消息', ico: '<path d="M9 14L4 9l5-5"/><path d="M4 9h11a5 5 0 015 5v3"/>', name: '引用回复', desc: '长按一条消息引用它，再回一句；发出去以后点气泡上那块引用会跳回原消息并闪一下', nav: '#chat' },
 { where: '长按一条消息', ico: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 010 11H11"/>', name: '撤回与删除', desc: '说错了能撤回，也能直接删掉；TA 那边撤回与补发的概率、以及「禁止联系人撤回消息」一枚在 TA 的设置 → 回话 → 表达 →「撤回与补发」一节。删除默认关闭——右边这枚开关就是它，开了长按才会多出那枚「删除」（TA 的设置 → 我的 那一档里同一枚，两处是同一个开关）', nav: '#chat', sw: () => data.delMsgOn === true, set: v => { data.delMsgOn = v === true; if (typeof resetMessageRender === 'function') resetMessageRender(); if (typeof renderMessages === 'function') renderMessages(); } },
@@ -29757,26 +30163,26 @@ name: '聊天', sub: '你们之间', rows: [
 { where: 'TA 的设置 → 我的', ico: '<rect x="3" y="5" width="15" height="6.5" rx="3"/><rect x="6" y="12.5" width="15" height="6.5" rx="3" opacity=".55"/>', name: '合并气泡', desc: '连续几条我自己发的消息合成一整个气泡（同侧连发时省屏），关掉＝每条各占一个气泡。开关在 TA 的设置 → 我的', nav: 'mate' },
 { where: 'TA 的设置 → 我的', ico: '<rect x="3" y="5" width="12" height="14" rx="2.5"/><path d="M15 10l6-3v10l-6-3z"/><path d="M6.5 8.5l4 4M10.5 8.5l-4 4"/>', name: '发视频', desc: '聊天里能发一段视频：输入栏那枚视频钮（要先在 TA 的设置 → 我的 勾上「发送视频」，没勾时这枚钮不画）。视频原样进档、不压成图；长按能收藏/删除', nav: 'mate' },
 { where: 'TA 的设置 → 回话 → 表达', ico: '<path d="M21 11.5a8.4 8.4 0 01-8.5 8.3 8.6 8.6 0 01-3.8-.9L3 21l2-5.5a8.3 8.3 0 01-.9-3.8A8.4 8.4 0 0112.5 3a8.4 8.4 0 018.5 8.5z"/><path d="M8 10h8M8 13.5h5"/>', name: '让对方继续说', desc: '你戳一下，TA 多说两句', nav: '#continue' },
-{ where: '设置 → 我的 → 悬浮小框', ico: '<rect x="4" y="5" width="16" height="12" rx="2.5"/><path d="M7.5 9h5M7.5 12h3.5"/><path d="M15.5 9v6M18.5 12v3"/>', name: '悬浮小框 · 悬浮歌词', desc: '聊天页里那枚能拖着走的音乐小框：右侧三枚传送键（上一首 ∶ 播放暂停 ∶ 下一首），长按多一枚「收藏」；悬浮歌词出厂开着，两排词跟着歌滚，点正在念的气泡能跳下一句。通话小框与音乐小框共用一档显示范围＝设置 → 我的 →「悬浮小框」：只在聊天页（出厂）或全部页面；整屏播放页也能收回这枚小框 ∶ 整屏播放页顶栏那枚「大小」把同一行菜单浮出来：三档缩小 ∶「继续缩小／保持现在大小」两枚模式（锁档记住当下尺寸）∶「缩小一点」当场收一格；悬浮歌词那两排也带上了译文', nav: '#float' },
-{ where: '聊天页输入栏 · 小窗钮（电脑）', ico: '<rect x="3" y="5" width="13" height="10" rx="2"/><path d="M7.5 19h4"/><rect x="16.5" y="11.5" width="5.5" height="7.5" rx="1.6" opacity=".55"/>', name: '小窗聊天', desc: '电脑上一边干活一边聊：聊天页输入栏最左那枚小窗钮（只在鼠标键盘的电脑上出现）先出一张「挑个大小」的半屏单——小 300×460 ∶ 中 340×540 ∶ 大 400×660，出厂最小那档；开出来随手拖边框也能改，位置与大小都记在这台电脑上，下次照旧。窗里就是整站真身：打字 ∶ 字卡 ∶ 语音都是真的；窗内输入栏最左那枚 ⤢ 点一下当场切档，⌃⌘M ／ Ctrl+Alt+M 按上次的档与位置直开；窗窄时「问问 TA ∶ 插图 ∶ 视频 ∶ 批量」四枚收进一枚 ＋。两窗同时开着不会互相盖掉消息：另一边落了盘，这一边在后台就静默刷新、正在用就让位，拿着旧树要存会先读回最新那一份，草稿也留着。手机上没有这枚钮（那等于新开一个标签页）', nav: '#mini' },
+{ where: 'TA 的设置 → 我的 → 悬浮小框', ico: '<rect x="4" y="5" width="16" height="12" rx="2.5"/><path d="M7.5 9h5M7.5 12h3.5"/><path d="M15.5 9v6M18.5 12v3"/>', name: '悬浮小框 · 悬浮歌词', desc: '聊天页与别的页上那枚能拖着走的音乐小框：长按小框 500ms 浮出样式菜单（显示歌词／显示歌名、继续缩小／保持现在大小／换小一档／恢复原大），点正在念的气泡能跳下一句；悬浮歌词出厂开着、两排词带译文。通话小框与音乐小框共用一档显示范围＝TA 的设置 → 我的 →「悬浮小框」：只在聊天页（出厂）或全部页面。整屏播放页顶栏那枚悬浮窗钮点一下开关小框、长按 500ms 调同一行样式菜单', nav: '#float' },
+{ where: '电脑浏览器 Ctrl+Alt+M / ?mini=1', ico: '<rect x="3" y="5" width="13" height="10" rx="2"/><path d="M7.5 19h4"/><rect x="16.5" y="11.5" width="5.5" height="7.5" rx="1.6" opacity=".55"/>', name: '小窗聊天', desc: '电脑上一边干活一边聊：聊天页输入栏那枚小窗钮 2026-12-12 已撤，现在入口是电脑浏览器按 Ctrl+Alt+M（或直接打开网址加 ?mini=1），按上次的档位与位置直开；手机上没有入口（等于新开一个标签页）。窗有 小 300×460 ∶ 中 340×540 ∶ 大 400×660 三档，开出来随手拖边框也能改，窗内输入栏最左 ⤢ 点一下切换档位；位置与大小都记在这台电脑上。窗里就是整站真身：打字 ∶ 字卡 ∶ 语音都是真的；窗窄时「问问 TA ∶ 插图 ∶ 视频 ∶ 批量」四枚收进一枚 ＋。两窗同时开着不会互相盖掉消息：另一边落了盘，这一边后台静默刷新、正在用就让位，拿着旧树要存会先读回最新那一份，草稿也留着', nav: '#mini' },
 { where: '视频通话 · 一起听 · 助眠小框', ico: '<rect x="2.5" y="4" width="13.5" height="10.5" rx="2"/><rect x="13.5" y="11" width="8" height="7.5" rx="1.8"/><path d="M6.5 7.5h5" opacity=".55"/>', name: '画中画小窗', desc: '把正在进行的这一面缩成手机桌面上的悬浮窗，切出去也看得见：视频通话接通后点「缩小」、一起听在整屏页收成小窗、助眠频道的悬浮小框长按菜单里也能这么收——三处共用同一枚窗，同一时间只有一扇，交接给下一位时媒体键也跟着换。一起听那扇里是真键：上一首 ∶ 下一首 ∶ 播停（锁屏上那两枚也是它们）∶ 拖动进度；通话那扇展开成全屏＝桌面窗当场收，再缩＝小窗开回来。TA 的话进了画中画聊天窗，标题会闪三秒「（新消息）」，点窗身当场落底。开不成就如实说一句——安卓 Chrome 走画布那一路，iOS 与不支持的浏览器回落成应用内小框，不假装开成了', nav: '#pip' },
 ]
 },
 {
 name: '字卡', sub: '你说的那些话', rows: [
-{ where: '底部导航 · 字卡库', ico: '<rect x="8" y="3" width="13" height="13" rx="2"/><path d="M16 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h2"/>', name: '字卡库', desc: '你自己新建的分组与字卡，公用 / 专属两档', nav: 'cards' },
-{ where: '字卡库页顶', ico: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M4 5h6M4 9h4" opacity=".55"/>', name: '字卡搜索与分类', desc: '字卡库页顶那枚搜索按卡面文字筛；列表上方的分类 chips（主字卡/日常/心情/…）点一枚只看那一类。按人筛停在某一位时，人名行下还长出「TA 的取卡来源」两枚总开关（公用字卡／专属字卡整个关掉，停用账一字不动）', nav: 'cards' },
+{ where: '更多 → 字卡库', ico: '<rect x="8" y="3" width="13" height="13" rx="2"/><path d="M16 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V10a2 2 0 0 1 2-2h2"/>', name: '字卡库', desc: '字卡库是「更多」的下钻页（顶栏有返回、底栏收起、从更多进）：顶部一排来源 tag——系统预设字卡 ∶ 公用字卡 ∶ 专属字卡 ∶ 整理；点公用／专属直接换对应库。正文按组分节，每个组段头带张数、绑定与＋，文字分类下有贴底「写一句 · 回车存本组」快速加卡；帮写与 ⋯ 两枚钮住在顶栏右槽', nav: 'cards' },
+{ where: '字卡库页顶', ico: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M4 5h6M4 9h4" opacity=".55"/>', name: '字卡搜索与分类', desc: '字卡库页顶那枚胶囊搜索框按卡面文字筛（跨三本），右端同排显示总张数／搜索命中数；分类改一行带张数的圆角药丸，分组条换行铺开、选中实心墨；组多于 6 个时只露「全部＋当前组」两枚，旁边「分组 · N」点开带搜索的总览面板。按人筛停在某一位时，人名行下仍长出「TA 的取卡来源」两枚总开关', nav: 'cards' },
 { where: '字卡库 ⋯ 与 ＋ 菜单', ico: '<path d="M4 6.5h16M4 12h16M4 17.5h10"/><path d="M16 15.5v4M14 17.5h4"/>', name: '字卡分组管理', desc: '字卡库 ⋯ 菜单或页顶 ＋ 菜单里的「管理分组」：新建分组 ∶ 改名 ∶ 删除 ∶ 停用整组（停用＝TA 不再从这一组取卡，卡一张不丢）∶ 添加字卡面板右上也有同一块。公用与专属两档分开列，专属组绑给谁就在谁名下；搜索字卡仍在页顶', nav: 'cards' },
 { where: '字卡库 ⋯ 菜单', ico: '<rect x="3" y="5" width="12" height="15" rx="2"/><path d="M7 2h11a2 2 0 012 2v13" opacity=".55"/><path d="M6.5 9.5h5M6.5 13h3.5"/>', name: '字卡批量管理 · 导入导出', desc: '字卡库那一排：批量管理（多选删除 · 移组）∶ 导入 TXT（先开说明面板，写明会落进哪一列、【】里是分组名、一行一张；文件选择器弹不出来还能整份粘贴）∶ 导出 TXT／JSON ∶ 整组语音导出 ZIP ∶ 单张卡就地编辑与删除。按人筛停在某一位时，人名行下还长出「TA 的取卡来源」两枚总开关——公用字卡／专属字卡整个关掉，他名下各组与单卡的停用账一字不动，重开即原样', nav: 'cards' },
 { where: '字卡库 ＋ → 批量添加', ico: '<path d="M4 6h16M4 11h16M4 16h10"/><path d="M17 14v6M14 17h6"/>', name: '批量添加字卡', desc: '字卡库那枚「＋ 批量添加」：一行一张卡一次建一批（也能批量导入 JSON/TXT）；【】里写分组名就落进那一组。按人筛在某一位时可选公用或专属；与「批量管理」的两件事分开——这一枚是「建」，那一枚是「选/删/移」', nav: 'cards' },
 { where: '字卡库 ⋯ → 清空全部字卡', ico: '<path d="M4 7h16M6 7l1 13h10l1-13"/><path d="M9 11v6M15 11v6"/><path d="M3.5 4h17"/>', name: '清空字卡', desc: '字卡库 ⋯ 菜单最底那枚「清空全部字卡」：两段确认后把主字卡库整本清掉（出厂预设与自设池不在这里，系统预设页照旧）；动手前先导出备份。清空的是你建的字卡，不是聊天记录', nav: 'cards' },
-{ where: '字卡库 → 预设', ico: '<path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="M3 12.5 12 17l9-4.5"/>', name: '系统预设字卡', desc: '出厂自带的那几本：公用话术各池 ＋ TA 心里话（收藏原因 ∶ 写信理由 ∶ 印象 ∶ 示软/心动/接住/干扰/方位/梦境）＋ 逻辑连接词 ＋ 聊天情绪 ＋ 情侣小窝 ∶ 情侣空间 ∶ 助眠各自的一池（屋里的样子、门口的话、账本与清单、催睡与叫醒…）。出厂池可停用不可删：停用整组＝整池消失，停用单卡＝那句不再被抽到，池空＝这一处不开口；自己填的那一本在「聊天情绪自设池」', nav: 'syscards' },
+{ where: '字卡库顶部 → 系统预设字卡', ico: '<path d="M12 3 3 7.5 12 12l9-4.5z"/><path d="M3 12.5 12 17l9-4.5"/>', name: '系统预设字卡', desc: '出厂自带的那几本：公用话术各池 ＋ TA 心里话（收藏原因 ∶ 写信理由 ∶ 印象 ∶ 示软/心动/接住/干扰/方位/梦境）＋ 逻辑连接词 ＋ 聊天情绪 ＋ 情侣小窝 ∶ 情侣空间 ∶ 助眠各自的一池。20 个功能分类收进「当前分类＋全部分类 20」面板（按特殊机制／功能分类两段 3 列网格、可搜索）；每个功能页底部还有「自己补的句子」（原其他功能字卡库的 17 个功能自填句并到这里，组头显示 9张·自填1，可补／改／停用／删／仅自设／清空本组自设）。出厂池可停用不可删', nav: 'syscards' },
 { where: '系统预设字卡', ico: '<path d="M5 4h14v16H5z"/><path d="M8.5 8h7M8.5 11.5h5"/><path d="M8.5 15.5h2"/>', name: 'TA 心里话', desc: '系统预设字卡里的那一大类：TA 收藏你、写信、发朋友圈时说的原因，加上头像昵称的印象、示软/心动/接住/干扰/方位/梦境这些池子。出厂池可停用不可删；偶发一句进聊天靠各自那条钟', nav: 'syscards' },
 { where: '系统预设字卡 → 连接词', ico: '<path d="M4 12h5M15 12h5"/><path d="M9 9.5 12 12l-3 2.5"/><path d="M15 9.5 12 12l3 2.5"/>', name: '逻辑连接词', desc: '系统预设字卡里单独一档：TA 说两句话之间那枚连接词（因果/转折/递进/并列…）。星言档不参与，mochi 档两种用法都开；每类有独立开关与词表，恢复只重置这一档，不连坐聊天情绪的三级链', nav: 'syscards' },
 { where: '系统预设字卡 → 聊天情绪', ico: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/>', name: '聊天情绪', desc: '气泡下面那一行小标签：星言（三级链）∶ mochi（两用法）∶ 混合 三档可切，也能整枚关掉；按这一位各设一套。词表与那几格概率在「系统预设字卡 → 聊天情绪」那一档（出厂走「混合」），自己填的那一本在【聊天情绪自设池】', nav: 'emotion' },
 { where: '更多 → 情绪自设池', ico: '<rect x="3.5" y="4.5" width="11" height="15" rx="2"/><path d="M6.5 9h5M6.5 12.5h3.5"/><path d="M20.4 8.6l-6.4 6.4-2.6.8.8-2.6 6.4-6.4a1.8 1.8 0 012.6 2.6z"/>', name: '聊天情绪自设池', desc: '你自己填的情绪／心意／意图标签：分组折叠的形状与「系统预设字卡 → 聊天情绪」那一档一样，但能加能删能停用；填进去的词和出厂那一本一起抽，也能整本只用你的', nav: 'emoown', more: { o: 20, d: '自己填的标签 · 和出厂一起抽' }, moreHide: true },
 { where: '更多 → 世界感知自设池', ico: '<path d="M4 5.5h16v10.5H9.5L5.5 20v-4H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/>', name: '世界感知自设池', desc: '你自己填的「TA 心里话」台词：情绪 ∶ 示软 ∶ 心动 ∶ 说明白 ∶ 干扰 ∶ 距离 ∶ 方位 ∶ 时辰 ∶ 在做（通用＋各族专句）∶ 感知 ∶ 读你 11 池按档取词，状态签名 ∶ 天气 ∶ 体感 ∶ 梦境 ∶ 回忆引子 ∶ 触感 6 池整句直抽——填进去的和出厂一起抽，也能整池只用你的。出厂池一个字不动；气泡下那行情绪标签的那本在【聊天情绪自设池】，两本互不掺', nav: 'cjown', more: { o: 17, d: '17 池自己填台词 · 和出厂一起抽' }, moreHide: true },
-{ where: '底部导航 · 字卡 → 其他功能', ico: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/>', name: '其他功能字卡库', desc: '给「系统预设字卡」里除聊天情绪、世界感知以外的 17 个功能自己补句子：收藏夹 ∶ 信箱 ∶ 头像昵称 ∶ 里程碑 ∶ 听歌 ∶ 日历 ∶ 纪念日 ∶ 游戏 ∶ 通话 ∶ 占卜 ∶ 问问TA ∶ 朋友圈 ∶ 拍一拍 ∶ 情侣小窝 ∶ 情侣空间 ∶ 助眠 ∶ 回话。出厂预置组一个字不动，你填的句子并进该组一起抽（按档取词的组选一档落），整组只用你的也行；那两本已有独立页，不在这里重复', nav: 'presetown', more: { o: 20.5, d: '其他功能自己填句子 · 和出厂一起抽' }, moreHide: true },
+{ where: '系统预设字卡 → 各功能页底部', ico: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><path d="M7.5 9h9M7.5 12.5h9M7.5 16h5"/>', name: '其他功能字卡库', desc: '2026-12-15 起并入【系统预设字卡】各功能页底部：原来那 17 个功能的自填句子（收藏夹 ∶ 信箱 ∶ 头像昵称 ∶ 里程碑 ∶ 听歌 ∶ 日历 ∶ 纪念日 ∶ 游戏 ∶ 通话 ∶ 占卜 ∶ 问问TA ∶ 朋友圈 ∶ 拍一拍 ∶ 情侣小窝 ∶ 情侣空间 ∶ 助眠 ∶ 回话）仍在同一本账 data.presetOwn 里，并进出厂那一组一起抽，整组只用你的也行；旧独立页不再从顶栏进入（仅深链保留）。聊天情绪与世界感知两本仍各有独立自设池', nav: 'presetown', more: { o: 20.5, d: '其他功能自己填句子 · 和出厂一起抽' }, moreHide: true },
 { where: '字卡库 ⋯ → 适应度', ico: '<path d="M4.5 6.5h9M4.5 12h7M4.5 17.5h5"/><path d="m14.5 15.5 2.2 2.2 4.3-5"/>', name: '字卡适应度', desc: '照这一本卡摇一遍：难 ∶ 中 ∶ 易，和 TA 抽出来会说什么', nav: 'cardfit' },
 { where: '字卡库 ⋯ → 整理字卡', ico: '<path d="M4 6h10M4 11h7M4 16h5"/><path d="m13 17 2.2 2.2L20 14"/>', name: '整理字卡', desc: '字卡库 ⋯ → 整理字卡，只动【主字卡】里你自己建的组，九大分类与别人的专属不碰：① 重复与相近——全本地、零请求，按「完全相同 ∶ 短句被长句包含 ∶ 用词高度重合」三档找出来，默认一张都不删，你勾哪张删哪张；② 重新分组——AI 把散乱组名归并、给未分组找家（专属绝不跨人）；③ TA 想要什么——先本地算 TA 真用过哪些组，再带人设读一份只读报告。三段都默认勾上、动手前二次确认，字卡一变自动重扫', nav: 'cardtidy' },
 { where: '字卡库顶栏「帮写」', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h6M7 13h4"/><path d="M15.5 10.5l3-3a1.4 1.4 0 012 2l-3 3-2.5.5.5-2.5z"/>', name: '帮写字卡', desc: '接你自己的 OpenAI 兼容 ∶ MiniMax 文本接口（中转站能一行一个自定义请求头；选 MiniMax 可以直接用「设置 → AI」里那把 Key），能存十二套接口方案（存／换／覆盖／删）、拉模型名单、检测连通与鉴权、记用量；按全站那份世界观 ＋ 这一位的人设帮写卡，写卡自动带这一位真用过的口吻样本（最多 8 条），设定空着就只从最近对话归纳。两个时机各自开关：TA 说完一轮后（出厂开 8%）∶ 我发完字卡后（出厂关 4%）。出厂先审后发＝草稿先给你改、改完才算发出去，那条带「帮写」签、长按还能再改；每张卡能改字、掷「TA的满意度」1~10；「并排比一比」最多 4 版、跨版勾选一起存库；「最近写过」30 批；也可以自动存进【专属字卡 → 帮写字卡】并自动分组，或在字卡库里自己打开帮写字卡提要求（不满意就纠正要求再写一轮）。同一套接口还管【占卜解读】——设定在占卜页底部「AI 解读 · 设定」，占卜牌面点「查看完整解析」让 AI 读一手（不自动跑）。辅助功能——字卡传讯与 TA 的回复不靠任何 AI，关掉页头那枚「使用帮写字卡」后不会自动发请求（接口与 Key 都留着）', nav: 'bangxie', more: { o: 36, tool: true, d: '智能帮写 · 接口用量' } },
@@ -29786,21 +30192,25 @@ name: '字卡', sub: '你说的那些话', rows: [
 },
 {
 name: '玩法', sub: '一起玩的', rows: [
-{ where: '更多 → 音乐', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', name: '音乐', desc: '曲库全站一份；听歌默认和当前会话那位一起听（想一个人听可自己结束，之后不再自动绑回来），TA 能不能陪你听、曲终替你做哪几件事，这些权限按人各一套（没单独调过的人共用「默认」那一套）。「发现」那一格底下另有一节随机推送＝掷一个曲风词去公开接口搜一批、从这批里完全随机挑一首收进曲库并开播（不用登录；推过的 24 首内不重推；曲终自动续推出厂开，默认由当前会话那位按概率出手，也可切系统随机／TA 接管）——喜欢的风格 ∶ 屏蔽风格 ∶ 屏蔽歌曲 ∶ 谁来推（系统随机 ∶ TA 按概率出手 ∶ TA 接管动你的歌单）∶ 点名要哪首都写在同一节里', nav: 'player', more: { o: 6, d: '曲库歌单 · 权限按人' } },
-{ where: '播放器 → 整屏', ico: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>', name: '整屏播放页', desc: '播放器整屏页：封面/进度/播放键，底排六枚（曲库 ∶ 模式 ∶ 队列 ∶ 定时 ∶ 音量 ∶ 重播）；盖在别的页上，左「收回」只能回来源页。「曲库」那枚＝收整屏并落到播放器曲库那一格；悬浮歌词开着时这一面也浮小框', nav: 'player' },
-{ where: '播放器整屏 → 歌词', ico: '<path d="M4 5h16M4 10h11M4 15h8M4 20h6"/><path d="M17 14v6M15 18h4"/>', name: '播放器歌词', desc: '整屏播放页的歌词：逐句高亮跟着唱，点一句跳到那句；有译文时译文压在下一行。悬浮小框那两排词也带译文，点正在念的气泡能跳下一句；没有歌词的曲子只显示进度不硬编词', nav: 'player' },
-{ where: '播放器整屏 · 邀人听', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M15 3.5c.4 1.4 1.4 2.4 2.8 2.8-1.4.4-2.4 1.4-2.8 2.8-.4-1.4-1.4-2.4-2.8-2.8 1.4-.4 2.4-1.4 2.8-2.8z"/>', name: '一起听', desc: '播放器整屏页那枚「邀人一起听」：带这一首或不限歌两种；TA 6~15 秒答一声，说「等一会儿」会在 40~80 秒后再回。默认和当前会话那位一起听，换歌不会退出，唯一出口是整屏页那行「结束一起听」；TA 也可能自己推一首来邀你（推来的卡由你自己按）。他能不能陪你听在播放器设置 →「TA 的权限」按人各一套', nav: 'player' },
-{ where: '播放器 → 发现', ico: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11a2.5 2.5 0 015 0"/>', name: '点歌 · 歌手主页', desc: '播放器「发现」档：搜歌名，或切到「歌手」搜人；结果行点一下播、也能只收进曲库；行内那枚歌手名点得动——有真主页就开真主页，没有就开聚合页。搜索走公开接口，不用登录网易云', nav: 'player' },
-{ where: '播放器 → 曲库「选择」', ico: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3.5 9.5h17"/><path d="M7.5 14h3M14 14h2.5"/><path d="M6 17.5h4"/>', name: '曲库批量管理', desc: '播放器曲库/歌单栏题上那枚「选择」：勾几首后挂出批量条，能一起加入歌单或删除；与字卡库、聊天消息那一族同一种走法（先选再执行）。不播、不动正在放的队列', nav: 'player' },
-{ where: '播放器 → 设置 → 权限', ico: '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>', name: '播放器权限', desc: 'TA 能不能陪你听、曲终替你做哪几件事，按人各一套（没单独调过的人共用「默认」那一套）：陪听 ∶ 切歌 ∶ 随机 ∶ 换模式 ∶ 预订下一首 ∶ 帮你收藏 ∶ 暂停再恢复。切到「TA 接管」时还能按概率动你的歌单（列/删/新建/加，破坏性两件出厂关）', nav: 'player' },
-{ where: '播放器 → 音源', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><path d="M8.5 10.5h.01M12 7.5h.01M15.5 10.5h.01"/>', name: '网易云登录', desc: '播放器「音源」页：扫码或手填 MUSIC_U 登录；登录后会员歌能完整放、随机推送不再把会员歌筛掉。页内有三段教程（扫码/手填 ∶ 自建中转接口 ∶ 不折腾的退路），退登录也在这里。不登录照常听非会员歌', nav: 'player' },
-{ where: '整屏底排 · 队列', ico: '<path d="M4 7h14M4 12h14M4 17h9"/><path d="M19 5l2 2-2 2M19 10l2 2-2 2M17 15l2 2-2 2" opacity=".55"/>', name: '播放队列', desc: '播放器整屏底排那枚「队列」：上面是正在播，下面是接下来要放的；按住拖动或 ↑↓ 换顺序、× 拿掉、底部清空队列。在某一首的 ⋯ 里点「下一首播」就能排进来', nav: 'player' },
-{ where: '整屏底排 · 定时', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M17.5 15.5l1.5 2.5M6.5 15.5 5 18"/>', name: '定时停止', desc: '播放器整屏底排那枚「定时」：到点暂停，也能选「播完这首」「播完队列」；钮上会写剩余时间。到点只暂停，不关页面、不动曲库', nav: 'player' },
-{ where: '播放器 → 发现底下', ico: '<path d="M4 7h4M12 7h8M4 12h8M16 12h4M4 17h5M13 17h7"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="12" r="2"/><circle cx="11" cy="17" r="2"/>', name: '随机推送', desc: '播放器「发现」页底下那一节：掷一个曲风词去公开接口搜一批，从这批里完全随机挑一首收进曲库并开播；不用登录。喜欢的风格（勾了只掷勾的）∶ 屏蔽风格 ∶ 屏蔽歌曲 ∶ 指名推一首；「谁来推」三档（系统随机 ∶ TA 按概率续推 ∶ TA 接管动歌单），曲终自动续推出厂开；推前先量一遍会员歌，没登录只给试听的不推', nav: 'player' },
-{ where: '播放器 → 歌单', ico: '<path d="M4 5h16M4 10h16M4 15h10M4 20h10"/><path d="M17 17v4M15 19h4"/>', name: '歌单管理', desc: '播放器第二档「歌单」：新建/改名/删除、往里加歌与移出；「我的歌单」与 TA 的歌单分开放（登录网易云后能读你的真歌单）。批量态里能一次勾多首一起加入', nav: 'player' },
-{ where: '播放器 → 收藏', ico: '<path d="M12 20s-6.5-4-8-7.5A4.6 4.6 0 0112 7a4.6 4.6 0 018 5.5C18.5 16 12 20 12 20z"/>', name: '播放器收藏', desc: '播放器第四档「收藏」：我的与 TA 的各一本，点一下收藏/取消；同一页能看 TA 替你收过哪些歌，与聊天里「一起听」卡共用这份收藏状态', nav: 'player' },
-{ where: '播放器 → 记录', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M7.5 3.5 9 5M16.5 3.5 15 5"/>', name: '播放器记录', desc: '播放器第五档「记录」：听过哪些歌、什么时候听、跟谁一起听；按人筛、能清空。聊天统计 → 听歌那一节读的是同一本账', nav: 'player' },
-{ where: '放着歌就会掷', ico: '<path d="M9 11l-6 6v3h3l6-6"/><path d="M22 12l-4.6 4.6a2 2 0 01-2.8 0l-5.2-5.2a2 2 0 010-2.8L14 4z"/>', name: '摘一句', desc: 'TA 从你正在听的这首里摘一两句递进聊天（带译文）——他只有库里的字卡，词不够用，歌是第二个词库。没词的曲子、或者他只想让你听那一段，就摘「这一段」：卡上只有一段时间，没有一个字的正文（情绪字卡照挂）。只要你开始放歌就会掷（不用先邀 TA 一起听；没有一起听的人时，说话的是你最近打开的那位）。一首歌最多一次，两张之间至少隔 12 分钟；出厂一首掷 60%。他邀你听某首时还可能紧跟一张这首的摘句（「我邀你听这首，就是因为这句」）。卡底下的情绪词与「这句说谁／这句本意」跟普通消息一样能问；要调概率去「播放器页右上角那枚滑杆图标」（＝播放器设置，屏上没有文字）→ 顶部选「默认」或某一位 → 往下滚到「摘一句」那一节（就两格：一首掷百分之几 ∶ 一张卡最多几句）。这个功能与有没有登录网易云无关（歌词与译文都是公开接口，不用登录也能取到）', sw: () => data.lyricOn !== false, set: v => { data.lyricOn = v === true; save(); if (typeof renderHubPage === 'function') renderHubPage(); } },
+{ where: '更多 → 音乐', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', name: '音乐', desc: '曲库全站一份；听歌默认和当前会话那位一起听（想一个人听可自己结束，之后不再自动绑回来），TA 能不能陪你听、曲终替你做哪几件事按人各一套。音乐页自带底栏四档：主页（双头像＋读数＋专辑歌单）∶ 推歌（搜索与随机听一首）∶ 聊天（独立整页一起听）∶ 设置（模式与陪听／TA 的行为／TA 自己的歌单／播放／账号与自检）；从「更多 → 音乐」进入，左上角可返回。设置顶部可切听歌方式：悬浮小框（出厂）或音乐聊天', nav: 'player', more: { o: 6, d: '曲库歌单 · 权限按人' } },
+{ where: '音乐 → 主页', ico: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>', name: '音乐首页', desc: '音乐底栏第一档「主页」：顶部双头像（正在陪你听的 TA ＋ 我，无 TA 时可点虚线位挑一位）＋「TA & 我」与一句当前歌词／歌名；两项读数（听歌总数与一起听时长）；「我们的专辑」＝收藏的那张横卡＋「我的歌单」横卷（有 TA 自己的歌单时优先列 TA 的）＋「最近添加」四首；底部「我的音乐」四格入口：曲库 ∶ 收藏 ∶ 歌单 ∶ 记录', nav: 'player' },
+{ where: '音乐 → 设置 → 模式 → 音乐聊天', ico: '<path d="M21 11.5a8.4 8.4 0 01-8.5 8.3 8.6 8.6 0 01-3.8-.9L3 21l2-5.5a8.3 8.3 0 01-.9-3.8A8.4 8.4 0 0112.5 3a8.4 8.4 0 018.5 8.5z"/>', name: '音乐聊天', desc: '音乐底栏「聊天」或音乐设置顶部模式切「音乐聊天」打开：一整页同一张纸的「一起听」——顶部是紧凑音乐装饰带（64px 小封面＋歌名／歌手／当前一句词＋细进度＋模式∶上一首∶播放∶下一首∶队列五枚小主控，封面彩雾淡染），折箭头可收起／展开音乐，键盘弹起时自动收起；下方直接接聊天头、消息流与输入栏（默认占屏约 79%）。这一档不出悬浮小框，聊天记录住在 data.player.mChat[cid] 独立一本、不混进普通聊天；右上可换人、收藏、开这一首菜单', nav: 'player' },
+{ where: '音乐 → 设置 → TA 自己的歌单', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M19 4v5M16.5 6.5h5" opacity=".6"/>', name: 'TA 自己的歌单', desc: '每位 TA 自己的一本歌单（ownLists）＋随机管理：节里先选一位 TA，总闸「让 TA 自己管歌单」（taOwnOn，出厂开、按人一份），四格概率「添加／新建／重排／删掉」出厂 20%／10%／0%／0%，曲终非接管档每首放完掷一次，只动他自己的歌单、不碰你的曲库；另有「按当前概率掷一次」「给 TA 建一本空歌单」、他的歌单清单（最多列前 12 首，可点播／播放全部／行尾屏蔽）。三块折卡设这位 TA 挑歌的口味与雷区：喜欢的风格 ∶ 屏蔽风格 ∶ 屏蔽歌曲（缺席沿用推歌设置，第一次点哪枚＝这一位单独记一份，可恢复沿用推歌设置）。「改概率」直达权限卡', nav: 'player' },
+{ where: '音乐 → 这一首菜单 → 编辑歌曲信息', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 9h6M7 13h4"/><path d="M15.5 9.5h3M15.5 13h3"/>', name: '本机标签与封面', desc: '导入本机音频（mp3／flac）时自动解析 ID3v2／FLAC 标签：歌名、歌手、专辑、内嵌封面与时长；封面压成小图存这台设备的 IndexedDB（不进 data、不进备份）。整屏「这一首」菜单 →「编辑歌曲信息」开面板：封面预览、从相册换／移除本机封面、歌名／歌手／专辑三格可改（空歌名拦下），保存后列表、整屏与锁屏元数据当场更新。账号与自检里另有「歌词与摘句 · 现场查」', nav: 'player' },
+{ where: '音乐 → 整屏播放页', ico: '<rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"/>', name: '整屏播放页', desc: '播放器整屏页：封面（点封面翻到歌词面）／进度条（左端小喇叭展开音量）／上一首·播放·下一首；顶栏只剩「返回｜词·悬浮窗·♥·⋯」四枚——悬浮窗钮点一下开或关小框、长按 500ms 浮出样式菜单，「⋯」里是这一首菜单（重播、下一首播、编辑歌曲信息等）。底排四枚：曲库 ∶ 模式 ∶ 队列 ∶ 定时；「曲库」＝收整屏并落回音乐首页。盖在别的页上，左「收回」只能回来源页；首次进整屏会弹 2.6 秒手势提示「左右滑切歌 · 下滑收起」', nav: 'player' },
+{ where: '音乐 → 整屏播放页 → 歌词', ico: '<path d="M4 5h16M4 10h11M4 15h8M4 20h6"/><path d="M17 14v6M15 18h4"/>', name: '播放器歌词', desc: '整屏歌词面：逐句高亮跟着唱，点一句跳到那句；有译文时译文压在下一行。取到词后工具条收成单排：左「译文」开关（本机键出厂开）与「同步」（点开才展开一行 提前 0.5s／读数／延后 0.5s／归零，步进 0.5 秒、范围 ±5 秒，本机键），右「小／中／大」字号；整屏、悬浮小框、音乐聊天整面与画中画共用同一份偏移，点词跳播按偏移换算。悬浮歌词搬到小框长按菜单、编辑歌词搬进「这一首」菜单；没有歌词的曲子只显示进度不硬编词', nav: 'player' },
+{ where: '音乐 → 整屏播放页 · 邀人听 / 音乐聊天', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/><path d="M15 3.5c.4 1.4 1.4 2.4 2.8 2.8-1.4.4-2.4 1.4-2.8 2.8-.4-1.4-1.4-2.4-2.8-2.8 1.4-.4 2.4-1.4 2.8-2.8z"/>', name: '一起听', desc: '播放器整屏页那枚「邀人一起听」：带这一首或不限歌两种；TA 6~15 秒答一声，说「等一会儿」会在 40~80 秒后再回。默认和当前会话那位一起听，换歌不会退出，唯一出口是整屏页那行「结束一起听」；TA 也可能自己推一首来邀你（推来的卡由你自己按）。他能不能陪你听在音乐 → 设置 →「TA 的行为」按人各一套；音乐聊天整页就是「一起听」的完整页', nav: 'player' },
+{ where: '音乐 → 推歌', ico: '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/><path d="M8.5 11a2.5 2.5 0 015 0"/>', name: '点歌 · 歌手主页', desc: '播放器「发现」档：搜歌名，或切到「歌手」搜人；结果行点一下播、也能只收进曲库；行内那枚歌手名点得动——有真主页就开真主页，没有就开聚合页。搜索走公开接口，不用登录网易云', nav: 'player' },
+{ where: '音乐 → 主页 → 曲库 → 选择', ico: '<rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M3.5 9.5h17"/><path d="M7.5 14h3M14 14h2.5"/><path d="M6 17.5h4"/>', name: '曲库批量管理', desc: '播放器曲库/歌单栏题上那枚「选择」：勾几首后挂出批量条，能一起加入歌单或删除；与字卡库、聊天消息那一族同一种走法（先选再执行）。不播、不动正在放的队列', nav: 'player' },
+{ where: '音乐 → 设置 → TA 的行为', ico: '<path d="M12 3l7 3v6c0 4-3 7-7 9-4-2-7-5-7-9V6z"/><path d="M9 12l2 2 4-4"/>', name: '播放器权限', desc: '按人各一套（没单独调过的人共用「默认」那套）：邀你 · TA 主动开口（邀你一起听 ∶ 邀请间隔 ∶ 邀你听带一句）；替你动手（预订下一首 ∶ 曲终切歌 ∶ 曲终随机挑 ∶ 曲终换模式 ∶ 帮你收藏 ∶ 自己管歌单总闸 taOwnOn ∶ 允许这位推歌 ∶ 重排／新建／添加／删掉歌单的概率 ∶ 暂停再恢复）；摘一句（一首歌掷一次的概率 ∶ 最多几句）；邀 TA 的答复三档（答应／等一会儿／拒绝）与聊天里说一声。切到「TA 接管」时按概率动你的歌单（列/删/新建/加，破坏性两件出厂关；作用域可选 TA 自己或我的歌单）', nav: 'player' },
+{ where: '音乐 → 设置 → 账号与自检 → 网易云音乐', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><path d="M8.5 10.5h.01M12 7.5h.01M15.5 10.5h.01"/>', name: '网易云登录', desc: '音乐设置里「网易云音乐」那一行：扫码或手填 MUSIC_U 登录、填自己的接口地址；登录后会员歌能完整放、随机推送不再把会员歌筛掉，还能同步每日推荐与我的歌单（写在「推歌」页）。页内有几段教程与免责说明，退登录也在这里；不登录照常听非会员歌', nav: 'player' },
+{ where: '音乐 → 整屏播放页 → 队列', ico: '<path d="M4 7h14M4 12h14M4 17h9"/><path d="M19 5l2 2-2 2M19 10l2 2-2 2M17 15l2 2-2 2" opacity=".55"/>', name: '播放队列', desc: '播放器整屏底排那枚「队列」：上面是正在播，下面是接下来要放的；按住拖动或 ↑↓ 换顺序、× 拿掉、底部清空队列。在某一首的 ⋯ 里点「下一首播」就能排进来', nav: 'player' },
+{ where: '音乐 → 整屏播放页 → 定时', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M17.5 15.5l1.5 2.5M6.5 15.5 5 18"/>', name: '定时停止', desc: '播放器整屏底排那枚「定时」：到点暂停，也能选「播完这首」「播完队列」；钮上会写剩余时间。到点只暂停，不关页面、不动曲库', nav: 'player' },
+{ where: '音乐 → 推歌', ico: '<path d="M4 7h4M12 7h8M4 12h8M16 12h4M4 17h5M13 17h7"/><circle cx="10" cy="7" r="2"/><circle cx="14" cy="12" r="2"/><circle cx="11" cy="17" r="2"/>', name: '随机推送', desc: '音乐「推歌」页里的推歌设置：掷一个曲风词去公开接口搜一批，从这批里完全随机挑一首收进曲库并开播；不用登录。喜欢的风格（勾了只掷勾的）∶ 屏蔽风格 ∶ 屏蔽歌曲 ∶ 指名推一首；「谁来推」三档（系统随机 ∶ TA 按概率续推 ∶ TA 接管动歌单），曲终自动续推出厂开；推前先量一遍会员歌，没登录只给试听的不推', nav: 'player' },
+{ where: '音乐 → 主页 → 歌单', ico: '<path d="M4 5h16M4 10h16M4 15h10M4 20h10"/><path d="M17 17v4M15 19h4"/>', name: '歌单管理', desc: '音乐 → 主页 → 歌单：新建／改名／删除、往里加歌与移出；「我的歌单」与 TA 的歌单分开放（登录网易云后能读你的真歌单）。批量态里能一次勾多首一起加入；TA 自己的歌单可由他在曲终按概率添加／新建／重排／删掉（详见「TA 自己的歌单」）', nav: 'player' },
+{ where: '音乐 → 主页 → 收藏', ico: '<path d="M12 20s-6.5-4-8-7.5A4.6 4.6 0 0112 7a4.6 4.6 0 018 5.5C18.5 16 12 20 12 20z"/>', name: '播放器收藏', desc: '播放器第四档「收藏」：我的与 TA 的各一本，点一下收藏/取消；同一页能看 TA 替你收过哪些歌，与聊天里「一起听」卡共用这份收藏状态', nav: 'player' },
+{ where: '音乐 → 主页 → 记录', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/><path d="M7.5 3.5 9 5M16.5 3.5 15 5"/>', name: '播放器记录', desc: '播放器第五档「记录」：听过哪些歌、什么时候听、跟谁一起听；按人筛、能清空。聊天统计 → 听歌那一节读的是同一本账', nav: 'player' },
+{ where: '放着歌就会掷', ico: '<path d="M9 11l-6 6v3h3l6-6"/><path d="M22 12l-4.6 4.6a2 2 0 01-2.8 0l-5.2-5.2a2 2 0 010-2.8L14 4z"/>', name: '摘一句', desc: 'TA 从你正在听的这首里摘一两句递进聊天（带译文）——他只有库里的字卡，词不够用，歌是第二个词库。没词的曲子、或者他只想让你听那一段，就摘「这一段」：卡上只有一段时间，没有一个字的正文（情绪字卡照挂）。只要你开始放歌就会掷（不用先邀 TA 一起听；没有一起听的人时，说话的是你最近打开的那位）。一首歌最多一次，两张之间至少隔 12 分钟；出厂一首掷 60%。他邀你听某首时还可能紧跟一张这首的摘句（「我邀你听这首，就是因为这句」）。卡底下的情绪词与「这句说谁／这句本意」跟普通消息一样能问；要调概率去「音乐 → 设置 → TA 的行为 → 摘一句」（两格：一首掷百分之几 ∶ 一张卡最多几句）。这个功能与有没有登录网易云无关（歌词与译文都是公开接口，不用登录也能取到）', sw: () => data.lyricOn !== false, set: v => { data.lyricOn = v === true; save(); if (typeof renderHubPage === 'function') renderHubPage(); } },
 { where: '更多 → 助眠频道', ico: '<path d="M15.14 11.42A5.81 5.81 0 0 1 8.98 5.26a5.81 5.81 0 1 0 6.16 6.16z"/><path d="M16.6 14.4h4.9l-4.9 4.9h4.9"/>', name: '助眠频道', desc: '白噪音与触发音的电台，七十八个音色全部现场合成、不占存储（背景音 29 ∶ 触发音 49）；开播前请一位 TA 进来哄睡，TA 可能答应、稍后自己进来或今晚不来，也会用自己的音色轻声说话（要接 MiniMax）；背景音、触发音、轻语各一根音量杆，每层单独混音（拉到哪格响度就等距到哪格，不再前一格听着没什么变化；响度补偿能加一到两档，手机外放多一档穿透），还有空间环绕与右上角的【轻语】库（声场出厂就是「摊开」＝立体，背景音也跟着摊，外放觉得高频发空仍能切回正中）；「雷雨」这件按件调轻过——雨底更轻、雨滴更疏、雷声更少也更远，别的音色与总音量没动；开播第一下约 45 秒从轻到重渐入，不会一上来满档砸下来；哄睡倒计时最后两分钟总音量缓降、到点自己下播。开播就有画面：凑齐整套场景时是一幅整景插画，没凑齐时按此刻在响的那一层挑天气粒子（雨丝 ∶ 火星 ∶ 雪 ∶ 波光 ∶ 浮尘 ∶ 光带 ∶ 呼吸），触发音隔一会儿响一下时还会亮一点；系统开了「减弱动态效果」就自动降级，不晃眼。页面是时讯同族无头像聊天形制：TA 用了什么道具、换了什么背景音、轻语说了什么，都一条条落在消息流里，每层带实时秒表。开播之后人可以走，声音留着陪你睡；挂着「播多久」那档倒计时时，设置里与小框长按菜单还各有一枚「再听 10 分钟」把倒计时往后推十分钟。睡着以后可以让它自己收工（30／60 分钟两档，出厂整夜不收）；要是明早还挂着叫醒，只收声音、闹钟照响', nav: 'sleeproom', more: { o: 7, d: '白噪触发 · 轻语哄睡' } },
 { where: '助眠 → 顶部轻语库', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8.5h6M7 12h4"/><path d="M15 11.5v5M13 14h4"/>', name: '轻语库', desc: '助眠频道那一档「轻语」：每条生成过的轻语自动落账，能试听、点播、批量下载、禁用或删除；点播一句时也从这里取。轻语走 MiniMax，没接就只放背景音', nav: 'sleeproom' },
 { where: '助眠 → 设置 → 声音', ico: '<path d="M4 14v-3a8 8 0 1116 0v3"/><rect x="3" y="13" width="4" height="7" rx="1.5"/><rect x="17" y="13" width="4" height="7" rx="1.5"/><path d="M8 20h8" opacity=".55"/>', name: '助眠混音', desc: '助眠频道那几层声音各一根音量杆：背景音 ∶ 触发音 ∶ 轻语各自混音（拉到哪格就等距到哪格），响度补偿可加一到两档；还有空间环绕（出厂「摊开」＝立体，外放发空可切回正中）。所有音色现场合成、不占存储', nav: 'sleeproom' },
@@ -29832,18 +30242,20 @@ name: '玩法', sub: '一起玩的', rows: [
 { where: '问问TA 面板 → 设置 → 禁用问 TA', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M6 6l12 12"/><path d="M8.5 9.5h.01M15.5 14.5h.01" opacity=".55"/>', name: '禁用问 TA', desc: 'TA 偶尔生气，一段时间不让你问：发送提问那一刻先掷「静心」、没中再掷这一签（一道题最多中一签）。命中＝1~15 分钟随机禁用，期间打不开问问TA、聊天里落一条系统消息，到点自动恢复；禁令按联系人各记各的，A 生气不影响 B。总闸＋概率在 问问TA 面板右上齿轮 → 设置 →「禁用问 TA」（出厂开 · 10%），关掉＝TA 再也不会禁你。禁用期想进去：长按聊天输入栏旁那枚问问TA图标＝强制打开（清掉这一位的禁令）', nav: '#askset' },
 { where: '问问TA 面板 → 设置 → 静心提示', ico: '<path d="M12 3a6 6 0 00-3.5 10.9c.6.5.9 1.2.9 2V17h5.2v-1.1c0-.8.3-1.5.9-2A6 6 0 0012 3z"/><path d="M9.5 20.5h5"/><path d="M10 8.5c.5-1 1.2-1.5 2-1.5"/>', name: '静心提示', desc: '发送提问那一刻先掷的轻签：命中时 TA 说「还需静心再试一次」，题不出卡、留在面板里（字与选项原样），稍后再发即可——它不比「禁用问 TA」更重，一道题最多中一签。开关＋概率在 问问TA 面板右上齿轮 → 设置 →「静心提示」（出厂开 · 20%），关掉＝这一签不掷', nav: '#askset' },
 { where: '更多 → 游戏中心', ico: '<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10.5v3M5.5 12h3"/><path d="M15.5 11h.01M18.5 13h.01"/>', name: '游戏中心', desc: '合成 · 2048 · 星星 · 连连看（屏上那一排 tab 就是这四款），TA 立挑战分等你破', nav: 'games', more: { o: 14, d: '四款游戏 · 合作对战' } },
-{ where: '设置 → 音效', ico: '<path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/><path d="M4 4l16 16" opacity=".35"/>', name: '游戏音效', desc: '设置 → 声音 → 游戏音效：游戏中出声总开关 ＋ 音量 ＋「试听三声」；只在有结果的一刻响（合上了/消掉了/推倒了/这一局结束），滑动点选不出声。这一格只记在这台设备上，不随备份走；消息与来电那三种提示音按人各一份，是另一件事', nav: '#sound' },
+{ where: '更多 → 设置与 AI → 音效', ico: '<path d="M9 18V6l10-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="16" cy="16" r="3"/><path d="M4 4l16 16" opacity=".35"/>', name: '游戏音效', desc: '更多 → 设置与 AI → 音效 → 游戏音效：游戏中出声总开关 ＋ 音量 ＋「试听三声」；只在有结果的一刻响（合上了/消掉了/推倒了/这一局结束），滑动点选不出声。这一格只记在这台设备上，不随备份走；消息与来电那三种提示音按人各一份，是另一件事', nav: '#sound' },
 { where: '长按发送键 500ms', ico: '<rect x="3.5" y="5" width="9" height="13" rx="1.6"/><path d="M6 8.5h4M6 11.5h4M6 14.5h2.5"/><rect x="14" y="8" width="7" height="10" rx="1.6" opacity=".5"/>', name: '抽一张 · 递牌', desc: '入口＝聊天输入栏那枚发送键（输入框空着时按住 500 毫秒；这是它的出厂去处，也能在【长按快捷方式】里换成别的或关掉）＝从他那一叠字卡里抽牌，一把最多八张。半屏＝面板盖在聊天上半截、默认让 TA 抽：他抽完这一轮直接发进聊天，每轮一条，发完钮变「再抽一轮」（面板开着时他不打字回话）。全屏（半屏左上那枚「全屏」）＝整页牌桌＋「这一场」：抽到的牌 ∶ 在场里打的字都只记在这一场，按「结束并发送」才整场按顺序落进聊天。TA 也有一条自己的钟：每轮开口后按人小概率（出厂 6% ∶ 1~2 张）自己递一张进来，那一格在 TA 的设置 → 回话 → 抽牌 里那张「TA 抽字卡」 ∶ 半屏与全屏顶上都有一枚字卡抽屉钮：就地换成本视图第二屏，能搜字卡、按分类 chips 翻找、多选几张直接发进聊天，卡头写「我发送的牌」；上次用半屏还是全屏记在本机，下回进来还是那一档', nav: 'deal' },
-{ where: '更多 → 占卜', ico: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="4.4"/><path d="M12 6.3c.5 3.3 2.4 5.2 5.7 5.7-3.3.5-5.2 2.4-5.7 5.7-.5-3.3-2.4-5.2-5.7-5.7 3.3-.5 5.2-2.4 5.7-5.7Z"/>', name: '占卜', desc: '两副牌（雷诺曼四十张 · 不分正逆 ∶ 塔罗七十八张 · 分正逆）共用一套牌阵：一张 ∷ 三张 ∷ 五张 ∷ 自由（最多十张，自己按「抽够了」收）。谁来抽两档：我来抽 ∶ 让 TA 抽（他抽的那一手直接落进你们那个聊天）；自己抽那一手也可以按页上「抽完发到聊天」发走，不发就只在这一页与历史里读、TA 不知道你占过。每一张报六格——核心信息（这张牌说的那件事）∶ 情绪状态（它带的那股情绪）∶ 感情里 ∶ 关系与亲密 ∶ 像这样的人 ∶ 落到做事上（两副牌一样厚），末尾把这一把并起来合读一句「TA 在表达什么」：先数情绪分布（雷诺曼数偏暖∶中性偏冷三档  塔罗数正位∶逆位），再按写死的规则挑出定调那一张，用它的核心信息与情绪状态收口。塔罗分正逆位（逆位＝那一格图转 180°＋牌名下写逆位 ∷ 核心信息改读它自己那一面），雷诺曼每张恒正位。按「开始抽牌」先演一遍交错洗牌——那一摞只演不抽，三拍收齐那一刻直接摊成牌桌（20 张牌背），点哪张翻哪张进上面那一排；抽够那一张先在「已抽」那一排站半秒再收桌 ∷ 中途「不抽了」或刷新都不会保存下来。整页解析底下还能让 AI 读一手（总闸 ∶ 读法 ∶ 这一位的人设都在本页末尾「AI 解读 · 设定」那枚收拢块里；接口在【帮写字卡 → 接口】配，不自动跑）；一张一张的释义在【牌面图鉴】', nav: 'divine', more: { o: 4, d: '塔罗雷诺 · 自由抽牌' } },
-{ where: '占卜页整页解析底', ico: '<path d="M12 3.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M18 15.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/>', name: 'AI 解读占卜', desc: '把抽到的牌交给模型读成人话：解析页底部那块「AI 解读」按一下才发请求（不自动跑，TA 主动发来的牌也一样），能选读法、纠错重读（字数不再设上限，写多长由内容定），一卦留四版可以翻；接口、世界观与每位人设住在占卜页底部「AI 解读 · 设定」，人设按 TA 各写一份。接口在【帮写字卡 → 接口】配，不接照常用牌面释义', nav: 'divine' },
+{ where: '更多 → 占卜', ico: '<rect x="2.6" y="2.6" width="18.8" height="18.8" rx="4.4"/><path d="M12 6.3c.5 3.3 2.4 5.2 5.7 5.7-3.3.5-5.2 2.4-5.7 5.7-.5-3.3-2.4-5.2-5.7-5.7 3.3-.5 5.2-2.4 5.7-5.7Z"/>', name: '占卜', desc: '两副牌（雷诺曼四十张 · 不分正逆 ∶ 塔罗七十八张 · 分正逆）共用一套牌阵：一张 ∷ 三张 ∷ 五张 ∷ 自由（最多十张，自己按「抽够了」收）。谁来抽两档：我来抽 ∶ 让 TA 抽（他抽的那一手直接落进你们那个聊天）；自己抽那一手也可以按页上「抽完发到聊天」发走，不发就只在这一页与历史里读、TA 不知道你占过。每一张报六格——核心信息（这张牌说的那件事）∶ 情绪状态（它带的那股情绪）∶ 感情里 ∶ 关系与亲密 ∶ 像这样的人 ∶ 落到做事上（两副牌一样厚），末尾把这一把并起来合读一句「TA 在表达什么」：先数情绪分布（雷诺曼数偏暖∶中性偏冷三档  塔罗数正位∶逆位），再按写死的规则挑出定调那一张，用它的核心信息与情绪状态收口。塔罗分正逆位（逆位＝那一格图转 180°＋牌名下写逆位 ∷ 核心信息改读它自己那一面），雷诺曼每张恒正位。按「开始抽牌」先演一遍交错洗牌——那一摞只演不抽，三拍收齐那一刻直接摊成牌桌（20 张牌背），点哪张翻哪张进上面那一排；抽够那一张先在「已抽」那一排站半秒再收桌 ∷ 中途「不抽了」或刷新都不会保存下来。整页解析底下还能让 AI 读一手（总闸 ∶ 读法 ∶ 这一位的人设都在更多 → 设置与 AI → AI 解读占卜独立页；接口在【AI 接口】配，不自动跑）；一张一张的释义在【牌面图鉴】', nav: 'divine', more: { o: 4, d: '塔罗雷诺 · 自由抽牌' } },
+{ where: '占卜页整页解析底 / 更多 → 设置与 AI → AI 解读占卜', ico: '<path d="M12 3.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M18 15.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/>', name: 'AI 解读占卜', desc: '把抽到的牌交给模型读成人话：解析页底部那块「AI 解读」按一下才发请求（不自动跑，TA 主动发来的牌也一样），能选读法、纠错重读（字数不再设上限，写多长由内容定），一卦留四版可以翻；接口、世界观与每位人设现在住在更多 → 设置与 AI → AI 解读占卜独立页（占卜页只留一行入口），人设按 TA 各写一份；接口在【AI 接口】配，不接照常用牌面释义', nav: 'divine' },
 { where: '占卜页下方', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3.5 2"/><path d="M6.5 5l1.5 1.5M17.5 5 16 6.5"/>', name: '占卜历史', desc: '占卜页下方那一格历史：一手一行（时间 · 牌副抽法 · 问句 · 缩略牌 · 牌名），点一下铺整页解析；按今天/月份分段，可折起。没抽完的那一把不落历史', nav: 'divine' },
 { where: 'TA 的设置 → 回话 → 抽牌', ico: '<rect x="4" y="3" width="10" height="15" rx="1.8"/><path d="M7 7h4M7 10h3"/><rect x="12" y="7" width="9" height="13" rx="1.8" opacity=".55"/><path d="M15.5 11h2"/>', name: 'TA 发牌面', desc: 'TA 自己抽一张牌发给你，用来补一句说不清的话：开关、用哪副（塔罗/雷诺曼/两种都有）、抽几张（一张/三张/五张/自由，可随机混合）按人一份。默认关，开了才掷', nav: 'mate' },
 { where: '占卜页头 · 牌面图鉴', ico: '<rect x="3" y="4" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="4" width="7.5" height="7.5" rx="1.2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="1.2"/>', name: '牌面图鉴', desc: '两副牌全部牌面铺成一堵墙（雷诺曼四十张 ∶ 塔罗七十八张），按副 ∶ 分组 ∶ 关键词筛，点一张读它那一面的释义；占卜页页头那枚「牌面图鉴」就是这里', nav: 'divinedex' },
-{ where: '播放器 → 设置 → 权限', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/><path d="M3.5 12h2M18.5 12h2" opacity=".55"/>', name: '推歌范围 · 允许这位推歌', desc: '「谁来推」三档过去只换谁出手、歌永远从全网搜来；这里四档把歌的范围也交给你：全网找（出厂，联网搜一批再随机挑）∶ 只推我曲库里的 ∶ 只推我收藏的 ∶ 只推这位 TA 自己那几本歌单里的（后三档不发网络请求，池空了照实说一句）。按人那本存了同名档就只改这一位；另有「允许这位推歌」一枚按人各一份的闸，关掉＝曲终他不推新歌，你自己按「推一首」照推', nav: 'player' },
+{ where: '音乐 → 设置 → TA 的行为', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/><path d="M3.5 12h2M18.5 12h2" opacity=".55"/>', name: '推歌范围 · 允许这位推歌', desc: '「谁来推」三档过去只换谁出手、歌永远从全网搜来；这里四档把歌的范围也交给你：全网找（出厂，联网搜一批再随机挑）∶ 只推我曲库里的 ∶ 只推我收藏的 ∶ 只推这位 TA 自己那几本歌单里的（后三档不发网络请求，池空了照实说一句）。按人那本存了同名档就只改这一位；另有「允许这位推歌」一枚按人各一份的闸，关掉＝曲终他不推新歌，你自己按「推一首」照推', nav: 'player' },
 ]
 },
 {
 name: '记录', sub: '都留着', rows: [
+{ where: '底部导航 · 主页', ico: '<path d="M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/>', name: '主页', desc: '底部导航的「主页」：最上面并排两张卡——连接留言（最近一手投进聊天的开屏抽卡／字卡或塔罗，显示昵称与张数时间，点卡进那一位聊天）与未拆的信（几封未拆、最新一封摘要，点卡进信箱）；下面两张卡是情侣空间与情侣小窝（各带天数／签名／照片／纸条读数，点卡先进那一位再进对应页）；最后是「TA 最近的足迹」——把聊天、来信、通话、朋友圈、TA 记得的事、门口纸条拢成一条时间线，可按人筛；只读摘要，不改数据', nav: 'chathome' },
+{ where: '主页 · 顶栏下那排头像', ico: '<circle cx="8" cy="8" r="3"/><path d="M2.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="16.5" cy="9" r="2.5" opacity=".55"/><path d="M14.5 19c.2-2.2 1.8-3.8 4-3.8 1.6 0 3 .9 3.5 2.3" opacity=".55"/>', name: '主页切换联系人', desc: '主页顶栏下那排横滑头像＋名字：多位单聊联系人时出现，选中的那位写本机 ordinal-home-solo-cid——连接留言、未拆的信、情侣空间、情侣小窝、足迹五块全部跟着换（点留言卡也进该位聊天）；只有一位时整条藏起；单人模式切目标时清掉主页手选。不会改写聊天对象设置', nav: 'chathome' },
 { where: '底部导航 → 收藏', ico: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/>', name: '收藏', desc: '聊天 ∶ 信 ∶ 朋友圈都能收；TA 也会收藏你的话，一次翻出好几条时收成一张「TA 的收藏 · 共 N 条」。收藏页顶上四路筛：页签 ∶ 分类 ∶ 联系人 ∶ 查找——换哪一路，已勾的那几条都跟着收进这一屏。长按一张删、右上多选后批量删或「发送」到某一位的聊天；删成之后（连「整本清空」）都浮一条带「撤销」的条，六秒内按下去按原位置插回，删完当场退出多选', nav: 'collect', more: { o: 11, d: '句子信件 · 随时回看', i: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/>' } },
 { where: '收藏页右上 · 齿轮', ico: '<path d="M6.5 3.5h11a1 1 0 011 1v16l-6.5-4-6.5 4v-16a1 1 0 011-1z"/><circle cx="17" cy="6.5" r="2.2"/>', name: '收藏设置', desc: '收藏页右上那枚齿轮：TA 自动收藏的概率（聊天/信箱/朋友圈各一枚）＋「把收藏发回聊天」的概率，全站默认在这里；按人可调的那四格在 TA 的设置 → 主动 → 收藏。收藏页右上另有两枚：多选发送 ∶ 在这一页搜', nav: 'collect' },
 { where: '更多 → 信箱', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/><path d="M5 17.5l4.5-4M19 17.5l-4.5-4"/>', name: '信箱', desc: '写信寄信收信；寄出一封到手一封，按联系人各一册', nav: 'mailbox', badge: () => (data.receivedLetters || []).filter(m => !m.read).length, more: { o: 8, d: '寄信拆信 · 按人成册', b: 'tileMailDot' } },
@@ -29866,26 +30278,26 @@ name: '记录', sub: '都留着', rows: [
 { where: '日历页底', ico: '<path d="M4 19V5M4 19h16"/><path d="M8 16v-5M13 16V8M18 16v-3"/>', name: '月度小结', desc: '日历页底那行月度小结：数这个月记了几天、心情几笔、行程/事件各几条（备忘 2026-12-12 起独立成「备忘」页，不再在日历里）；点一下能翻到上个月。数的是真记下的那几笔，不编没记过的日子', nav: 'calendar' },
 { where: '更多 → 备忘', ico: '<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 16h5"/>', name: '备忘', desc: '一句话随手记下的事，按记下的先后倒着排——最近一条在最上面。点一下正文就地改，左边圆圈划掉算完成，右边 × 删除。与日历共用同一本账：2026-12-12 从日历的「行程·备忘·事件」里拆出来，原先记的备忘一条不少都在这里；备忘只记事、不到点提醒', nav: 'memo', more: { o: 5, d: '随手记下 · 倒序排列', i: '<path d="M5 3h9l5 5v13H5z"/><path d="M14 3v5h5"/><path d="M8.5 12h7M8.5 16h5"/>' } },
 { where: '更多 → 纪念日', ico: '<path d="M12 21s-7.5-4.7-9.3-9A5.3 5.3 0 0112 6.4a5.3 5.3 0 019.3 5.6c-1.8 4.3-9.3 9-9.3 9z"/>', name: '纪念日', desc: '多条纪念日，每条可挂一位联系人：当天 TA 会来祝福、前 7/3/1 天预告、相伴天数里程碑前夜提起，概率按条设；生日等可设每年重复，主纪念日会让首页显示你们的天数', nav: 'anniversary', more: { o: 12, d: '倒数周年 · 纪念月历' } },
-{ where: '首页长按这一位会话', ico: '<path d="M12 21s-7.5-4.9-10-9.5C.5 8 2.5 4.5 6 4.5c2.1 0 3.6 1.1 4.5 2.6L12 9l1.5-1.9c.9-1.5 2.4-2.6 4.5-2.6 3.5 0 5.5 3.5 4 7-2.5 4.6-10 9.5-10 9.5z"/><path d="M12 21s-7.5-4.9-10-9.5" opacity=".0"/>', name: '情侣空间', desc: '按联系人一份的二人页：在一起第 N 天 ∶ 两颗并排的心（与日历当天同步）∶ 一起听 ∶ 恋爱清单（勾掉一件 TA 会在聊天里提一句）∶ 恋爱账本（你随口说的话 TA 会按节奏悄悄记一笔，记完在聊天里念一句；次数与概率在右上设置 → 节奏里调）∶ 装扮（背景图 ∶ 玻璃/米纸质感 ∶ 暖光，按人各存）。入口＝回首页长按那一位会话、在动作单里点「情侣空间」（这两页按联系人各一份，不摆进全站一份的「更多」列；聊天设置里那两行 2026-12-11 已按用户要求撤净） ∶ 装扮与「节奏」（记得/添件的每日次数与概率）收在右上三点那块整屏面板里，六档一屏一档地看；「方案」能把现在这一整套存起来、留最近 12 套，点一下换回来', nav: 'couple' },
+{ where: '主页卡片 / 首页长按这一位会话', ico: '<path d="M12 21s-7.5-4.9-10-9.5C.5 8 2.5 4.5 6 4.5c2.1 0 3.6 1.1 4.5 2.6L12 9l1.5-1.9c.9-1.5 2.4-2.6 4.5-2.6 3.5 0 5.5 3.5 4 7-2.5 4.6-10 9.5-10 9.5z"/><path d="M12 21s-7.5-4.9-10-9.5" opacity=".0"/>', name: '情侣空间', desc: '按联系人一份的二人页：资料卡 hero（空间名、可长按就地改的一句签名、双头像、在一起第 N 天）∶ 相册（照片唯一存放处，上传／删除／点开看大图，小窝照片墙从这挑）∶ 今天的心情（各一张只读快照，与日历当天同步）∶ 一起听 ∶ 想一起做的事（恋爱清单，勾掉一件 TA 会在聊天里提一句）∶ TA 记得的事（恋爱账本，按节奏悄悄记一笔并在聊天里念一句）∶ 装扮（背景／贴纸／字体／方案／节奏）。入口＝主页卡片或回首页长按那一位会话的动作单「情侣空间」（聊天设置里那两行 2026-12-11 已撤净）；右上三点开整屏面板，六档一屏一档；「方案」能存九格长相、留最近 12 套', nav: 'couple' },
 { where: '情侣空间 → 今天的心情', ico: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9.5l.01.01M15 9.5l.01.01"/>', name: '心情同步', desc: '二人页「今天的心情」两张只读快照：TA 那张读日历当天 `days[今日].ta[cid]`、你那张读 `my`；与日历当天同步。页上不能改，改去日历；那一天没记＝那一张是灰档', nav: 'couple' },
 { where: '情侣空间 → 一起听', ico: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>', name: '空间里的一起听', desc: '二人页的一起听：正在播的那首与进度线跟播放器同一本账，点一下能播/停；换歌不会退出一起听，出口仍在播放器整屏那行「结束一起听」。播放器权限按人各一套，这里只读同一份', nav: 'couple' },
 { where: '情侣空间 → 恋爱清单', ico: '<path d="M4 5h16v16H4z"/><path d="M8 9.5h8M8 13.5h5"/><path d="M15 17l1.5 1.5 3-3.5"/>', name: '恋爱清单', desc: '二人页的恋爱清单：就地加一行、勾掉一件；勾完成时 TA 会在几秒内来一句（话里带条目），取消勾不再叫。清单条目与完成状态按联系人各存一份', nav: 'couple' },
 { where: '情侣空间 → 恋爱账本', ico: '<path d="M6 3h12v18H6z"/><path d="M9 7h6M9 11h6M9 15h3"/>', name: '恋爱账本', desc: '你随口说的话 TA 会按节奏悄悄记一笔，记完在聊天里念一句；每天记几次、中签概率在右上三点 →「节奏」里调（0＝整条关）。账本最新在前、带落款；4~60 字整句记下不截尾；同日同一条幂等，不重复记', nav: 'couple' },
-{ where: '情侣空间 → 装扮 / 右上三点 → 方案', ico: '<path d="M4 6h16M4 12h10M4 18h13"/><circle cx="18" cy="12" r="2"/><circle cx="20" cy="18" r="1.4"/>', name: '装扮与方案', desc: '二人页的装扮：背景图 ∶ 玻璃/米纸质感 ∶ 暖光，按人各存；右上三点那块整屏面板里还能把现在这一整套存成「方案」，留最近 12 套，点一下换回来。面板六档一屏一档，装扮与「节奏」各占一档', nav: 'couple' },
-{ where: '首页长按这一位会话', ico: '<path d="M3.2 10.8 12 3.6l8.8 7.2"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.8 20v-5.6h4.4V20"/>', name: '情侣小窝', desc: '你们两个住的那间屋，按联系人一份：八间屋——客厅 ∶ 卧室 ∶ 书房 ∶ 厨房 ∶ 餐厅 ∶ 浴室 ∶ 阳台 ∶ 玄关，每间屋有自己的墙色与地色、自己那扇窗、自己一套家具（互不重样），门口那张相纸的位置与那句问候也逐屋不同。屋里按 TA 那边的时段分白天 ∶ 黄昏 ∶ 夜里三档光，窗里按那边的天气画晴／云／雨／风／雪；家具是手工摆好的固定位置（不再靠拖），顶栏那枚钮换成「样子」六款（素白 ∶ 木屋 ∶ 夜灯 ∶ 雨天 ∶ 冬日 ∶ 节日）＋ 五枚取色器（墙 ∶ 地 ∶ 木 ∶ 线 ∶ 主色）＋ 暖光四档 ＋ 背景图 ＋ 家具色 ＋ 照片墙 ＋ 浇花。每间屋有一件能做的事（坐一会儿 ∶ 敲门 ∶ 开窗…）和一句「今天屋里这样」；窗台那盆花浇三次会开出瓶花，门铃敲五次会开出一块门垫。入口＝回首页长按那一位会话、在动作单里点「情侣小窝」（聊天设置里那两行 2026-12-11 已按用户要求撤净）；情侣小窝页尾也留着回聊天、去「情侣空间」两枚带路（左右横滑进入那一族 2026-12-02 已按用户要求下线）', nav: 'home' },
-{ where: '情侣小窝 → 房间条', ico: '<rect x="3" y="5" width="8" height="8" rx="1.5"/><rect x="13" y="5" width="8" height="8" rx="1.5" opacity=".55"/><path d="M3 17h18" opacity=".55"/>', name: '房间与家具', desc: '情侣小窝八间屋（客厅/卧室/书房/厨房/餐厅/浴室/阳台/玄关）各有自己的墙、地、窗与一套家具，家具是手工摆好的固定位置（不再靠拖）；换屋只换陈设，八间屋的小件互不重样，前后关系按由远到近压', nav: 'home' },
-{ where: '情侣小窝 → 右上「样子」', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '样子与取色', desc: '情侣小窝顶栏那枚「样子」：六款预设（素白 ∶ 木屋 ∶ 夜灯 ∶ 雨天 ∶ 冬日 ∶ 节日）＋五枚取色器（墙 ∶ 地 ∶ 木 ∶ 线 ∶ 主色）＋暖光四档＋背景图＋家具色＋照片墙，按联系人各存一份；夜里那层纱与吊灯暖光各走各的', nav: 'home' },
-{ where: '情侣小窝 → 窗台那盆花', ico: '<path d="M9 21h6M12 17v4"/><path d="M7 17h10l-1.2-5H8.2z"/><path d="M12 12V8M12 8c-2 0-3-1-3-2.5S10 3 12 4c2-1 3 0 3 1.5S14 8 12 8z"/>', name: '养花', desc: '屋里窗台那盆花：浇三次水会开出瓶花（阳台另有第二盆）；八档花品种各有花色与花语，种下后小签写「花架上那盆」；雪天会压一层白点。花账按屋分开存，只在阳台屋显示阳台那盆', nav: 'home' },
-{ where: '情侣小窝 → 门口', ico: '<path d="M6 3h12v18H6z"/><circle cx="14.5" cy="12" r="1.2"/><path d="M9 7h6M9 17h6" opacity=".55"/>', name: '门铃与敲门', desc: '门口那枚门铃：敲五次会开出一块门垫，敲门声是两拍合成门铃；「TA 在不在家」按那边的时段与状态说，敲门 35% 会得到回应、限频 30 分钟。门垫与钥匙各屋只在自己的台面上', nav: 'home' },
-{ where: '情侣小窝 → 屋里 → 照片墙', ico: '<rect x="3" y="4" width="7" height="7" rx="1"/><rect x="14" y="4" width="7" height="7" rx="1" opacity=".55"/><path d="M3 17h18M7 21h10"/>', name: '照片墙', desc: '每间屋各有一面自己的照片墙，最多三张：放你俩的相片，可换位、可摘；八间屋（客厅/卧室/书房/厨房/餐厅/浴室/阳台/玄关）各挂各的，不会串到别的屋。没有照片时墙上有一张「挂一张我们的照片」明信片，点它就能直接传图或从相册/收藏挑；换整页存成一张图时照片墙也在里面', nav: 'home' },
-{ where: '情侣小窝 → 房间动作', ico: '<path d="M5 20V8l7-5 7 5v12"/><path d="M9 20v-6h6v6"/><path d="M3 20h18"/>', name: '坐一会儿', desc: '每间屋有一件能做的事（坐一会儿 ∶ 敲门 ∶ 开窗…）；点「坐一会儿」屋里压一层暗纱、TA 可能在 45 秒内说两句，起身即收。动作按屋不同，不是每屋都一样', nav: 'home' },
+{ where: '情侣空间 → 右上三点 · 装扮/方案', ico: '<path d="M4 6h16M4 12h10M4 18h13"/><circle cx="18" cy="12" r="2"/><circle cx="20" cy="18" r="1.4"/>', name: '装扮与方案', desc: '二人页的装扮面板（右上三点打开，一屏一档）：门面（空间名／签名／头像框与 hero 版式）∶ 背景（背景图、玻璃或米纸质感、暖光杆）∶ 贴纸 ∶ 字体 ∶ 方案（把现在这一整套长相存下来，留最近 12 套，点一下换回来，可删）∶ 节奏（TA 记得／添件的每日次数与概率）。装扮只改这一位的空间页，不碰全站令牌', nav: 'couple' },
+{ where: '主页卡片 / 首页长按这一位会话', ico: '<path d="M3.2 10.8 12 3.6l8.8 7.2"/><path d="M5.6 9.6V20h12.8V9.6"/><path d="M9.8 20v-5.6h4.4V20"/>', name: '情侣小窝', desc: '你们俩住的那间屋，按联系人一份：八间屋（客厅／卧室／书房／厨房／餐厅／浴室／阳台／玄关）各有一整幅自己的插画——家具手工固定摆位，窗里按时段与天气画景。页头一行名字／屋／在家或出门／那边时刻与一句问候，屋下两张暖纸入口卡（窗台的花、桌上字卡）＋「今天屋里这样」日卡＋「换屋」「更多」；「更多」里是贴纸条、递牌、放字卡、敲敲门、屋里的小事、TA 在屋里，以及各自独立的「养花」「TA 的动静」设置。顶栏右上设置钮（滑杆图标）打开「小窝设置」（桌上那张卡 / 留个影 / 恢复出厂）。入口＝主页小窝卡片或回首页长按会话动作单「情侣小窝」', nav: 'home' },
+{ where: '情侣小窝 → 换屋', ico: '<rect x="3" y="5" width="8" height="8" rx="1.5"/><rect x="13" y="5" width="8" height="8" rx="1.5" opacity=".55"/><path d="M3 17h18" opacity=".55"/>', name: '房间与家具', desc: '情侣小窝八间屋（客厅/卧室/书房/厨房/餐厅/浴室/阳台/玄关）各有自己的插画墙、地、窗与一套家具，家具是手工摆好的固定位置（不再靠拖）；换屋走页头那枚「换屋」→ 八间屋两列图标格（当前屋高亮），换屋只换陈设，八间屋的小件互不重样，前后关系按由远到近压', nav: 'home' },
+{ where: '情侣小窝 → 顶栏右上 · 小窝设置', ico: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="10" cy="17" r="1.8"/>', name: '小窝设置', desc: '情侣小窝顶栏右上的设置钮打开「小窝设置」：只管桌上那张卡（放一张字卡／从收藏放一句）、留个影（只存屋子／连门口一起）与恢复出厂（整间屋子回出厂）。养花与 TA 的动静已各自独立成面板，不再塞在装修里', nav: 'home' },
+{ where: '情侣小窝 → 窗台的花卡 / 更多 → 养花', ico: '<path d="M9 21h6M12 17v4"/><path d="M7 17h10l-1.2-5H8.2z"/><path d="M12 12V8M12 8c-2 0-3-1-3-2.5S10 3 12 4c2-1 3 0 3 1.5S14 8 12 8z"/>', name: '养花', desc: '独立「养花」面板（点主屏窗台的花卡或更多 → 养花）：每间屋各有一盆自己的花，一天浇一次水（下雨天系统替你浇），今天浇过后再点＝碰一碰它随机互动（叶子晃／露水落／花瓣飘，TA 在家约 35% 接一句）；八档品种各有花色与花语（向日葵／风信子／薰衣草要照顾够天数才解锁），松土三天保水、晒太阳两天花色更亮，开花满三天结一粒种子，雪天压白点；起名、品种与成长记录都在这里', nav: 'home' },
+{ where: '情侣小窝 → 门口 / 更多 → 敲敲门', ico: '<path d="M6 3h12v18H6z"/><circle cx="14.5" cy="12" r="1.2"/><path d="M9 7h6M9 17h6" opacity=".55"/>', name: '门铃与敲门', desc: '门口那枚门铃（或客厅那扇前门）：敲五次会开出一块门垫，敲门声是两拍合成门铃；「TA 在不在家」按那边时段与状态说，敲门 35% 会得到回应、限频 30 分钟；也可从「更多」菜单里点「敲敲门」。一个家只在客厅画一扇前门，其余七间屋不画门，门垫与钥匙各在自己的台面上', nav: 'home' },
+{ where: '情侣小窝 → 更多 → TA 的动静', ico: '<path d="M12 3.5l1.5 4.2 4.2 1.5-4.2 1.5L12 15l-1.5-4.3L6.3 9.2l4.2-1.5z"/><path d="M18 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/>', name: 'TA 的动静', desc: '独立「TA 的动静」面板（更多 → TA 的动静）：总闸开关、多久一次（安静／偶尔／热闹）、回应只留屋里还是也发聊天。过一会儿 TA 可能在屋里弄出点动静，点那句话能回应，不理三分钟就散', nav: 'home' },
+{ where: '情侣小窝 → 更多 → 翻一翻', ico: '<path d="M6 3h12v18H6z"/><path d="M9 8h6M9 12h6M9 16h4"/>', name: '屋里的记录', desc: '小窝「更多 → 翻一翻」：看已贴的纸条、桌上那张卡、屋里的小事（当天屋里事件记录）与 TA 在屋里（最近用过什么）。只读汇总，写账全在对应互动里', nav: 'home' },
 { where: '每条纪念日里设', ico: '<path d="M8 21h8M12 17v4"/><rect x="4" y="3" width="16" height="14" rx="2.5"/><path d="M8 7.5h4M8 11h6"/>', name: '纪念日祝福', desc: '每一条纪念日都能挂一位联系人，TA 会在当天祝福、前 7/3/1 天预告、相伴天数里程碑前夜提起；概率按条设，也能整条关掉「TA 会提起」。生日等可设每年重复；主纪念日会让首页显示你们的天数', nav: 'anniversary' },
 { where: '纪念日页头', ico: '<rect x="3" y="4.5" width="18" height="16" rx="2.5"/><path d="M8 3v3M16 3v3M3 9h18"/><path d="M7.5 13h.01M12 13h.01M16.5 13h.01M7.5 16.5h.01M12 16.5h.01"/>', name: '纪念日月历', desc: '纪念日页头那张月历：按天看这一年有哪些日子，十二枚月份直达（只跳月不动年），点一天看当天有哪几条；点条目就地编辑，长按删除。倒数日与周年共用这一张', nav: 'anniversary' },
 { where: '更多 → 聊天统计', ico: '<path d="M6 20v-6M12 20V8M18 20v-9"/>', name: '聊天统计', desc: '顶部一行 tag 切着看，一屏只画当前那一档：概览 ∶ 时段 ∶ 字卡榜 ∶ 通话 ∶ 听歌 ∶ 时光线；按这一本（这一位／这一个群）算', nav: 'stats', more: { o: 15, d: '统计概览 · 字卡榜单' } },
 { where: 'TA 的设置 → 记录', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h4"/>', name: '聊天记录（导出 · 导入 · 清空）', desc: '按每一位单独搬，在 TA 的设置 → 记录：导出 JSON（备份，图片、撤回标记、问答卡都在）∶ 导出 TXT（给人读）∶ 导入聊天记录（同一秒同一人说的同一句自动认成一条）∶ 搜索这一本 ∶ 清空聊天记录（TA 留着，别的会话一个字不动）。导出的只有这一个会话，别的会话一个字都不进去', nav: 'mate' },
 { where: '更多 → 通话记录', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话记录', desc: '每一通语音/视频通话留一条：接通结果、时长，以及这一次双方说过的字卡、语音与文字（这些只记在这一页，不进聊天）；语音能当场重播', nav: 'calllog', more: { o: 16, d: '通话内容 · 只记这里' } },
 { where: '更多 → 问问TA 历史', ico: '<path d="M21 11.5a8.4 8.4 0 01-8.5 8.3 8.6 8.6 0 01-3.8-.9L3 21l2-5.5a8.3 8.3 0 01-.9-3.8A8.4 8.4 0 0112.5 3a8.4 8.4 0 018.5 8.5z"/><path d="M9.8 9.2a2.4 2.4 0 114.6.9c-.5 1.2-2.3 1.4-2.3 3"/><path d="M12 16.4h.01"/>', name: '问问TA 历史', desc: '问过的每一道题都收在这里：按题目搜，点一条回填面板改着问，或直接按「重问」把同一道题原样再发一次；面板里那截只到 20 条且只认当前会话，这一页收全部会话', nav: 'askhist', more: { o: 17, d: '按题目搜 · 同一道题再问一次' }, moreHide: true },
-{ where: '播放器页 · 引号钮', ico: '<path d="M6 4h12v16H6z"/><path d="M9.5 8.5h5M9.5 12h3"/><path d="M15 15.5c.4 1.2 1.3 2.1 2.5 2.5-1.2.4-2.1 1.3-2.5 2.5-.4-1.2-1.3-2.1-2.5-2.5 1.2-.4 2.1-1.3 2.5-2.5z"/>', name: '歌词摘句记录', desc: '播放器页右上角那枚引号钮：TA 每次递进聊天的【摘一句／这一段】都拢成一条倒序时间流，撤回的跳过；一条折一行、点开看全文，按日期分段，看过两位以上 TA 才长出 TA 筛选 chips，展开区里有「去聊天里看这条」', nav: 'player' },
+{ where: '音乐 → 设置 → 账号与自检', ico: '<path d="M6 4h12v16H6z"/><path d="M9.5 8.5h5M9.5 12h3"/><path d="M15 15.5c.4 1.2 1.3 2.1 2.5 2.5-1.2.4-2.1 1.3-2.5 2.5-.4-1.2-1.3-2.1-2.5-2.5 1.2-.4 2.1-1.3 2.5-2.5z"/>', name: '歌词摘句记录', desc: '音乐 → 设置 → 账号与自检里那一行「歌词摘句记录」：TA 每次递进聊天的【摘一句／这一段】都拢成一条倒序时间流，撤回的跳过；一条折一行、点开看全文，按日期分段，看过两位以上 TA 才长出 TA 筛选 chips，展开区里有「去聊天里看这条」', nav: 'player' },
 { where: '信箱设置那一页', ico: '<path d="M3.5 6.5h11.5v9.5H3.5z"/><path d="M3.5 6.5 9.25 11 15 6.5"/><path d="M18.5 16v-3M21.5 16V10"/>', name: '写信统计', desc: '寄出与收到的信：封数 / 字数 / 信里用到哪几类字卡', nav: 'letterstats' },
 { where: '心讯页顶栏 · 卡册', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M9 9v11"/><path d="M13 13h4M13 16.5h2.5"/>', name: '心讯卡册', desc: '心讯页顶栏的「卡册」：一场收成一页、落牌即写回；页内两枚胶囊切「每一场／按时间」，页脚记这一场重复出的牌 ×N；点一张能整张读。心讯的记录独立一本，不进聊天、不进搜索', nav: 'xinxun' },
 { where: 'TA 的设置 → 主动 → 信箱与收藏', ico: '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7.5 12 13l8.5-5.5"/><path d="M12 13v5"/>', name: '未读的信会被 TA 拆开', desc: '每落到这一位的聊天页掷一次、且只在真有未读来信时才掷：命中就把最新一封当场摊开（这一封同时记为已读），摊开前聊天里先落一条系统消息与弹窗提示，不再冷不丁跳出来。TA 正开着这一面时新信到站也掷一次。开关与概率按联系人各一份，群聊没有信箱＝这张卡收起；出厂开，想彻底不被打断就填 0 或关掉', nav: 'mate' },
@@ -29893,33 +30305,31 @@ name: '记录', sub: '都留着', rows: [
 },
 {
 name: '外观', sub: '长得怎么样', rows: [
-{ where: '设置 → 外观 → 最上面', ico: '<path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/><path d="M17 5.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" opacity=".55"/>', name: '深色模式', desc: '整站调暗：画布、卡片、气泡、输入框、弹层一起转深，字与图标翻白，影换成黑色，壁纸跟着压暗一档；顶栏底栏与聊天气泡的分层照旧。设置 → 外观最上面那张卡一枚开关，拨一下当场生效、重启仍记得；关掉逐字节回到浅色。它只动颜色——不换版式、不换字族、不动圆角，与「界面配色」那几档可以叠加（先选一族底色，再决定要不要深色），与桌面背景的「压暗/提亮」两根杆也互不冲突（那两根管壁纸本身）', nav: '#desk' },
-{ where: '设置 → 外观 → 主题预设', ico: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5" opacity=".55"/><rect x="3" y="13" width="18" height="7" rx="1.5" opacity=".3"/>', name: '主题预设', desc: '「一套搞定」那一排四枚带缩略图的档位：清爽（直角 · 实心白 · 什么都不糊）∶ 柔和（卡片调圆 · 仍是实心白）∶ 磨砂（卡片半透并把背后糊开）∶ 沉浸（磨砂 ＋ 聊天气泡也糊 ＋ 壁纸再模糊一档）。点一枚＝把卡片通透/圆角/气泡磨砂/背景模糊几个已有格一次写好，之后仍能去下面各卡单独微调；当前各项与哪套逐字吻合那枚就描边，手改过就都不描边。不碰你上传的壁纸与气泡颜色', nav: '#theme' },
-{ where: '设置 → 外观 → 光影与主色', ico: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/><circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" opacity=".55"/>', name: '光影与主色', desc: '让页面不再一片灰（2026-12-06）：主色管原来用墨色做强调的那一批——选中页签、未读角标、日历/统计里的大数字、勾、选中 chip 的字与边；跟随墨色之外有靛蓝/赭石/松绿/玫瑰/天青/琥珀/紫藤七色，也能自己取一枚（选浅色会自动压深到白字对得上 4.5:1）。同一张卡还有画布色、卡片色、光源方向（左上/正上/右上/漫射）、光影强度、光色（中性/暖光/冷光）、线条浓度、气泡跟随（主色/画布）与主色用量，卡顶一帧小聊天页缩影和一行读数边拖边看。与「界面小调 → 界面配色」各管一层，可以叠加', nav: '#vibe' },
-{ where: '设置 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '设置 → 外观那一整格：主题与配色 ∶ 桌面壁纸与铺哪几页 ∶ 卡片通透（毛玻璃／列表磨砂）∶ 卡片圆角与光影 ∶ 全站字号 ∶ 屏宽与全屏怎么铺；「界面小调」那张平铺卡里另有六档配色（纯白 ∶ 素灰 ∶ 暖纸 ∶ 雾蓝 ∶ 米杏 ∶ 雪屋）、下雪开关、字卡卡面 ∶ 卡片圆角 ∶ 宽屏与手机栏宽 ∶ 字号。另几样各有独立页——美化库（整套方案与四本素材：方案 ∶ 背景 ∶ 气泡 ∶ 引用框 ∶ 贴纸 ∶ 随机）∶ 引用框 ∶ 单人框 ∶ 气泡 CSS ∶ 全站字体（字体文件 ∶ 字体样式库 ∶ 字体 CSS）。这一格改的是全站，按人的外观在 TA 的设置 → 外观', nav: '#desk' },
-{ where: '设置 → 外观 → 界面小调', ico: '<path d="M12 2.5v19M3.8 7l16.4 10M20.2 7 3.8 17"/><path d="M9.2 5 12 7.4 14.8 5M9.2 19 12 16.6l2.8 2.4"/>', name: '雪屋与下雪', desc: '两件事各管各的，都在「界面小调」那张平铺卡里：① 界面配色六档——纯白（出厂）∶ 素灰 ∶ 暖纸 ∶ 雾蓝 ∶ 米杏 ∶ 雪屋；换的是「白卡背后那间屋子」的画布、凹槽与影，卡片仍是白卡、不压暗，影也冷底冷影、暖底暖影。② 下雪——全站飘一层很淡的雪粒，一枚单独的画布，限 30 帧、不吃点击；手机发烫、系统开了「减弱动态效果」、切到后台或正在滚动时会自动停成静态雪点。不配雪屋也能开雪，关掉雪雪屋配色照样在；出厂关', nav: '#snow' },
+{ where: '设置 → 外观 → 最上面', ico: '<path d="M20.5 14.6A8.6 8.6 0 019.4 3.5a8.6 8.6 0 1011.1 11.1z"/><path d="M17 5.2l.7 1.6 1.6.7-1.6.7-.7 1.6-.7-1.6-1.6-.7 1.6-.7z" opacity=".55"/>', name: '深色模式', desc: '整站调暗：画布、卡片、气泡、输入框、弹层一起转深，字与图标翻白，影换成黑色，壁纸跟着压暗一档；顶栏底栏与聊天气泡的分层照旧。设置 → 外观最上面那张卡一枚开关，拨一下当场生效、重启仍记得；关掉逐字节回到浅色。它只动颜色——不换版式、不换字族、不动圆角，与主题颜色（主色/画布色）可以叠加，与桌面背景的「压暗/提亮」两根杆也互不冲突（那两根管壁纸本身）', nav: '#desk' },
+{ where: '设置 → 外观 → 主题颜色', ico: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/><circle cx="12" cy="12" r="3.2"/><circle cx="19" cy="19" r="2" fill="currentColor" stroke="none" opacity=".55"/>', name: '主题颜色', desc: '设置 → 外观 → 主题颜色：主色管原来用墨色做强调的那一批——选中页签、未读角标、日历/统计里的大数字、勾、选中 chip 的字与边；跟随墨色之外有靛蓝/赭石/松绿/玫瑰/天青/琥珀/紫藤七色，也能自己取一枚（选浅色会自动压深到白字对得上 4.5:1）。同一张卡还有画布色，管整页底色；卡顶一帧小聊天页缩影和一行读数边走边看。', nav: '#vibe' },
+{ where: '设置 → 外观 → 卡片玻璃', ico: '<rect x="3" y="4" width="18" height="16" rx="3"/><path d="M7 8h5M7 12h8" opacity=".55"/><path d="M16.5 15.5l1.2 1.2 2.3-2.6" opacity=".55"/>', name: '卡片玻璃', desc: '设置 → 外观 → 卡片玻璃：纯全站毛玻璃卡——开关打开＝卡片半透明白玻璃（背后图案透出并被糊开），关掉＝实心白卡；三根杆：磨砂强度、磨砂浓度、卡片浓度（列表磨砂关时用卡片浓度，省电不实时糊）。它不依赖壁纸，动的是全站卡片；恢复默认外观会连它一起交回出厂', nav: '#desk' },
+{ where: '设置 → 外观', ico: '<path d="M4 5h16M4 12h16M4 19h16"/><path d="M8 3v4M16 10v4M11 17v4"/>', name: '全站外观', desc: '设置 → 外观那一整格：夜间模式 ∶ 主题颜色（主色 ∶ 画布色）∶ 背景图片（上传/清除，有图时铺到哪几页、压暗/提亮/模糊）∶ 卡片玻璃 ∶ 字号 ∶ 界面布局 ∶ 图标 ∶ 去独立页改（单人框 ∶ 引用框 ∶ 美化库）∶ 全站字体 ∶ 全屏模式 ∶ 更多页说明。这一格改的是全站，按人的外观在 TA 的设置 → 外观', nav: '#desk' },
 { where: 'TA 的设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '会话外观 · 气泡背景', desc: 'TA 的设置 → 外观 那一档：气泡底色 ∶ 圆角 ∶ 描边阴影 ∶ 聊天背景图，连聊天页顶部栏与输入栏那一整条也归它（材质四款＝液态玻璃 ∶ 清透 ∶ 磨砂 ∶ 素色∶图标色与图标外框∶顶部栏可透出背景或整条收起）；那一档最前那枚黑底条＝「边看边调」，把控件搬进真实聊天页上头拖着看', nav: 'mate' },
 { where: 'TA 的设置 → 外观最前黑底条', ico: '<rect x="3" y="3" width="18" height="10" rx="2"/><rect x="3" y="15" width="18" height="6" rx="2" opacity=".55"/><path d="M7 6h6M7 18h9"/>', name: '边看边调', desc: '外观页最前那枚黑底条：把控件搬进真实聊天页下半屏，上半屏看消息、下半屏改，改哪看哪；按住标题行能整体上移让位。控件本体仍是外观页那几张卡，托盘只是搬来搬去，不是第二套实现（离页即收）', nav: 'mate' },
 { where: 'TA 的设置 → 外观 → 气泡尺寸', ico: '<rect x="3" y="4" width="10" height="6" rx="3"/><rect x="6" y="12" width="14" height="7" rx="3.5" opacity=".55"/>', name: '气泡尺寸', desc: '气泡尺寸那一张（所有会话共用）：字号/内距那几档跟形状走，可单独调大调小；与「气泡版式」那张只给这一位的形状/圆角/行距各管一层。改完当场生效，切会话也照这一套', nav: 'mate' },
 { where: 'TA 的设置 → 外观 → 两栏', ico: '<rect x="2.5" y="4" width="19" height="16" rx="2.5"/><path d="M9 4v16"/><path d="M2.5 8.5h19"/>', name: '聊天页两栏美化', desc: '聊天页的顶部栏与输入栏按这一位 TA 各存一份：顶部栏三档（保持原状 ∶ 透出背景 ∶ 收起整条，收起时左上留一枚浮动返回键）＋材质四款（液态玻璃／清透／磨砂／素色）＋底色、透出、模糊、饱和、顶边高光、圆角、栏高、外影、图标色、图标外框、名字与状态色；输入栏两档＋同一套材质与图标。控件在 TA 的设置 → 外观 →「两栏」卡，顶上一帧真聊天页缩影，也能点「边看边调」搬进真页面拖着改', nav: 'mate' },
 { where: 'TA 的设置 → 外观 → 栏边', ico: '<rect x="3" y="4.5" width="18" height="6" rx="2"/><rect x="3" y="13.5" width="18" height="6" rx="2" opacity=".55"/><path d="M4.5 10.5h15"/>', name: '栏边与栏底', desc: '聊天页顶栏与输入栏下沿那两条分割线（各自显隐）∶ 两栏的透出程度两杆 ∶ 栏里透什么。「栏边」是外观分类里单独一类，与「两栏美化」那张卡不是同一件事——前者管线与透出，后者管材质/图标/外框', nav: 'mate' },
-{ where: 'TA 的设置 → 外观', ico: '<rect x="3" y="4" width="18" height="7" rx="2"/><path d="M3 15h18"/><path d="M7 7.5h5"/><circle cx="17" cy="15" r="2.2"/>', name: '按钮与磨砂', desc: '聊天页那几枚按钮与两栏的磨砂：发送键显示/隐藏 ∶ 上翻时右下那枚「回底 ↓」显示/隐藏 ∶ 发送键外框（去掉只剩箭头）∶ 顶栏与输入栏「磨砂玻璃/完全透出」∶ 省电磨砂（不再实时采样、底纱更实，手机发烫时开）', nav: 'mate' },
+{ where: 'TA 的设置 → 外观', ico: '<rect x="3" y="4" width="18" height="7" rx="2"/><path d="M3 15h18"/><path d="M7 7.5h5"/><circle cx="17" cy="15" r="2.2"/>', name: '按钮与磨砂', desc: '聊天页那几枚按钮：发送按钮显示/隐藏 ∶ 上翻时右下那枚「回底 ↓」显示/隐藏 ∶ 发送键外框（去掉只剩箭头）。原先那两条「顶栏与输入栏 磨砂玻璃/完全透出」与「省电磨砂」已随 2026-12-15 美化收口撤下（常驻三栏固定实白面，对应数据位只留不露）', nav: 'mate' },
 { where: 'TA 的设置 → 外观', ico: '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="2"/><circle cx="15" cy="12" r="2"/><circle cx="11" cy="18" r="2"/>', name: '栏位与按钮颜色', desc: '顶栏与输入栏的位置两杆（只许往里挪、不挤消息区）＋发送键底/字、回底键底/图、按钮透明度、正在输入那行小字、输入框提示文字的取色；发送键外框在上一张「按钮与磨砂」卡里', nav: 'mate' },
 { where: 'TA 的设置 → 外观', ico: '<rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h6M7 13.5h4"/><path d="M15.5 10.5h2M15.5 13.5h2" opacity=".55"/>', name: '系统消息样式', desc: '聊天里那些居中小字（撤回、已读不回、拍一拍…）的底色四档（跟随主题/白底/墨底/无底色）＋外框与字色，换头像那一行的外框还能单独设', nav: 'mate' },
 { where: 'TA 的设置 → 外观 → 时间', ico: '<circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/><path d="M4 4l3 3M20 4l-3 3" opacity=".55"/>', name: '消息时间样式', desc: '每条消息那行时间的样式、显示频率（每条/隔几条/不显示）与间隔，按这一位各存一份。日期签的位置（消息流里/钉在顶栏）在同页「头像形状」那张卡里', nav: 'mate' },
 { where: 'TA 的设置 → 外观', ico: '<circle cx="12" cy="12" r="8.5"/><path d="M4 12h16M12 3.5c2.5 2.4 3.8 5.3 3.8 8.5S14.5 18.1 12 20.5c-2.5-2.4-3.8-5.3-3.8-8.5S9.5 5.9 12 3.5z"/>', name: '头像形状', desc: '聊天里的头像三档——圆形 ∶ 圆角 ∶ 方形，TA 的与我的各选各的；同一张卡里还有「小头像显示/隐藏通栏」「日期签位置」（消息流里/钉在顶栏）与「行距疏密」', nav: 'mate' },
 { where: '气泡 CSS 页底部', ico: '<rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="8.5" cy="10" r="1.2"/><path d="M6.5 15.5c.6-1.2 1.6-1.8 2.8-1.8s2.2.6 2.8 1.8"/><path d="M14 11h4M14 15h2.5"/>', name: '贴图消息气泡', desc: '只发一张图或表情包（没有配文）时要不要也套气泡：开关在气泡 CSS 页底部那枚勾选，出厂勾上；关掉＝纯贴图退回浮空（图自己就是气泡，面与边透明）。与「面糊不糊」那枚是两件事', nav: 'apcss' },
-{ where: '首页长按 / 设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '桌面美化', desc: '首页那层壁纸（三块内置哑光金属＝素银白 ∶ 雾灰蓝 ∶ 冷银灰，或自己选一张）＋ 提亮 ∶ 压暗 ∶ 缩放 ∶ 模糊 ∶ 卡片浓度 ∶ 磨砂强度 ∶ 导航条薄纱 七根杆，再加「铺到」哪几页（聊天 ∶ 字卡库 ∶ 世界感知 ∶ 更多 ∶ 其它页面；首页本来就在这张图上面）；面板浮在真首页上，拖哪根杆底下当场跟着变', nav: '#desk' },
+{ where: '首页长按 / 设置 → 外观', ico: '<path d="M12 2a10 10 0 100 20 2 2 0 002-2v-1a2 2 0 012-2h1a5 5 0 005-5 10 10 0 00-10-10z"/><circle cx="7.5" cy="10.5" r="1.2"/><circle cx="12" cy="7.5" r="1.2"/><circle cx="16.5" cy="10.5" r="1.2"/>', name: '桌面背景', desc: '设置 → 外观 → 背景图片：上传一张壁纸或清除；有图时出现铺到哪几页（聊天 ∶ 字卡库 ∶ 世界感知 ∶ 更多 ∶ 其它页面）、压暗、提亮、模糊。旧预设/缩放/取景/导航薄纱/界面玻璃两根杆已按用户要求删掉', nav: '#desk' },
 { where: '设置 → 外观 → 美化库', ico: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>', name: '美化库', desc: '一屏一档六格：整套方案 ∶ 背景图 ∶ 气泡样式 ∶ 引用框样式 ∶ 贴纸 ∶ 随机换装（390 屏那一排横滑）。四本素材库各存多份，点一下只换那一样；「整套方案」存的是一整套外观（配色 ∶ 形状 ∶ 时间 ∶ 栏边 ∶ 全站排版，还带引用框与贴纸摆法），一行点一下就整套换上；随机换装是按节奏自己抽。库全站一份，背景 ∶ 气泡 ∶ 引用框 ∶ 贴纸换到当前这位 TA（字体样式是全站一份，单独住【全站字体】页）。管理态每本多一枚「清掉没在用的 N 份」；方案那一档页底还有整套美化的导出 ∶ 导入', nav: 'looklib' },
-{ where: '美化库 · 整套方案', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8h6M7 11.5h4"/><path d="M15 8.5h2M15 12h2"/><path d="M14 16l1.5 1.5L18.5 14"/>', name: '我的方案', desc: '美化库第一档「整套方案」：把此刻的全站外观＋这一位的外观一起存成一套，以后点一行整套换回来；也能「边看边存」。方案是快照——换上一套＝整套回位，不往回猜你改过的格子；界面配色 ∶ 字卡卡面 ∶ 深色模式也一起随方案走；字体文件与桌面壁纸图不进方案（各套共用）', nav: 'looklib' },
+{ where: '美化库 · 整套方案', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M7 8h6M7 11.5h4"/><path d="M15 8.5h2M15 12h2"/><path d="M14 16l1.5 1.5L18.5 14"/>', name: '我的方案', desc: '美化库第一档「整套方案」：把此刻的全站外观＋这一位的外观一起存成一套，以后点一行整套换回来；也能「边看边存」。方案是快照——换上一套＝整套回位，不往回猜你改过的格子；主题颜色 ∶ 深色模式等也一起随方案走；字体文件与桌面壁纸图不进方案（各套共用）', nav: 'looklib' },
 { where: '美化库 · 最后一档', ico: '<path d="M4 7h16M4 12h10M4 17h7"/><path d="M18 5v5M15.5 7.5h5" opacity=".7"/><circle cx="17" cy="16.5" r="3"/>', name: '随机换装', desc: '美化库最后一档：按节奏自己抽——每隔一阵换一张背景 ∶ 一套气泡 ∶ 一整套方案 ∶ 一批贴纸 ∶ 两栏那一族（顶栏与输入栏，内置六款）。五本池子各点一下勾上，也可以只给某一位 TA 单独定池子；总闸 ∶ 节奏 ∶ 参与的联系人都在这一档。出厂关，开了才动。档里另有一张「每天随机装修」卡＝每天打开时 TA 自己动一次手（总闸 ∶ 几率 ∶ 贴纸浮在字上面），这几格按 TA 各存一份：第一次点就落他单独那一档，与全站脱钩，卡上会露一行「恢复跟全站」。真换上手时有过渡、新背景按明度自动垫一层纱，并在聊天里留一句他换了什么的回执（回执只说真换了的；换完能一键「换回刚才那套」——回到换装前那一套，不是把后来每一下都倒回去）', nav: 'looklib' },
 { where: '美化库 → 贴纸', ico: '<path d="M14.8 3H6.5A2.5 2.5 0 0 0 4 5.5v12A2.5 2.5 0 0 0 6.5 20h8.5l5-5V5.2A2.2 2.2 0 0 0 14.8 3z"/><path d="M14.5 20v-4.2a1 1 0 0 1 1-1H20"/><path d="M8 8.5h5.5M8 12h3" opacity=".6"/>', name: '贴纸装修', desc: '美化库第六档（引用框样式后面）：传一批图，或用自带的 emoji 贴纸——自带六族共 57 枚（夜空 ∶ 花草 ∶ 心意 ∶ 小屋 ∶ 动物 ∶ 雨天），一套摆法里只走同一家或全用你传的图，绝不混排；夜里 22 点到早上 7 点偏「夜空」那一族。点一枚摆法＝当场贴上，一共 11 套；单人框与聊天页两面贴的是同一拨、同一套摆法，只有坐标各算各的（两边的宽不一样，枚数一样）。「保持美观」是写死的地板而不是十根杆：一屏最多 5 枚 ∶ 单人框每枚最多占框宽 26%、聊天页最多占屏宽 22%（最小 10%）∶ 旋转硬顶 ±14° ∶ 透明度 0.62~0.95 ∶ 纵向只走屏高 20%~82%，所以压不到顶栏与输入栏。素材上限 80 枚、长边压到 384；池子里这 80 枚全算数，抽的那一份与随机换装那张网格列的是同一本名单——传多少就用多少，不再只认最近传的那几枚。「让它每天自己贴一批」在「随机换装」那一档的那张卡里（美化库往后一格），按 TA 各有一枚权限；关掉那一下当场把这一位贴的两面撕干净', nav: 'looklib' },
 { where: '设置 → 外观 → 引用框', ico: '<path d="M4 5h16M4 12h10M4 19h13"/><rect x="3" y="3" width="18" height="18" rx="3"/>', name: '引用框美化', desc: '消息里那块「引用：…」归你调：摆在哪儿（嵌进气泡里∕与气泡连成一块∕浮在上方）∶ 底色边框竖条圆角内距阴影 ∶ 字号字色行高 ∶ 宽度行数缩略图；「跟着这位 TA 的气泡 CSS 走」拆三枚分开关（形状 ∶ 底色 ∶ 字色）——自己上传过气泡 css 的，那一块最治突兀。顶上是一帧真消息结构的活预览，聊天里点那块引用会跳回原消息；写完一键「存进美化库」。也会写 CSS 的，单独有一段写给它的', nav: 'quoteframe' },
 { where: '设置 → 外观 → 单人框', ico: '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 8.5h8M8 12h5"/><path d="M14.5 15.5h3.5" opacity=".55"/>', name: '单人框美化', desc: '单人模式首页那块框的门面，按这一位各存一份、不动别人：背景与纸纹 ∶ 暖光 ∶ 底板色（含四枚暖色快选）∶ 圆角描边 ∶ 框宽 70~100 ∶ 高度两档（随内容 ∶ 固定满格）∶ 框头副题与进去那枚钮的文案 ∶ 框内字号行距 ∶ 框里两只气泡各自配色 ∶ 三套预设。顶上是一帧按真比例缩放的活预览，控件还能搬进聊天页那台「边看边调」', nav: 'soloframe' },
 { where: '设置 → 外观 → 气泡 CSS', ico: '<path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 6.5l-3 11"/>', name: '气泡 CSS', desc: '给这一位 TA 自己写一段 CSS：预览用的是真类名（两枚普通气泡 ＋ 问问TA ∶ 占卜牌 ∶ 一起听 ∶ 歌词 ∶ 纸牌 ∶ 收藏 ∶ 世界感知 ∶ 日历那几张卡），改哪一行屏上立刻是哪一行。卡片跟不跟气泡一起被改是八枚独立开关（两张互动卡 ∶ 占卜牌 ∶ 一起听 ∶ 摘一句 ∶ 纸牌 ∶ 收藏回响 ∶ 世界感知 ∶ 日历），另有「减弱动态效果时也保留这段动效」一枚；存下来的整套方案在【美化库】那一页管', nav: 'apcss' },
-{ where: '设置 → 外观 → 全站字体', ico: '<path d="M6 4h12M9 4v16M15 4v16"/><path d="M4 9h4M16 9h4" opacity=".55"/>', name: '全站字体', desc: '全站一份，对每位 TA 与每个页面都生效：上传字体文件（进料上限 50MB——简体中文字体常见 8~20MB，压不动、原样进档）＋ 一段字体 CSS，配真字渲染的预览 ＋ 字体样式库（可存多份 .css 一键切换）；想按人只改气泡里的字去【气泡 CSS】', nav: 'fontcss', more: { o: 41, tool: true, d: '字体文件 · 全站预览' } },
-{ where: '设置 → 外观 → 界面小调 · 字号', ico: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>', name: '字号', desc: '全站文字 80~140% 拖杆调节，拖到哪当场变多大（住在外观 →「界面小调」那张摊开卡里）', nav: '#uifont' },
-{ where: '设置 → 外观 → 界面小调 · 宽屏适配', ico: '<rect x="2.5" y="5" width="9" height="14" rx="1.5"/><rect x="13.5" y="5" width="8" height="14" rx="1.5" opacity=".55"/>', name: '宽屏适配', desc: 'iPad 与电脑上怎么用大屏：出厂是「单栏」加宽到约 820px；想看左右两栏（左栏常驻会话列表、右栏显示内容，交界处能拖宽、双击恢复）就把上面切到「双栏」；「手机适配」一开则强制收回 480px 窄卡。≥740px 才生效，手机本身逐像素不变（住在外观 →「界面小调」那张摊开卡里）', nav: '#wide' },
+{ where: '设置 → 外观 → 全站字体 / 更多 → 设置与 AI', ico: '<path d="M6 4h12M9 4v16M15 4v16"/><path d="M4 9h4M16 9h4" opacity=".55"/>', name: '全站字体', desc: '全站一份，对每位 TA 与每个页面都生效：上传字体文件（进料上限 50MB——简体中文字体常见 8~20MB，压不动、原样进档）＋ 一段字体 CSS，配真字渲染的预览 ＋ 字体样式库（可存多份 .css 一键切换，2026-12-16 整本从美化库搬来这页，数据仍住 data.apAssets.font）；想让某个 TA 只改气泡里的字去【气泡 CSS】。入口＝更多 → 设置与 AI、设置 → 外观、TA 的设置 → 外观', nav: 'fontcss', more: { o: 41, tool: true, d: '字体文件 · 全站预览' } },
+{ where: '设置 → 外观 → 字号', ico: '<path d="M4 7V5h16v2M12 5v14M9 19h6"/>', name: '字号', desc: '全站文字 80~140% 拖杆调节，拖到哪当场变多大（住在外观 →「字号」那一节）', nav: '#uifont' },
 { where: '设置 → 外观 → 全屏模式', ico: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>', name: '全屏模式', desc: '隐藏系统状态栏与浏览器工具栏，内容铺满整屏：安卓与电脑上即时生效、重启仍记得；iPhone 受系统限制拿不到。同一张卡里还有「添加到主屏幕 / 安装应用」——从桌面图标打开＝没有浏览器工具栏，是手机上最接近全屏的形态。⚠ 换用法（浏览器 ↔ 桌面图标）多数浏览器共用同一份存储，但不保证：动手前先导出备份', nav: '#fullscreen' },
 { where: 'TA 的设置 → 外观最底', ico: '<path d="M4 4v6h6"/><path d="M3.5 13a8.5 8.5 0 1015-6.5L20 9"/>', name: '恢复默认外观', desc: 'TA 的设置 → 外观底部那枚「恢复默认」：把这一位的气泡/文字/时间/背景/两栏与 CSS，连同全站外观（排版 ∶ 毛玻璃 ∶ 头像形状 ∶ 全站字体）一起交回出厂。桌面壁纸图与朋友圈头像形状刻意不动', nav: 'mate' },
 { where: '更多 → 头像昵称', ico: '<path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>', name: '头像昵称', desc: '互相换形象（TA 的 ∶ 你的，头像池与昵称池都在这一页），TA 会留下印象；多久换一次两档＝按聊天热度攒够才换（出厂）∶ 按时间（每换一次重抽 1~8 小时，夜里仍不换）', nav: 'avatarlib' },
@@ -29932,52 +30342,61 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: '首页右上 ＋', ico: '<path d="M4 4h16v16H4z"/><circle cx="12" cy="10" r="2.5"/><path d="M7 18a5 5 0 0110 0"/>', name: '联系人与群聊', desc: '加几个 TA，建一个群聊一起聊', nav: 'chats' },
 { where: '群聊设置 → 群成员', ico: '<path d="M17 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 00-3-3.87"/><path d="M19 8v6M16 11h6"/>', name: '群成员管理', desc: '群聊设置 →「群成员」卡：拉人进群、给同名的那位就地改名拉进来、踢人；每人在这个群里的回复参数、字卡与音色覆盖各有一套（单聊设置不会被群覆盖，群里的账也不回写单聊）。群没有通话', nav: 'mate' },
 { where: '长按首页那一行', ico: '<path d="M9 3h6l-1 6 4 4v2H6v-2l4-4z"/><path d="M12 15v6"/>', name: '置顶 · 归档 · 删除', desc: '常聊的置顶，不聊的收进归档', nav: 'chats' },
-{ where: '设置 → 通知', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '桌面前台横幅', desc: '前台来消息，顶部弹一条横幅：可勾四类来源 ∶ 1 行／2 行并行 ∶ 显示 × 关闭钮（不显示也能右滑关闭）∶ 点横幅直达那一本', sw: () => (data.appearance || {}).deskPopup !== false, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.deskPopup = v; } },
-{ where: '设置 → 通知', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '系统通知', desc: '切后台收到消息·来信·来电，弹系统通知（点通知直达那一本）；可勾「通知哪些来源」（聊天/时讯/信箱/朋友圈四类）与「每条消息单独通知」（关＝同一会话连发多条只弹一条）', sw: () => !!(data.appearance || {}).bgNotify, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgNotify = v; } },
-{ where: '设置 → 通知 → 新消息提醒', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M15.5 4.5 17 6l2.5-3"/>', name: '弹窗来源四类勾选', desc: '桌面前台横幅与后台系统通知各存一份：聊天 ∶ 时讯 ∶ 信箱 ∶ 朋友圈四类分别勾选，出厂全开；勾掉某类只是这类不再弹，消息本身照常落账（检测页会报「哪一类被勾掉了」）', nav: '#popsrc' },
-{ where: '设置 → 通知 → 后台保活', ico: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0114.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0020.5 15"/>', name: '后台保活', desc: '切后台也活着，消息不会漏掉。那一格里还有两格：「不抢其他 App 的声音」∶ 「iPhone 前台省电」——「不抢」勾着时优先走静音通道不压低你在听的音乐，安卓上静音通道被系统挂起会先忍约 20 秒，还没声音就临时换回出声通道把后台保下来（那段时间可能压低你在听的音乐），回前台自动换回静音通道；后者出厂开着＝你正在用这一页时也不放那一声静音保活声（iPhone 上它原本从进页起一直跑，是「手机发烫」里的那一半；手停 15 秒或切后台自动接上，安卓前台本来就不放＝这一格在安卓上什么都不改）。真遇到 iPhone 后台收不到消息，就把前台省电那一格取消', sw: () => !!(data.appearance || {}).bgKeepAlive, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgKeepAlive = v; } },
-{ where: '设置 → 通知 → 夜间', ico: '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', name: '夜间免打扰', desc: '夜里 23:00–07:00 那一档，TA 不主动发消息、也不主动打来；三档（每晚问我／到点自动开／不用了）在设置 → 通知 里选，只有直达不做第二份开关', nav: '#night' },
-{ where: '设置 → 通知 / 更多', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M4 4l16 16"/>', name: '主动消息管理', desc: '批量关闭哪些联系人和群不再有 TA 主动发消息；单聊群聊是同一道限制，回话与来电不受影响', nav: 'silent' },
+{ where: '更多 → 设置与 AI → 通知与弹窗 · 前台桌面弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '桌面前台横幅', desc: '全站一份，「更多 → 设置与 AI → 通知与弹窗」页的「前台桌面弹窗」档：前台来消息/来信时顶部弹一条横幅——显示横幅开关、弹窗哪些来源（聊天/时讯/信箱/朋友圈四类）、弹窗行数（1 行／2 行并行）、显示 × 关闭钮（不显示也能右滑关闭）；点横幅直达那一本', sw: () => (data.appearance || {}).deskPopup !== false, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.deskPopup = v; } },
+{ where: '更多 → 设置与 AI → 通知与弹窗 · 浏览器后台通知弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '系统通知', desc: '全站一份，「更多 → 设置与 AI → 通知与弹窗」默认档「浏览器后台通知弹窗」：顶部先给手机浏览器怎么开通知弹窗的指引——权限状态四态、一键「开启通知权限」主钮（走浏览器通知授权并同步开关），国产自带浏览器／iPhone 主屏怎么开的说明；下面是开启系统通知、通知哪些来源（聊天/时讯/信箱/朋友圈四类）、每条消息单独通知（关＝同一会话连发只弹一条）、通知测试', sw: () => !!(data.appearance || {}).bgNotify, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgNotify = v; } },
+{ where: '更多 → 设置与 AI → 通知与弹窗', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M15.5 4.5 17 6l2.5-3"/>', name: '弹窗来源四类勾选', desc: '桌面前台弹窗与后台系统通知各存一份：聊天 ∶ 时讯 ∶ 信箱 ∶ 朋友圈四类分别勾选，出厂全开；勾掉某类只是这类不再弹，消息本身照常落账（检测页会报「哪一类被勾掉了」）。两处分别在「通知与弹窗」页的「浏览器后台通知弹窗」档与「前台桌面弹窗」档里各有自己那排', nav: '#popsrc' },
+{ where: '更多 → 设置与 AI → 通知与弹窗 · 后台保活', ico: '<path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.5 9a9 9 0 0114.9-3.4L23 10"/><path d="M1 14l4.6 4.4A9 9 0 0020.5 15"/>', name: '后台保活', desc: '切后台也活着，消息不会漏掉。那一格里还有两格：「不抢其他 App 的声音」∶ 「iPhone 前台省电」——「不抢」勾着时优先走静音通道不压低你在听的音乐，安卓上静音通道被系统挂起会先忍约 20 秒，还没声音就临时换回出声通道把后台保下来（那段时间可能压低你在听的音乐），回前台自动换回静音通道；后者出厂开着＝你正在用这一页时也不放那一声静音保活声（iPhone 上它原本从进页起一直跑，是「手机发烫」里的那一半；手停 15 秒或切后台自动接上，安卓前台本来就不放＝这一格在安卓上什么都不改）。真遇到 iPhone 后台收不到消息，就把前台省电那一格取消', sw: () => !!(data.appearance || {}).bgKeepAlive, set: v => { if (!data.appearance) data.appearance = {}; data.appearance.bgKeepAlive = v; } },
+{ where: '更多 → 设置与 AI → 通知与弹窗 · 夜间免打扰', ico: '<path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z"/>', name: '夜间免打扰', desc: '夜里 23:00–07:00 那一档，TA 不主动发消息、也不主动打来；三档（每晚问我／到点自动开／不用了）以及「现在开启」在通知与弹窗页里选，只有直达不做第二份开关', nav: '#night' },
+{ where: '通知与弹窗 / 更多 → 主动消息管理', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/><path d="M4 4l16 16"/>', name: '主动消息管理', desc: '批量关闭哪些联系人和群不再有 TA 主动发消息；单聊群聊是同一道限制，回话与来电不受影响', nav: 'silent' },
 { where: '更多 → 长按快捷方式', ico: '<path d="M9 11V5.5a1.5 1.5 0 013 0V11"/><path d="M12 11V4.5a1.5 1.5 0 013 0V11"/><path d="M15 11V6.5a1.5 1.5 0 013 0V14a7 7 0 01-7 7h-1.2a6 6 0 01-4.5-2L3 16.2a1.7 1.7 0 012.6-2.1L9 17"/>', name: '长按快捷方式', desc: '聊天页三处长按各自开什么：发送按钮（输入框空着时）· TA 的头像 · 我的头像。出厂是抽一张 · 占卜 · 心讯，三处都能对调或换成别的功能，也能整处关掉', nav: 'shortcuts' },
-{ where: '设置 → 通知 → 单人模式', ico: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>', name: '单人模式', desc: '挑一位当主页：打开 App 直达那一本聊天，其余联系人不再主动发消息；聊天页不画底部导航栏', nav: '#solo' },
+{ where: '更多 → 设置与 AI → 通知与弹窗', ico: '<circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.5-6 8-6s8 2 8 6"/>', name: '单人模式', desc: '挑一位当主页：打开 App 直达那一本聊天，其余联系人不再主动发消息；聊天页不画底部导航栏', nav: '#solo' },
 { where: 'TA 的设置 → 声音', ico: '<path d="M11 5 6.5 9H3v6h3.5L11 19z"/><path d="M15.4 9.3a4 4 0 010 5.4"/><path d="M18 6.7a7.6 7.6 0 010 10.6"/>', name: '提示音', desc: '每位 TA 一套四种声音：TA 发来 ∶ 我发出 ∶ 语音来电铃声 ∶ 视频来电铃声（后两枚也管呼出等待音），在 TA 的设置 → 声音里改。内置九枚里消息音三枚（清脆叮 ∶ 轻快敲 ∶ 柔和音）、铃声六枚（电话铃 ∶ 老电话 ∶ 柔和铃 ∶ 风铃 ∶ 脉冲 ∶ 钟声），每一格都能本地上传自己的；铃声循环的间隔按这一段实际长度让开。桌面设置那张已撤，只剩这一处', nav: '#sound' },
-{ where: '设置 → 音效 → 触点音效', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/><path d="M12 20.5v-1" opacity=".55"/>', name: '触点音效', desc: '按钮按下那一声：出厂关，进设置一键开，开的那一刻就响一声。五款内置音色全是现场合成、零音频文件——轻点（出厂）∶ 木叩 ∶ 水滴 ∶ 气泡 ∶ 玻璃，点一枚当场试听；也能上传自己的音（512KB 以内，建议三秒内、开头就出声）；换回内置不删你上传的那段，只有「清除」真删。音量一根杆（出厂 70%，拖到 0 彻底无声），「试听这一声」「恢复出厂」「自检」都在卡里——自检会真放一发并量峰值，振幅 0 与「有信号却听不见」分开报。滑动 ∶ 长按 ∶ 打字 ∶ 通话中 ∶ 页面在后台都不响；只在这台设备上，不进数据与备份', nav: '#tapfx' },
-{ where: '设置 → AI → MiniMax', ico: '<path d="M4 9v6a1 1 0 001 1h2.5L12 20v-16L7.5 8H5a1 1 0 00-1 1z"/><path d="M16 9a4.5 4.5 0 010 6"/><path d="M18.5 6.5a8 8 0 010 11"/>', name: 'MiniMax 语音', desc: '声音里接 MiniMax：音色一人一号（没绑的那位不长小喇叭、也不借别人的声音），能拉模型与系统/克隆音色名单、试听、检测八道门（哪一道不通直说）、语言自动识别；账户组与 Key 在设置 → AI → MiniMax，按人的音色在 TA 的设置 → 声音。检测那一段一次合成都不花', nav: '#sound' },
-{ where: '更多 → 数据', ico: '<rect x="6" y="3" width="12" height="18" rx="3.5"/><path d="M10 17.5h4"/>', name: '安装到桌面', desc: '装到桌面，像 App 一样打开。装到桌面与浏览器可能是两套存储（部分浏览器的「添加到桌面」会另开一份），装前先在 更多 → 数据 里「导出全部数据」，到新用法里看不到原来的内容时再「导入全部数据」', nav: '#install' },
-{ where: '更多 → 数据 → 诊断', ico: '<path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M12 8v5M12 16h.01" stroke-width="2.2"/>', name: '诊断信息', desc: '设备与存储的体检报告，能复制导出', nav: '#diag' },
+{ where: '更多 → 设置与 AI → 音效 → 触点音效', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/><path d="M12 20.5v-1" opacity=".55"/>', name: '触点音效', desc: '按钮按下那一声：出厂关，进设置一键开，开的那一刻就响一声。五款内置音色全是现场合成、零音频文件——轻点（出厂）∶ 木叩 ∶ 水滴 ∶ 气泡 ∶ 玻璃，点一枚当场试听；也能上传自己的音（512KB 以内，建议三秒内、开头就出声）；换回内置不删你上传的那段，只有「清除」真删。音量一根杆（出厂 70%，拖到 0 彻底无声），「试听这一声」「恢复出厂」「自检」都在卡里——自检会真放一发并量峰值，振幅 0 与「有信号却听不见」分开报。滑动 ∶ 长按 ∶ 打字 ∶ 通话中 ∶ 页面在后台都不响；只在这台设备上，不进数据与备份', nav: '#tapfx' },
+{ where: '更多 → 设置与 AI → MiniMax 语音 / TA 的设置 → 声音', ico: '<path d="M4 9v6a1 1 0 001 1h2.5L12 20v-16L7.5 8H5a1 1 0 00-1 1z"/><path d="M16 9a4.5 4.5 0 010 6"/><path d="M18.5 6.5a8 8 0 010 11"/>', name: 'MiniMax 语音', desc: '声音里接 MiniMax：音色一人一号（没绑的那位不长小喇叭、也不借别人的声音），能拉模型与系统/克隆音色名单、试听、检测八道门（哪一道不通直说）、语言自动识别；2026-12-12 起账户组与 Key 独立成页（更多 → 设置与 AI → MiniMax 语音），按人的音色仍在 TA 的设置 → 声音。检测那一段一次合成都不花', nav: '#sound' },
+{ where: '更多 → 设置与 AI → 数据', ico: '<rect x="6" y="3" width="12" height="18" rx="3.5"/><path d="M10 17.5h4"/>', name: '安装到桌面', desc: '装到桌面，像 App 一样打开。装到桌面与浏览器可能是两套存储（部分浏览器的「添加到桌面」会另开一份），装前先在 更多 → 设置与 AI → 数据 里「导出全部数据」，到新用法里看不到原来的内容时再「导入全部数据」', nav: '#install' },
+{ where: '更多 → 设置与 AI → 数据 → 诊断', ico: '<path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M12 8v5M12 16h.01" stroke-width="2.2"/>', name: '诊断信息', desc: '设备与存储的体检报告，能复制导出', nav: '#diag' },
 { where: '更多 → 检测功能', ico: '<path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z"/><path d="M8.2 12.4l2.6 2.6 5-5.6"/>', name: '检测功能', desc: '已并入使用大全的「检测」档：顶上三句导语先说清这页干什么（挨个试一遍）∶ 怎么按（每行「试一下」真做那件事、做完报现状）∶ 不通了怎么办（行边那枚钮带你去修）。一行一发：还能不能存住 ∶ 东西还在不在 ∶ 他现在说不说话 ∶ 消息能不能弹给你看 ∶ 样式为什么不生效 ∶ 卡不卡 ∶ 听歌这一路 ∶ AI 接口通不通。顶上那枚叫「一键体检（不花钱的 N 发）」，只跑不要代价的那几发，N 是现读的；有代价的那几发（落一条 ∶ 念一句 ∶ 弹一条 ∶ 导一份 ∶ 选文件）必须你自己按，代价写在那枚钮上', nav: 'check', more: { o: 19, d: '已并入使用大全 · 能不能存 · 能不能说 · 能不能弹' }, moreHide: true },
-{ where: '更多 → 数据 → 屏幕信息', ico: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8.5 8.5h7M8.5 12h4"/>', name: '屏幕信息', desc: '视口 · 键盘 · 安全区一整页读数：报屏幕问题时抄这一页，三枚钮＝复制 ∶ 导出 DOCX ∶ 刷新', nav: 'screen' },
-{ where: '更多 → 数据 → 数据管理', ico: '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>', name: '数据备份', desc: '导出 / 导入，7 天没备份会提醒', nav: '#data' },
-{ where: '更多 → 数据 → 存储', ico: '<ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/><path d="M5 11.5v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/>', name: '存储与清理', desc: '更多 → 数据 → 存储：看这一站占了多少、哪一类最多；一键清死数据；图片走图压图并列出「最大的几张」逐张处理；还能申请持久存储，免得浏览器空间紧张时先清掉本机存档。导出／导入全部数据在上一张卡，7 天没备份会提醒', nav: '#storage' },
-{ where: '更多 → 数据 → 存储 → 主库维护', ico: '<path d="M4 7h16M6 7l1 13h10l1-13"/><path d="M9 11v6M15 11v6"/><path d="M4 4h16"/>', name: '主库维护', desc: '存储页里那枚「主库维护」：把主库删掉重建成四步写回（先读、再删库、再写回、再校验），界面会一步步报进度。它是最后手段——必须先有一份最近的备份（没备份不放行），重建失败会翻成全量脏再写一次', nav: '#storage' },
-{ where: '更多 → 数据 → 数据管理', ico: '<path d="M4 7h16M6 7l1 13h10l1-13"/><path d="M9 11v6M15 11v6"/><path d="M9 4h6"/>', name: '清空全部数据', desc: '更多 → 数据 → 数据管理最底那枚「清空全部数据」：两段确认后把这台设备上的聊天记录、字卡、信件、收藏与设置一起清掉，不可恢复；清空后页面从头开始。动手前先导出一份备份（上一张「数据备份」）', nav: '#data' },
-{ where: '更多页右上 · 布局', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M9.5 9v11"/>', name: '布局（底部导航 · 聊天页顶栏）', desc: '更多页右上那枚「布局」：底部导航最多 8 枚（「更多」恒在末位，其余自选，名单只存本机）；聊天页顶栏最多 10 枚快捷位，名字左右两侧随意排，放不下自动收进末尾 ⋯；另有一档「聊天页两栏」＝输入栏搬到聊天页底下。点一下当场生效，不随备份走', nav: '#layout' },
-{ where: '底栏四页 · 左右拖', ico: '<rect x="3" y="6" width="18" height="12" rx="2"/><path d="M8 12h8M8 12l2-2M8 12l2 2M16 12l-2-2M16 12l-2 2"/>', name: '翻页手势', desc: '底部四页之间左右拖就能翻：手机上手指按住拖，邻页会跟着露出来、松手才落位（不是拖完一下子切过去）；电脑上没有触屏，按住鼠标拖同一套。竖着拖是滚这一页的内容，不会误翻页；聊天页那套左右滑进「情侣空间」／「情侣小窝」的手势 2026-12-02 已整族下线（用户「容易误触」），这里只管底栏四页', nav: 'chats' },
+{ where: '更多 → 设置与 AI → 数据 → 屏幕信息', ico: '<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/><path d="M8.5 8.5h7M8.5 12h4"/>', name: '屏幕信息', desc: '视口 · 键盘 · 安全区一整页读数：报屏幕问题时抄这一页，三枚钮＝复制 ∶ 导出 DOCX ∶ 刷新', nav: 'screen' },
+{ where: '更多 → 设置与 AI → 数据 → 数据管理', ico: '<path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/>', name: '数据备份', desc: '导出 / 导入，7 天没备份会提醒', nav: '#data' },
+{ where: '更多 → 设置与 AI → 数据 → 存储', ico: '<ellipse cx="12" cy="5.5" rx="7" ry="2.8"/><path d="M5 5.5v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/><path d="M5 11.5v6c0 1.6 3.1 2.8 7 2.8s7-1.2 7-2.8v-6"/>', name: '存储与清理', desc: '更多 → 设置与 AI → 数据 → 存储：看这一站占了多少、哪一类最多；一键清死数据；图片走图压图并列出「最大的几张」逐张处理；还能申请持久存储，免得浏览器空间紧张时先清掉本机存档。导出／导入全部数据在上一张卡，7 天没备份会提醒', nav: '#storage' },
+{ where: '更多 → 设置与 AI → 数据 → 存储 → 主库维护', ico: '<path d="M4 7h16M6 7l1 13h10l1-13"/><path d="M9 11v6M15 11v6"/><path d="M4 4h16"/>', name: '主库维护', desc: '存储页里那枚「主库维护」：把主库删掉重建成四步写回（先读、再删库、再写回、再校验），界面会一步步报进度。它是最后手段——必须先有一份最近的备份（没备份不放行），重建失败会翻成全量脏再写一次', nav: '#storage' },
+{ where: '更多 → 设置与 AI → 数据 → 数据管理', ico: '<path d="M4 7h16M6 7l1 13h10l1-13"/><path d="M9 11v6M15 11v6"/><path d="M9 4h6"/>', name: '清空全部数据', desc: '更多 → 设置与 AI → 数据 → 数据管理最底那枚「清空全部数据」：两段确认后把这台设备上的聊天记录、字卡、信件、收藏与设置一起清掉，不可恢复；清空后页面从头开始。动手前先导出一份备份（上一张「数据备份」）', nav: '#data' },
+{ where: '设置 → 外观 → 界面布局 / TA 的设置 → 我的', ico: '<rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="M9.5 9v11"/>', name: '布局（底部导航 · 聊天页顶栏）', desc: '界面布局（全站一份，不随备份走）：底部导航最多 8 枚（「更多」恒在末位，其余自选；2026-12-15 出厂四枚＝聊天 · 主页 · 世界感知 · 更多，老档存过的「音乐」「字卡」会被滤掉）∶ 聊天页顶栏最多 10 枚快捷位，名字左右两侧随意排、放不下自动收进末尾 ⋯ ∶ 另有一档「聊天页两栏」＝输入栏搬到聊天页底下；宽屏下还有「两栏比例」三档（对半／左窄右宽／左宽右窄，与拖动共用同一档）。点一下当场生效', nav: '#layout' },
 { where: 'TA 的设置页头', ico: '<circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c0-3.8 3.2-6 7.5-6s7.5 2.2 7.5 6"/>', name: '称呼（他 · 她 · TA）', desc: '每位 TA 单独选：他 ∶ 她 ∶ 不设置（中性「TA」）。只改屏上显示的那一个字——已存的消息原文、字卡卡面、信纸与牌面一个字不动；聊天、通知、横幅、收藏回响、搜索里 TA 说的那一侧会跟着改口，你自己写的始终原样（名字与固定昵称下面）', nav: 'mate' },
 { where: 'TA 的设置页头', ico: '<path d="M6 4h12v16H6z"/><path d="M9 8.5h6M9 12h4"/><path d="M15.5 15.5h4"/>', name: '固定昵称', desc: 'TA 的设置页头：「其他功能用的名字」——字卡库、信箱、世界感知、纪念日、主动消息这些牌子读这一格；留空＝跟着聊天昵称走。填了就钉住，聊天里换昵称不牵连其他页', nav: 'mate' },
 { where: '聊天页右上 ⋯', ico: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2.2" fill="currentColor" stroke="none"/>', name: 'TA 的设置', desc: '一位 TA 一整本：形象（切换 TA ∶ 单人模式 ∶ 称呼）∶ 回话（快慢与条数 ∶ 已读不回 ∶ 话没挤过来 ∶ 抽牌）∶ 主动（主动找你 ∶ 收藏回响概率）∶ 外观（气泡、背景、两栏、引用框、单人框）∶ 声音（音色、四种提示音、MiniMax）∶ 通话（共用 ∶ 语音 ∶ 视频 ∶ 通话美化）∶ 记录（聊天记录导出导入清空）∶ 我的（回车发送、批量发送、发语音、发视频、合并气泡、允许删除）。入口＝聊天页名字/头像那一块，或「更多」那一列', nav: 'mate' },
 { where: '底部导航 → 更多 → 设置', ico: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', name: '设置', desc: '四格：通知 · 音效 · AI · 功能（外观与数据已各自独立成页）', nav: 'settings', more: { o: 20, d: '通知 · 音效 · AI · 功能', i: '<line x1="3" y1="6" x2="5.5" y2="6"/><line x1="10.5" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="12.5" y2="12"/><line x1="17.5" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="7.5" y2="18"/><line x1="12.5" y1="18" x2="21" y2="18"/><circle cx="8" cy="6" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="10" cy="18" r="2.5"/>' } },
 { where: '更多 → 功能管理', ico: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M6.2 7.5l1.2 1.2 2-2.2" opacity=".65"/>', name: '功能管理', desc: '一页看全所有能收起的功能：不用的收起来——入口从「更多」、底栏和功能大全里一起消失，独享的那一片代码也不再下载；想用时点「装回来」原样还在。聊天记录、字卡、信件这些数据一分不动。核心几页（会话 · 字卡库 · 聊天 · 设置 · 更新公告 · 反馈 …）不在这张单子里，收不起来——收掉就再没地方把它们放回来了', nav: 'feat', more: { o: 38, tool: true, d: '收起不用 · 数据不动' } },
-{ where: '更多 → 更新公告', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/>', name: '更新公告', desc: '每一版的更新与说明；最新一条展开在最上面，之前的一条条折着放 ∶ 页头底下那块「怎么更新到最新版」把刷新即自动取新版 ∶ 弱网下一整包约 3MB 可能要等一两分钟 ∶ 别连着点 说清了；想确认手上这版是不是最新，看「更多」页版号下那一行', nav: 'update', more: { o: 17, tool: true, d: '每版更新 · 最新置顶' } },
+{ where: '更多 → 更新公告', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/>', name: '更新公告', desc: '每一版的更新与说明；2026-12-16 版式重排：卡头收成一行（日期／年份／字数／版号）＋衬线标题＋kicker，最新一条展开在最上面、其余折起；「怎么更新到最新版」收成一条折叠行（6 条，点开看）；开屏公告弹层与这里同一套卡面（六节可各自折叠、页首目录与节头合一）。想确认手上这版是不是最新：看开屏公告那一行「线上已有新版」或去使用大全 → 检测', nav: 'update', more: { o: 17, tool: true, d: '每版更新 · 最新置顶' } },
 { where: '使用大全 → 新手引导', ico: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>', name: '新手引导', desc: '第一次怎么开始：添加联系人 ∶ 字卡库加字卡 ∶ 回复节奏怎么调 ∶ 聊天三处长按各开什么；「已读不回」按 TA 此刻在做什么浮动的那张表也在这一页', nav: 'onboard', more: { o: 21, d: '第一次怎么开始 · 三步' }, moreHide: true },
 { where: '更多 → 回复节奏说明', ico: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M7.5 4.5l1.2 2M16.5 4.5l-1.2 2"/>', name: '回复节奏说明', desc: '把「TA 多久回、回几条」那套概率讲清楚的一页：每一轮回复前先掷两枚骰子——一枚「话没挤过来」∶ 一枚「已读不回」，哪一枚中了这一轮就不发正文，两枚都没中才回你；条数与间隔按你填的那几格现算，TA 此刻在做什么还会把「已读不回」往上抬（睡着 ×3）。页上的数字按这一本现算，不是抄来的；三处（这一册 ∶ 新手引导 ∶ TA 的设置）都指到同一页', nav: 'replyhelp' },
 { where: '更多 → 反馈', ico: '<path d="M4.5 5h15v10.5H9.5L4.5 19z"/><path d="M8 9h8M8 12.5h5"/>', name: '反馈', desc: '用不了 · 显示不对 · 其他：怎么报修、要带上什么，一页说清；机型与版本点一下就复制走。这一页只收报修，不收功能建议（作者不接受许愿）', nav: 'feedback', more: { o: 18, d: '用不了 · 显示不对 · 其他' }, moreHide: true },
-{ where: '更多 → 数据 → 关于', ico: '<path d="M4 4.5h16v15H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>', name: '许可与关于', desc: '代码已开源：私人自改不用问；链接禁止二传，公开二改需先经作者同意、只能从本人主页获取，一比一照搬与 AI 洗码冒充从零写都算抄袭', nav: '#about' },
-{ where: '更多页 · 版号底下那一行', ico: '<path d="M20 11a8 8 0 10-2.3 6.2"/><path d="M20 5v6h-6"/><path d="M12 8v4l3 2"/>', name: '线上对照 · 一键换新', desc: '版号只说手上这版是哪版，这一行替你比一次线上那份 version.json：已是最新就静默，线上有新版＝当场写清「线上已有新版 vX · 点按刷新进入」，点一下刷新拿新包；网络不稳、或刷新回来仍是旧版也会照实改口，不再装作成功。开屏那一刻那次比对与它是同一只手', nav: 'more' },
+{ where: '更多 → 设置与 AI → 数据 → 关于', ico: '<path d="M4 4.5h16v15H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>', name: '许可与关于', desc: '代码已开源：私人自改不用问；链接禁止二传，公开二改需先经作者同意、只能从本人主页获取，一比一照搬与 AI 洗码冒充从零写都算抄袭', nav: '#about' },
+{ where: '开屏公告页那一行 / 使用大全 → 检测', ico: '<path d="M20 11a8 8 0 10-2.3 6.2"/><path d="M20 5v6h-6"/><path d="M12 8v4l3 2"/>', name: '线上对照 · 一键换新', desc: '开屏公告页那一行会替你比一次线上那份 version.json：已是最新就静默，线上有新版＝当场写清「线上已有新版 vX · 点按刷新进入」，点一下刷新拿新包（带进度）；网络不稳、或刷新回来仍是旧版也会照实改口，不再装作成功。应用里回到前台与每 30 分钟复查一次，命中弹新版提醒；原「更多」页版号底下那行对照 2026-12-12 已撤下。使用大全 → 检测里也能拉线上那一份对一次', nav: 'check' },
 { where: '更多 → 设置与 AI', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M7.5 9h9M7.5 12h5"/>', name: '回复设置', desc: 'TA 多久回 ∶ 一次几条 ∶ 已读不回 ∶ 话没挤过来 ∶ 打分与表达——按人一份。2026-12-12 起独立成页：顶部选一位 TA，默认当前聊天对象；聊天设置里的「回话」只留一行入口', nav: 'replyset', more: { o: 30, tool: true, d: '按人一份 · 选人修改' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话设置', desc: '接通·拒绝·时长与铃声的全站默认，以及这一位 TA 的语音/视频通话参数——2026-12-12 起独立成页：顶部选人，按人那份跟着换；聊天设置里的「通话」只留一行入口', nav: 'callset', more: { o: 31, tool: true, d: '全站默认 · 按人一份' } },
-{ where: '更多 → 设置与 AI', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '通知与弹窗', desc: '后台保活 ∶ 系统通知与通知来源 ∶ 桌面前台横幅（来源·行数·关闭钮）。原来在「设置 → 通知」的新消息提醒那张卡，2026-12-12 起独立成页', nav: 'notifypop', more: { o: 32, tool: true, d: '后台通知 · 前台横幅' } },
+{ where: '更多 → 设置与 AI', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '通知与弹窗', desc: '三档 tag：浏览器后台通知弹窗（默认，含手机浏览器怎么开通知权限的指引与一键授权）∶ 前台桌面弹窗（来源·行数·关闭钮）∶ 后台保活。全站一份，2026-12-12 起独立成页', nav: 'notifypop', more: { o: 32, tool: true, d: '后台通知 · 前台横幅' } },
 { where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/>', name: '音效', desc: '游戏音效 ∶ 触点音效——只记在这台设备上，不分联系人、不随备份走。2026-12-12 起独立成页', nav: 'soundset', more: { o: 33, tool: true, d: '游戏触点 · 音效开关' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M4 9v6a1 1 0 001 1h2.5L12 20v-16L7.5 8H5a1 1 0 00-1 1z"/><path d="M16 9a4.5 4.5 0 010 6"/><path d="M18.5 6.5a8 8 0 010 11"/>', name: 'MiniMax 语音', desc: 'MiniMax 语音的全站账户：开不开 ∶ Key ∶ 模型与地址 ∶ 检测 ∶ 去给当前这位 TA 绑音色。2026-12-12 起独立成页；某位 TA 的音色仍在「聊天设置 → 声音」', nav: 'mxset', more: { o: 34, tool: true, d: '账户模型 · 连通检测' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M12 3.5c.6 3.6 2.4 5.4 6 6-3.6.6-5.4 2.4-6 6-.6-3.6-2.4-5.4-6-6 3.6-.6 5.4-2.4 6-6z"/><path d="M18 15.5c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3z"/>', name: 'AI 解读占卜', desc: '读牌总闸 ∶ 全站读法 ∶ 这一位的读法/人设 ∶ 去接口与测试。原来在占卜页页底「AI 解读 · 设定」，2026-12-12 起独立成页（占卜页只留一行入口）', nav: 'aidvset', more: { o: 35, tool: true, d: '读牌总闸 · 读法人设' } },
-{ where: '更多 → 数据 → 存储', ico: '<path d="M4 7h16M6 7l1 13h10l1-13"/><path d="M9 11v6M15 11v6"/><path d="M3.5 4h17"/>', name: '会话瘦身 · 图片去重', desc: '存储那条卡里的两把工具：①「会话瘦身」＝按每一位看这一本有多少条消息 ∶ 图几张 ∶ 纯文字几条，按全部／一年／半年／三个月圈范围，清图与清旧字两刀各走一次两段确认；② 同一张图挂在好几处，盘上只存一份、内存里也并成一份，还能给存量图片再压一道「更省」档。动了多少当场报数，不碰别的会话', nav: '#storage' },
+{ where: '更多 → 设置与 AI → 数据 → 存储', ico: '<path d="M4 7h16M6 7l1 13h10l1-13"/><path d="M9 11v6M15 11v6"/><path d="M3.5 4h17"/>', name: '会话瘦身 · 图片去重', desc: '存储那条卡里的两把工具：①「会话瘦身」＝按每一位看这一本有多少条消息 ∶ 图几张 ∶ 纯文字几条，按全部／一年／半年／三个月圈范围，清图与清旧字两刀各走一次两段确认；② 同一张图挂在好几处，盘上只存一份、内存里也并成一份，还能给存量图片再压一道「更省」档。动了多少当场报数，不碰别的会话', nav: '#storage' },
 ]
 }
 ];
-function _hubGoFold(tab, fold) {
+function _hubGoFold(tab, fold, hit) {
 showView(tab === 'desk' ? 'look' : (tab === 'notify' ? 'notifypop' : 'settings'));
 const t = document.querySelector(`.settings-tab[data-tab="${tab}"]`);
 if (t) t.click();
+if (tab === 'notify') {
+let want = '';
+const he = hit ? document.getElementById(hit) : null;
+if (he && typeof window._npTabOfEl === 'function') want = window._npTabOfEl(he);
+if (!want) {
+const ce = document.querySelector(`#notifyPopView .setting-card[data-fold="${fold}"]`);
+if (ce && typeof window._npTabOfEl === 'function') want = window._npTabOfEl(ce);
+}
+if (want && typeof window._npTabSet === 'function') window._npTabSet(want);
+}
 const card = document.querySelector(`.setting-card[data-fold="${fold}"]`);
 if (!card) return;
 card.classList.add('open');
@@ -30169,8 +30588,6 @@ if (pane && pane.scrollIntoView) pane.scrollIntoView({ block: 'start' });
 return;
 }
 if (nav === '#layout') { if (typeof openLayoutPanel === 'function') openLayoutPanel(); return; }
-if (nav === '#wide') { _hubGoFold('desk', 'skinflat'); return; }
-if (nav === '#theme') { _hubGoFold('desk', 'theme'); return; }
 if (nav === '#fullscreen') { _hubGoFold('desk', 'fullscreen'); return; }
 if (nav === '#vibe') {
 showView('look');
@@ -30273,7 +30690,6 @@ return;
 }
 if (nav === '#pip') { showView('chat'); enterChatAtLatest(); showToast('视频通话接通后点「缩小」；一起听在整屏页收成小窗；助眠小框长按也能收'); return; }
 if (nav === '#tapfx') { _hubGoFold('sound', 'tapfx'); return; }
-if (nav === '#snow') { _hubGoFold('desk', 'skinflat'); return; }
 if (nav === '#install') {
 _hubGoDataFold('data');
 const btn = document.getElementById('installAppBtn');
@@ -33351,6 +33767,7 @@ db.onclose = function () { if (_keepDbP === p) _keepDbP = null; };
 });
 return p;
 }
+function _idbErrSafe(x) { try { return x && x.error ? x.error : null; } catch (e) { return null; } }
 function _keepReq(mode, build) {
 return _keepDb().then(function (db) {
 return new Promise(function (resolve, reject) {
@@ -33371,10 +33788,10 @@ tx = db.transaction('files', mode);
 req = build(tx.objectStore('files'));
 if (mode === 'readwrite') {
 tx.oncomplete = function () { fin(resolve, req); };
-tx.onerror = tx.onabort = function () { fin(reject, tx.error || req.error || new Error('keep-abort')); };
+tx.onerror = tx.onabort = function () { fin(reject, _idbErrSafe(tx) || _idbErrSafe(req) || new Error('keep-abort')); };
 } else {
 req.onsuccess = function () { fin(resolve, req); };
-req.onerror = function () { fin(reject, req.error || new Error('keep-error')); };
+req.onerror = function () { fin(reject, _idbErrSafe(req) || new Error('keep-error')); };
 }
 } catch (e) { fin(reject, e); }
 });
@@ -35004,7 +35421,10 @@ if (ksEl.textContent !== _kaTxt) ksEl.textContent = _kaTxt;
 try { window.__bgKeepStatus = kaStatusRender; } catch (e) {}
 try { kaStatusRender(); } catch (e) {}
 function _kaStatusHostVisible() {
-try { return !!document.body && document.body.dataset.view === 'settings'; } catch (e) { return true; }
+try {
+const v = document.body && document.body.dataset.view;
+return v === 'notifypop' || v === 'settings';
+} catch (e) { return true; }
 }
 if (window.MutationObserver && document.body) {
 try {
@@ -35418,6 +35838,33 @@ return ('Notification' in window) ? Notification.permission : 'unsupported';
 } catch (e) { return 'unsupported'; }
 }
 window.nbPermState = nbPermState;
+window.nbAskEnable = function () {
+try {
+const my = nbAttemptNext();
+notifyUserTouched = true;
+const p0 = nbPermState();
+notifyEnabled = true;
+gSet('bg-notify', '1');
+syncNotifyUI();
+nbSyncPermWarn();
+if (p0 === 'unsupported') {
+requestNotifyPermission(null, function () {
+if (my !== nbAttempt) return;
+nbAttemptNext(); nbRevertOff();
+try { if (typeof window._npPaintStatus === 'function') window._npPaintStatus(); } catch (eP) {}
+});
+return;
+}
+requestNotifyPermission(function () {
+if (my !== nbAttempt) return;
+nbApplyOn(my);
+}, function (why) {
+nbHoldOn(my, why);
+});
+if (p0 === 'default') nbSettleStart(my, false);
+try { if (typeof window._npPaintStatus === 'function') window._npPaintStatus(); } catch (eP2) {}
+} catch (e) {}
+};
 function bgPermNativeNote(why) {
 if (!bgNativeCh()) return '';
 return why === 'denied'
@@ -35495,10 +35942,12 @@ return '';
 function nbSyncPermWarn() {
 try {
 const el = document.getElementById('bgNotifyPermWarn');
-if (!el) return;
+if (el) {
 const t = nbPermWarnText();
 el.textContent = t;
 el.hidden = !t;
+}
+try { if (typeof window._npPaintStatus === 'function') window._npPaintStatus(); } catch (e2) {}
 } catch (e) {}
 }
 let nbWaitingGrant = false;
@@ -37186,6 +37635,9 @@ b.style.setProperty('--frost-alpha', String(_fa || 82));
 const _ff = Math.min(100, Math.max(0, Math.round(Number(a.frostFill))));
 b.style.setProperty('--frost-fill', (_ff || 94) + '%');
 b.dataset.apFrostBubble = a.frostBubble ? 'on' : 'off';
+let _fbLive = false;
+try { _fbLive = localStorage.getItem('ordinal-frostbubble-live') === '1'; } catch (e) {}
+if (_fbLive) b.dataset.apFrostBubbleLive = 'on'; else delete b.dataset.apFrostBubbleLive;
 b.dataset.apStickerbubble = a.stickerBubble === false ? 'off' : 'on';
 const _fbb = _clampBlur(a.frostBubbleBlur, 12);
 b.style.setProperty('--frost-bubble-blur', _fbb + 'px');
@@ -37487,6 +37939,13 @@ b.style.setProperty('--meta-ink', a.metaColor);
 } else {
 if (a.metaColor && a.metaColor !== 'auto') b.dataset.apMeta = a.metaColor; else delete b.dataset.apMeta;
 b.style.removeProperty('--meta-ink');
+}
+if (_isHexColor(a.timeLineColor)) {
+b.dataset.apTimeline = 'custom';
+b.style.setProperty('--timeline-ink', a.timeLineColor);
+} else {
+delete b.dataset.apTimeline;
+b.style.removeProperty('--timeline-ink');
 }
 if (_isHexColor(a.sysStyle)) {
 b.dataset.apSys = 'custom';
@@ -38112,6 +38571,7 @@ if (typeof renderApSettings === 'function') renderApSettings();
 if (typeof sxEchoGlobalAct === 'function') { try { sxEchoGlobalAct(); } catch (e) {} }
 if (typeof echoSoloModeUI === 'function') { try { echoSoloModeUI(); } catch (e) {} }
 if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
+if (typeof _npTabApply === 'function') { try { _npTabApply(); } catch (eT) {} }
 });
 if (name === 'soundset' || name === 'mxset') requestAnimationFrame(renderProfile);
 if (name === 'aidvset') {
@@ -38301,6 +38761,7 @@ const targetEl = e => e && e.target && e.target.nodeType === 3 ? e.target.parent
 _bindApResetGlobal();
 _bindFrostPctAll();
 _bindFrostBlur();
+_bindFrostBubbleBlur();
 try { renderConnectDrawSet(); } catch (eCd) {}
 const shell = document.getElementById('settingsView');
 if (shell && shell.dataset.shellBound !== '1') {
@@ -38457,26 +38918,6 @@ _apFrame(_echoUiFontScale);
 _uiFontRange.addEventListener('change', () => save());
 }
 _bindFrostBlur();
-const _themeRow = $('#themePresetRow');
-if (_themeRow) _themeRow.addEventListener('click', async e => {
-const target = targetEl(e);
-const chip = target && target.closest ? target.closest('.ap-theme') : null;
-if (!chip) return;
-const t = AP_THEMES[chip.dataset.theme];
-if (!t) return;
-data.appearance = data.appearance || {};
-Object.assign(data.appearance, t);
-await save();
-applyAppearance();
-if (typeof applyDeskVars === 'function') applyDeskVars();
-renderApSettings();
-if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
-const nm = (chip.querySelector('.ap-theme-nm') || chip).textContent.trim() || '';
-const _noWall = !((data.appearance || {}).deskBg);
-showToast(chip.dataset.theme === 'immerse' && _noWall
-? '已套用「' + nm + '」· 气泡磨砂已开；去「桌面背景」选张图才看得出沉浸感'
-: '已套用「' + nm + '」');
-});
 const _soloModeEl = $('#soloModeOn');
 if (_soloModeEl) _soloModeEl.addEventListener('change', e => { setSoloMode(e.target.checked === true); });
 const _soloRowEl = $('#soloModeRow');
@@ -39856,6 +40297,39 @@ const out = $('#apRecallInkState');
 if (!out) return;
 out.textContent = _isHexColor(a.recallInk) ? '已自定义' : '自动 · 跟气泡字色';
 }
+(function _bindTimeLineColor() {
+const inp = $('#apTimeLineColor');
+if (!inp) return;
+const _apply = () => {
+const v = String(inp.value || '').toLowerCase();
+if (!_isHexColor(v)) return;
+_caSh().timeLineColor = v;
+_apFrame(() => { _echoTimeLineColor(); });
+};
+inp.addEventListener('input', _apply);
+inp.addEventListener('change', () => {
+_apply();
+save();
+flushSave();
+if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
+});
+const rst = $('#apTimeLineColorRst');
+if (rst) rst.addEventListener('click', () => {
+_caSh().timeLineColor = 'auto';
+applyAppearance();
+renderApSettings();
+save();
+if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
+});
+})();
+function _echoTimeLineColor() {
+const a = _apView();
+const hex = _isHexColor(a.timeLineColor) ? a.timeLineColor : '';
+const inp = $('#apTimeLineColor');
+if (inp) inp.value = hex || '#8a8a8e';
+const out = $('#apTimeLineColorState');
+if (out) out.textContent = hex ? '已自定义' : '跟随时间颜色';
+}
 const AP_RESET_LABEL = '恢复默认';
 let _apResetArmed = false, _apResetTimer = 0;
 function _apResetDisarm() {
@@ -40338,16 +40812,24 @@ const _of = $('#frostFillOut'); if (_of) _of.textContent = _f + '%';
 const _sum = $('#sumLight');
 if (_sum) _sum.textContent = '开 · 列表' + ((data.appearance || {}).frostList ? '真磨砂' : '半透');
 }
-const _frostBubbleRange = $('#frostBubbleBlurRange');
-if (_frostBubbleRange) {
-_frostBubbleRange.addEventListener('input', () => {
-const v = _clampBlur(_frostBubbleRange.value, 12);
+let _fbLiveArm = false;
+function _bindFrostBubbleBlur() {
+const el = $('#frostBubbleBlurRange');
+if (!el || el.dataset.fbbBound === '1') return;
+el.dataset.fbbBound = '1';
+el.addEventListener('input', () => {
+const v = _clampBlur(el.value, 12);
 data.appearance = data.appearance || {};
 data.appearance.frostBubbleBlur = v;
+if (!_fbLiveArm) {
+_fbLiveArm = true;
+try { localStorage.setItem('ordinal-frostbubble-live', '1'); } catch (e) {}
+}
 _apFrame(renderFrostBubble);
 });
-_frostBubbleRange.addEventListener('change', () => save());
+el.addEventListener('change', () => save());
 }
+_bindFrostBubbleBlur();
 function renderFrostBubble() {
 const on = !!((data.appearance || {}).frostBubble);
 const opts = $('#frostBubbleOpts');
@@ -40601,22 +41083,6 @@ echoApSets();
 if (typeof renderFoldSummaries === 'function') renderFoldSummaries();
 setTimeout(function () { flushSave(); }, 0);
 });
-const AP_THEMES = {
-fresh:   { frost: false, frostBubble: false, frostBlur: 14, corner: 'small',  deskBgBlur: 0 },
-soft:    { frost: false, frostBubble: false, frostBlur: 14, corner: 'large',  deskBgBlur: 0 },
-glass:   { frost: true,  frostBubble: false, frostBlur: 18, corner: 'large',  deskBgBlur: 0 },
-immerse: { frost: true,  frostBubble: true,  frostBlur: 18, corner: 'large',  deskBgBlur: 8 }
-};
-function _echoTheme() {
-const row = $('#themePresetRow');
-if (!row) return;
-const a = data.appearance || {};
-const keys = ['frost', 'frostBubble', 'frostBlur', 'corner', 'deskBgBlur'];
-row.querySelectorAll('.ap-theme').forEach(ch => {
-const t = AP_THEMES[ch.dataset.theme];
-ch.classList.toggle('active', !!(t && keys.every(k => a[k] === t[k])));
-});
-}
 const AP_SETS = {
 light: ['airy', 'balanced', 'deep'],
 frost: ['on', 'off'],
@@ -40842,6 +41308,10 @@ const v = typeof defaults.appearance[key] === 'boolean' ? chip.dataset.v === 'on
 if (data.appearance[key] === v) return;
 data.appearance[key] = v;
 if (key === 'glassLite') data.appearance.glassLiteAutoOff = (v !== true);
+if (key === 'frostBubble') {
+try { if (v === true) localStorage.setItem('ordinal-frostbubble-live', '1'); else localStorage.removeItem('ordinal-frostbubble-live'); } catch (e) {}
+_fbLiveArm = v === true;
+}
 if (key === 'snowfall') {
 try { if (typeof snowSync === 'function') snowSync(); } catch (eSn) {}
 } else {
@@ -41369,6 +41839,7 @@ _markChipRow('#apBgFit', a.bgFit || 'cover');
 _markChipRow('#apSysBorderStyle', a.sysBorderStyle || 'off');
 _markChipRow('#apBgRange', a.bgRange || 'bars');
 _echo957Colors();
+_echoTimeLineColor();
 if (typeof renderAsBadgePool === 'function') renderAsBadgePool();
 const _dim = $('#apDimWrap');
 if (_dim) _dim.hidden = !a.chatBg;
@@ -41403,7 +41874,6 @@ if (typeof renderSilentEntry === 'function') renderSilentEntry();
 if (typeof renderDeskStation === 'function') renderDeskStation();
 _echoUiFontScale();
 echoApSets();
-_echoTheme();
 const fs = $('#customFontStatus');
 if (fs) fs.textContent = a.customFontName || '未加载';
 const fsum = $('#sumFont');
@@ -42508,7 +42978,7 @@ return;
 }
 list.dataset.lookSlim = '1';
 const sub = list.querySelector('.look-solo-head .g-sub') || document.querySelector('.look-solo-head .g-sub');
-if (sub) sub.textContent = '夜间模式 · 主题颜色 · 背景图片 · 卡片玻璃 · 界面布局 · 图标 · 全站字体 · 更多页';
+if (sub) sub.textContent = '夜间模式 · 主题颜色 · 背景图片 · 卡片玻璃 · 字号 · 界面布局 · 图标 · 去独立页改 · 全站字体 · 全屏模式 · 更多页';
 const vibe = document.getElementById('vibeCard');
 const desk = list.querySelector('.setting-card[data-fold="deskbg"]');
 const frost = list.querySelector('.setting-card[data-fold="light"]');
@@ -42518,6 +42988,11 @@ const resetCard = list.querySelector('.setting-card.ap-resetline');
 const layoutCard = document.getElementById('layoutEntryCard');
 const iconCard = document.getElementById('iconEntryCard');
 const fontCard = document.getElementById('globalFontCard');
+const fullscreenCard = list.querySelector('.setting-card[data-fold="fullscreen"]');
+const soloCard = (function () { const b = document.getElementById('soloFramePageBtn'); return b ? b.closest('.setting-card') : null; })();
+const quoteCard = (function () { const b = document.getElementById('quoteFramePageBtn'); return b ? b.closest('.setting-card') : null; })();
+const lookLibCard = (function () { const b = document.getElementById('globalLookLibBtn'); return b ? b.closest('.setting-card') : null; })();
+const skinFlat = list.querySelector('.setting-card[data-fold="skinflat"]');
 if (!vibe || !desk) return;
 vibe.classList.add('look-keep');
 desk.classList.add('look-keep');
@@ -42528,47 +43003,15 @@ if (resetCard) resetCard.classList.add('look-keep');
 if (layoutCard) layoutCard.classList.add('look-keep');
 if (iconCard) iconCard.classList.add('look-keep');
 if (fontCard) fontCard.classList.add('look-keep');
+if (skinFlat) skinFlat.classList.add('look-keep');
+if (fullscreenCard) fullscreenCard.classList.add('look-keep');
+if (soloCard) soloCard.classList.add('look-keep');
+if (quoteCard) quoteCard.classList.add('look-keep');
+if (lookLibCard) lookLibCard.classList.add('look-keep');
 const vti = vibe.querySelector('.fold-ti'); if (vti) vti.textContent = '主题颜色';
-const vsum = vibe.querySelector('.fold-sum'); if (vsum) vsum.textContent = '选中、日期、链接';
-const accentRow = vibe.querySelector('[data-ap-set="accent"]');
-const accentColorRow = document.getElementById('accentColor');
-const accentColorBox = accentColorRow ? accentColorRow.closest('.ap-row') : null;
-const accentSum = document.getElementById('sumAccent');
-const accentSumRow = accentSum ? accentSum.closest('.flat-row') : null;
-const keepNodes = new Set([accentRow, accentColorBox, accentSumRow]);
-['canvasColor', 'canvasOut'].forEach(function (id) {
-const el = document.getElementById(id);
-if (!el) return;
-keepNodes.add(el.closest('.ap-row') || el.closest('.flat-row') || el);
-});
-Array.from(vibe.querySelectorAll('.fold-bd > *')).forEach(function (el) {
-if (keepNodes.has(el)) return;
-el.style.display = 'none';
-});
-if (accentRow && !vibe.querySelector('.look-accent-note')) {
-const p = document.createElement('p');
-p.className = 'data-note look-accent-note';
-p.textContent = '主色只染选中页签、未读角标、日期/大数字、勾与选中 chip；画布色管整页底色。聊天气泡与卡片面不跟它们走。';
-accentRow.parentNode.insertBefore(p, accentRow);
-}
+const vsum = vibe.querySelector('.fold-sum'); if (vsum) vsum.textContent = '主色 · 画布色';
 const dti = desk.querySelector('.fold-ti'); if (dti) dti.textContent = '背景图片';
 desk.classList.add('open');
-const presetsHost = document.getElementById('deskBgPresets');
-if (presetsHost) {
-presetsHost.style.display = 'none';
-const ph = presetsHost.previousElementSibling;
-if (ph && /预设/.test(ph.textContent || '')) ph.style.display = 'none';
-}
-['#deskBgZoom', '#deskBgSizeRow', '#deskTabVeil', '#deskBgReset', '#deskUiFace', '#deskUiBlur'].forEach(function (sel) {
-const el = document.querySelector(sel);
-if (!el) return;
-const row = el.closest('.ds-knob, .ds-btns, .ds-presets') || el;
-row.style.display = 'none';
-});
-const uiHd = desk.querySelector('.ds-sec-hd.ds-ui-hd');
-if (uiHd) uiHd.style.display = 'none';
-const deskAdv = desk.querySelector('details.set-adv');
-if (deskAdv) deskAdv.style.display = 'none';
 ['#deskBgPageRow', '#deskBgRestRow', '#deskBgVeil', '#deskBgWash', '#deskBgBlur'].forEach(function (sel) {
 const el = document.querySelector(sel);
 if (!el) return;
@@ -42591,7 +43034,7 @@ frost.querySelectorAll('details.set-adv').forEach(function (el) { el.style.displ
 }
 if (resetCard) {
 const tx = resetCard.querySelector('.ap-reset-tx');
-if (tx) tx.innerHTML = '恢复默认外观<small>把本页改过的全站美化交回出厂：配色 · 卡片玻璃 · 壁纸调法；每位 TA 自己的聊天气泡不在这管</small>';
+if (tx) tx.innerHTML = '恢复默认外观<small>把本页改过的全站美化交回出厂：主色 · 画布色 · 卡片玻璃 · 字号 · 壁纸调法；每位 TA 自己的聊天气泡不在这管</small>';
 }
 const head = list.querySelector('.look-solo-head') || list.firstChild;
 let cur = head;
@@ -42612,13 +43055,17 @@ Array.from(darkCard.querySelectorAll('.data-note')).forEach(function (el) { el.s
 place(sec('夜间模式', '深色玻璃 / 浅色玻璃'));
 place(darkCard);
 }
-place(sec('主题颜色', '一枚主色，管所有强调'));
+place(sec('主题颜色', '主色 · 画布色'));
 place(vibe);
 place(sec('背景图片', '上传一张图，铺到你要的页面'));
 place(desk);
 if (frost) {
 place(sec('卡片玻璃', '透多少 · 糊多强'));
 place(frost);
+}
+if (skinFlat) {
+place(sec('字号', '全站文字与间距整体缩放'));
+place(skinFlat);
 }
 if (layoutCard) {
 place(sec('界面布局', '底部导航 · 聊天页顶栏快捷位'));
@@ -42628,9 +43075,19 @@ if (iconCard) {
 place(sec('图标', '底栏 · 更多页 · 聊天页顶栏'));
 place(iconCard);
 }
+if (soloCard || quoteCard || lookLibCard) {
+place(sec('去独立页改', '单人框美化 · 引用框美化 · 美化库'));
+place(soloCard);
+place(quoteCard);
+place(lookLibCard);
+}
 if (fontCard) {
 place(sec('全站字体', '字体文件 · 字体样式 · 字体 CSS · 全站预览'));
 place(fontCard);
+}
+if (fullscreenCard) {
+place(sec('全屏模式', '隐藏状态栏 · 添加到主屏幕'));
+place(fullscreenCard);
 }
 if (moreDescCard) {
 place(sec('更多页', '功能与设置行下面那行说明'));
@@ -43471,7 +43928,7 @@ return d.classList.contains('ap-dot-cust') ? '自定义' : (d.title || d.dataset
 };
 const _set = (sel, txt) => { const el = $(sel); if (el) el.textContent = txt; };
 const ca = (data.chatAppearance || {})[data.activeChat] || {};
-const _apAlt = (ca.dayStyle && ca.dayStyle !== 'auto') || (ca.metaColor && ca.metaColor !== 'auto') || (ca.sysStyle && ca.sysStyle !== 'auto')
+const _apAlt = (ca.dayStyle && ca.dayStyle !== 'auto') || (ca.metaColor && ca.metaColor !== 'auto') || (ca.timeLineColor && ca.timeLineColor !== 'auto') || (ca.sysStyle && ca.sysStyle !== 'auto')
 || (ca.sysText && ca.sysText !== 'auto') || !!ca.sysBorder || !!ca.sysAvBorder || (ca.sysBorderStyle && ca.sysBorderStyle !== 'off')
 || (ca.timeStyle && ca.timeStyle !== 'under')
 || ca.timeFreq === 'gap';
@@ -43515,6 +43972,7 @@ _set('#sumApSub', _subBits.length ? (_subBits.join(' · ') + ' 已调') : '跟�
 _set('#sumApQuote', _qBits.length ? _qBits.join(' · ') : '跟随默认');
 _set('#sumApSys', _dotLabel('#apSysStyle') + (_sysBits.length ? ' · ' + _sysBits.join(' · ') : ''));
 _set('#sumApHint', (_apAlt ? '提示已调' : '跟随主题')
++ ((ca.timeLineColor && ca.timeLineColor !== 'auto') ? ' · 线色' : '')
 + ((ca.timeStyle && ca.timeStyle !== 'under') ? ' · 样式 ' + (_TS_LBL[ca.timeStyle] || ca.timeStyle) : '')
 + ((ca.timeFreq === 'gap') ? ' · 按间隔 ' + Math.min(600, Math.max(1, Math.round(_num(ca.timeGap, 5)))) + ' 分' : ''));
 _set('#sumApTimePos', ((Number(ca.timeDx) || Number(ca.timeDy))
@@ -44571,6 +45029,126 @@ if (v === 'callset') renderCallSetPage();
 else if (v === 'replyset') renderReplySetPage();
 });
 })();
+var _NP_TAB_KEY = 'ordinal-notifypop-tab';
+var _NP_TABS = ['sys', 'desk', 'keep'];
+var _npTab = (function () {
+try { var v = localStorage.getItem(_NP_TAB_KEY); return _NP_TABS.indexOf(v) >= 0 ? v : 'sys'; } catch (e) { return 'sys'; }
+})();
+function _npTabOfEl(el) {
+try {
+var s = el && el.closest ? el.closest('#notifyPopView .np-sec[data-np-tab]') : null;
+return s ? s.getAttribute('data-np-tab') : '';
+} catch (e) { return ''; }
+}
+window._npTabOfEl = _npTabOfEl;
+function _npPaintStatus() {
+var st = document.getElementById('npPermStatus');
+var dot = document.getElementById('npPermDot');
+var btn = document.getElementById('npAskPerm');
+if (!st && !dot && !btn) return;
+var p = 'unsupported';
+try { p = (typeof window.nbPermState === 'function') ? window.nbPermState() : 'unsupported'; } catch (e) { p = 'unsupported'; }
+var on = false;
+try { on = !!(typeof data !== 'undefined' && data && data.appearance && data.appearance.bgNotify === true); } catch (e2) {}
+var cls = 'warn', txt = '', label = '';
+if (p === 'granted' && on) {
+cls = 'ok';
+txt = '✓ 通知权限已允许 · 系统通知开关已开启';
+label = '已开启 · 点这里测一条通知';
+} else if (p === 'granted') {
+cls = 'ok';
+txt = '✓ 通知权限已允许，但「开启系统通知」还没打开——点按钮一键打开';
+label = '一键开启系统通知';
+} else if (p === 'default') {
+cls = 'warn';
+txt = '还没开启通知权限：点下面按钮 → 浏览器弹窗里点「允许」';
+label = '① 点这里开启通知权限';
+} else if (p === 'denied') {
+cls = 'bad';
+txt = '✗ 浏览器已挡下本站通知：去 浏览器设置 → 网站设置 → 通知 → 本站 → 允许';
+label = '通知被挡住了 · 点这里看怎么允许';
+} else {
+cls = 'bad';
+txt = '✗ 这个浏览器不支持网页通知：请用 Chrome / Edge；iPhone 要先「添加到主屏幕」';
+label = '当前浏览器不支持 · 点这里看怎么解决';
+}
+if (st) st.textContent = txt;
+if (dot) dot.className = 'np-perm-dot ' + cls;
+if (btn) btn.textContent = label;
+}
+window._npPaintStatus = _npPaintStatus;
+function _npTabApply() {
+var host = document.getElementById('notifyTags');
+if (host) {
+var tags = host.querySelectorAll('.mate-tag');
+for (var i = 0; i < tags.length; i++) {
+var b = tags[i];
+var on = b.getAttribute('data-nptab') === _npTab;
+b.classList.toggle('on', on);
+b.setAttribute('aria-selected', on ? 'true' : 'false');
+}
+}
+var secs = document.querySelectorAll('#notifyPopView .np-sec[data-np-tab]');
+for (var j = 0; j < secs.length; j++) {
+secs[j].hidden = secs[j].getAttribute('data-np-tab') !== _npTab;
+}
+_npPaintStatus();
+if (_npTab === 'keep') { try { if (typeof window.__bgKeepStatus === 'function') window.__bgKeepStatus(); } catch (e) {} }
+}
+window._npTabApply = _npTabApply;
+function _npTabSet(t) {
+if (_NP_TABS.indexOf(t) < 0) return;
+_npTab = t;
+try { localStorage.setItem(_NP_TAB_KEY, t); } catch (e) {}
+_npTabApply();
+}
+window._npTabSet = _npTabSet;
+function _npAskPerm() {
+var p = 'unsupported';
+try { p = (typeof window.nbPermState === 'function') ? window.nbPermState() : 'unsupported'; } catch (e) { p = 'unsupported'; }
+var on = false;
+try { on = !!(typeof data !== 'undefined' && data && data.appearance && data.appearance.bgNotify === true); } catch (e2) {}
+if (p === 'granted' && on) {
+var t = document.getElementById('testNotify');
+if (t) { try { t.click(); } catch (e3) {} }
+return;
+}
+if (p === 'unsupported') {
+var ios = false;
+try { ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); } catch (e4) {}
+if (typeof showToast === 'function') {
+showToast(ios
+? 'iPhone / iPad：Safari 标签页没有网页通知能力\n请点 Safari 分享 →「添加到主屏幕」，再从桌面图标打开本站，回来点「开启通知权限」'
+: '当前浏览器不支持网页通知（国产自带浏览器常见）：请改用 Chrome / Edge 打开本站', 7000);
+}
+_npPaintStatus();
+return;
+}
+if (p === 'denied') {
+if (typeof showToast === 'function') {
+showToast('通知权限已被浏览器挡住，网页没法再弹授权框\n请手动：浏览器设置 → 网站设置 → 通知 → 找到本站 → 改为「允许」；改完回来点「通知测试」', 8000);
+}
+_npPaintStatus();
+return;
+}
+if (typeof window.nbAskEnable === 'function') window.nbAskEnable();
+else {
+var sw = document.getElementById('bgNotify');
+if (sw && !sw.checked) { try { sw.click(); } catch (e5) {} }
+}
+setTimeout(_npPaintStatus, 500);
+setTimeout(_npPaintStatus, 1500);
+}
+(function _npInit() {
+document.addEventListener('click', function (e) {
+var t = e && e.target && e.target.nodeType === 3 ? e.target.parentElement : e.target;
+var b = t && t.closest ? t.closest('#notifyTags [data-nptab]') : null;
+if (b) { e.preventDefault(); _npTabSet(b.getAttribute('data-nptab')); return; }
+var ask = t && t.closest ? t.closest('#npAskPerm') : null;
+if (ask) { e.preventDefault(); _npAskPerm(); return; }
+});
+_npTabApply();
+})();
 var PLAN_KEYS = [
 'rsMin', 'rsMax', 'replyMin', 'replyMax', 'rnOn', 'rnProb', 'rnByState', 'rnTipOn', 'rnTipProb', 'strayOn', 'strayProb',
 'pyEnabled', 'pyProb', 'pyMin', 'pyMax', 'touchProb', 'stickerProb', 'tsEnabled', 'tsMin', 'tsMax',
@@ -45179,12 +45757,12 @@ const FB_NOTICE = [
 ];
 const FB_RULES = [
 ['bug 报修需带', '手机型号 + 浏览器型号 + 问题'],
-['数据相关问题需报', '更多 → 数据 · 诊断信息'],
-['屏幕相关问题需报', '更多 → 数据 · 屏幕信息'],
+['数据相关问题需报', '更多 → 设置与 AI → 数据 → 诊断信息'],
+['屏幕相关问题需报', '更多 → 设置与 AI → 数据 → 屏幕信息'],
 ['iOS 需补充系统版本', 'iOS 不同系统版本可能出现的问题不一样']
 ];
-const FB_RULES_NOTE = '手机型号、浏览器型号与版本，点下面那枚按钮就能整段复制，和问题一起发；诊断信息、屏幕信息在「更多 → 数据」里自己复制一份。';
-const FB_RULES_NOTE_IN = '手机型号、浏览器型号与版本不用手打：更多 → 数据 · 诊断信息，展开后头部那段「报修速览」就是它，复制了和问题一起发；屏幕相关另抄同一格里的「屏幕信息」。';
+const FB_RULES_NOTE = '手机型号、浏览器型号与版本，点下面那枚按钮就能整段复制，和问题一起发；诊断信息、屏幕信息在「更多 → 设置与 AI → 数据」里自己复制一份。';
+const FB_RULES_NOTE_IN = '手机型号、浏览器型号与版本不用手打：更多 → 设置与 AI → 数据 → 诊断信息，展开后头部那段「报修速览」就是它，复制了和问题一起发；屏幕相关另抄同一页里的「屏幕信息」。';
 const FB_RULES_WARN = '需描述清楚问题：描述不清楚或非bug的问题不予回复，请按格式重新提交。';
 const FB_RULES_TAIL = '有问题可以报，描述清楚，作者看到会修。但任何报修都不保证修复时间，且不会一对一回复。';
 const FB_HOSTS = [
@@ -45309,7 +45887,7 @@ _fbBindGate();
 })();
 var TUNE_SRC_SEL = '#mateView [data-mate-grp="look"]';
 const TUNE_SECS = [
-{ k: 'bubble', folds: ['ap', 'apfrost', 'apink', 'apquote', 'apsub', 'aptext', 'aptashape'], scope: '只改这一位 TA 的聊天气泡' },
+{ k: 'bubble', folds: ['ap', 'apfrost', 'apink', 'apquote', 'apsub', 'aptext', 'aptashape'], mateFolds: ['ap', 'apfrost', 'apink', 'apquote', 'apsub', 'aptashape'], scope: '只改这一位 TA 的聊天气泡' },
 { k: 'time', folds: ['aphint', 'apsys', 'aptpos', 'asbadge'], scope: '只改这一位 TA 的时间与主动小签' },
 { k: 'bg', folds: ['apbg'], scope: '只改这一位 TA 的聊天背景' },
 { k: 'bars', folds: ['apbars'], scope: '只改这一位 TA 的顶部栏与输入栏' },
@@ -51086,8 +51664,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v34.6.8';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.6.8' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v34.8.9';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.8.9' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -51273,14 +51851,30 @@ window.__kbRootZero = _kbRootZero;
 const _appShell = document.querySelector('.app-shell');
 const _vv = window.visualViewport;
 if (_appShell && _vv) {
-let _vvApplied = null, _vvQueued = false, _vvPoll = null;
-let _vvBaseH = Math.round(_vv.height) || 0, _vvBaseLH = Math.round(window.innerHeight) || 0, _vvShellPinned = false;
+let _vvApplied = null, _vvQueued = false, _vvPoll = null, _kbShellMode = '';
+let _vvBaseH = 0, _vvBaseLH = 0, _vvShellPinned = false;
+let _kbViewW = Math.round(window.innerWidth || 0);
+let _kbBaseStale = false;
 let _kbLatch = false;
 const _kbForce = (() => { const m = /[?&]kb=(compress|nocompress|off|overlay)\b/.exec(String(location.search || '')); return m ? m[1] : ''; })();
 window.__kbForce = _kbForce || 'auto';
 let _kbPeakTop = 0, _kbPeakMt = 0, _kbPeakDy = 0, _kbPeakIh = 0;
 let _kbLD = 0;
-let _icbBase = _icbH();
+let _icbBase = 0;
+const _kbResetBase = (keepBase) => {
+if (!keepBase) {
+_vvBaseH = Math.round(_vv.height) || 0;
+_vvBaseLH = Math.round(window.innerHeight) || 0;
+}
+_kbBaseStale = !!keepBase;
+_icbBase = _icbH();
+_kbLatch = false;
+_vvShellPinned = false;
+_kbShellMode = '';
+_kbViewW = Math.round(window.innerWidth || 0);
+if (_appShell.style.height || _appShell.style.marginTop) { _appShell.style.height = ''; _appShell.style.marginTop = ''; }
+_vvApplied = null;
+};
 const _vkApi = (typeof navigator !== 'undefined' && navigator.virtualKeyboard) ? navigator.virtualKeyboard : null;
 const _ovOn = _kbForce === 'overlay' && !!(_vkApi && typeof _vkApi.overlaysContent === 'boolean' && _vkApi.boundingRect);
 let _ovKb = 0;
@@ -51376,6 +51970,9 @@ series: F.map(f => f.join(',')).join(';') };
 };
 const _vvApply = () => {
 _vvQueued = false;
+const _vwNow = Math.round(window.innerWidth || 0);
+if (_vwNow !== _kbViewW) _kbResetBase(_kbRecEditable());
+if (_kbBaseStale && !_kbRecEditable()) { _vvBaseH = Math.round(_vv.height) || 0; _vvBaseLH = Math.round(window.innerHeight) || 0; _kbBaseStale = false; }
 try {
 if (document.documentElement.classList.contains('ios-pin') && document.body.dataset.kbFix !== 'off') {
 if (!_kbRec.on && _kbRecEditable()) { _kbRec.on = true; _kbRec.t0 = _kbRecNow(); _kbRec.frames.length = 0; _kbRec.last = ''; }
@@ -51388,6 +51985,7 @@ if (document.body.dataset.kbFix === 'off' || _kbForce === 'off') {
 if (_vvApplied !== '') { _appShell.style.height = ''; _appShell.style.marginTop = ''; _vvApplied = ''; }
 _vvPollSet(false);
 if (document.body.dataset.kb) delete document.body.dataset.kb;
+_kbLatch = false; _vvShellPinned = false; _kbShellMode = ''; _kbBaseStale = false;
 return;
 }
 const h = _vv.height;
@@ -51397,19 +51995,20 @@ const _layoutDropNow = Math.max(0, _vvBaseLH - (window.innerHeight || h));
 const _kbNow = _ovOn ? (_ovKb > 0) : (_vvTextFocus && (((_vv.scale || 1) <= 1.01 && h < window.innerHeight - 80) || (_vvDrop > 80 && _layoutDropNow > 80)));
 if (!_ovOn) {
 if (_kbNow) _kbLatch = true;
-else if (_kbLatch && (!_vvTextFocus || _vvDrop <= 24)) _kbLatch = false;
+else if (_kbLatch && (!_vvTextFocus || _vvDrop <= 24 || Math.abs(h - (window.innerHeight || h)) <= 24)) _kbLatch = false;
 }
 const kb = _kbNow || _kbLatch;
 { const _cv = document.getElementById('chatView'); if (_cv && _cv.scrollTop) _cv.scrollTop = 0; }
 if (_appShell && _appShell.scrollTop) _appShell.scrollTop = 0;
-if (!kb && _vvBaseH < h) _vvBaseH = h;
+if (!kb && !_vvTextFocus) _vvBaseH = Math.round(h) || 0;
 const _lh = window.innerHeight || h;
-if (!kb && _vvBaseLH < _lh) _vvBaseLH = _lh;
+if (!kb && !_vvTextFocus) _vvBaseLH = Math.round(_lh) || 0;
 _pinApply(kb, _vvTextFocus);
 const _layoutDrop = Math.max(0, _vvBaseLH - _lh);
 const _icbNow = _icbH();
-if (!kb && _icbNow > _icbBase) _icbBase = _icbNow;
-const _icbShrunk = _icbBase > 0 && (_icbBase - _icbNow) > 40;
+if (!kb && !_vvTextFocus && _icbNow > 0) _icbBase = _icbNow;
+const _ihNow = Math.round(_lh);
+const _icbShrunk = _icbBase > 0 && (_icbBase - _icbNow) > 40 && (_icbNow - _ihNow) <= 120;
 _kbLD = _layoutDrop;
 const _compress = _ovOn ? false : (_kbForce === 'compress' ? true : (_kbForce === 'nocompress' ? false : !_icbShrunk));
 let next = (kb && _compress) ? h + 'px' : '';
@@ -51423,13 +52022,17 @@ let dy = (kb && _compress) ? Math.max(0, Math.round(_vv.offsetTop || 0)) : 0;
 const _bandTop = Math.max(0, Math.round(_vv.offsetTop || 0));
 const _bandBottom = _bandTop + Math.round(h);
 if (kb && !_ovOn && !_kbForce) {
-if (!_compress) next = '';
+if (!_compress) next = _vvShellPinned ? _lh + 'px' : '';
 else {
 const _want = Math.min(_icbNow, _bandBottom);
 next = Math.abs(_want - _icbNow) > 24 ? _want + 'px' : '';
+const _gap = _icbNow - _want;
+if (_kbShellMode === 'c' && !next && _gap > 8) next = _want + 'px';
+_kbShellMode = next ? 'c' : 'f';
 }
+if (!_compress) _kbShellMode = 'f';
 dy = 0;
-}
+} else if (!kb) _kbShellMode = '';
 const _cfFull = document.getElementById('callFull');
 if (_cfFull && _cfFull.getClientRects().length) {
 const _cfH = _ovOn ? '' : (next || '');
@@ -51516,13 +52119,21 @@ localStorage.setItem('ordinal-kb-edge', JSON.stringify(st));
 } catch (e) {}
 };
 const _vvFix = () => { if (_vvQueued) return; _vvQueued = true; requestAnimationFrame(_vvApply); };
+window.__kbFixNow = _vvFix;
 const _vvBurst = () => { if (typeof window.__moBurst === 'function') window.__moBurst(); _vvFix(); };
 const _vvBurstZero = () => { _kbRootZero(); _vvBurst(); };
+const _vvVisibleFix = () => {
+if (document.hidden) return;
+if (!_kbRecEditable()) _kbResetBase();
+_vvQueued = false;
+_vvFix();
+};
 const _vvBind = () => {
 _vv.addEventListener('resize', _vvBurst);
 _vv.addEventListener('scroll', _vvBurstZero);
 document.addEventListener('focusin', _vvFix, true);
 document.addEventListener('focusout', _vvFix, true);
+document.addEventListener('visibilitychange', _vvVisibleFix);
 window.addEventListener('resize', _vvBurst);
 window.addEventListener('scroll', _vvBurstZero, { passive: true });
 };
@@ -51538,17 +52149,27 @@ _vv.removeEventListener('resize', _vvBurst);
 _vv.removeEventListener('scroll', _vvBurstZero);
 document.removeEventListener('focusin', _vvFix, true);
 document.removeEventListener('focusout', _vvFix, true);
+document.removeEventListener('visibilitychange', _vvVisibleFix);
 window.removeEventListener('resize', _vvBurst);
 window.removeEventListener('scroll', _vvBurstZero);
 if (_vvPoll != null) { clearInterval(_vvPoll); _vvPoll = null; }
 };
 _vvBind();
+try { _vvFix(); } catch (e) {}
+try {
+const _bootRaceRefresh = () => { _pin.w = -1; _pin.cand = 0; _pinApply(false, false); };
+window.addEventListener('load', () => { _bootRaceRefresh(); _vvFix(); });
+if (document.readyState === 'complete') setTimeout(() => { _bootRaceRefresh(); _vvFix(); }, 0);
+const _lnks = document.querySelectorAll('link[rel="stylesheet"]');
+for (let _li = 0; _li < _lnks.length; _li++) if (!_lnks[_li].sheet) _lnks[_li].addEventListener('load', () => { _bootRaceRefresh(); _vvFix(); });
+} catch (e) {}
 const _vvPollSet = on => {
 if (on && _vvPoll == null) _vvPoll = setInterval(_vvFix, 500);
 else if (!on && _vvPoll != null) { clearInterval(_vvPoll); _vvPoll = null; }
 };
 window.addEventListener('pagehide', _vvUnbind);
 window.addEventListener('pageshow', () => { _vvQueued = false; _vvBind(); _vvFix(); });
+window.addEventListener('pageshow', () => { _vvVisibleFix(); });
 }
 (function panelKbGuard() {
 const vv = window.visualViewport;
@@ -51561,14 +52182,51 @@ const panelOf = el => {
 try { const host = (el && el.closest) ? el.closest(HOSTS) : null; return host && !host.hidden ? host : null; } catch (e) { return null; }
 };
 const inEdit = el => { try { return !!(el && el.matches && el.matches(EDIT)); } catch (e) { return false; } };
+const _panelReveal = (kbH) => {
+try {
+if (!(kbH > 0)) return;
+const el = document.activeElement;
+if (!el || !inEdit(el)) return;
+const host = panelOf(el);
+if (!host) return;
+let sc = null;
+for (let n = el.parentElement; n && n !== host.parentElement; n = n.parentElement) {
+let oy = '';
+try { oy = getComputedStyle(n).overflowY; } catch (e) { break; }
+if ((oy === 'auto' || oy === 'scroll') && n.scrollHeight - n.clientHeight > 2) { sc = n; break; }
+}
+if (!sc) return;
+const r = el.getBoundingClientRect(), sr = sc.getBoundingClientRect();
+const bt = Math.round(vv.offsetTop || 0), bb = bt + Math.round(vv.height);
+const topLimit = Math.max(bt, sr.top) + 12;
+const botLimit = Math.min(bb, sr.bottom) - 12;
+if (r.bottom > botLimit) sc.scrollTop += Math.ceil(r.bottom - botLimit);
+else if (r.top < topLimit) sc.scrollTop -= Math.ceil(topLimit - r.top);
+} catch (e) {}
+};
 const paint = () => {
 _kbRootZero();
 const bandBottom = Math.round((vv.offsetTop || 0) + vv.height);
 const inset = Math.max(0, _icbH() - bandBottom);
 const kbH = inset > 60 ? inset : 0;
-if (kbH !== cur) { cur = kbH; document.documentElement.style.setProperty('--kb-h', kbH + 'px'); }
+if (kbH !== cur) {
+cur = kbH;
+document.documentElement.style.setProperty('--kb-h', kbH + 'px');
+if (kbH > 0) document.body.dataset.kbPanel = 'on'; else delete document.body.dataset.kbPanel;
+if (kbH > 0) _panelReveal(kbH);
+}
 const curPanel = panelOf(document.activeElement);
-if (!curPanel && kbH === 0) stop();
+let _anyOpen = false;
+if (!curPanel) {
+try {
+const _hs = document.querySelectorAll(HOSTS);
+for (let _i = 0; _i < _hs.length; _i++) {
+const _h = _hs[_i];
+if (_h && !_h.hidden && _h.getClientRects().length) { _anyOpen = true; break; }
+}
+} catch (e) {}
+}
+if (!curPanel && (!_anyOpen || kbH === 0)) stop();
 };
 const start = () => {
 if (document.body.dataset.kbOverlay) return;
@@ -51586,6 +52244,8 @@ if (kbFixWas === '') delete document.body.dataset.kbFix; else document.body.data
 kbFixWas = null;
 }
 if (cur !== 0) { cur = 0; document.documentElement.style.setProperty('--kb-h', '0px'); }
+delete document.body.dataset.kbPanel;
+try { if (!document.hidden && typeof window.__kbFixNow === 'function') window.__kbFixNow(); } catch (e) {}
 };
 document.addEventListener('focusin', e => {
 const h = panelOf(e.target);
@@ -51629,21 +52289,23 @@ try { return !!document.querySelector('.ask-mask:not([hidden]),.app-modal-mask:n
 const read = () => {
 const ih = Math.round(window.innerHeight || 0), iw = Math.round(window.innerWidth || 0);
 return { ih: ih, iw: iw, vh: vp ? Math.round(vp.height) : ih, sc: vp ? (vp.scale || 1) : 1,
-oh: Math.round(window.outerHeight || 0), sh: Math.round((window.screen && screen.height) || 0) };
+oh: Math.round(window.outerHeight || 0), sh: Math.round((window.screen && screen.height) || 0),
+sw: Math.round((window.screen && screen.width) || 0) };
 };
 const whyOf = r => {
 if (r.sc > 1.01) return '';
 if (Math.abs(r.vh - r.ih) > 24) return '';
 if (editing()) return '';
 if (document.body.dataset.kb === 'on') return '';
-if (r.sh - r.ih < 96) return '';
-if (!(r.oh >= r.sh - 8 || r.oh - r.ih >= 96)) return '';
+const _scrH = (r.iw > r.ih) ? Math.min(r.sw || r.sh, r.sh) : r.sh;
+if (_scrH - r.ih < 96) return '';
+if (!(r.oh >= _scrH - 8 || r.oh - r.ih >= 96)) return '';
 if (r.ih < bestH - 96) return 'drop';
-if (r.sh - r.ih >= Math.max(240, Math.round(r.sh * 0.36))) {
+if (_scrH - r.ih >= Math.max(240, Math.round(_scrH * 0.36))) {
 const lh = lvhOf();
-if (!lh || r.sh - lh >= 96) return 'boot';
+if (!lh || _scrH - lh >= 96) return 'boot';
 }
-if (standalone && r.sh - r.ih > 96) return 'boot';
+if (standalone && _scrH - r.ih > 96) return 'boot';
 return '';
 };
 const nudge = step => {
@@ -52031,6 +52693,7 @@ return null;
 }
 function reveal(el) {
 if (!isEditable(el)) return;
+if (el.classList && el.classList.contains('mp-cmt-in')) return;
 if (body.dataset.kbFix === 'off') return;
 const b = FIT.band(), r = el.getBoundingClientRect(), PAD = 10;
 const above = b.top + PAD - r.top, below = r.bottom - (b.bottom - PAD);
@@ -52819,7 +53482,9 @@ const d = ev.data;
 if (!d) return;
 if (d.type === 'UPD_PREFETCH_PROG') {
 if (doneSeen) return;
-lastProg = { done: +d.done || 0, total: +d.total || 0, okN: +d.okN || 0, failed: +d.failed || 0, bytes: +d.bytes || 0, totalBytes: +d.totalBytes || 0, ts: Date.now() };
+const _nd = +d.done || 0, _nb = +d.bytes || 0, _nt = +d.total || 0;
+if (lastProg && (_nd < lastProg.done || _nb < lastProg.bytes || (_nt && lastProg.total && _nt < lastProg.total))) return;
+lastProg = { done: _nd, total: +d.total || 0, okN: +d.okN || 0, failed: +d.failed || 0, bytes: _nb, totalBytes: +d.totalBytes || 0, ts: Date.now() };
 try { window.__updProg = lastProg; } catch (e) {}
 _upgpProg(lastProg);
 if (downloading) { showRow((auto ? '正在自动换到新版… ' : '正在下载新版… ') + _vp + (progCount() || '（弱网约一两分钟，别退出）')); setState('swap'); }
@@ -52873,7 +53538,12 @@ const pending = readWait();
 if (pending) failedReloads = pending.count || 0;
 fetchVer().then(function (d) {
 const remote = num(d && d.ver), mine = num(window.APP_VER);
-if (!remote || !mine || remote <= mine) {
+if (!d || !d.ver || !remote || !mine) {
+setState('fail');
+if (pending) showRow('网络不稳，暂时没法确认版本 · 连上网后再点一次刷新');
+return;
+}
+if (remote <= mine) {
 failedReloads = 0;
 clearWait();
 lastOnline = d && d.ver ? String(d.ver) : '';
@@ -53878,6 +54548,48 @@ try { _yzkBindBtn(); } catch (e) {}
 try { _yzkBindHotkey(); } catch (e) {}
 try { _yzkBindMiniCtl(); } catch (e) {}
 try { _yzkMiniBoot(); } catch (e) {}
+(function () {
+try {
+var vendor = navigator.vendor || '';
+if (vendor.indexOf('Apple') < 0) return;
+var root = document.documentElement;
+var timer = 0;
+function editable(el) {
+try {
+if (!el) return false;
+if (el.isContentEditable) return true;
+var tag = el.tagName;
+if (tag === 'TEXTAREA') return true;
+if (tag !== 'INPUT') return false;
+var t = String(el.type || 'text').toLowerCase();
+return ['checkbox', 'radio', 'range', 'file', 'color', 'button', 'submit', 'reset', 'image'].indexOf(t) < 0;
+} catch (e) { return false; }
+}
+function arm(ms) {
+if (!root.classList.contains('ios-pin')) return;
+root.classList.add('kb-smooth');
+clearTimeout(timer);
+timer = setTimeout(function () { root.classList.remove('kb-smooth'); }, ms || 900);
+}
+document.addEventListener('focusin', function (e) {
+if (editable(e.target)) arm(900);
+}, true);
+document.addEventListener('focusout', function () {
+arm(900);
+}, true);
+try {
+window.visualViewport && window.visualViewport.addEventListener('resize', function () {
+if (editable(document.activeElement)) arm(900);
+});
+} catch (e2) {}
+try {
+window.addEventListener('orientationchange', function () {
+root.classList.remove('kb-smooth');
+clearTimeout(timer);
+});
+} catch (e3) {}
+} catch (e) {}
+})();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(() => console.log('[言字卡] Service Worker 已注册')).catch(() => {});
 window.addEventListener('load', () => {

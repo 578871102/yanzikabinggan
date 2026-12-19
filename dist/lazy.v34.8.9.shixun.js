@@ -1124,8 +1124,7 @@ input.addEventListener('focus', () => {
 const l = document.getElementById('sxList');
 if (!l) return;
 const near = (l.scrollHeight - l.scrollTop - l.clientHeight < 160);
-if (!near) return;
-setTimeout(() => { try { l.scrollTop = l.scrollHeight; } catch (e) {} }, 80);
+if (near) { try { l.scrollTop = l.scrollHeight; } catch (e) {} }
 });
 input.addEventListener('keydown', e => {
 if (e.key !== 'Enter' || e.isComposing || composing) return;
@@ -1138,6 +1137,21 @@ sxSend();
 if (send) send.addEventListener('click', sxSend);
 const listEl = document.getElementById('sxList');
 if (listEl) {
+if (typeof ResizeObserver === 'function' && !listEl.__sxHtRO) {
+listEl.__sxHtRO = 1;
+let _lastH = listEl.clientHeight;
+try {
+new ResizeObserver(() => {
+const l = document.getElementById('sxList');
+if (!l) return;
+const h = l.clientHeight;
+if (h === _lastH) return;
+const wasNear = _lastH > 0 && (l.scrollHeight - l.scrollTop - _lastH) < 160;
+_lastH = h;
+if (wasNear && l.scrollTop + h < l.scrollHeight - 1) { try { l.scrollTop = l.scrollHeight; } catch (e) {} }
+}).observe(listEl);
+} catch (e) {}
+}
 listEl.addEventListener('scroll', () => {
 if (!_sxNew) return;
 if (listEl.scrollHeight - listEl.scrollTop - listEl.clientHeight < 90) { _sxNew = 0; _sxSyncNew(); }

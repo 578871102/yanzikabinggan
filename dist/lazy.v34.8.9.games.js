@@ -274,29 +274,32 @@ const c = _gContact(data.games.with) || {};
 const sc = _gScore(data.games.with, game);
 const last = _gLast[game];
 const L = _gLive[game];
-let right, cap, note, hot = false;
+let right = '–', cap = '挑战', note = '正在想一个数……', hot = false, num = null;
 if (L && L.playing) {
-right = L.score; cap = '实时'; hot = true;
+num = L.score; cap = '实时'; hot = true;
 note = '正在和你同时玩 · 挑战 ' + (sc.ta > 0 ? sc.ta : '–');
-} else if (L && L.done && last && last.taScore != null) {
-right = last.taScore; cap = '终局'; hot = !last.win;
+} else if (L && L.done) {
+if (last && last.taScore != null) {
+num = last.taScore; cap = '终局'; hot = !last.win;
 note = (last.win ? '你赢了 · ' : 'TA 赢了 · ') + (L.note || 'TA 的成绩定格');
-} else if (sc.ta > 0) {
-right = sc.ta; cap = '挑战';
-note = last && last.beaten ? '「行，这把我认了」' : '「先过了我这一关再说」';
 } else {
-right = '–'; cap = '挑战'; note = '正在想一个数……';
+num = L.score; cap = '已完';
+note = 'TA 已经玩完这局 · 等你收尾';
+}
+} else if (sc.ta > 0) {
+num = sc.ta; cap = '挑战';
+note = last && last.beaten ? '「行，这把我认了」' : '「先过了我这一关再说」';
 }
 if (game === 'pop') {
-if (right !== '–') right = '第' + _popLvlOfScore(Number(right) || 0) + '关';
+if (num != null) {
+right = '第' + _popLvlOfScore(Number(num) || 0) + '关';
+if (L && L.playing) cap = '实时 ' + num + ' 分';
+else if (L && L.done && !(last && last.taScore != null)) cap = '已完 ' + num + ' 分';
+else if (L && L.done && last && last.taScore != null) cap = '终局 ' + num + ' 分';
+}
 if (L && L.playing) note = '正在和你同时闯关 · 挑战 ' + (sc.ta > 0 ? '第' + _popLvlOfScore(sc.ta) + '关' : '–');
 else if (!(L && L.done) && sc.ta > 0) note = last && last.beaten ? '「行，这把我认了」' : '「先过了我第' + _popLvlOfScore(sc.ta) + '关再说」';
-}
-if (game === 'pop') {
-if (right !== '–') right = '第' + _popLvlOfScore(Number(right) || 0) + '关';
-if (L && L.playing) note = '正在和你同时闯关 · 挑战 ' + (sc.ta > 0 ? '第' + _popLvlOfScore(sc.ta) + '关' : '–');
-else if (!(L && L.done) && sc.ta > 0) note = last && last.beaten ? '「行，这把我认了」' : '「先过了我第' + _popLvlOfScore(sc.ta) + '关再说」';
-}
+} else if (num != null) right = num;
 box.className = 'ta-line' + (last && (last.beaten || last.win) ? ' done' : '');
 box.innerHTML = `<span class="avatar">${avatarHTML(c.avatar)}</span>`
 + `<div class="ta-tt"><b>${escapeHTML(_gName(data.games.with))}</b><span>${note}</span></div>`
@@ -1424,7 +1427,7 @@ let lvl = 1, cum = POP_LVL_T(1);
 while (s >= cum && lvl < 999) { lvl++; cum += POP_LVL_T(lvl); }
 return lvl - 1 > 0 ? lvl - 1 : 1;
 }
-var _pop = { cells: null, score: 0, over: false, _id: 0, _els: new Map(), _pos: new Map(), mode: 'solo', turn: 'me', taTimer: 0, lastTa: '', lvl: 1, lvlScore: 0, target: POP_LVL_T(1), colorN: POP_LVL_C(1) };
+var _pop = { cells: null, score: 0, over: false, _id: 0, _els: new Map(), _pos: new Map(), mode: 'solo', turn: 'me', taTimer: 0, reflowTimer: 0, lastTa: '', lvl: 1, lvlScore: 0, target: POP_LVL_T(1), colorN: POP_LVL_C(1) };
 function _gPopMode() {
 const m = data.games && data.games.popMode;
 return ['solo', 'coop', 'vs'].includes(m) ? m : 'solo';
@@ -1459,6 +1462,7 @@ _pop._pos.clear();
 _pop.turn = 'me';
 _pop.lastTa = '';
 if (_pop.taTimer) { clearTimeout(_pop.taTimer); _pop.taTimer = 0; }
+if (_pop.reflowTimer) { clearTimeout(_pop.reflowTimer); _pop.reflowTimer = 0; }
 if (_pop._els) { _pop._els.forEach(el => el.remove()); _pop._els.clear(); }
 delete _gLast.pop;
 delete _gLive.pop;
@@ -1575,6 +1579,15 @@ if (!_pop.cells[idx]) return null;
 const grp = _popGroupsOf(_popColorGrid());
 return grp.find(g => g.indexOf(idx) >= 0) || null;
 }
+function _popSyncPidx() {
+if (!_pop.cells) return;
+for (let i = 0; i < POP_N * POP_N; i++) {
+const b = _pop.cells[i];
+if (!b) continue;
+const el = _pop._els.get(b.id);
+if (el) el.dataset.pidx = i;
+}
+}
 function _popDoPop(grp, opts) {
 opts = opts || {};
 const n = grp.length;
@@ -1602,6 +1615,8 @@ playSfx('blend', { step: _gSfxStep(n), weak: !!opts.ta });
 _pop.score += gain;
 _pop.lvlScore += gain;
 _popSettle();
+_popSyncPidx();
+_popRender();
 if (_gPopMode() === 'vs' && !opts.ta) _gTaLiveStart('pop');
 if (g0) {
 _popBurst(cx, cy, Math.min(120, ((g0.cw + g0.ch) / 2) * 1.4 + n * 4));
@@ -1609,8 +1624,10 @@ _popFloatScore('+' + gain, cx, cy);
 } else _popFloatScore('+' + gain);
 _popScoreView(true);
 if (n >= 8) showToast(n + ' 连消！');
-setTimeout(() => {
-if (!data.games) return;
+if (_pop.reflowTimer) clearTimeout(_pop.reflowTimer);
+_pop.reflowTimer = setTimeout(() => {
+_pop.reflowTimer = 0;
+if (!data.games || _pop.over) return;
 _popRender();
 const more = _popGroupsOf(_popColorGrid());
 if (!more.length) { _popLevelResolve(!!opts.ta); return; }
@@ -1766,6 +1783,7 @@ if (l > (sc.lvl || 0)) sc.lvl = l;
 }
 function _popLevelResolve(byTa) {
 if (_pop.over) return;
+if (_pop.reflowTimer) { clearTimeout(_pop.reflowTimer); _pop.reflowTimer = 0; }
 const cleared = _pop.cells.every(c => !c);
 if (cleared) {
 _pop.score += POP_LVL_CLEAR;
@@ -1801,6 +1819,7 @@ function _gPopFinish() {
 if (_pop.over) return;
 _pop.over = true;
 if (_pop.taTimer) { clearTimeout(_pop.taTimer); _pop.taTimer = 0; }
+if (_pop.reflowTimer) { clearTimeout(_pop.reflowTimer); _pop.reflowTimer = 0; }
 _pop.turn = 'me';
 const cleared = _pop.cells.every(c => !c);
 const mode = _gPopMode();
@@ -2538,10 +2557,41 @@ const r = await _gSkinsBatch(files, [...Array(12).keys()], (i, durl) => _gLinkSk
 showToast('换好 ' + r.ok + ' 张' + (r.tooBig ? ' · ' + r.tooBig + ' 张过大没收' : ''));
 });
 const pg = $('#popGrid');
-if (pg) pg.addEventListener('click', e => {
-const t = e.target.closest('[data-pidx]');
+if (pg) {
+let tap = null, skipClickAt = 0;
+pg.addEventListener('pointerdown', e => {
+skipClickAt = 0;
+if (e.pointerType === 'mouse' && e.button !== 0) { tap = null; return; }
+const t = e.target && e.target.closest ? e.target.closest('[data-pidx]') : null;
+const ci = t ? +t.dataset.pidx : -1;
+const cell = (_pop.cells && ci >= 0) ? _pop.cells[ci] : null;
+tap = cell ? { id: e.pointerId, x: e.clientX, y: e.clientY, moved: false, cellId: cell.id, at: Date.now() } : null;
+}, { passive: true });
+pg.addEventListener('pointermove', e => {
+if (!tap || e.pointerId !== tap.id) return;
+if (Math.abs(e.clientX - tap.x) + Math.abs(e.clientY - tap.y) > 16) tap.moved = true;
+}, { passive: true });
+pg.addEventListener('pointercancel', e => { if (tap && e.pointerId === tap.id) tap = null; }, { passive: true });
+pg.addEventListener('pointerup', e => {
+const c = tap; tap = null;
+if (!c || c.moved || e.pointerId !== c.id) return;
+if (Math.abs(e.clientX - c.x) + Math.abs(e.clientY - c.y) > 16) return;
+let idx = -1;
+if (_pop.cells) for (let i = 0; i < _pop.cells.length; i++) {
+const b = _pop.cells[i];
+if (b && b.id === c.cellId) { idx = i; break; }
+}
+if (idx < 0) return;
+skipClickAt = Date.now();
+popTap(idx);
+}, { passive: true });
+pg.addEventListener('click', e => {
+if (skipClickAt && Date.now() - skipClickAt < 700) { skipClickAt = 0; return; }
+skipClickAt = 0;
+const t = e.target && e.target.closest ? e.target.closest('[data-pidx]') : null;
 if (t) popTap(+t.dataset.pidx);
 });
+}
 const lg = $('#linkGrid');
 if (lg) lg.addEventListener('click', e => {
 const t = e.target.closest('.link-tile');

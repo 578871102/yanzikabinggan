@@ -34,7 +34,7 @@ var PL_SET_TABS = [
 ['account', '账号'],
 ['more', '其他'],
 ];
-var plState = { tab: 'find', mtab: 'home', sub: '', words: false, setTab: 'companion', favWho: 'mine', listWho: 'mine', list: '', listSort: 'added', perm: '', full: false, lrc: false, vol: false, libKw: '', libSort: 'added', source: false, daily: false, ncmList: '', addTo: '', artist: '' };
+var plState = { tab: 'find', mtab: 'home', sub: '', words: false, setTab: 'companion', favWho: 'mine', listWho: 'mine', list: '', listSort: 'added', perm: '', full: false, lrc: false, lrcOffOpen: false, vol: false, libKw: '', libSort: 'added', source: false, daily: false, ncmList: '', addTo: '', artist: '', ownWho: '' };
 var plFindType = '1';
 var plBatchOn = false;
 var plBatchSel = new Set();
@@ -670,6 +670,10 @@ body.innerHTML = '<div class="plm-set">' +
 '<div class="plm-set-grp">听歌</div>' +
 row('companion', '模式与陪听', '悬浮小框 / 音乐聊天 · 谁在陪你听') +
 row('perms', 'TA 的行为', '按人各一套的概率') +
+'<button type="button" class="plm-set-row" data-pl-act="ownlistopen">' +
+'<span class="plm-set-i">' + (++n < 10 ? '0' : '') + n + '</span>' +
+'<span class="plm-set-tx"><b>TA 自己的歌单</b><small>随机概率管理 · 风格与雷区</small></span>' +
+'<span class="plm-set-chev">›</span></button>' +
 row('play', '播放', '音质与声道') +
 '<div class="plm-set-grp">系统</div>' +
 row('account', '账号与自检', '网易云 · 歌词摘句记录 · 现场查') +
@@ -759,6 +763,10 @@ box.innerHTML =
 '<div class="pl-src-grp pl-src-push">' +
 '<div class="pl-src-hd">推荐与推送<span>公开接口 · 不用登录</span></div>' +
 '<div id="plRandSec">' + _plRandHTML() + '</div>' +
+'</div>' +
+'<div class="pl-src-grp pl-src-ownlist">' +
+'<div class="pl-src-hd">TA 自己的歌单<span>随机概率管理 · 风格与雷区</span></div>' +
+'<div id="plTaOwnSec">' + _plTaOwnHTML() + '</div>' +
 '</div>' +
 '<div class="pl-src-grp">' +
 '<div class="pl-src-hd">网易云音乐<span>' + escapeHTML(_plNcmAccLabel()) + (logged && nm ? ' · ' + escapeHTML(nm) : '') + '</span></div>' +
@@ -1457,10 +1465,250 @@ const o = data.playerBy[cid];
 if (!Array.isArray(o.ownLists)) o.ownLists = [];
 return o.ownLists;
 }
+function _plOwnObj(cid, create) {
+if (!cid) return null;
+if (!data.playerBy || typeof data.playerBy !== 'object' || Array.isArray(data.playerBy)) {
+if (!create) return null;
+data.playerBy = {};
+}
+let o = data.playerBy[cid];
+if (!o || typeof o !== 'object' || Array.isArray(o)) {
+if (!create) return null;
+o = data.playerBy[cid] = {};
+}
+return o;
+}
+function _plOwnFav(cid) {
+const o = _plOwnObj(cid, false) || {};
+if (Array.isArray(o.ownFavWords)) return o.ownFavWords;
+const p = _plRoot();
+return Array.isArray(p.randFavWords) ? p.randFavWords : [];
+}
+function _plOwnBlock(cid) {
+const o = _plOwnObj(cid, false) || {};
+if (Array.isArray(o.ownBlockWords)) return o.ownBlockWords;
+const p = _plRoot();
+return Array.isArray(p.randBlockWords) ? p.randBlockWords : [];
+}
+function _plOwnBan(cid) {
+const o = _plOwnObj(cid, false) || {};
+if (Array.isArray(o.ownBan)) return o.ownBan;
+const p = _plRoot();
+return Array.isArray(p.randBan) ? p.randBan : [];
+}
+function _plOwnHasPref(cid) {
+const o = _plOwnObj(cid, false);
+return !!o && (Array.isArray(o.ownFavWords) || Array.isArray(o.ownBlockWords) || Array.isArray(o.ownBan));
+}
+function _plOwnArrForWrite(cid, key, eff) {
+const o = _plOwnObj(cid, true);
+if (!Array.isArray(o[key])) o[key] = eff.slice();
+return o[key];
+}
+function _plOwnFavSet(cid, word, on) {
+word = String(word || '').trim(); if (!cid || !word) return false;
+const list = _plOwnArrForWrite(cid, 'ownFavWords', _plOwnFav(cid));
+const i = list.indexOf(word);
+if (on && i < 0) {
+if (list.length >= PL_RAND_FAV_MAX) { try { showToast('这位的喜欢的风格存满了（' + PL_RAND_FAV_MAX + ' 个）·先删几个再加'); } catch (e) {} return false; }
+list.push(word);
+const bl = _plOwnArrForWrite(cid, 'ownBlockWords', _plOwnBlock(cid));
+const bi = bl.indexOf(word); if (bi >= 0) bl.splice(bi, 1);
+}
+if (!on && i >= 0) list.splice(i, 1);
+save(); _plOwnPaint();
+return on;
+}
+function _plOwnBlockSet(cid, word, on) {
+word = String(word || '').trim(); if (!cid || !word) return false;
+const list = _plOwnArrForWrite(cid, 'ownBlockWords', _plOwnBlock(cid));
+const i = list.indexOf(word);
+if (on && i < 0) {
+if (list.length >= PL_RAND_FAV_MAX) { try { showToast('这位的屏蔽风格存满了（' + PL_RAND_FAV_MAX + ' 个）·先删几个再加'); } catch (e) {} return false; }
+list.push(word);
+const fav = _plOwnArrForWrite(cid, 'ownFavWords', _plOwnFav(cid));
+const fi = fav.indexOf(word); if (fi >= 0) fav.splice(fi, 1);
+}
+if (!on && i >= 0) list.splice(i, 1);
+save(); _plOwnPaint();
+return on;
+}
+function _plOwnBanSet(cid, nid, on, meta) {
+nid = String(nid || ''); if (!cid || !nid) return false;
+const list = _plOwnArrForWrite(cid, 'ownBan', _plOwnBan(cid));
+const i = list.findIndex(b => b && String(b.nid) === nid);
+if (on && i < 0) {
+list.unshift({ nid, name: (meta && meta.name) || '', artist: (meta && meta.artist) || '', at: Date.now() });
+if (list.length > PL_RAND_BAN_MAX) list.length = PL_RAND_BAN_MAX;
+}
+if (!on && i >= 0) list.splice(i, 1);
+save(); _plOwnPaint();
+return on;
+}
+function _plOwnPrefReset(cid) {
+const o = _plOwnObj(cid, false); if (!o) return;
+delete o.ownFavWords; delete o.ownBlockWords; delete o.ownBan;
+save(); _plOwnPaint();
+}
+function _plOwnBanned(cid, nid) {
+return _plOwnBan(cid).some(b => b && String(b.nid) === String(nid));
+}
+function _plRandWordOwn(cid) {
+const favs = _plOwnFav(cid).filter(w => typeof w === 'string' && w);
+const blocked = _plOwnBlock(cid);
+const base = favs.length ? favs : PL_RAND_WORDS.slice();
+let pool = base.filter(w => blocked.indexOf(w) < 0 && w !== plRandLastWord);
+if (!pool.length) pool = base.filter(w => blocked.indexOf(w) < 0);
+if (!pool.length) pool = base.slice();
+const w = pool[Math.floor(Math.random() * pool.length)] || PL_RAND_WORDS[0];
+plRandLastWord = w;
+return w;
+}
+function _plOwnCid() {
+const has = id => !!(id && (data.contacts || []).some(c => c && c.id === id && c.kind !== 'group'));
+const w = _plWith(); if (has(w)) return w;
+const p = _plRoot();
+if (p.randBy === 'ta' || p.randBy === 'takeover') { const t = _plRandTaCid(); if (has(t)) return t; }
+if (has(data.activeChat)) return data.activeChat;
+const c = _plSingles()[0];
+return c ? c.id : '';
+}
+function _plTaOwnTurn(when, cidOverride) {
+const cid = cidOverride || _plOwnCid(); if (!cid) return false;
+const cfg = _plCfg(cid);
+if (when !== 'manual' && !cfg.taOwnOn) return false;
+const lists = _plTaOwnLists(cid);
+const acts = [
+{ pr: Math.max(0, Number(cfg.taListProb) || 0), fn: _plTaListShuffle },
+{ pr: Math.max(0, Number(cfg.taDelProb) || 0), fn: _plTaDelOne },
+{ pr: Math.max(0, Number(cfg.taNewListProb) || 0), fn: _plTaNewList },
+{ pr: Math.max(0, Number(cfg.taAddProb) || 0), fn: _plTaAddOne }
+];
+if (!lists.length && !(Number(cfg.taNewListProb) > 0)) return false;
+if (!acts.some(a => a.pr > 0)) return false;
+const r = Math.random() * 100;
+let acc = 0;
+for (const a of acts) {
+if (!a.pr) continue;
+acc += a.pr;
+if (r < acc) { const ok = !!a.fn(cid, 'ta'); _plOwnPaint(); return ok; }
+}
+return false;
+}
+function _plOwnWho() {
+const singles = _plSingles();
+const has = id => singles.some(c => c && c.id === id);
+let w = plState.ownWho || '';
+if (!has(w)) w = _plWith();
+if (!has(w)) {
+try { if (_plRoot().randBy === 'ta' || _plRoot().randBy === 'takeover') w = _plRandTaCid(); } catch (e) {}
+}
+if (!has(w) && has(data.activeChat)) w = data.activeChat;
+if (!has(w)) w = singles[0] ? singles[0].id : '';
+plState.ownWho = w;
+return w;
+}
+function _plTaOwnHTML() {
+const singles = _plSingles();
+if (!singles.length) return '<div class="pl-note">还没有可聊的联系人·先在首页加一位，TA 才会有自己的歌单。</div>';
+const who = _plOwnWho();
+if (!who) return '<div class="pl-note">还没有可聊的联系人·先在首页加一位，TA 才会有自己的歌单。</div>';
+const cfg = _plCfg(who);
+const nm = escapeHTML(_plName(who));
+const chips = singles.map(c => '<button type="button" class="scope-chip' + (c.id === who ? ' on' : '') +
+'" data-pl-ownwho="' + escapeHTML(c.id) + '">' + escapeHTML(fixedNameOf(c) || c.name || c.id) + '</button>').join('');
+const lists = _plTaOwnLists(who);
+const on = !!cfg.taOwnOn;
+const pct = k => Math.max(0, Math.min(100, Math.round(Number(cfg[k]) || 0)));
+const probTxt = '添加 ' + pct('taAddProb') + '% · 新建 ' + pct('taNewListProb') + '% · 重排 ' + pct('taListProb') + '% · 删掉 ' + pct('taDelProb') + '%';
+const favs = _plOwnFav(who), blocked = _plOwnBlock(who), ban = _plOwnBan(who);
+const ownPref = _plOwnHasPref(who);
+const wEsc = escapeHTML(who);
+const listHtml = lists.length ? lists.map(l => {
+const items = Array.isArray(l.items) ? l.items : [];
+const rows = items.slice(0, 12).map(it => {
+const nid = String(it && it.nid || '');
+if (!nid) return '';
+const banned = _plOwnBanned(who, nid);
+return '<div class="pl-own-tr">' +
+'<button type="button" class="pl-own-play" data-pl-act="ownplay" data-pl-cid="' + wEsc +
+'" data-pl-list="' + escapeHTML(String(l.id || '')) + '" data-pl-nid="' + escapeHTML(nid) + '">' +
+'<b>' + escapeHTML(it.name || ('网易云 ' + nid)) + '</b>' +
+(it.artist ? '<small>' + escapeHTML(it.artist) + '</small>' : '') +
+'</button>' +
+'<button type="button" class="pl-own-ban' + (banned ? ' on' : '') + '" data-pl-act="ownban" data-pl-cid="' + wEsc +
+'" data-pl-nid="' + escapeHTML(nid) + '" data-pl-name="' + escapeHTML(it.name || '') +
+'" data-pl-artist="' + escapeHTML(it.artist || '') + '">' + (banned ? '已屏蔽' : '屏蔽') + '</button>' +
+'</div>';
+}).join('');
+return '<div class="pl-own-list">' +
+'<div class="pl-own-lh"><b>' + escapeHTML(l.name || '歌单') + '</b><small>' + items.length + ' 首</small>' +
+(items.length ? '<button type="button" class="scope-chip" data-pl-act="ownplayall" data-pl-cid="' + wEsc +
+'" data-pl-list="' + escapeHTML(String(l.id || '')) + '">播放全部</button>' : '') +
+'</div>' +
+(rows || '<div class="pl-note">这本还空着·TA 掷到「添加歌曲」会往里收</div>') +
+(items.length > 12 ? '<div class="pl-note">只列了前 12 首·点「播放全部」会按顺序都入队</div>' : '') +
+'</div>';
+}).join('') : '<div class="pl-note">' + nm + ' 还没有自己的歌单。点下面「给 TA 建一本空歌单」，或者把「新建歌单」概率调高让 TA 自己建。</div>';
+const favCustom = favs.filter(w => PL_RAND_WORDS.indexOf(w) < 0);
+const blockCustom = blocked.filter(w => PL_RAND_WORDS.indexOf(w) < 0);
+const favChips = PL_RAND_WORDS.map(w => {
+const f = favs.indexOf(w) >= 0;
+return '<button type="button" class="scope-chip' + (f ? ' on' : '') + '" data-pl-act="ownfav" data-pl-word="' + escapeHTML(w) + '">' +
+(f ? '✓ ' : '') + escapeHTML(w) + '</button>';
+}).join('') + favCustom.map(w =>
+'<button type="button" class="scope-chip on" data-pl-act="ownfav" data-pl-word="' + escapeHTML(w) + '">✓ ' + escapeHTML(w) + ' ×</button>').join('');
+const blockChips = PL_RAND_WORDS.map(w => {
+const b = blocked.indexOf(w) >= 0;
+return '<button type="button" class="scope-chip' + (b ? ' blocked' : '') + '" data-pl-act="ownblock" data-pl-word="' + escapeHTML(w) + '">' + escapeHTML(w) + '</button>';
+}).join('') + blockCustom.map(w =>
+'<button type="button" class="scope-chip blocked" data-pl-act="ownblock" data-pl-word="' + escapeHTML(w) + '">' + escapeHTML(w) + '</button>').join('');
+const banRows = ban.length
+? ban.map(b => '<div class="pl-rand-ban-row"><i>' + escapeHTML(b.name || ('网易云 ' + b.nid)) + '</i><small>' + escapeHTML(b.artist || '') + '</small>' +
+'<button type="button" aria-label="解除屏蔽" data-pl-act="ownunban" data-pl-nid="' + escapeHTML(String(b.nid)) + '">×</button></div>').join('')
+: '<div class="pl-note" style="margin:6px 0 0">还没屏蔽的歌·在上面歌单行尾点「屏蔽」就会进这里。</div>';
+return '<div class="pl-chips pl-set-chips">' + chips + '</div>' +
+'<div class="pl-set-row" data-pl-act="ownmgmt" data-pl-cid="' + wEsc + '"><span class="pl-tx"><b>让 ' + nm + ' 自己管歌单</b>' +
+'<small>开着＝每首歌放完按下面四格概率替他管自己的歌单；关掉＝他不再动自己的歌单</small></span>' +
+'<span class="hub-tg' + (on ? '' : ' off') + '" aria-hidden="true"></span></div>' +
+'<div class="pl-rand-prob"><span class="pl-tx"><b>随机概率管理</b><small>' + escapeHTML(probTxt) + '（每首放完掷一次·只动这位自己的歌单）</small></span>' +
+'<button type="button" class="scope-chip" data-pl-act="ownpermgo" data-pl-cid="' + wEsc + '">改概率</button></div>' +
+'<div class="pl-acts">' +
+'<button type="button" class="pl-btn" data-pl-act="ownturn" data-pl-cid="' + wEsc + '">按当前概率掷一次</button>' +
+'<button type="button" class="pl-btn" data-pl-act="ownnewlist" data-pl-cid="' + wEsc + '">给 TA 建一本空歌单</button>' +
+'</div>' +
+'<div class="pl-set-lab">' + nm + ' 自己的歌单<span>' + lists.length + ' 本 · 只住这位自己的账</span></div>' +
+listHtml +
+'<div class="pl-set-lab">' + nm + ' 挑歌的口味与雷区<span>' +
+(ownPref ? '单独设过·只影响 TA 给自己加歌' : '没单独设＝沿用「推歌设置」那一份') + '</span></div>' +
+'<div class="pl-note">TA 往自己歌单里加歌时只从「喜欢的风格」里掷词，跳过「屏蔽风格」与「屏蔽歌曲」。' +
+'没单独设过时＝跟推歌设置那份联动；第一次点下面任何一枚＝这一位从此单独记一份。</div>' +
+(ownPref ? '<div class="pl-acts"><button type="button" class="pl-link" data-pl-act="ownprefreset" data-pl-cid="' + wEsc + '">恢复沿用推歌设置</button></div>' : '') +
+'<details class="set-adv" data-pl-dt="ownfav"><summary>喜欢的风格（' +
+(favs.length ? '勾了 ' + favs.length + ' 个·只掷勾的' : '没勾＝全部都可能掷到') + '）</summary>' +
+'<div class="pl-rand-chips">' + favChips + '</div>' +
+'<div class="pl-rand-q"><input id="plOwnFavQ" type="text" placeholder="没有合意的？自己写一个（歌手名也行）" maxlength="20">' +
+'<button type="button" class="pl-btn" data-pl-act="ownfavadd" data-pl-cid="' + wEsc + '">加进喜欢的</button></div>' +
+'<div class="pl-note">勾上（✓）＝' + nm + ' 给自己加歌时只从勾的词里挑；全不勾＝不限风格。与下面「屏蔽风格」互斥。</div></details>' +
+'<details class="set-adv" data-pl-dt="ownblock"><summary>屏蔽风格雷区（已屏蔽 ' + blocked.length + ' 个）</summary>' +
+'<div class="pl-rand-chips">' + blockChips + '</div>' +
+'<div class="pl-note">划掉的＝' + nm + ' 自己加歌掷词时跳过·与上面的「喜欢的风格」互斥。点一下切换。</div></details>' +
+'<details class="set-adv" data-pl-dt="ownban"><summary>屏蔽歌曲雷区（已屏蔽 ' + ban.length + ' 首）</summary>' +
+'<div class="pl-rand-ban">' + banRows + '</div>' +
+'<div class="pl-note">屏蔽的歌不会被 ' + nm + ' 收进自己的歌单；不碰曲库、搜索或你自己推歌。在上面歌单行尾点「屏蔽」就能加进来。</div></details>';
+}
+function _plOwnPaint() {
+const box = document.getElementById('plTaOwnSec');
+if (!box) return;
+const open = {};
+box.querySelectorAll('details[data-pl-dt]').forEach(d => { open[d.dataset.plDt] = d.open; });
+box.innerHTML = _plTaOwnHTML();
+box.querySelectorAll('details[data-pl-dt]').forEach(d => { if (open[d.dataset.plDt]) d.open = true; });
+}
 function _plTaSay(cid, text) { _plChatNote(cid, { id: nextId(), from: 'system', text: _plName(cid) + ' ' + text }); }
 function _plTaShuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } }
-function _plTaListShuffle(cid) {
-if (_plTaScope(cid) === 'mine') {
+function _plTaListShuffle(cid, forceScope) {
+if ((forceScope || _plTaScope(cid)) === 'mine') {
 const lists = _plRoot().playlists;
 if (!Array.isArray(lists) || !lists.length) return false;
 const l = lists[lists.length - 1];
@@ -1475,11 +1723,12 @@ const l = lists[lists.length - 1];
 if (!Array.isArray(l.items) || l.items.length < 2) return false;
 _plTaShuffleArr(l.items);
 save(); _plTaSay(cid, '把自己的《' + (l.name || '歌单') + '》重新排了一遍');
+renderPlayerAll();
 return true;
 }
-function _plTaDelOne(cid) {
+function _plTaDelOne(cid, forceScope) {
 const curId = _plRoot().current;
-if (_plTaScope(cid) === 'mine') {
+if ((forceScope || _plTaScope(cid)) === 'mine') {
 const pool = plTracks().filter(t => t && t.id !== curId);
 if (!pool.length) return false;
 const victim = pool[Math.floor(Math.random() * pool.length)];
@@ -1495,6 +1744,7 @@ if (!pool.length) return false;
 const victim = pool[Math.floor(Math.random() * pool.length)];
 l.items = l.items.filter(it => it !== victim);
 save(); _plTaSay(cid, '从自己的《' + (l.name || '歌单') + '》里拿掉了《' + (victim.name || '一首歌') + '》');
+renderPlayerAll();
 return true;
 }
 function _plTaListName(base, lists) {
@@ -1503,10 +1753,10 @@ let i = 2;
 while (lists.some(l => l && l.name === base + ' ' + i)) i++;
 return base + ' ' + i;
 }
-function _plTaNewList(cid) {
+function _plTaNewList(cid, forceScope) {
 const base = presetSayPick('TA 建的歌单名');
 if (!base) return false;
-if (_plTaScope(cid) === 'mine') {
+if ((forceScope || _plTaScope(cid)) === 'mine') {
 const p = _plRoot();
 if (!Array.isArray(p.playlists)) p.playlists = [];
 if (p.playlists.length >= 30) return false;
@@ -1520,19 +1770,25 @@ if (lists.length >= 30) return false;
 const name = _plTaListName(base, lists);
 lists.push({ id: 'tol' + Date.now().toString(36), name, items: [], created: Date.now() });
 save(); _plTaSay(cid, '新建了一份自己的歌单《' + name + '》');
+renderPlayerAll();
 return true;
 }
-function _plTaAddOne(cid) {
-const scope = _plTaScope(cid);
+function _plTaAddOne(cid, forceScope) {
+const scope = forceScope || _plTaScope(cid);
 let list = null;
 if (scope === 'ta') {
 const lists = _plTaOwnLists(cid);
 if (!lists.length) return false;
 list = lists[lists.length - 1];
 }
-const word = _plRandWordTa();
-_plSearchRace(word, PL_RAND_ASK_MS).then(st => {
-const rows = (st && Array.isArray(st.rows) ? st.rows : []).filter(r => r && r.nid && !_plVipSkippable(String(r.nid)));
+const word = scope === 'ta' ? _plRandWordOwn(cid) : _plRandWordTa();
+_plSearchRace(scope === 'ta' ? _plRandQuery(word) : word, PL_RAND_ASK_MS).then(st => {
+let rows = (st && Array.isArray(st.rows) ? st.rows : []).filter(r => r && r.nid && !_plVipSkippable(String(r.nid)));
+if (scope === 'ta' && list) {
+const items = Array.isArray(list.items) ? list.items : [];
+rows = rows.filter(r => !_plOwnBanned(cid, String(r.nid)) &&
+!items.some(it => it && String(it.nid) === String(r.nid)));
+}
 if (!rows.length) return;
 const s = rows[Math.floor(Math.random() * rows.length)];
 if (scope === 'mine') {
@@ -1543,8 +1799,10 @@ _plTaSay(cid, '把《' + (s.name || ('网易云 ' + s.nid)) + '》加进了你�
 renderPlayerAll();
 return;
 }
+if (!Array.isArray(list.items)) list.items = [];
 list.items.push({ nid: String(s.nid), name: s.name || ('网易云 ' + s.nid), artist: s.artist || '', at: Date.now() });
 save(); _plTaSay(cid, '把《' + (s.name || ('网易云 ' + s.nid)) + '》加进了自己的《' + (list.name || '歌单') + '》');
+renderPlayerAll(); _plOwnPaint();
 }).catch(() => {});
 return true;
 }
@@ -2031,8 +2289,11 @@ plTrialPrev = null; _plPaint(); _plHeal(ok => { if (!ok) _plSayLoadFail(); });
 return el;
 }
 var plPos = {};
+var plBackStack = [];
+var plPrevTargetId = '';
 var plOkAt = {};
 var plUrlAt = {};
+var plSrcTrackId = '';
 var plStartAt = 0;
 var plEndedAdvAt = 0;
 var PL_POS_TAIL_SEC = 5;
@@ -2404,8 +2665,8 @@ try { _plSubPaint(); } catch (e) {}
 function _plFailWhy(t) {
 if (!t) return { why: '没有这一首', msg: '没有要放的曲子' };
 if (t.src === 'ncm') {
-if (_plIsVipTrack(t)) return { why: '这首是会员歌曲', msg: '这首是网易云会员歌曲·没登录放不出整曲（曲库顶上那枚「去掉会员歌」能一次清掉）' };
-if (!_plNcmCookie()) return { why: '要先登录网易云', msg: '这首是会员专享·要先登录网易云（「添加」→ 网易云账号）' };
+if (_plIsVipTrack(t)) return { why: '这首之前被标成会员歌', msg: '这首之前量成了会员歌曲（匿名可能只给试听）·换一首或等会儿再点一次；登录网易云可听完整版' };
+if (!_plNcmCookie()) return { why: '这首没取到声音', msg: '这首没取到声音（公开接口可能没答上，也可能要登录网易云）·稍后再点一次试' };
 if (_plNcmDeadNow() || plNcmSayWhy === 'down') return { why: '网易云接口那台没答上', msg: '网易云接口那台没答上＝这首取不到声音·去「设置 → 网易云接口地址」改一台' };
 if (!plNcmProfile) return { why: 'cookie 还没验证通', msg: 'cookie 存了但还没验证通：去「网易云账号」点一下「测一下那台」' };
 return { why: '这个号放不出这一首', msg: '这首在网易云没有可放的地址（会员专享，或这个号没有这项权益）' };
@@ -2564,10 +2825,20 @@ return askMeting().then(done);
 }
 function plStart(t) {
 const p = _plRoot(), a = _plAudio();
+plState.lrcOffOpen = false;
 plCoNoBind = false;
 plCoAutoBind();
 _plWarmDrop();
+const _prevId = (p.current && p.current !== t.id && plPrevTargetId !== t.id) ? p.current : '';
+if (_prevId) {
+if (plBackStack[plBackStack.length - 1] !== _prevId) {
+plBackStack.push(_prevId);
+if (plBackStack.length > 60) plBackStack.splice(0, plBackStack.length - 60);
+}
+}
+if (plPrevTargetId === t.id) plPrevTargetId = '';
 p.current = t.id;
+try { plSrcTrackId = t.id; } catch (eS) {}
 plStartAt = Date.now();
 plListenLastCur = -1;
 p.recent = [{ tid: t.id, at: Date.now() }]
@@ -2759,21 +3030,22 @@ var plWarm = null;
 function _plWarmDrop() { if (plWarm) { try { plWarm.src = ''; } catch (e) {} try { plWarm.load(); } catch (e2) {} plWarm = null; } }
 function _plPrevOf() {
 const p = _plRoot(), cur = plCur() || plCur_;
-const rec = Array.isArray(p.recent) ? p.recent : [];
-for (let i = 0; i < rec.length; i++) {
-const x = rec[i];
-if (!x || !x.tid || (cur && x.tid === cur.id)) continue;
-const t = plById(x.tid);
+while (plBackStack.length) {
+const id = plBackStack.pop();
+if (cur && id === cur.id) continue;
+const t = plById(id);
 if (t && plPlayable(t)) return t;
 }
 const list = plTracks().filter(plPlayable);
 if (!list.length) return null;
-const i = cur ? list.findIndex(t => t.id === cur.id) : -1;
+if (!cur) return list[list.length - 1];
+const i = list.findIndex(t => t.id === cur.id);
+if (i < 0) return list[list.length - 1];
 return list[(i - 1 + list.length) % list.length];
 }
 function plPrev() {
 const t = _plPrevOf();
-if (t) plLoad(t);
+if (t) { plPrevTargetId = t.id; plLoad(t); }
 }
 function plCycleMode() {
 const p = _plRoot(); const i = PL_MODES.indexOf(p.mode);
@@ -2807,6 +3079,7 @@ if (_plRoot().sleepEnd) { _plRoot().sleepEnd = false; save(); _plWantSet(false);
 if (_plRoot().sleepEndQ) { if (_plFromQueue()) return; _plRoot().sleepEndQ = false; save(); _plWantSet(false); _plPaint(); return; }
 if (_plFromQueue()) return;
 const pp = _plRoot();
+if (!(pp.randAuto && pp.randBy === 'takeover')) _plTaOwnTurn('ended');
 if (pp.randAuto && pp.randBy === 'takeover') {
 if (_plTakeoverTurn('ended')) return;
 plNext(false, true);
@@ -3475,7 +3748,8 @@ _plmUnscroll();
 page.dataset.sheet = '';
 plState.words = false; page.dataset.words = '';
 { const w = document.getElementById('plmWords'); if (w) w.hidden = true; }
-{ const ti = document.querySelector('#plmPage .plmp-ti'); if (ti) ti.textContent = '正在播放'; }
+{ const ti = document.querySelector('#plmPage .plmp-ti'); if (ti) ti.textContent = '一起听'; }
+{ const fd = document.getElementById('plmFold'); if (fd) fd.setAttribute('aria-label', '收起音乐'); }
 renderPlmPage();
 const list = document.getElementById('plmChatList');
 if (list) list.scrollTop = list.scrollHeight;
@@ -3493,7 +3767,7 @@ _plmUnscroll();
 const list = document.getElementById('plmChatList');
 if (list) list.scrollTop = list.scrollHeight;
 const fold = document.getElementById('plmFold');
-if (fold) fold.setAttribute('aria-label', full ? '展开聊天' : '收起聊天');
+if (fold) fold.setAttribute('aria-label', full ? '收起音乐' : '展开音乐');
 }
 function plMChatRepaint() {
 if (!plmIsOpen()) return;
@@ -3571,7 +3845,7 @@ if (lr.textContent !== line) lr.textContent = line;
 lr.hidden = !line;
 }
 const kick = document.getElementById('plmKick');
-if (kick) kick.textContent = c ? '正在陪你听' : '正在播放';
+if (kick) kick.innerHTML = '<span class="plmp-eq" aria-hidden="true"><i></i><i></i><i></i></span>' + (c ? '正在陪你听' : '正在播放');
 const fav = document.getElementById('plmFav');
 if (fav) {
 const on = !!(t && (_plRoot().favs || []).indexOf(t.id) >= 0);
@@ -3589,7 +3863,7 @@ if (face) face.innerHTML = c ? _plmFaceHTML(c) : '';
 const who = document.getElementById('plmChatWho');
 if (who) who.textContent = c ? _plName(cid) : '音乐聊天';
 const sub = document.getElementById('plmChatSub');
-if (sub) sub.textContent = c ? ('在陪你听 · ' + (t ? t.name : '还没在放')) : '还没有人和你一起听';
+if (sub) sub.textContent = c ? (t ? '在陪你听' : '还没在放') : '还没有人和你一起听';
 const inp = document.getElementById('plmInput');
 if (inp) { inp.disabled = !c; if (!c) inp.value = ''; }
 const send = document.getElementById('plmSend');
@@ -3625,7 +3899,7 @@ plState.words = (typeof force === 'boolean') ? force : !plState.words;
 const page = document.getElementById('plmPage');
 if (page) page.dataset.words = plState.words ? '1' : '';
 const ti = document.querySelector('#plmPage .plmp-ti');
-if (ti) ti.textContent = plState.words ? '歌词' : '正在播放';
+if (ti) ti.textContent = plState.words ? '歌词' : '一起听';
 const box = document.getElementById('plmWords');
 if (box) box.hidden = !plState.words;
 _plmUnscroll();
@@ -3937,7 +4211,7 @@ plSeekRatio(frac);
 paint();
 });
 root.querySelector('.dp-prev').addEventListener('click', () => { plPrev(); paint(); });
-root.querySelector('.dp-next').addEventListener('click', () => { plNext(false); paint(); });
+root.querySelector('.dp-next').addEventListener('click', () => { plNext(false, true); paint(); });
 hh.el.play.addEventListener('click', () => {
 const a = plAudio; if (!a) return;
 if (a.paused) { _plWantSet(true); const r = a.play(); if (r && r.catch) r.catch(() => {}); }
@@ -4031,7 +4305,7 @@ var _plFloatMenuAnchor = 'float';
 function _plFloatMenuPlace() {
 const el = document.getElementById('plFloatMenu'); if (!el || el.hidden) return;
 if (_plFloatMenuAnchor === 'bar') {
-const b = document.getElementById('plfSzBtn');
+const b = document.getElementById('plfFloatBtn');
 if (!b) { _plFloatMenuClose(); return; }
 try {
 const r = b.getBoundingClientRect();
@@ -4308,14 +4582,25 @@ return;
 }
 if (tab === 'list') {
 const owners = _plListOwners();
-if (plState.listWho !== 'mine' && owners.indexOf(plState.listWho) < 0) plState.listWho = 'mine';
-const whoChips = owners.length ? '<div class="pl-chips">' + [['mine', '我的']].concat(owners.map(id => [id, _plName(id)]))
+const compTa = _plOwnCid();
+const listOwners = owners.slice();
+if (compTa && listOwners.indexOf(compTa) < 0) listOwners.push(compTa);
+if (plState.listWho !== 'mine' && listOwners.indexOf(plState.listWho) < 0) plState.listWho = 'mine';
+const whoChips = listOwners.length ? '<div class="pl-chips">' + [['mine', '我的']].concat(listOwners.map(id => [id, _plName(id)]))
 .map(x => '<button type="button" class="scope-chip' + (plState.listWho === x[0] ? ' on' : '') +
 '" data-pl-listowner="' + escapeHTML(x[0]) + '">' + escapeHTML(x[1]) + '</button>').join('') + '</div>' : '';
 if (plState.listWho !== 'mine') {
 plBatchOn = false; plBatchSel.clear();
 const cid = plState.listWho, taLists = _plTaOwnLists(cid);
-if (!taLists.length) { _plChunkAbort(); _plPageScrollRestore(true); body.innerHTML = whoChips + _plEmptyHTML('这位 TA 还没有建过歌单', { art: 'list', sub: 'TA 建了歌单会出现在这一格' }); plBatchPaint(); return; }
+if (!taLists.length) {
+_plChunkAbort(); _plPageScrollRestore(true);
+body.innerHTML = whoChips + _plEmptyHTML('这位 TA 还没有建过歌单', { art: 'list', sub: '让 TA 自己建，或先给他建一本空本 · 口味与雷区也能在下面设' }) +
+'<div class="pl-acts">' +
+'<button type="button" class="pl-btn" data-pl-act="ownnewlist" data-pl-cid="' + escapeHTML(cid) + '">给 TA 建一本空歌单</button>' +
+'<button type="button" class="pl-btn" data-pl-act="ownlistopen">TA 歌单设置与雷区</button>' +
+'</div>';
+plBatchPaint(); return;
+}
 if (!plState.list || !taLists.some(x => x.id === plState.list)) plState.list = taLists[0].id;
 const l = taLists.find(x => x.id === plState.list);
 const lsort = plState.listSort || 'added';
@@ -4327,9 +4612,10 @@ const sortChips = rows.length ? '<div class="pl-chips pl-chips-sub">' + [['added
 const parts = rows.map((t, i) => _plRowHTML(t, i, { taPlay: cid, noMenu: true }));
 body.innerHTML = whoChips + '<div class="pl-chips">' + taLists.map(x => '<button type="button" class="scope-chip' + (x.id === l.id ? ' on' : '') +
 '" data-pl-list="' + escapeHTML(x.id) + '">' + escapeHTML(x.name) + '</button>').join('') + '</div>' + sortChips +
-_plSecHTML(l.name, '来自 ' + _plName(cid), rows.length, rows.length
-? '<span class="pl-sec-acts"><button type="button" class="pl-link pl-playall" data-pl-taplayall="' + escapeHTML(cid) +
-'" data-pl-list="' + escapeHTML(l.id) + '">播放全部</button></span>' : '') +
+_plSecHTML(l.name, '来自 ' + _plName(cid), rows.length,
+'<span class="pl-sec-acts">' + (rows.length ? '<button type="button" class="pl-link pl-playall" data-pl-taplayall="' + escapeHTML(cid) +
+'" data-pl-list="' + escapeHTML(l.id) + '">播放全部</button>' : '') +
+'<button type="button" class="pl-link" data-pl-act="ownlistopen">口味与雷区</button></span>') +
 (rows.length
 ? '<div id="plTaListRows">' + parts.slice(0, PL_ROWS_FIRST).join('') + '</div>'
 : _plEmptyHTML('这个歌单还空着', { art: 'list', sub: 'TA 往这本里收了歌会出现在这里' }));
@@ -4542,7 +4828,6 @@ if (nt) {
 nx.innerHTML = '<span class="pl-f-next-lab">接下来</span>' +
 '<span class="pl-f-next-song">' + escapeHTML(nt.name) + '</span>' +
 (q.length > 1 ? '<span class="pl-f-next-rest">还有 ' + (q.length - 1) + ' 首</span>' : '') +
-'<span class="pl-f-next-pend">先播完队列里的 ' + q.length + ' 首</span>' +
 '<span class="pl-f-who-go">›</span>';
 } else {
 const r = _plEndRule();
@@ -4620,7 +4905,7 @@ set('plNowLeft', dur ? _plDur(dur) : '');
 _plFloatProgPaint();
 ['plKnobFull', 'plFillFull'].forEach(id => { const el = document.getElementById(id); if (el) el.style.setProperty('--pl-p', (pct / 100).toFixed(4)); });
 const playing = !!(a && !a.paused && !a.ended);
-if (t && playing && cur > 1 && !(dur && cur >= dur - PL_POS_TAIL_SEC)) plPos[t.id] = cur;
+if (t && playing && cur > 1 && !(dur && cur >= dur - PL_POS_TAIL_SEC) && plSrcTrackId === t.id) plPos[t.id] = cur;
 if (t && playing && cur > 5 && Date.now() - plPosSavedAt > 8000) { plPosSavedAt = Date.now(); _plPosSave(); }
 { const eq = document.getElementById('plfEq'); if (eq) eq.classList.toggle('paused', !playing); }
 ['plPlayFull', 'plNowPlay'].forEach(id => { const el = document.getElementById(id); if (el) el.dataset.on = playing ? '1' : '0'; });
@@ -4693,7 +4978,6 @@ _plLrcPaint();
 try { _plLrcFollow(); } catch (e) {}
 try { if (plState.words) _plmWordsFollow(true); } catch (e) {}
 try { if (typeof pipRepaint === 'function') pipRepaint('player'); } catch (e) {}
-try { showToast('歌词偏移：' + _plLrcOffText()); } catch (e) {}
 }
 function _plLrcSetTr(on) {
 try { localStorage.setItem(PL_LRC_TR_KEY, on ? '1' : '0'); } catch (e) {}
@@ -4702,7 +4986,11 @@ try { _plLrcFollow(); } catch (e) {}
 try { _plFloatLrcFollow(); } catch (e) {}
 try { if (plState.words) _plmWordsRender(true); } catch (e) {}
 try { if (typeof pipRepaint === 'function') pipRepaint('player'); } catch (e) {}
-try { showToast(on ? '歌词译文：显示' : '歌词译文：隐藏'); } catch (e) {}
+}
+function _plLrcOffRowToggle() {
+plState.lrcOffOpen = !plState.lrcOffOpen;
+_plLrcPaint();
+try { _plLrcFollow(); } catch (e) {}
 }
 function _plLrcParse(txt) {
 const out = [];
@@ -4905,21 +5193,22 @@ const canOwn = !!lt && (!(lt.src === 'ncm' && lt.nid) || !!lt.lrc);
 const sz = _plLrcSz();
 box.style.setProperty('--lrc-fs', sz + 'px');
 const hasLrc = !!(plLrcLines && plLrcLines.length);
-const trOn = _plLrcTrOn(), off = _plLrcOff();
-box.classList.toggle('lrc-tools-on', hasLrc);
+const trOn = _plLrcTrOn(), off = _plLrcOff(), offOpen = hasLrc && !!plState.lrcOffOpen;
+box.classList.toggle('lrc-off-open', offOpen);
 const sizes = '<div class="pl-lrc-sizes">' +
-'<span class="pl-lrc-sizes-l">' + ((lt && lt.lrc) ? '<button type="button" class="pl-link pl-lrc-edit" data-pl-act="lrcedit">编辑歌词</button>' : '') +
-'<button type="button" class="pl-lrc-sz' + (_plFloatLrcOn() ? ' on' : '') + '" data-pl-act="lrcfloat" aria-label="悬浮歌词开关" aria-pressed="' + (_plFloatLrcOn() ? 'true' : 'false') + '">悬浮歌词</button>' + '</span>' +
+'<span class="pl-lrc-sizes-l">' +
+(hasLrc ? '<button type="button" class="pl-lrc-sz' + (trOn ? ' on' : '') + '" data-pl-act="lrctr" aria-label="显示或隐藏歌词译文" aria-pressed="' + (trOn ? 'true' : 'false') + '">译文</button>' +
+'<button type="button" class="pl-lrc-sz pl-lrc-sync' + (off ? ' on' : '') + '" data-pl-act="lrcofftoggle" aria-expanded="' + (offOpen ? 'true' : 'false') + '" aria-label="歌词同步偏移" title="歌词比声音慢＝点开选提前；歌词比声音快＝点开选延后">' + escapeHTML(off ? _plLrcOffText() : '同步') + '</button>' : '') +
+'</span>' +
 (hasLrc ? '<span class="pl-lrc-sizes-r">' + PL_LRC_SIZES.map(s =>
 '<button type="button" class="pl-lrc-sz' + (s === sz ? ' on' : '') + '" data-pl-lrcsz="' + s + '"' +
 ' aria-label="歌词字号' + (s === 14 ? '小' : s === 16 ? '中' : '大') + '">' + (s === 14 ? '小' : s === 16 ? '中' : '大') + '</button>').join('') + '</span>' : '') +
-(hasLrc ? '<div class="pl-lrc-tools">' +
-'<span class="pl-lrc-tools-g"><button type="button" class="pl-lrc-sz' + (trOn ? ' on' : '') + '" data-pl-act="lrctr" aria-label="显示或隐藏歌词译文" aria-pressed="' + (trOn ? 'true' : 'false') + '">译文</button></span>' +
-'<span class="pl-lrc-tools-g"><button type="button" class="pl-lrc-sz pl-lrc-offb" data-pl-lrcoff="0.5" aria-label="歌词提前半秒">提前</button>' +
+(offOpen ? '<div class="pl-lrc-offrow">' +
+'<button type="button" class="pl-lrc-sz pl-lrc-offb" data-pl-lrcoff="0.5" aria-label="歌词提前半秒">提前 0.5s</button>' +
 '<span class="pl-lrc-offv" id="plLrcOffV" title="歌词比声音慢＝点提前；歌词比声音快＝点延后">' + escapeHTML(_plLrcOffText()) + '</span>' +
-'<button type="button" class="pl-lrc-sz pl-lrc-offb" data-pl-lrcoff="-0.5" aria-label="歌词延后半秒">延后</button>' +
+'<button type="button" class="pl-lrc-sz pl-lrc-offb" data-pl-lrcoff="-0.5" aria-label="歌词延后半秒">延后 0.5s</button>' +
 (off ? '<button type="button" class="pl-lrc-sz pl-lrc-offzero" data-pl-act="lrcoffzero" aria-label="歌词偏移归零">归零</button>' : '') +
-'</span></div>' : '') + '</div>';
+'</div>' : '') + '</div>';
 box.innerHTML = sizes +
 (plLrcSay ? '<div class="pl-lrc-say">' + escapeHTML(plLrcSay) +
 (canRetry ? '<button type="button" class="pl-link pl-lrc-retry" data-pl-act="lrcagain">重新取一次</button>' : '') +
@@ -5863,10 +6152,11 @@ return true;
 return false;
 }
 function _plMask(id, on) {
-['plAskMask', 'plAddMask', 'plSetMask', 'plMenuMask', 'plLrcMask', 'plNcmMask', 'plQueueMask', 'plSleepMask', 'plListsMask', 'plPickMask', 'plModeMask'].forEach(m => { const el = document.getElementById(m); if (el && m !== id) el.hidden = true; });
+['plAskMask', 'plAddMask', 'plSetMask', 'plMenuMask', 'plMetaMask', 'plLrcMask', 'plNcmMask', 'plQueueMask', 'plSleepMask', 'plListsMask', 'plPickMask', 'plModeMask'].forEach(m => { const el = document.getElementById(m); if (el && m !== id) el.hidden = true; });
 const el = document.getElementById(id); if (el) el.hidden = !on;
 if (!on && (id === 'plPickMask' || id === '')) plPickFrom = '';
 if (!on && (id === 'plLrcMask' || id === '')) plLrcSheetId = '';
+if (!on && (id === 'plMetaMask' || id === '')) plMetaId = '';
 }
 function openPlayerInvite(id) {
 const v = plInviteOf(id);
@@ -6281,11 +6571,12 @@ async function _plNcmVipOne(nid) {
 let answered = 0;
 for (let i = 0; i < PL_NCM_URL_BASES.length; i++) {
 const r = await _plNcmHead(_plNcmUrl(nid, i));
-if (!r.bytes) continue;
+const ok2xx = r.st === 200 || r.st === 206;
+if (!ok2xx || !r.bytes) return -1;
 answered++;
 if (r.bytes >= PL_NCM_FULL_MIN) { plVipKnown[nid] = 0; return 0; }
 }
-const v = answered ? 1 : -1;
+const v = answered === PL_NCM_URL_BASES.length ? 1 : -1;
 if (v === 1) plVipKnown[nid] = 1;
 return v;
 }
@@ -6549,11 +6840,7 @@ plInviteAny = false;
 _plSheetTitle('这一首');
 box.innerHTML = '<div class="pl-song">' + _plNoteSvg() + '<span class="pl-tx"><span class="pl-nm">' + escapeHTML(t.name) + '</span>' +
 '<span class="pl-ar">' + escapeHTML((t.artist ? t.artist + ' · ' : '') + (t.album ? t.album + ' · ' : '') + _plSrcLabel(t) + (t.dur ? ' · ' + _plDur(t.dur) : '')) + '</span></span></div>' +
-'<div class="pl-set-row" data-pl-act="rename"><span class="pl-tx"><b>改个名字</b><small>曲库里显示的名字·直链与本机文件也能改</small></span><span class="pl-chev">›</span></div>' +
-'<div class="pl-set-row" data-pl-act="editartist"><span class="pl-tx"><b>改歌手</b><small>' + (t.artist ? '现在：' + escapeHTML(t.artist) : '本机文件自动读标签·也可以手动填') + '</small></span><span class="pl-chev">›</span></div>' +
-'<div class="pl-set-row" data-pl-act="editalbum"><span class="pl-tx"><b>改专辑</b><small>' + (t.album ? '现在：' + escapeHTML(t.album) : '专辑名（可选）') + '</small></span><span class="pl-chev">›</span></div>' +
-'<div class="pl-set-row" data-pl-act="editcover"><span class="pl-tx"><b>' + (t.cover ? '换一张封面' : '换封面') + '</b><small>' + (t.cover ? '本机封面存在这台设备上·点开可换图' : '从相册选一张图·只存在这台设备上') + '</small></span><span class="pl-chev">›</span></div>' +
-(t.cover ? '<div class="pl-set-row" data-pl-act="coverwipe"><span class="pl-tx"><b>移除本机封面</b><small>' + (t.pic ? '移除后退回网易云/直链自带封面' : '移除后回到字卡封套') + '</small></span><span class="pl-chev">›</span></div>' : '') +
+'<div class="pl-set-row" data-pl-act="editmeta"><span class="pl-tx"><b>编辑歌曲信息</b><small>歌名 · 歌手 · 专辑 · 封面 · 一次改完</small></span><span class="pl-chev">›</span></div>' +
 (plCur() && plCur().id === id ? '<div class="pl-set-row" data-pl-act="replay"><span class="pl-tx"><b>重播这一首</b><small>把进度拨回 0:00 从头再放一遍</small></span><span class="pl-chev">›</span></div>' : '') +
 '<div class="pl-set-row" data-pl-act="queue"><span class="pl-tx"><b>下一首播</b><small>排进队列·' + ((p.queue || []).length ? '现在 ' + (p.queue || []).length + ' 首待发' : '队列现在是空的') + '</small></span><span class="pl-chev">›</span></div>' +
 '<div class="pl-set-row" data-pl-act="fav"><span class="pl-tx"><b>' + (faved ? '取消收藏' : '收藏这一首') + '</b><small>' + (faved ? '从「收藏」那一面拿掉' : '进我自己的那一本') + '</small></span><span class="pl-chev">›</span></div>' +
@@ -6562,11 +6849,40 @@ box.innerHTML = '<div class="pl-song">' + _plNoteSvg() + '<span class="pl-tx"><s
 (Array.isArray(l.trackIds) && l.trackIds.indexOf(id) >= 0 ? ' on' : '') + '" data-pl-act="tolist" data-pl-to="' + escapeHTML(l.id) + '"><span class="pl-tx"><b>' +
 escapeHTML(l.name) + '</b><small>' + (Array.isArray(l.trackIds) && l.trackIds.indexOf(id) >= 0 ? '已经在这个歌单里' : '这个歌单里有 ' + (Array.isArray(l.trackIds) ? l.trackIds.length : 0) + ' 首') + '</small></span><span class="pl-chev">›</span></div>').join('') : '') +
 '<div class="pl-set-row" data-pl-act="newtolist"><span class="pl-tx"><b>新建歌单…</b><small>建好就把这一首收进去</small></span><span class="pl-chev">›</span></div>' +
-((t.src === 'ncm' && t.nid) ? '' :
-'<div class="pl-set-row" data-pl-act="lrcfile"><span class="pl-tx"><b>' + (t.lrc ? '歌词 · 已配上' : '配上歌词') +
-'</b><small>' + (t.lrc ? '选一份新 .lrc，或直接改这份文字' : '上传 .lrc 或直接贴文字 · 配一次一直跟着这首') + '</small></span><span class="pl-chev">›</span></div>') +
+(!((t.src === 'ncm' && t.nid)) || t.lrc
+? '<div class="pl-set-row" data-pl-act="lrcfile"><span class="pl-tx"><b>' + (t.lrc ? ((t.src === 'ncm' && t.nid) ? '编辑这份歌词' : '歌词 · 已配上') : '配上歌词') +
+'</b><small>' + (t.lrc ? '选一份新 .lrc，或直接改这份文字' : '上传 .lrc 或直接贴文字 · 配一次一直跟着这首') + '</small></span><span class="pl-chev">›</span></div>'
+: '') +
 '<div class="pl-set-row danger" data-pl-act="del"><span class="pl-tx"><b>从曲库删掉</b><small>' + (t.src === 'file' ? '本机字节一起删' : '只删这一条记录') + '</small></span><span class="pl-chev">›</span></div>';
 _plMask('plMenuMask', true);
+}
+var plMetaId = '';
+function _plMetaSheetPaint() {
+const box = document.getElementById('plMetaBody'); if (!box) return;
+const t = plById(plMetaId);
+if (!t) { box.innerHTML = '<div class="pl-note">这一首已经不在曲库里了。</div>'; return; }
+const pic = plPicOf(t);
+box.innerHTML =
+'<div class="pl-meta-top">' +
+'<span class="pl-meta-cov">' + (pic ? _plNetImg(pic, true) : _plArtHTML(t, true)) + '</span>' +
+'<span class="pl-meta-cta">' +
+'<button type="button" class="pl-btn" data-pl-act="metacover">' + (t.cover ? '换一张封面' : '从相册选封面') + '</button>' +
+(t.cover ? '<button type="button" class="pl-link" data-pl-act="metacoverwipe">移除本机封面</button>' : '') +
+'<span class="pl-note">封面只存在这台设备上，不进备份</span>' +
+'</span>' +
+'</div>' +
+'<div class="pl-meta-f"><label for="plMetaName">歌名</label><input class="pl-in" id="plMetaName" maxlength="80" value="' + escapeHTML(t.name || '') + '" autocomplete="off" spellcheck="false"></div>' +
+'<div class="pl-meta-f"><label for="plMetaArtist">歌手</label><input class="pl-in" id="plMetaArtist" maxlength="80" value="' + escapeHTML(t.artist || '') + '" autocomplete="off" spellcheck="false"></div>' +
+'<div class="pl-meta-f"><label for="plMetaAlbum">专辑</label><input class="pl-in" id="plMetaAlbum" maxlength="120" value="' + escapeHTML(t.album || '') + '" autocomplete="off" spellcheck="false"></div>' +
+'<div class="pl-acts"><button type="button" class="pl-btn pri" data-pl-act="metasave">保存</button></div>' +
+'<div class="pl-note">本机文件导入时会自动读标签里的歌名/歌手/专辑/封面，也可以在这里手动改；保存后列表、整屏与锁屏都会跟着更新。</div>';
+_plLazy();
+}
+function openPlayerMeta(id) {
+const t = plById(id); if (!t) return;
+plMetaId = id;
+_plMetaSheetPaint();
+_plMask('plMetaMask', true);
 }
 function plInvitePick() {
 const box = document.getElementById('plMenuBody'), t = plById(plMenu);
@@ -6839,6 +7155,7 @@ _plCoverFromBlob(f).then(data => {
 const t = plById(trackId); if (!t) return;
 if (!data || data.length < 32) { showToast('这张图读不出来'); return; }
 _plCoverSet(t, data);
+if (plMetaId === trackId && typeof _plMetaSheetPaint === 'function') { try { _plMetaSheetPaint(); } catch (e) {} }
 showToast('封面换好了');
 });
 }});
@@ -7100,9 +7417,22 @@ plBound = true;
 _plFloatDragInit();
 document.addEventListener('pointerdown', e => {
 const m = document.getElementById('plFloatMenu'); if (!m || m.hidden) return;
-if (e.target && e.target.closest && (e.target.closest('#plFloatMenu') || e.target.closest('#plFloat') || e.target.closest('#plfSzBtn'))) return;
+if (e.target && e.target.closest && (e.target.closest('#plFloatMenu') || e.target.closest('#plFloat') || e.target.closest('#plfFloatBtn'))) return;
 _plFloatMenuClose();
 }, true);
+{ const fb = document.getElementById('plfFloatBtn');
+if (fb && !fb.dataset.holdBound) {
+fb.dataset.holdBound = '1';
+let ht = 0;
+const hcancel = () => { if (ht) { clearTimeout(ht); ht = 0; } };
+fb.addEventListener('pointerdown', e => {
+if (e.button != null && e.button !== 0) return;
+window._plFloatBtnHoldFired = false; hcancel();
+ht = setTimeout(() => { ht = 0; window._plFloatBtnHoldFired = true; try { _plFloatSzBarToggle(); } catch (err) {} }, PL_FLOAT_HOLD_MS);
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach(evn => fb.addEventListener(evn, hcancel));
+fb.addEventListener('pointermove', e => { if (e.buttons) hcancel(); });
+} }
 _plQueueDragInit();
 { const lb = document.getElementById('plfLrc');
 if (lb) { const hold = () => { plLrcHold = Date.now(); };
@@ -7304,6 +7634,8 @@ if (plSendInvite(invto.dataset.plInvto, tid, true, true)) closePlayerMenu();
 else showToast('这一首已经不在曲库里了·换一首再邀');
 return;
 }
+const ownwho = hit('[data-pl-ownwho]');
+if (ownwho) { plState.ownWho = ownwho.dataset.plOwnwho || ''; _plOwnPaint(); return; }
 const act = hit('[data-pl-act]');
 if (act) { _plAct(act.dataset.plAct, act); return; }
 const nd = hit('[data-pl-noduck]');
@@ -7319,13 +7651,13 @@ inp.value = n; _plPermWrite(k, n); } }
 return;
 }
 const idlePlay = hit('#plNowIdlePlay');
-if (idlePlay) { if (plTracks().some(plPlayable)) plNext(false); else openPlayerAdd(); return; }
+if (idlePlay) { if (plTracks().some(plPlayable)) plNext(false, true); else openPlayerAdd(); return; }
 if (hit('#plPlay') || hit('#plPlayFull') || hit('#plNowPlay')) { plToggle(); return; }
-if (hit('#plNextBtn') || hit('#plNowNext')) { plNext(false); return; }
+if (hit('#plNextBtn') || hit('#plNowNext')) { plNext(false, true); return; }
 if (hit('#plPrevBtn') || hit('#plNowPrev')) { plPrev(); return; }
 if (hit('#plFloatPrev')) { plPrev(); return; }
 if (hit('#plFloatPlay')) { plToggle(); return; }
-if (hit('#plFloatNext')) { plNext(false); return; }
+if (hit('#plFloatNext')) { plNext(false, true); return; }
 if (hit('#plFloatFav')) {
 const c = plCur();
 if (!c) { showToast('还没挑一首·收藏要先有一首在放'); return; }
@@ -7349,7 +7681,7 @@ if (fm.dataset.plFm === 'szreset') { _plFloatSzTier(0); return; }
 if (fm.dataset.plFm === 'szfree') { _plFloatSzLockSet(0); return; }
 if (fm.dataset.plFm === 'szlock') { _plFloatSzLockSet(1); return; }
 if (fm.dataset.plFm === 'prev') { plPrev(); _plFloatMenuPaint(); return; }
-if (fm.dataset.plFm === 'next') { plNext(); _plFloatMenuPaint(); return; }
+if (fm.dataset.plFm === 'next') { plNext(false, true); _plFloatMenuPaint(); return; }
 if (fm.dataset.plFm === 'open') { _plFloatMenuClose(); plOpenFull(true); return; }
 _plFloatLrcModeSet(fm.dataset.plFm !== 'name'); _plFloatMenuClose(); return;
 }
@@ -7357,7 +7689,7 @@ if (hit('#plFloat')) { plOpenFull(true); return; }
 if (hit('#plNowQueue')) { openPlayerQueue(); return; }
 if (hit('[data-pl-now]')) { plOpenFull(true); return; }
 if (hit('#plFullClose') || hit('#plfBack')) { plOpenFull(false); return; }
-if (hit('#plfLib') || hit('#plfHome')) { plGoLib(); return; }
+if (hit('#plfLib')) { plGoLib(); return; }
 if (hit('#plfMode')) { openPlayerMode(); return; }
 const mset = hit('[data-pl-mset]');
 if (mset) { plSetMode(mset.dataset.plMset); return; }
@@ -7395,8 +7727,10 @@ const lsz = hit('[data-pl-lrcsz]');
 if (lsz) { try { localStorage.setItem(PL_LRC_SZ_KEY, lsz.dataset.plLrcsz); } catch (e2) {} _plLrcPaint(); return; }
 const loff = hit('[data-pl-lrcoff]');
 if (loff) { _plLrcSetOff(_plLrcOff() + Number(loff.dataset.plLrcoff || 0)); return; }
-if (hit('#plfSzBtn')) { _plFloatSzBarToggle(); return; }
 if (hit('#plfFloatBtn')) {
+if (window._plFloatBtnHoldFired) { window._plFloatBtnHoldFired = false; return; }
+const fmEl = document.getElementById('plFloatMenu');
+if (fmEl && !fmEl.hidden && _plFloatMenuAnchor === 'bar') { _plFloatMenuClose(); return; }
 const nowAt = Date.now();
 if (nowAt - _plFloatBtnAt < 500) return;
 _plFloatBtnAt = nowAt;
@@ -7404,6 +7738,7 @@ const wasOn = plFloatOn || _plFloatLrcOn();
 if (wasOn) { plFloatHide(); showToast('悬浮小框已收起 · 想再要就点亮这枚「小框」'); }
 else { plFloatOn = true; renderPlFloat(); showToast('悬浮小框已开 · 回聊天页就能看到'); }
 renderPlayerFull();
+try { _plFloatMenuClose(); } catch (e) {}
 return;
 }
 if (hit('#plfFav')) {
@@ -7453,7 +7788,7 @@ if (ldd) { plListDedupe(ldd.dataset.plLdedupe); return; }
 const lopn = hit('[data-pl-lopen]');
 if (lopn) { plBatchOn = false; plBatchSel.clear(); plState.listWho = lopn.dataset.plListwho || 'mine'; plState.list = lopn.dataset.plLopen; renderPlayerPage(); closePlayerLists(); return; }
 if (hit('#plNcmClose')) { closePlayerNcm(); plDelConfirm = 0; return; }
-if (hit('#plSetClose') || hit('#plAddClose') || hit('#plAskClose') || hit('#plMenuClose') || hit('#plLrcClose') || hit('#plModeClose')) { _plMask('', false); plDelConfirm = 0; return; }
+if (hit('#plSetClose') || hit('#plAddClose') || hit('#plAskClose') || hit('#plMenuClose') || hit('#plMetaClose') || hit('#plLrcClose') || hit('#plModeClose')) { _plMask('', false); plDelConfirm = 0; return; }
 const inv = hit('[data-pl-inv]');
 if (inv) { openPlayerInvite(inv.dataset.plInv); return; }
 const row = hit('.pl-row');
@@ -7532,6 +7867,7 @@ if (kind === 'lyrlog') { closePlayerSettings(); openPlayerLyrLog(); return; }
 if (kind === 'lyricdiag') { plLyricDiag(); return; }
 if (kind === 'lrcagain') { plLrcEnsure(true); return; }
 if (kind === 'lrctr') { _plLrcSetTr(!_plLrcTrOn()); return; }
+if (kind === 'lrcofftoggle') { _plLrcOffRowToggle(); return; }
 if (kind === 'lrcoffzero') { _plLrcSetOff(0); return; }
 if (kind === 'lrcfloat') { _plFloatLrcModeSet(!_plFloatLrcOn()); return; }
 if (kind === 'gosource') { closePlayerSettings(); openPlayerSource(); return; }
@@ -7616,6 +7952,87 @@ if (sec) Promise.resolve().then(() => { try { sec.scrollIntoView({ block: 'start
 return;
 }
 if (kind === 'taplay') { plPlayTaItem(String(el.dataset.plCid || ''), String(el.dataset.plList || ''), String(el.dataset.plNid || '')); return; }
+if (kind === 'ownlistopen') {
+openPlayerSource();
+const sec = document.getElementById('plTaOwnSec');
+if (sec) Promise.resolve().then(() => { try { sec.scrollIntoView({ block: 'start' }); } catch (e) {} });
+return;
+}
+if (kind === 'ownmgmt') {
+const cid = String(el.dataset.plCid || '') || _plOwnWho(); if (!cid) return;
+const next = !_plCfg(cid).taOwnOn;
+_plCfgSet(cid, { taOwnOn: next });
+_plOwnPaint(); renderPlayerSettings();
+try { showToast(next ? '开着：' + _plName(cid) + ' 每首歌放完按概率管自己的歌单' : '关掉了：' + _plName(cid) + ' 不再动自己的歌单'); } catch (e) {}
+return;
+}
+if (kind === 'ownpermgo') {
+const cid = String(el.dataset.plCid || '') || _plOwnWho();
+plState.setTab = 'perms';
+openPlayerSettings(cid || '__base');
+return;
+}
+if (kind === 'ownturn') {
+const cid = String(el.dataset.plCid || '') || _plOwnWho();
+const ok = _plTaOwnTurn('manual', cid);
+_plOwnPaint();
+try { showToast(ok ? '掷中了·看看 TA 的歌单和聊天小字' : '这次没掷中（对照上面四格概率；都没勾中就是按当前概率没轮到他动手）'); } catch (e) {}
+return;
+}
+if (kind === 'ownnewlist') {
+const cid = String(el.dataset.plCid || '') || _plOwnWho();
+const ok = _plTaNewList(cid, 'ta');
+_plOwnPaint();
+try { showToast(ok ? '给 ' + _plName(cid) + ' 建了一本空歌单' : '这次没建成（歌单已满 30 本，或系统预设字卡里的【TA 建的歌单名】那组被清空/停用了）'); } catch (e) {}
+return;
+}
+if (kind === 'ownplay') {
+plPlayTaItem(String(el.dataset.plCid || ''), String(el.dataset.plList || ''), String(el.dataset.plNid || ''));
+renderPlayerFull(); return;
+}
+if (kind === 'ownplayall') {
+plPlayTaListAll(String(el.dataset.plCid || ''), String(el.dataset.plList || ''));
+renderPlayerFull(); return;
+}
+if (kind === 'ownfav') {
+const cid = String(el.dataset.plCid || '') || _plOwnWho();
+const w = String(el.dataset.plWord || '');
+if (w) _plOwnFavSet(cid, w, !_plOwnFav(cid).some(x => x === w));
+return;
+}
+if (kind === 'ownfavadd') {
+const cid = String(el.dataset.plCid || '') || _plOwnWho();
+const inp = document.getElementById('plOwnFavQ');
+const w = String((inp && inp.value) || '').trim();
+if (!w) { try { showToast('先写一个风格或歌手名'); } catch (e) {} return; }
+_plOwnFavSet(cid, w, true);
+if (inp) inp.value = '';
+return;
+}
+if (kind === 'ownblock') {
+const cid = String(el.dataset.plCid || '') || _plOwnWho();
+const w = String(el.dataset.plWord || '');
+if (w) _plOwnBlockSet(cid, w, !_plOwnBlock(cid).some(x => x === w));
+return;
+}
+if (kind === 'ownban') {
+const cid = String(el.dataset.plCid || '') || _plOwnWho();
+const nid = String(el.dataset.plNid || '');
+if (nid) _plOwnBanSet(cid, nid, !_plOwnBanned(cid, nid), { name: el.dataset.plName || '', artist: el.dataset.plArtist || '' });
+return;
+}
+if (kind === 'ownunban') {
+const cid = _plOwnWho();
+const nid = String(el.dataset.plNid || '');
+if (cid && nid) _plOwnBanSet(cid, nid, false);
+return;
+}
+if (kind === 'ownprefreset') {
+const cid = String(el.dataset.plCid || '') || _plOwnWho();
+_plOwnPrefReset(cid);
+try { showToast('这一位的口味已改回沿用推歌设置'); } catch (e) {}
+return;
+}
 if (kind === 'ncmlist') { openPlayerNcmList(el.dataset.pid, el.dataset.pnm); return; }
 if (kind === 'aropen') { openPlayerArtist(el.dataset.arId || '', el.dataset.arNm || ''); return; }
 if (kind === 'ftype') {
@@ -7702,39 +8119,30 @@ if (kind === 'wipe') {
 if (!plDelConfirm) { plDelConfirm = Date.now(); renderPlayerSettings(); setTimeout(() => { if (plDelConfirm && Date.now() - plDelConfirm > 2400) { plDelConfirm = 0; renderPlayerSettings(); } }, 2500); return; }
 plDelConfirm = 0; plWipeLibrary(); return;
 }
-if (kind === 'rename' && plMenu) {
-const id = plMenu, t = plById(id); if (!t) { closePlayerMenu(); return; }
-window.openModal('给这一首改个名字', t.name, v => {
-const nm = String(v || '').trim();
-if (!nm) { showToast('名字不能是空的'); return; }
-const tt = plById(id); if (!tt) { showToast('这首已经不在曲库里了'); return; }
-tt.name = nm.slice(0, 80); save(); closePlayerMenu(); renderPlayerAll();
-if (plCur() === tt) { try { _plMediaSync(tt, !!(plAudio && !plAudio.paused)); } catch (e) {} }
-showToast('改名了');
-}, { okText: '改名' });
+if (kind === 'editmeta' && plMenu) { const id = plMenu; closePlayerMenu(); openPlayerMeta(id); return; }
+if (kind === 'metasave') {
+const id = plMetaId, t = plById(id);
+if (!t) { _plMask('plMetaMask', false); showToast('这首已经不在曲库里了'); return; }
+const gn = document.getElementById('plMetaName'), ga = document.getElementById('plMetaArtist'), gb = document.getElementById('plMetaAlbum');
+const nm = gn ? String(gn.value || '').trim() : '';
+if (!nm) { showToast('歌名不能是空的'); try { if (gn) gn.focus(); } catch (e) {} return; }
+t.name = nm.slice(0, 80);
+t.artist = ga ? String(ga.value || '').trim().slice(0, 80) : '';
+t.album = gb ? String(gb.value || '').trim().slice(0, 120) : '';
+save(); _plMask('plMetaMask', false);
+renderPlayerAll();
+if (plCur() === t) { try { _plMediaSync(t, !!(plAudio && !plAudio.paused)); } catch (e) {} }
+showToast('歌曲信息已保存');
 return;
 }
-if (kind === 'editartist' && plMenu) {
-const id = plMenu, t = plById(id); if (!t) { closePlayerMenu(); return; }
-window.openModal('改歌手', t.artist || '', v => {
-const tt = plById(id); if (!tt) { showToast('这首已经不在曲库里了'); return; }
-tt.artist = String(v || '').trim().slice(0, 80); save(); closePlayerMenu(); renderPlayerAll();
-if (plCur() === tt) { try { _plMediaSync(tt, !!(plAudio && !plAudio.paused)); } catch (e) {} }
-showToast(tt.artist ? '歌手已改为 ' + tt.artist : '已清空歌手');
-}, { okText: '保存' });
+if (kind === 'metacover') { if (plMetaId) _plPickCover(plMetaId); return; }
+if (kind === 'metacoverwipe') {
+if (!plMetaId) return;
+_plCoverDrop(plMetaId);
+try { _plMetaSheetPaint(); } catch (e) {}
+showToast('本机封面已移除');
 return;
 }
-if (kind === 'editalbum' && plMenu) {
-const id = plMenu, t = plById(id); if (!t) { closePlayerMenu(); return; }
-window.openModal('改专辑', t.album || '', v => {
-const tt = plById(id); if (!tt) { showToast('这首已经不在曲库里了'); return; }
-tt.album = String(v || '').trim().slice(0, 120); save(); closePlayerMenu(); renderPlayerAll();
-showToast(tt.album ? '专辑已改为 ' + tt.album : '已清空专辑');
-}, { okText: '保存' });
-return;
-}
-if (kind === 'editcover' && plMenu) { const id = plMenu; closePlayerMenu(); _plPickCover(id); return; }
-if (kind === 'coverwipe' && plMenu) { const id = plMenu; closePlayerMenu(); _plCoverDrop(id); showToast('本机封面已移除'); return; }
 if (kind === 'queue' && plMenu) { plQueueNext(plMenu); closePlayerMenu(); return; }
 if (kind === 'fav' && plMenu) { plToggleFav(plMenu); closePlayerMenu(); return; }
 if (kind === 'lrcfile' && plMenu) { const id = plMenu; closePlayerMenu(); openPlayerLyrics(id); return; }
@@ -7787,9 +8195,26 @@ plInvitePick();
 return;
 }
 }
+var PL_GESTURE_HINT_KEY = 'ordinal-pl-gesture-hint';
+var plHintTimer = 0, plHintTimer2 = 0;
+function _plGestureHintShow() {
+let seen = false; try { seen = localStorage.getItem(PL_GESTURE_HINT_KEY) === '1'; } catch (e) {}
+if (seen) return;
+try { localStorage.setItem(PL_GESTURE_HINT_KEY, '1'); } catch (e) {}
+const el = document.getElementById('plfHint'); if (!el) return;
+el.hidden = false; el.classList.remove('on');
+try { void el.offsetWidth; el.classList.add('on'); } catch (e) { el.classList.add('on'); }
+clearTimeout(plHintTimer); clearTimeout(plHintTimer2);
+plHintTimer = setTimeout(() => {
+el.classList.remove('on');
+plHintTimer2 = setTimeout(() => { el.hidden = true; }, 300);
+}, 2600);
+}
 function plOpenFull(on) {
+const was = !!plState.full;
 plState.full = !!on;
 renderPlayerFull();
+if (plState.full && !was) { try { _plGestureHintShow(); } catch (e) {} }
 }
 function plGoLib() {
 plOpenFull(false);
@@ -7933,7 +8358,7 @@ const w = (r ? r.getBoundingClientRect().width : window.innerWidth) || window.in
 const els = slides();
 animateTo(els, els.map(el => el.style.transform || 'translateX(0px)'), els.map(() => 'translateX(' + (-dir * w) + 'px)'), () => {
 const before = String((_plRoot() || {}).current || '');
-try { if (dir > 0) plNext(false); else plPrev(); } catch (err) {}
+try { if (dir > 0) plNext(false, true); else plPrev(); } catch (err) {}
 clearAll();
 const after = String((_plRoot() || {}).current || '');
 if (after === before) { animBack(); return; }

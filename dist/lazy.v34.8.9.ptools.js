@@ -314,7 +314,7 @@ L.push(log.length ? '键盘沿（最近 6 条）：' + log.slice(-6).map(e => ne
 const e = inp && inp.edge;
 let _lrSay = '';
 if (e && typeof e.icb === 'number') {
-_lrSay = '∶ICB ' + e.icb + 'px∶带底 ' + (e.bandB != null ? e.bandB + 'px' : '未记') +
+_lrSay = '∶ICB ' + e.icb + 'px' + (typeof e.icbBase === 'number' && e.icbBase > 0 ? '（基线 ' + e.icbBase + 'px）' : '') + '∶带底 ' + (e.bandB != null ? e.bandB + 'px' : '未记') +
 (e.panned ? '（已平移' + (e.bandTop != null ? ' ' + e.bandTop + 'px' : '') + '）' : '') +
 (e.icbShrunk ? '∶包含块随键盘缩' : '∶包含块没缩');
 }
@@ -367,6 +367,51 @@ out.push('图片资产: ' + (tok < 0 ? '这一版没有去重层读数'
 + imgSay);
 } catch (e) {}
 if (g.mirrorUntrusted) out.push('较新副本: 拒绝过一份——' + g.mirrorUntrusted);
+return out;
+}
+function diagKaLines() {
+const out = [];
+try {
+const p = (typeof window.__kaProbe === 'function') ? window.__kaProbe() : null;
+if (!p) {
+out.push('后台保活: 这一版读不到探针（__kaProbe 不在位——旧产物或 background.js 未加载）');
+return out;
+}
+const tr = p.trans || null, au = p.audio || null, hb = p.hb || null;
+const ev = p.ev || {}, dk = p.duckIn || {};
+const now = Date.now();
+let hbDur = 0;
+if (hb) {
+const end = (hb.resumed && hb.resumed >= hb.hid) ? hb.resumed : now;
+hbDur = Math.max(0, Math.round((end - (hb.hid || end)) / 1000));
+}
+out.push('后台保活: 开关 ' + (p.keep ? '开' : '关')
++ ' · 通知 ' + (p.notify ? '开' : '关') + '/' + (p.perm || '?')
++ ' · 通道 ' + (p.chan || '?')
++ ' · 锚点 ' + (p.anchor || '无')
++ ((tr && tr.waState) ? '（WebAudio ' + tr.waState + '）' : '')
++ ' · 音频 ' + (au ? ((au.paused ? '停着' : '在响') + ' vol=' + (Math.round((Number(au.volume) || 0) * 100) / 100)) : '无元素')
++ ' · 不抢 ' + (p.noduck ? '是' : '否')
++ ' · 前台省电 ' + (p.fgQuiet ? '开' : '关') + (p.fgHold ? '（当前按住）' : '')
++ ' · 音乐让位 ' + (p.music ? '是' : '否'));
+out.push('保活后台账: 页面隐藏 ' + (p.hiddenFor ? Math.round(p.hiddenFor / 1000) + 's' : '未隐藏/刚回前台')
++ ' · 本次心跳 ' + (hb ? (hb.n || 0) + ' 次 · 连续 ' + hbDur + 's' : '无')
++ ' · 历史最长后台 ' + (ev.maxHidden ? Math.round(ev.maxHidden / 1000) + 's' : '0s')
++ ' · 最近后台 ' + (ev.lastHidden ? Math.round(ev.lastHidden / 1000) + 's' : '0s')
++ ' · 被收回 ' + (ev.died || 0) + ' 次'
++ ' · 静音通道挂起 ' + (ev.fb || 0) + ' 次'
++ (dk.susp ? (' · 本趟挂起计时 ' + (dk.suspSec >= 0 ? dk.suspSec + 's' : '?')) : '')
++ (dk.fgback ? ' · 后台自救换出声通道' : ''));
+out.push('保活其他: 强制媒体通道 ' + (p.forced ? '是（上一轮后台被系统收回过）' : '否')
++ ' · 前台最近动手 ' + (p.actAgo >= 0 ? p.actAgo + 's前' : '?') + '/' + (p.fgIdleMs || '?') + 's'
++ ' · 连接锚点 ' + (p.pc || 'off') + (p.pcCand ? '（候选 ' + p.pcCand + '）' : '')
++ ' · 媒体条 ' + (p.ms ? ((p.ms.metadata ? '有' : '无') + '/' + (p.ms.state || '?')) : '不支持')
++ (p.waErr ? ' · WebAudio错误 ' + p.waErr : ''));
+out.push('· 读法：开关开而锚点无／音频停着且「前台省电」没按住＝没在跑；被收回>0＝这趟后台系统杀过页面；'
++ '静音通道挂起>0 且没换出声通道＝后台被系统挂起过；历史最长后台很短＝页面很快被冻结。');
+} catch (e) {
+out.push('后台保活: 读不到（' + String((e && e.message) || e) + '）');
+}
 return out;
 }
 function diagBlurLines() {
@@ -961,6 +1006,9 @@ return line;
 ``,
 ...diagGuardLines(),
 ``,
+`--- 后台保活探针（「保活容易掉」先看这段）---`,
+...diagKaLines(),
+``,
 `--- 功能检测 ---`,
 `clipboard.writeText: ${!!navigator.clipboard?.writeText ? '支持' : '不支持'}`,
 `IntersectionObserver: ${!!IntersectionObserver ? '支持' : '不支持'}`,
@@ -1094,6 +1142,7 @@ const perm = ('Notification' in window) ? Notification.permission : 'unsupported
 const err = window.__bgLastNotifyError || '';
 out.push('系统通知: 权限 ' + perm + (err ? (' · 最近一次失败: ' + err) : ' · 最近一次投递没有记下错误'));
 } catch (e) {}
+try { diagKaLines().forEach(function (l) { out.push(l); }); } catch (e) {}
 try {
 const w = window.__updWait;
 if (w && w.want) {
@@ -1348,7 +1397,7 @@ var CK_NOHOST = w => _ckR('bad', '这一行查不了：', { k: 'w', v: w }, ' �
 function _ckCan(fn) { return typeof window[fn] === 'function'; }
 function _ckGo(tab, fold, hit) {
 if (typeof _hubGoFold !== 'function') { try { showView('settings'); } catch (e) {} }
-else _hubGoFold(tab, fold);
+else _hubGoFold(tab, fold, hit);
 if (!hit) return;
 setTimeout(() => {
 const el = document.getElementById(hit);
@@ -2209,7 +2258,7 @@ const s = r.ratio >= 0.25 ? 'bad' : (r.ratio >= (ios ? 0.04 : 0.10) ? 'warn' : '
 if (s === 'bad') p.push('三分之一以上的帧都慢过 30fps，这就是卡的那一下；接着看下面「重画一屏」那一行。');
 else if (s === 'warn') p.push(ios ? '这台 iPhone 的判据是 4% 慢帧就要留意——已经到线了。' : '已经到要留意的线了。');
 else p.push('这一趟是顺的。');
-if (s !== 'ok') p.push('想立刻试省电档，按下面「去换清爽档」。');
+if (s !== 'ok') p.push('想立刻试省电档，按下面「去关卡片玻璃」。');
 const off = _ckOffText();
 if (off) p.push(off);
 return _ckR(s, ...p);
@@ -2294,7 +2343,7 @@ const p = ['同一段路滑两趟：带气泡磨砂时慢帧 ', { k: 'b', v: pa 
 '，摘掉之后 ', { k: 'b', v: pc + '%（' + c.slow + ' 帧）' }, '。'];
 if (a.ratio < 0.04) { p.push('带玻璃这一趟本来就顺（慢帧不到 4%），玻璃不是这一屏的瓶颈。'); return _ckR('ok', ...p); }
 if (a.ratio - c.ratio >= Math.max(0.03, a.ratio * 0.4)) {
-p.push('差得很明显＝气泡磨砂是主因。想稳就按下面「去换清爽档」，或去「聊天设置 → 外观 → 聊天外观 → 毛玻璃」单独关掉。');
+p.push('差得很明显＝气泡磨砂是主因。想稳就按下面「去关卡片玻璃」，或去「聊天设置 → 外观 → 聊天外观 → 毛玻璃」单独关掉。');
 return _ckR('warn', ...p);
 }
 p.push('差得不多＝主因不在气泡磨砂；看下面「重画一屏」那一行的条数与存档大小。');
@@ -2411,10 +2460,10 @@ do: { label: '拉线上那一份进来', cost: '重下一趟代码·拉完自动
 { sec: '卡不卡', rows: [
 { id: 'janksnap', k: '现在就卡了，把现场记下来', run: _ckSnapTrial },
 { id: 'jank', k: '自己滑一遍，看掉不掉帧', cost: '会切到聊天页滚一趟 · 约 6 秒', run: _ckJankTrial,
-go: { tab: 'desk', fold: 'theme', hit: 'themePresetRow', label: '去换清爽档' } },
+go: { tab: 'desk', fold: 'light', hit: 'frostCard', label: '去关卡片玻璃' } },
 { id: 'kbd', k: '键盘弹出来那一下卡不卡', cost: '会切到聊天页 · 请点一下输入框 · 约 8 秒', run: _ckKbdTrial },
 { id: 'glass', k: '是不是毛玻璃拖的', cost: '同一段滑两趟对比 · 约 10 秒', run: _ckGlassTrial,
-go: { tab: 'desk', fold: 'theme', hit: 'themePresetRow', label: '去换清爽档' } },
+go: { tab: 'desk', fold: 'light', hit: 'frostCard', label: '去关卡片玻璃' } },
 { id: 'repaint', k: '重画一屏要多久', cost: '会重画当前会话 · 约 3 秒', run: _ckRepaintTrial,
 go: { tab: 'data', fold: 'storage', hit: 'storageBody', label: '去会话瘦身' } },
 { id: 'janklog', k: '刚才卡的那一下是什么', run: _ckLtTrial,

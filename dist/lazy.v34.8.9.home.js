@@ -610,14 +610,6 @@ function _hmRoomOf(cid) {
 const r = (_hmLookOf(cid) || {}).room;
 return (typeof r === 'string' && Object.prototype.hasOwnProperty.call(HM_ROOMS, r)) ? r : '';
 }
-var HM_SKINS = [
-{ k: '',       n: '素白', wall: '#f5f1ea', floor: '#eae3d6', wood: '#b9a48a', line: '#71695e', tone: '',        glow: 0,  props: ['shelf', 'books'] },
-{ k: 'wood',   n: '木屋', wall: '#f2e9dc', floor: '#dfc8a6', wood: '#b08d63', line: '#6d5645', tone: '#8a6d5b', glow: 10, props: ['shelf', 'plant'] },
-{ k: 'lamp',   n: '夜灯', wall: '#f7ecdf', floor: '#e7d2bb', wood: '#c19a6b', line: '#6b4f45', tone: '#a06d84', glow: 20, props: ['lamp', 'books'] },
-{ k: 'rain',   n: '雨天', wall: '#e9eef3', floor: '#d7dfe5', wood: '#9aa7b0', line: '#4f5a63', tone: '#5e7d8c', glow: 4,  props: ['umbrella', 'books'] },
-{ k: 'winter', n: '冬日', wall: '#f3f4f7', floor: '#e2e4eb', wood: '#a9adba', line: '#565a66', tone: '#7a6ba0', glow: 6,  props: ['shelf', 'plant'] },
-{ k: 'fest',   n: '节日', wall: '#f8eee6', floor: '#ecd8cb', wood: '#c08e78', line: '#6b4b48', tone: '#a06d84', glow: 16, props: ['lamp'] }
-];
 var HM_ROOM_PAL = {
 '':       { n: '客厅', wall: '#f4efe6', wall2: '#e7dfd2', floor: '#e2d6c1', wood: '#b09272', line: '#6b6055', acc: '#b06f55' },
 bed:      { n: '卧室', wall: '#f1eaeb', wall2: '#e5dadb', floor: '#e0d4d4', wood: '#a98a7d', line: '#655a5a', acc: '#a9736e' },
@@ -657,14 +649,7 @@ afternoon: '#e2e8dc', evening: '#eac9a4', night: '#3a4560'
 function _hmIllumAttr(cid) {
 const view = document.getElementById('hmView');
 if (!view) return;
-let k = '';
-if (_hmSitOn) k = 'sit';
-else {
-const o = homeOf(cid);
-const look = (o && o.look) || {};
-if (look.lampOn === false) k = 'off';
-else k = view.getAttribute('data-hm-light') || 'day';
-}
+const k = _hmSitOn ? 'sit' : (view.getAttribute('data-hm-light') || 'day');
 if (view.getAttribute('data-hm-illum') !== k) view.setAttribute('data-hm-illum', k);
 }
 var HM_PROPS = {
@@ -862,19 +847,8 @@ return (data.home && data.home[cid] && typeof data.home[cid] === 'object' && !Ar
 }
 function _hmLookDefault() {
 return {
-bg: '', bgLuma: null, tone: '', glow: 0, skin: '',
-props: null,
-photos: [],
-photosBy: {},
-photoFrame: '',
-photoNote: '',
-lampOn: true,
-winOpen: false,
-plant: { n: 0, day: '', at: 0, nm: '', born: '', kind: '', log: [], soil: '', sun: '', seed: 0 },
-propTone: '',
-wall: '', floor: '', wood: '', line: '',
 room: '',
-roomProps: {},
+plant: { n: 0, day: '', at: 0, nm: '', born: '', kind: '', log: [], soil: '', sun: '', seed: 0 },
 card: null
 };
 }
@@ -897,56 +871,18 @@ return o;
 function _hmApplyLook() {
 const view = document.getElementById('hmView');
 if (!view) return;
-const o = homeOf(_hmCid());
-const look = (o && o.look) || {};
-if (look.bg) {
-view.style.setProperty('--hm-bg', 'url("' + look.bg + '")');
-const l = (typeof look.bgLuma === 'number' && isFinite(look.bgLuma)) ? look.bgLuma : null;
-const a = l === null ? 0.55 : (l <= 0.28 ? 0.72 : (l >= 0.72 ? 0.42 : 0.55));
-view.style.setProperty('--hm-veils', 'linear-gradient(rgba(255,255,255,' + a + '),rgba(255,255,255,' + Math.max(0.35, a - 0.12) + '))');
-} else {
-view.style.removeProperty('--hm-bg');
-view.style.removeProperty('--hm-veils');
-}
-if (look.tone && /^#[0-9a-fA-F]{6}$/.test(look.tone)) view.style.setProperty('--hm-accent', look.tone);
-else view.style.removeProperty('--hm-accent');
-const glow = (typeof look.glow === 'number' && isFinite(look.glow)) ? Math.min(30, Math.max(0, look.glow)) : 0;
-if (glow > 0) view.style.setProperty('--hm-glow-a', String(glow / 30));
-else view.style.removeProperty('--hm-glow-a');
-const skin = (typeof look.skin === 'string') ? look.skin : '';
+['--hm-bg', '--hm-veils', '--hm-accent', '--hm-glow-a'].forEach(k => view.style.removeProperty(k));
+view.removeAttribute('data-hm-skin');
+view.removeAttribute('data-hm-lamp');
+view.removeAttribute('data-hm-win');
 const pal = HM_ROOM_PAL[_hmRoomOf(_hmCid())] || HM_ROOM_PAL[''];
-const skSel = skin ? HM_SKINS.find(x => x.k === skin) : null;
-const sk0 = skSel || HM_SKINS[0];
-const bl = skSel ? 0.45 : 0;
-const sk = {
-k: sk0.k, n: sk0.n, tone: sk0.tone, glow: sk0.glow, props: sk0.props,
-wall:  _hmMixHex(pal.wall,  sk0.wall,  bl),
-floor: _hmMixHex(pal.floor, sk0.floor, bl),
-wood:  _hmMixHex(pal.wood,  sk0.wood,  bl),
-line:  pal.line,
-wall2: pal.wall2,
-acc:   pal.acc
-};
-if (skin && sk && sk.k === skin) view.setAttribute('data-hm-skin', skin);
-else view.removeAttribute('data-hm-skin');
-view.style.setProperty('--hm-room', sk.wall);
-view.style.setProperty('--hm-wall', sk.wall);
-view.style.setProperty('--hm-floor', sk.floor);
-view.style.setProperty('--hm-wood', sk.wood);
-view.style.setProperty('--hm-line', sk.line);
-view.style.setProperty('--hm-wall2', sk.wall2);
-view.style.setProperty('--hm-acc', sk.acc);
-const _hmHex = v => (typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : '';
-const cw = _hmHex(look.wall), cf = _hmHex(look.floor), cwo = _hmHex(look.wood), cl = _hmHex(look.line);
-view.style.setProperty('--hm-wall', cw || sk.wall);
-view.style.setProperty('--hm-floor', cf || sk.floor);
-view.style.setProperty('--hm-wood', cwo || sk.wood);
-view.style.setProperty('--hm-line', cl || sk.line);
-view.style.setProperty('--hm-room', cw || sk.wall);
-if (look.lampOn === false) view.setAttribute('data-hm-lamp', 'off');
-else view.removeAttribute('data-hm-lamp');
-if (look.winOpen === true) view.setAttribute('data-hm-win', 'open');
-else view.removeAttribute('data-hm-win');
+view.style.setProperty('--hm-room', pal.wall);
+view.style.setProperty('--hm-wall', pal.wall);
+view.style.setProperty('--hm-floor', pal.floor);
+view.style.setProperty('--hm-wood', pal.wood);
+view.style.setProperty('--hm-line', pal.line);
+view.style.setProperty('--hm-wall2', pal.wall2);
+view.style.setProperty('--hm-acc', pal.acc);
 _hmIllumAttr(_hmCid());
 }
 function _hmWorldClock(en) {
@@ -1116,31 +1052,6 @@ st[key] = Math.min(9999, before + 1);
 save();
 const u = HM_UNLOCK.find(x => x.key === key && x.n > before && x.n <= st[key]);
 if (u && HM_PROPS[u.id]) showToast('解锁了一样东西：' + HM_PROPS[u.id].n + '（它会出现在屋里）');
-}
-var HM_PHOTO_MAX = 3;
-function _hmPhotoList(v) {
-return Array.isArray(v) ? v.filter(x => typeof x === 'string' && x).slice(0, HM_PHOTO_MAX) : [];
-}
-function _hmPhotosOf(cid, room) {
-const look = _hmLookOf(cid) || {};
-const rk = (typeof room === 'string') ? room : _hmRoomOf(cid);
-const by = (look.photosBy && typeof look.photosBy === 'object' && !Array.isArray(look.photosBy)) ? look.photosBy : null;
-if (by && Object.prototype.hasOwnProperty.call(by, rk)) return _hmPhotoList(by[rk]);
-return rk === '' ? _hmPhotoList(look.photos) : [];
-}
-function _hmPhotoSrc(cid, t) { return (typeof coupleAlbumSrc === 'function') ? coupleAlbumSrc(cid, t) : t; }
-function _hmPhotoSrcList(cid, list) {
-return (Array.isArray(list) ? list : []).map(t => _hmPhotoSrc(cid, t)).filter(Boolean);
-}
-function _hmPhotosSet(cid, room, arr) {
-const o = _hmEnsure(cid);
-const rk = (typeof room === 'string') ? room : _hmRoomOf(cid);
-if (!o.look.photosBy || typeof o.look.photosBy !== 'object' || Array.isArray(o.look.photosBy)) o.look.photosBy = {};
-const list = _hmPhotoList(arr).map(t => (typeof coupleAlbumAdd === 'function' && /^(data:|https?:|blob:)/.test(t)) ? coupleAlbumAdd(cid, t) : t).filter(Boolean);
-if (list.length) o.look.photosBy[rk] = list;
-else delete o.look.photosBy[rk];
-if (rk === '') o.look.photos = list.slice();
-return list;
 }
 var HM_PROP_WHERE = { shelf: 'wall', lamp: 'floor', vase: 'wall', umbrella: 'wall', plant: 'floor', books: 'floor', doormat: 'floor',
 sofa: 'floor', bed: 'floor', desk: 'floor', armchair: 'floor', bookcase: 'floor', tv: 'floor', fireplace: 'floor', piano: 'floor',
@@ -1320,92 +1231,111 @@ function _hmFlowerSVG(kind, cy) {
 const c = (typeof cy === 'number') ? cy : 44;
 if (kind === 'daisy') {
 let s = '';
-for (let i = 0; i < 8; i++) {
-const a = (i * 45) * Math.PI / 180;
-const x = 60 + Math.cos(a) * 13, y = c + Math.sin(a) * 13;
-s += '<ellipse class="hm-petal" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="5.4" ry="2.6" transform="rotate(' + (i * 45) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
+for (let i = 0; i < 9; i++) {
+const a = (i * 40) * Math.PI / 180;
+const x = 60 + Math.cos(a) * 12.6, y = c + Math.sin(a) * 12.6;
+s += '<ellipse class="hm-petal" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="5.9" ry="2.9" transform="rotate(' + (i * 40) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
 }
-return s + '<circle class="hm-flower-c" cx="60" cy="' + c + '" r="5"/>';
+return s + '<circle class="hm-flower-c" cx="60" cy="' + c + '" r="5.2"/>'
++ '<circle class="hm-flower-hi" cx="58.2" cy="' + (c - 1.5) + '" r="1.7"/>';
 }
 if (kind === 'bell') {
 const d = c - 44;
-return '<path class="hm-bell" d="M60 ' + (40 + d) + 'c0 6-7 8-7 14 0 4 3 6 7 6s7-2 7-6c0-6-7-8-7-14Z"/>'
-+ '<path class="hm-bell" d="M46 ' + (50 + d) + 'c0 5-5 7-5 11 0 3 2 5 5 5s5-2 5-5c0-4-5-6-5-11Z"/>'
-+ '<path class="hm-bell" d="M74 ' + (52 + d) + 'c0 5-5 7-5 11 0 3 2 5 5 5s5-2 5-5c0-4-5-6-5-11Z"/>';
+return '<path class="hm-bell" d="M60 ' + (39 + d) + 'c0 6.5-7 8.5-7 14.5 0 4 3 6.2 7 6.2s7-2.2 7-6.2c0-6-7-8-7-14.5Z"/>'
++ '<path class="hm-bell" d="M46 ' + (49 + d) + 'c0 5.2-5 7.2-5 11.2 0 3 2 5 5 5s5-2 5-5c0-4-5-6-5-11.2Z"/>'
++ '<path class="hm-bell" d="M74 ' + (51 + d) + 'c0 5.2-5 7.2-5 11.2 0 3 2 5 5 5s5-2 5-5c0-4-5-6-5-11.2Z"/>'
++ '<path class="hm-flower-hi" d="M57 ' + (45 + d) + 'c1.4 2.2 2 4.4 1.6 6.8"/>';
 }
 if (kind === 'rose') {
 const d = c - 44;
-return '<circle class="hm-rose" cx="60" cy="' + c + '" r="12"/>'
-+ '<path class="hm-rose" d="M60 ' + (53 + d) + 'c-5 0-8-4-8-9s4-8 8-8 7 3 7 7-3 7-6 7"/>'
-+ '<path class="hm-rose" d="M60 ' + (49 + d) + 'c-3 0-4-2-4-5s2-4 4-4 4 1 4 3-1 4-3 4"/>';
+return '<circle class="hm-rose" cx="60" cy="' + c + '" r="12.4"/>'
++ '<path class="hm-rose-swirl" d="M60 ' + (54 + d) + 'c-5.2 0-8.4-4-8.4-9.2s4.2-8.4 8.4-8.4 7.4 3.2 7.4 7.4-3.2 7.4-6.4 7.4-5.2-1.8-5.2-4.6 1.8-4.6 4.2-4.6 3.6 1.4 3.6 3.4-1.2 3.2-2.8 3.2"/>';
 }
 if (kind === 'sunflower') {
-const d = c - 44;
 let s = '';
 for (let i = 0; i < 12; i++) {
 const a = (i * 30) * Math.PI / 180;
-const x = 60 + Math.cos(a) * 16, y = c + Math.sin(a) * 16;
-s += '<ellipse class="hm-petal" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="7" ry="3" transform="rotate(' + (i * 30) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
+const x = 60 + Math.cos(a) * 16.5, y = c + Math.sin(a) * 16.5;
+s += '<ellipse class="hm-petal" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="7.2" ry="3.1" transform="rotate(' + (i * 30) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
 }
-return s + '<circle class="hm-flower-c" cx="60" cy="' + c + '" r="8.5"/>';
+return s + '<circle class="hm-flower-c hm-flower-sun" cx="60" cy="' + c + '" r="8.6"/>'
++ '<circle class="hm-flower-hi" cx="57.6" cy="' + (c - 2) + '" r="2.2"/>';
 }
 if (kind === 'hyacinth') {
-let s = '<circle class="hm-flower-p" cx="60" cy="' + (c - 14) + '" r="4.8"/>';
-for (let i = 0; i < 6; i++) {
-const y = c - 6 + i * 6.5, x = 60 + (i % 2 ? 6 : -6);
-s += '<circle class="hm-flower-p" cx="' + x + '" cy="' + y.toFixed(1) + '" r="4.4"/>';
+let s = '<circle class="hm-flower-p" cx="60" cy="' + (c - 16) + '" r="4.8"/>';
+for (let i = 0; i < 8; i++) {
+const y = c - 8 + i * 5.8, x = 60 + (i % 2 ? 6.2 : -6.2) + (i === 7 ? (i % 2 ? -2 : 2) : 0);
+s += '<circle class="hm-flower-p" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="4.4"/>';
 }
 return s;
 }
 if (kind === 'lavender') {
 let s = '';
-for (let i = 0; i < 5; i++) {
-const w = 5.2 - i * 0.6;
-s += '<ellipse class="hm-petal" cx="60" cy="' + (c - 10 + i * 7.5) + '" rx="' + w.toFixed(1) + '" ry="3.4"/>';
+for (let i = 0; i < 6; i++) {
+const w = 5.4 - i * 0.55;
+s += '<ellipse class="hm-petal" cx="' + (i % 2 ? 62 : 58) + '" cy="' + (c - 12 + i * 6.4).toFixed(1) + '" rx="' + w.toFixed(1) + '" ry="3.2"/>';
 }
 return s;
 }
 if (kind === 'succulent') {
 let s = '';
-for (let i = 0; i < 8; i++) {
-const a = (i * 45 + 22) * Math.PI / 180;
-const x = 60 + Math.cos(a) * 12, y = 104 + Math.sin(a) * 8;
-s += '<ellipse class="hm-petal" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="7.5" ry="4.6" transform="rotate(' + Math.round(i * 45 + 22) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
+for (let i = 0; i < 10; i++) {
+const a = (i * 36 + 18) * Math.PI / 180;
+const x = 60 + Math.cos(a) * 12.4, y = 102 + Math.sin(a) * 8;
+s += '<ellipse class="hm-petal hm-succ" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" rx="7.4" ry="4.4" transform="rotate(' + Math.round(i * 36 + 18) + ' ' + x.toFixed(1) + ' ' + y.toFixed(1) + ')"/>';
 }
-return s + '<circle class="hm-petal" cx="60" cy="102" r="5.5"/>';
+return s + '<circle class="hm-petal hm-succ" cx="60" cy="100.5" r="5.2"/>';
 }
 const d = c - 44;
 return '<circle class="hm-flower-p" cx="60" cy="' + (30 + d) + '" r="7.5"/><circle class="hm-flower-p" cx="74" cy="' + (44 + d) + '" r="7.5"/>'
 + '<circle class="hm-flower-p" cx="60" cy="' + (58 + d) + '" r="7.5"/><circle class="hm-flower-p" cx="46" cy="' + (44 + d) + '" r="7.5"/>'
-+ '<circle class="hm-flower" cx="60" cy="' + c + '" r="7.5"/><circle class="hm-flower-c" cx="60" cy="' + c + '" r="3.2"/>';
++ '<circle class="hm-flower" cx="60" cy="' + c + '" r="7.8"/><circle class="hm-flower-c" cx="60" cy="' + c + '" r="3.4"/>';
 }
 function _hmPlantSVG(p, snow) {
 const st = _hmPlantStage(p);
 const kind = HM_FLOWER[p.kind] ? p.kind : '';
 const hb = HM_FLOWER_HABIT[kind] || HM_FLOWER_HABIT[''];
 const cy = hb.top7 - 8;
-const pot = '<path class="hm-pot" d="M38 118h44l-5 30H43Z"/><rect class="hm-pot" x="35" y="112" width="50" height="8" rx="4"/><path class="hm-soil" d="M44 120h32v3H44Z"/>';
+const pot = '<ellipse class="hm-pot-shadow" cx="60" cy="148" rx="26" ry="4.6"/>'
++ '<ellipse class="hm-pot-saucer" cx="60" cy="144" rx="22" ry="4"/>'
++ '<path class="hm-pot" d="M39 120h42l-4.4 21.2c-.4 2-2.1 3.4-4.1 3.4H47.5c-2 0-3.7-1.4-4.1-3.4Z"/>'
++ '<path class="hm-pot-band" d="M41 126.5h38l-1 4.6H42Z"/>'
++ '<path class="hm-pot-hi" d="M44.8 123h5l-2 18h-4.6Z"/>'
++ '<rect class="hm-pot-rim" x="35.5" y="112.5" width="49" height="8.4" rx="4.2"/>'
++ '<path class="hm-pot-rim-hi" d="M41 115.2h22"/>'
++ '<ellipse class="hm-soil" cx="60" cy="115" rx="20" ry="2.6"/>';
 let grow = '';
 if (st >= 2) {
-grow = '<path class="hm-stem" d="M60 112V' + hb.top7 + '"/>'
-+ '<path class="hm-leaf" d="M60 94c-14-4-20-13-20-23 12 1 18 10 20 18Z"/>'
-+ '<path class="hm-leaf" d="M60 86c13-4 19-13 19-23-11 1-17 10-19 18Z"/>'
-+ '<path class="hm-leaf" d="M60 72c-9-2-13-9-13-16 8 1 12 7 13 12Z"/>'
+grow = '<path class="hm-stem" d="M60 113 C60 98 59 84 60 ' + hb.top7 + '"/>'
++ '<path class="hm-leaf hm-leaf-d" d="M60 104 C48 103 38 97 34 87 C46 85 56 92 60 101 Z"/>'
++ '<path class="hm-leaf-vein" d="M58 101 C51 97 44 93 38 89"/>'
++ '<path class="hm-leaf hm-leaf-l" d="M60 100 C72 99 82 93 86 83 C74 81 64 88 60 97 Z"/>'
++ '<path class="hm-leaf-vein" d="M62 97 C69 93 76 89 82 85"/>'
++ '<path class="hm-leaf hm-leaf-l" d="M60 88 C49 87 41 81 38 72 C49 71 57 77 60 85 Z"/>'
++ '<path class="hm-leaf-vein" d="M58 85 C52 82 46 78 42 74"/>'
++ '<path class="hm-leaf hm-leaf-d" d="M60 84 C71 83 79 77 82 68 C71 67 63 73 60 81 Z"/>'
++ '<path class="hm-leaf-vein" d="M62 81 C68 78 74 74 78 70"/>'
++ '<path class="hm-leaf hm-leaf-d" d="M60 74 C54 72 50 67 49 61 C55 61 59 65 60 70 Z"/>'
++ '<path class="hm-leaf hm-leaf-l" d="M60 72 C66 70 70 66 71 60 C65 60 61 64 60 68 Z"/>'
 + _hmFlowerSVG(kind, cy);
 } else if (st >= 1) {
-grow = '<path class="hm-stem" d="M60 112V' + hb.top3 + '"/>'
-+ '<path class="hm-leaf" d="M60 98c-13-4-18-12-18-21 11 1 16 9 18 16Z"/>'
-+ '<path class="hm-leaf" d="M60 90c12-4 17-12 17-21-10 1-15 9-17 16Z"/>'
-+ '<path class="hm-leaf" d="M60 78c-8-2-12-8-12-14 7 1 11 6 12 10Z"/>'
-+ '<path class="hm-leaf" d="M60 70c8-2 11-8 11-13-6 1-10 5-11 9Z"/>';
+grow = '<path class="hm-stem" d="M60 113 C60 101 59 88 60 ' + hb.top3 + '"/>'
++ '<path class="hm-leaf hm-leaf-d" d="M60 104 C49 103 40 97 37 88 C48 86 57 93 60 101 Z"/>'
++ '<path class="hm-leaf-vein" d="M58 101 C52 97 46 93 41 90"/>'
++ '<path class="hm-leaf hm-leaf-l" d="M60 99 C71 98 80 92 83 83 C72 81 63 88 60 96 Z"/>'
++ '<path class="hm-leaf-vein" d="M62 96 C68 93 74 89 78 85"/>'
++ '<path class="hm-leaf hm-leaf-l" d="M60 88 C51 86 44 80 42 72 C51 72 57 77 60 84 Z"/>'
++ '<path class="hm-leaf hm-leaf-d" d="M60 84 C69 82 76 77 79 69 C70 68 63 73 60 81 Z"/>';
 } else {
-grow = '<path class="hm-stem" d="M60 112V88"/>'
-+ '<path class="hm-leaf" d="M60 104c-10-3-14-9-14-16 9 1 13 7 14 12Z"/>'
-+ '<path class="hm-leaf" d="M60 98c9-3 13-9 13-16-8 1-12 7-13 12Z"/>';
+grow = '<path class="hm-stem" d="M60 113 C60 105 60 98 60 91"/>'
++ '<path class="hm-leaf hm-leaf-l" d="M60 104 C52 103 46 98 44 91 C52 90 58 94 60 100 Z"/>'
++ '<path class="hm-leaf-vein" d="M58 100 C54 98 50 95 47 92"/>'
++ '<path class="hm-leaf hm-leaf-d" d="M60 99 C68 98 74 93 76 86 C68 85 62 90 60 96 Z"/>'
++ '<circle class="hm-bud" cx="60" cy="89" r="2.9"/>';
 }
-const cap = snow ? '<g class="hm-snowcap"><ellipse cx="52" cy="82" rx="6" ry="2.4"/>'
-+ '<ellipse cx="66" cy="76" rx="5" ry="2.2"/><ellipse cx="60" cy="60" rx="4.4" ry="2"/>'
-+ '<ellipse cx="46" cy="92" rx="4" ry="1.8"/></g>' : '';
+const cap = snow ? '<g class="hm-snowcap"><ellipse cx="50" cy="92" rx="6.4" ry="2.5"/>'
++ '<ellipse cx="67" cy="86" rx="5.4" ry="2.3"/><ellipse cx="60" cy="67" rx="4.6" ry="2"/>'
++ '<ellipse cx="43" cy="102" rx="4.2" ry="1.9"/></g>' : '';
 return '<svg viewBox="0 0 120 156" fill="none" aria-hidden="true">'
 + '<g class="hm-leaves"><g class="hm-plant-habit" style="--leaf-w:' + hb.leafW + ';--leaf-drop:' + hb.drop + 'px"><g class="hm-plant-body">' + grow + '</g></g></g>' + cap + pot + '</svg>';
 }
@@ -1607,10 +1537,6 @@ wood: '#8b7355',
 warm: '#a07850'
 };
 function _hmFurnToneOf(cid) {
-const o = _hmLookOf(cid) || {};
-if (o.propTone === 'wood' || o.propTone === 'ink' || o.propTone === 'warm') return o.propTone;
-if (o.skin === 'wood') return 'wood';
-if (o.skin === 'lamp') return 'warm';
 return 'ink';
 }
 function _hmFurnInkApply(cid) {
@@ -1619,11 +1545,6 @@ if (view) view.style.setProperty('--hm-furn-ink', HM_FURN_TONE[_hmFurnToneOf(cid
 const layer = document.getElementById('hmFurn');
 if (!layer) return;
 layer.style.setProperty('--hm-furn-ink', HM_FURN_TONE[_hmFurnToneOf(cid)] || HM_FURN_TONE.ink);
-{
-const o = _hmLookOf(cid) || {};
-if (o.propTone) view.setAttribute('data-hm-user-tone', o.propTone);
-else view.removeAttribute('data-hm-user-tone');
-}
 }
 function _hmFurnPaint(cid) {
 const layer = document.getElementById('hmFurn');
@@ -1639,31 +1560,6 @@ const grn = HM_GREEN_IDS.indexOf(p.id) >= 0 ? ' data-hmgreen="' + p.id + '"' : '
 return '<span class="hm-furn-i hm-furn-' + p.id + ' hm-furn-' + w + '" data-hmfurn="' + p.id + '"' + grn + ' title="' + HM_PROPS[p.id].n + '" aria-hidden="true" style="left:' + p.x + '%;top:' + p.y + '%;width:' + bw + '%">' + HM_PROPS[p.id].svg + '</span>';
 }).join('');
 if (layer.innerHTML !== html) layer.innerHTML = html;
-}
-function _hmPhotosPaint(cid) {
-const host = document.getElementById('hmPhotos');
-if (!host) return;
-const look = _hmLookOf(cid) || {};
-const rk = _hmRoomOf(cid);
-const ps = _hmPhotoSrcList(cid, _hmPhotosOf(cid, rk));
-const pf = (look.photoFrame === 'wood' || look.photoFrame === 'polaroid') ? look.photoFrame : '';
-const note = (typeof look.photoNote === 'string') ? look.photoNote : '';
-host.setAttribute('data-hm-pframe', pf);
-if (!ps.length) {
-host.hidden = false;
-const def = '<button type="button" class="hm-photo hm-photo-default" data-hmphoto="add" aria-label="挂一张我们的照片">'
-+ '<svg viewBox="0 0 32 38" style="width:100%;height:100%;display:block" aria-hidden="true">'
-+ '<rect class="pd-sky" x="0" y="0" width="32" height="38"/>'
-+ '<circle class="pd-sun" cx="23" cy="8" r="5"/>'
-+ '<path class="pd-hill" d="M0 27c6-6 12-6 18-2s10 3 14 0v13H0Z"/>'
-+ '</svg></button>';
-if (host.innerHTML !== def) host.innerHTML = def;
-return;
-}
-host.hidden = false;
-const html = ps.map((s, i) => '<button type="button" class="hm-photo hm-photo-' + i + '" data-hmphoto="' + i + '" aria-label="看这张照片"><img src="' + escapeHTML(s) + '" alt="" loading="lazy" decoding="async"></button>').join('')
-+ ((pf === 'polaroid' && note) ? '<span class="hm-photo-note">' + escapeHTML(note) + '</span>' : '');
-if (host.innerHTML !== html) host.innerHTML = html;
 }
 var HM_OBJ_ICON = {
 deal:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="7.4" y="3.6" width="12.4" height="16" rx="2" transform="rotate(7 13.6 11.6)"/><rect x="4.2" y="4.6" width="12.4" height="16" rx="2" transform="rotate(-7 10.4 12.6)"/><path d="M12.4 9.6l2.8 2-2.8 2z"/></svg>',
@@ -1692,6 +1588,16 @@ return '<div class="hm-rooms" id="hmRooms">'
 + escapeHTML(nowName) + '<i aria-hidden="true">▾</i></button>'
 + '</div>';
 }
+var HM_ROOM_ICON = {
+'': '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 13a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v5H4z"/><path d="M6 11V8.5A2.5 2.5 0 0 1 8.5 6h7A2.5 2.5 0 0 1 18 8.5V11"/><path d="M4 18v2M20 18v2"/></svg>',
+bed: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-7a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v7"/><path d="M3 15h18"/><circle cx="7.2" cy="11.2" r="1.5"/><path d="M12 11h7"/></svg>',
+study: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h6.5v14H4zM13.5 5H20v14h-6.5z"/><path d="M6.5 9h1.5M16 9h1.5M6.5 12.5h1.5M16 12.5h1.5"/></svg>',
+kitchen: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h14v3a5 5 0 0 1-5 5h-4a5 5 0 0 1-5-5z"/><path d="M8.5 10V8.2a3.5 3.5 0 0 1 7 0V10"/><path d="M8 21h8"/></svg>',
+dining: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4v7M5 4v3a2 2 0 0 0 4 0V4"/><path d="M7 11v9"/><path d="M17 4v16"/><path d="M15 4c0 3 1 4 2 4s2-1 2-4"/></svg>',
+bath: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z"/><path d="M6 12V6.5a2 2 0 0 1 4 0"/><path d="M8 20l-1 1.5M16 20l1 1.5"/></svg>',
+balcony: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="7" r="3"/><path d="M4 13h16M6 13v7M10 13v7M14 13v7M18 13v7M5 20h14"/></svg>',
+entry: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 20V4h11v16"/><path d="M4 20h16"/><circle cx="15" cy="12" r="1"/></svg>'
+};
 function _hmRoomsOpen(cid) {
 const page = document.getElementById('hmPage');
 if (!page) return;
@@ -1700,12 +1606,16 @@ if (old) old.remove();
 const now = _hmRoomOf(cid);
 const chips = Object.keys(HM_ROOMS).map(k =>
 '<button type="button" class="sheet-btn hm-rooms-pick' + (k === now ? ' is-on' : '') + '" data-room="' + k + '">'
-+ HM_ROOMS[k].n + (k === now ? '<span class="hm-rooms-cur">当前</span>' : '') + '</button>').join('');
++ '<span class="hm-rm-ic" aria-hidden="true">' + (HM_ROOM_ICON[k] || '') + '</span>'
++ '<span class="hm-rm-tx"><b>' + HM_ROOMS[k].n + '</b>'
++ (k === now ? '<i class="hm-rooms-cur">当前</i>' : '') + '</span></button>').join('');
 const m = document.createElement('div');
-m.className = 'sheet-mask';
+m.className = 'sheet-mask hm-sheet-mask';
 m.id = 'hmRoomsMask';
-m.innerHTML = '<div class="sheet"><div class="sheet-head">换一间屋</div>' + chips
-+ '<button type="button" class="sheet-btn sheet-cancel" id="hmRoomsCancel">取消</button></div>';
+m.innerHTML = '<div class="sheet hm-sheet"><div class="hm-sheet-hd">'
++ '<div><b>换一间屋</b><span>八间屋各有各的样子</span></div>'
++ '<button type="button" class="hm-sheet-x" id="hmRoomsCancel" aria-label="取消">×</button></div>'
++ '<div class="hm-rooms-grid">' + chips + '</div></div>';
 m.addEventListener('click', e => {
 if (e.target === m || e.target.closest('#hmRoomsCancel')) { m.remove(); return; }
 if (e.target.closest('[data-room]')) setTimeout(() => m.remove(), 0);
@@ -1725,7 +1635,6 @@ clearTimeout(_hmRoomTagT);
 _hmRoomTagT = setTimeout(() => { el.hidden = true; el.classList.remove('is-on'); }, 1700);
 }
 function _hmActsHTML(cid) {
-const roomAct = HM_ROOM_ACT[_hmRoomOf(cid)] || null;
 return [
 (roomAct ? _hmActBtn('roomact', roomAct.n, 'data-hmdo="roomact"') : ''),
 _hmActBtn('deal', '递一张牌', 'data-hmdo="deal"'),
@@ -1758,7 +1667,7 @@ return '<div class="hm-do">'
 + '<div class="hm-acts" id="hmActs">' + acts + '</div>'
 + (notes.length ? '<button type="button" class="hm-note-pin" data-hmdo="notes" aria-label="看留言纸条"><i>纸条</i><span>' + escapeHTML(notes[notes.length - 1].t.slice(0, 26)) + (notes[notes.length - 1].t.length > 26 ? '…' : '') + '</span><em>' + notes.length + ' 张</em></button>' : '')
 + (card ? '<button type="button" class="hm-sign hm-tablecard" data-hmdo="readcard"><i>桌上</i><span>' + escapeHTML(card.text.slice(0, 30)) + (card.text.length > 30 ? '…' : '') + '</span><em>›</em></button>' : '')
-+ (away ? '<p class="hm-do-hint">TA 出门了，今天不敲门。</p>' : '<p class="hm-do-hint">一起听、心情记录、清单和账本都在「情侣空间」——这一页只管这间屋。</p>')
++ (away ? '<p class="hm-do-hint">TA 出门了，今天不敲门。</p>' : '<p class="hm-do-hint">这一页只管这间屋。</p>')
 + '</div>';
 }
 function _hmRoomAct(cid) {
@@ -1767,12 +1676,6 @@ const act = HM_ROOM_ACT[rk];
 if (!act) return;
 const rmL = _hmRoomLbl(rk);
 const line = _hmPsPick('屋里的样子', rmL + '·动静');
-if (act.state === 'curtain') {
-const o = _hmEnsure(cid);
-o.look.winOpen = !(o.look.winOpen === true);
-save();
-_hmRepaint(cid);
-}
 if (line) showToast(line);
 const ta = _hmPsPick('屋里 TA 的话', rmL);
 if (ta && _hmDailyFlag('roomact-' + rk)) _hmSayTA(cid, ta);
@@ -1810,13 +1713,10 @@ function _hmEvAvail(k, cid) {
 var d = HM_EV[k];
 if (!d) return false;
 var rk = _hmRoomOf(cid);
-var look = _hmLookOf(cid) || {};
 var o = homeOf(cid) || {};
 var view = document.getElementById('hmView');
 if (!d.all && (!d.rooms || d.rooms.indexOf(rk) < 0)) return false;
 if (d.need === 'lamp' && !(view && ['night', 'dusk'].indexOf(view.getAttribute('data-hm-illum')) >= 0)) return false;
-if (d.need === 'lamp' && look.lampOn === false) return false;
-if (d.need === 'win' && look.winOpen === true) return false;
 if (d.need === 'tea' && !(typeof o.tea === 'number' && Date.now() - o.tea < 30 * 60000)) return false;
 if (d.need === 'bloom' && _hmPlantStage(_hmPlantOf(cid, rk)) < 2) return false;
 return true;
@@ -2403,15 +2303,7 @@ const say = _hmPsPick('屋里的小动作', '泡茶');
 if (say) _hmSayTA(cid, say);
 }
 }function _hmTidy(cid) {
-const cur = _hmPropsOf(cid);
-const rk = _hmRoomOf(cid);
-const bigsMoved = (() => { try { return Object.keys((homeOf(cid) || {}).look && homeOf(cid).look.bigs && homeOf(cid).look.bigs[rk] || {}).length > 0; } catch (e) { return false; } })();
-if (!cur.length && !bigsMoved) { showToast('屋里空空的，没什么可收拾。'); return; }
-const o = _hmEnsure(cid);
-o.look.props = cur.map(p => ({ id: p.id }));
-if (o.look.bigs && o.look.bigs[rk]) delete o.look.bigs[rk];
-save(); _hmRepaint(cid);
-showToast('把屋子收拾整齐了。');
+showToast('屋子本来就很整齐。');
 if (Math.random() < 0.5 && _hmDailyFlag('tidy')) {
 const say = _hmPsPick('屋里的小动作', '收拾');
 if (say) _hmSayTA(cid, say);
@@ -2513,7 +2405,7 @@ const mask = document.getElementById('hmPickMask');
 const body = document.getElementById('hmPickBody');
 const title = document.getElementById('hmPickTitle');
 if (!mask || !body) return;
-mode = (mode === 'fav' || mode === 'favphoto' || mode === 'album') ? mode : 'card';
+mode = (mode === 'fav') ? 'fav' : 'card';
 body._mode = mode;
 body._pool = null;
 const favSnaps = () => {
@@ -2530,30 +2422,6 @@ body.innerHTML = '<div class="hm-picklist">' + list.map((s, i) => '<button type=
 mask.hidden = false;
 return;
 }
-if (mode === 'favphoto') {
-const list = favSnaps().filter(s => s.imgs && s.imgs.length).slice(0, 60);
-if (!list.length) { showToast('收藏里还没有图。'); return; }
-if (title) title.textContent = '从收藏挑一张图';
-body._pool = list;
-body.innerHTML = '<div class="hm-picklist hm-pickimgs">' + list.map((s, i) => '<button type="button" class="hm-pick-img" data-favimg="' + i + '"><img src="' + escapeHTML(s.imgs[0]) + '" alt="" loading="lazy" decoding="async"></button>').join('') + '</div>';
-mask.hidden = false;
-return;
-}
-if (mode === 'album') {
-const list = (typeof coupleAlbumOf === 'function') ? coupleAlbumOf(cid) : [];
-if (title) title.textContent = '从相册挑一张';
-body._pool = list;
-if (!list.length) {
-body.innerHTML = '<p class="hm-pick-empty">相册里还没有照片。<br>传一张就会同时存进相册、挂到这面墙上。</p>'
-+ '<div class="hm-pick-empty-act"><button type="button" class="primary-btn" data-hmcmd="photopick">传一张照片</button></div>';
-mask.hidden = false;
-return;
-}
-body.innerHTML = '<div class="hm-picklist hm-pickimgs">' + list.slice().reverse().map(p =>
-'<button type="button" class="hm-pick-img" data-albumpick="' + escapeHTML(p.id) + '"><img src="' + escapeHTML(p.src) + '" alt="" loading="lazy" decoding="async"></button>').join('') + '</div>';
-mask.hidden = false;
-return;
-}
 const pool = (typeof _categoryCards === 'function') ? _categoryCards('主字卡', cid).slice(0, 60) : [];
 if (!pool.length) { showToast('这一位还没有字卡。'); return; }
 if (title) title.textContent = '放一张字卡';
@@ -2562,15 +2430,16 @@ body.innerHTML = '<div class="hm-picklist">' + pool.map((t, i) => '<button type=
 mask.hidden = false;
 }
 function _hmPickClose() { const m = document.getElementById('hmPickMask'); if (m) m.hidden = true; }
-function _hmSvgImg(svg) {
+function _hmSvgImg(svg, forceW, forceH) {
 return new Promise(resolve => {
 try {
 const b = svg.getBoundingClientRect();
-if (!b.width || !b.height) return resolve(null);
+const bw = forceW || b.width, bh = forceH || b.height;
+if (!bw || !bh) return resolve(null);
 const c = svg.cloneNode(true);
 c.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
-c.setAttribute('width', String(Math.round(b.width)));
-c.setAttribute('height', String(Math.round(b.height)));
+c.setAttribute('width', String(Math.round(bw)));
+c.setAttribute('height', String(Math.round(bh)));
 const host = svg.closest('.hm-plant-big,.hm-furn-i,.hm-decor-i,.hm-scene-art,.hm-big') || svg;
 const cs = getComputedStyle(host);
 const color = cs.color || '#333';
@@ -2611,13 +2480,43 @@ if (!g) { showToast('这张图没画成。'); return; }
 g.scale(2, 2);
 const vcs = getComputedStyle(view);
 const wall = vcs.getPropertyValue('--hm-room').trim() || '#f5f1ea';
-g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, TOP);
+g.fillStyle = '#fbf6ec'; g.fillRect(0, 0, W, TOP);
 g.fillStyle = wall; g.fillRect(0, TOP, W, H - TOP);
-g.save();
-g.globalAlpha = .55;
-g.fillStyle = vcs.getPropertyValue('--hm-floor').trim() || '#eae3d6';
-g.fillRect(0, H - 24, W, 24);
-g.restore();
+const dh = H - TOP;
+let artDrawn = false;
+if (!/^file:$/i.test(location.protocol)) {
+const rk0 = _hmRoomOf(cid) || '';
+const im = await new Promise(res => {
+const t = new Image();
+t.onload = () => res(t);
+t.onerror = () => res(null);
+t.src = 'img/home-art/' + (rk0 || 'living') + '.webp';
+});
+if (im) {
+try {
+const iw = im.naturalWidth || im.width, ih = im.naturalHeight || im.height;
+if (iw > 0 && ih > 0) {
+const sc = Math.max(W / iw, dh / ih);
+const sw = W / sc, sh = dh / sc;
+g.drawImage(im, (iw - sw) / 2, (ih - sh) / 2, sw, sh, 0, TOP, W, dh);
+artDrawn = true;
+}
+} catch (e) { artDrawn = false; }
+}
+}
+if (!artDrawn) {
+const art0 = document.getElementById('hmStageArt');
+if (art0) {
+const en0 = (typeof _cjEntry === 'function') ? _cjEntry(cid) : null;
+const html0 = _hmOldStageSVG(cid, en0);
+if (art0.innerHTML !== html0) art0.innerHTML = html0;
+}
+const oldSvg = room.querySelector('.hm-stage-art svg');
+if (oldSvg) {
+const fb = await _hmSvgImg(oldSvg, W, dh);
+if (fb) { try { g.drawImage(fb, 0, TOP, W, dh); artDrawn = true; } catch (e) {} }
+}
+}
 const svgs = room.querySelectorAll('svg');
 for (let i = 0; i < svgs.length; i++) {
 const svg = svgs[i];
@@ -2626,21 +2525,11 @@ const b = svg.getBoundingClientRect();
 const img = await _hmSvgImg(svg);
 if (img) g.drawImage(img, b.left - r.left, TOP + (b.top - r.top), b.width, b.height);
 }
-const phs = room.querySelectorAll('.hm-photo img');
-for (let i = 0; i < phs.length; i++) {
-const b = phs[i].getBoundingClientRect();
-try {
-const im = new Image();
-im.src = phs[i].src;
-if (im.decode) await im.decode(); else await new Promise(ok => { im.onload = ok; im.onerror = ok; });
-g.drawImage(im, b.left - r.left, TOP + (b.top - r.top), b.width, b.height);
-} catch (e) {}
-}
 const ta = _hmContact();
-g.fillStyle = 'rgba(30,26,22,.88)';
+g.fillStyle = 'rgba(79,59,44,.92)';
 g.font = '700 17px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText('情侣小窝', 16, 28);
-g.fillStyle = 'rgba(30,26,22,.55)';
+g.fillStyle = 'rgba(79,59,44,.58)';
 g.font = '400 11px "Microsoft YaHei", system-ui, sans-serif';
 g.fillText((ta ? (fixedNameOf(ta) || chatNameOf(ta) || 'TA') : 'TA') + ' · ' + _hmToday(), 16, 47);
 if (pageMode) {
@@ -2717,29 +2606,6 @@ return;
 } catch (e) {}
 _hmShotSave();
 showToast('这台设备不能直接分享，已经存下来了。');
-}
-function _hmPhotoPick(cid) {
-if (typeof mochiFilePick !== 'function') return;
-const rk = _hmRoomOf(cid);
-if (_hmPhotosOf(cid, rk).length >= HM_PHOTO_MAX) { showToast('这面墙最多三张。'); return; }
-mochiFilePick({
-id: 'hmphoto', accept: 'image/*',
-onFiles: files => {
-const f = files && files[0];
-if (!f) return;
-const rd = new FileReader();
-rd.onload = () => {
-const put = img => {
-_hmPhotosSet(cid, rk, _hmPhotosOf(cid, rk).concat([String(img)]).slice(-HM_PHOTO_MAX));
-save(); _hmPickClose(); _hmRepaint(cid); _hmPaintDress(cid);
-showToast('照片存进相册，挂到这面墙上了。');
-};
-if (typeof compressImageDataURL === 'function') compressImageDataURL(String(rd.result), 900, 0.82).then(put).catch(() => showToast('这张图读不出来。'));
-else put(String(rd.result));
-};
-rd.readAsDataURL(f);
-}
-});
 }
 var HM_DOOR_SVG = '<svg viewBox="0 0 120 156" fill="none" shape-rendering="geometricPrecision" aria-hidden="true">'
 + '<rect class="hm-d-door" x="6" y="4" width="108" height="150" rx="5"/>'
@@ -2824,6 +2690,30 @@ day:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width=
 do:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 14.5h16l-1.5 4.3a2 2 0 0 1-1.9 1.3H7.4a2 2 0 0 1-1.9-1.3z"/><path d="M6.5 14.5c0-2.8 1.6-4.7 3.5-4.7s3.5 1.9 3.5 4.7"/><path d="M13.5 14.5c0-2.3 1.3-3.8 2.9-3.8s2.6 1.5 2.6 3.8"/><path d="M3.5 20.6h17"/></svg>'
 };
 function _hmSecIcon(k) { return HM_SEC_ICON[k] ? '<span class="hm-sec-ic" aria-hidden="true">' + HM_SEC_ICON[k] + '</span>' : ''; }
+function _hmSingles() {
+return (data.contacts || []).filter(c => c && c.id && c.kind !== 'group');
+}
+function _hmWhoOpen() {
+const m = document.getElementById('hmWhoMask'), list = document.getElementById('hmWhoList');
+if (!m || !list) return;
+const cur = _hmCid();
+const rows = _hmSingles();
+if (!rows.length) {
+list.innerHTML = '<div class="hm-who-empty">还没有单聊联系人——先去聊天页新建一位。</div>';
+} else {
+list.innerHTML = rows.map(c => {
+const on = c.id === cur;
+const nm = (typeof chatNameOf === 'function' ? chatNameOf(c) : '') || c.name || '未命名';
+const av = (typeof avatarHTML === 'function') ? avatarHTML(chatAvatarOf(c), nm) : '';
+return '<button type="button" class="hm-who-row' + (on ? ' is-on' : '') + '" data-hmwho-cid="' + escapeHTML(c.id) + '" aria-pressed="' + (on ? 'true' : 'false') + '">'
++ '<span class="hm-who-av avatar">' + av + '</span>'
++ '<span class="hm-who-nm">' + escapeHTML(nm) + '</span>'
++ '<span class="hm-who-ck" aria-hidden="true">' + (on ? '✓' : '') + '</span></button>';
+}).join('');
+}
+m.hidden = false;
+}
+function _hmWhoClose() { const m = document.getElementById('hmWhoMask'); if (m) m.hidden = true; }
 function _hmSublineHTML(cid, en, visitN) {
 const ta = _hmContact();
 const rk = _hmRoomOf(cid);
@@ -2833,30 +2723,46 @@ const clock = (typeof _hmWorldClock === 'function') ? _hmWorldClock(en) : '';
 const name = ta ? (chatNameOf(ta) || 'TA') : 'TA';
 let hello = '';
 try { hello = (typeof _hmHelloOf === 'function') ? (_hmHelloOf(cid, en, visitN || 1) || '') : ''; } catch (e) {}
+const av = ta ? '<div class="hm-sub-av avatar">' + avatarHTML(chatAvatarOf(ta)) + '</div>' : '';
+let _nSingles = 0;
+try { _nSingles = (typeof _hmSingles === 'function') ? _hmSingles().length : 0; } catch (eS) {}
+const sw = _nSingles > 1 ? '<button type="button" class="hm-sub-more" data-hmdo="who">换一位</button>' : '';
 return '<div class="hm-subline">'
 + '<div class="hm-subline-main"><b>' + escapeHTML(name) + '</b>'
 + '<span>' + escapeHTML(room) + ' · ' + (home ? '在家' : '出门了') + (clock ? ' · ' + escapeHTML(clock) : '') + '</span></div>'
++ sw
++ av
 + '</div>'
 + (hello ? '<p class="hm-sub-hello">' + escapeHTML(hello) + '</p>' : '');
 }
 var HM_TOOL_ICON = {
-photo: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M4 17l5-4.5 4 3.5 2.5-2L20 18"/></svg>',
-deco: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20l4.5-1 9.5-9.5a2.1 2.1 0 0 0-3-3L5.5 16z"/><path d="M13.5 8l2.5 2.5"/><path d="M4 20l1-4.5"/></svg>',
-plant: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21h6M12 17v4"/><path d="M7 17h10l-1.2-5H8.2z"/><path d="M12 12V8M12 8c-2 0-3-1-3-2.5S10 3 12 4c2-1 3 0 3 1.5S14 8 12 8z"/></svg>',
 rooms: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 20V4h14v16"/><path d="M9 20V9h6v11"/><circle cx="13" cy="14.5" r="1"/></svg>',
 more: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>'
 };
 function _hmToolbarHTML(cid) {
-const b = (k, label, attr, cls) => '<button type="button" class="hm-tool-btn' + (cls ? ' ' + cls : '') + '" ' + attr + '>'
-+ '<span class="hm-tool-ic" aria-hidden="true">' + HM_TOOL_ICON[k] + '</span><span>' + label + '</span></button>';
+const rk = _hmRoomOf(cid);
+const roomName = (HM_ROOMS[rk] && HM_ROOMS[rk].n) || '客厅';
+const b = (k, label, sub, attr) => '<button type="button" class="hm-tool-btn" ' + attr + '>'
++ '<span class="hm-tool-ic" aria-hidden="true">' + HM_TOOL_ICON[k] + '</span>'
++ '<span class="hm-tool-tx"><b>' + label + '</b><i>' + escapeHTML(sub) + '</i></span>'
++ '<span class="hm-tool-go" aria-hidden="true">›</span></button>';
 return '<div class="hm-toolbar" id="hmToolbar">'
-+ b('photo', '照片墙', 'data-hmcmd="openphoto"')
-+ b('deco', '装修', 'data-hmcmd="openroom"', 'hm-tool-main')
-+ b('plant', '养花', 'data-hmcmd="openplant"')
-+ b('rooms', '换屋', 'data-hmdo="rooms"')
-+ b('more', '更多', 'data-hmdo="more"')
++ b('rooms', '换屋', '当前 · ' + roomName, 'data-hmdo="rooms"')
++ b('more', '更多', '小物与互动', 'data-hmdo="more"')
 + '</div>';
 }
+var HM_MORE_ICON = {
+plantcfg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 21h10M12 17v4"/><path d="M7 17h10l-1.2-5H8.2z"/><path d="M12 12V8M12 8c-2 0-3-1-3-2.5S10 3 12 4c2-1 3 0 3 1.5S14 8 12 8z"/></svg>',
+lifecfg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l1.5 4.2 4.2 1.5-4.2 1.5L12 15l-1.5-4.3L6.3 9.2l4.2-1.5z"/><path d="M18 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg>',
+note: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4h9l3 3v13H6z"/><path d="M15 4v4h3"/><path d="M9 12h6M9 15.5h4"/></svg>',
+notes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 6h11l3 3v10H5z"/><path d="M8 4h11v2"/><path d="M8.5 12h7M8.5 15.5h4.5"/></svg>',
+deal: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="4" width="10" height="15" rx="1.8" transform="rotate(-8 12 11.5)"/><path d="M12 8.5l1 2 2.2.3-1.6 1.5.4 2.2-2-1-2 1 .4-2.2-1.6-1.5 2.2-.3z"/></svg>',
+card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="16" rx="2.2"/><path d="M8.5 9h7M8.5 12.5h5M8.5 16h3.5"/></svg>',
+knock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a5.5 5.5 0 0 0-5.5 5.5v3.6c0 1-.4 1.9-1.1 2.6-.3.3-.4.6-.4.9 0 .5.4.9.9.9h12.2c.5 0 .9-.4.9-.9 0-.3-.1-.6-.4-.9-.7-.7-1.1-1.6-1.1-2.6V9A5.5 5.5 0 0 0 12 3.5z"/><path d="M10 19.2a2 2 0 0 0 4 0"/></svg>',
+readcard: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 6.5c2.8-1 5.6-.7 8.5.8 2.9-1.5 5.7-1.8 8.5-.8v11c-2.8-1-5.6-.7-8.5.8-2.9-1.5-5.7-1.8-8.5-.8z"/><path d="M12 7.3v11"/></svg>',
+daylog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3.5v3M16 3.5v3M4 9.5h16"/><path d="M8 13h3M8 16h7"/></svg>',
+roomlog: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M6 12v7M10 12v7M14 12v7M18 12v7"/><path d="M8 12V7a4 4 0 0 1 8 0v5"/></svg>'
+};
 function _hmMoreOpen(cid) {
 const page = document.getElementById('hmPage');
 if (!page) return;
@@ -2866,27 +2772,35 @@ const notes = _hmNotesOf(cid);
 const look = _hmLookOf(cid) || {};
 const card = (look.card && typeof look.card.text === 'string' && look.card.text) ? look.card : null;
 const roomAct = HM_ROOM_ACT[_hmRoomOf(cid)] || null;
-const btn = (k, label) => '<button type="button" class="sheet-btn" data-hmdo="' + k + '">' + label + '</button>';
-const rows = [
+const btn = (k, label) => '<button type="button" class="sheet-btn hm-more-btn" data-hmdo="' + k + '">'
++ '<span class="hm-more-ic" aria-hidden="true">' + (HM_MORE_ICON[k] || '') + '</span>'
++ '<span class="hm-more-tx">' + label + '</span></button>';
+const live = [
 btn('note', '贴一张纸条'),
-notes.length ? btn('notes', '看 ' + notes.length + ' 张纸条') : '',
 btn('deal', '递一张牌'),
 btn('card', '放一张字卡'),
-roomAct ? btn('roomact', roomAct.n) : '',
-btn('sit', '坐一会儿'),
-btn('knock', '敲敲门'),
-btn('tea', '泡壶茶'),
-btn('tidy', '收拾屋子'),
+btn('knock', '敲敲门')
+].join('');
+const more = [
+notes.length ? btn('notes', '看 ' + notes.length + ' 张纸条') : '',
 card ? btn('readcard', '桌上那张卡') : '',
 btn('daylog', '屋里的小事'),
 btn('roomlog', 'TA 在屋里')
 ].join('');
+const cfg = [
+btn('plantcfg', '养花'),
+btn('lifecfg', 'TA 的动静')
+].join('');
 const m = document.createElement('div');
-m.className = 'sheet-mask';
+m.className = 'sheet-mask hm-sheet-mask';
 m.id = 'hmMoreMask';
-m.innerHTML = '<div class="sheet"><div class="sheet-head">屋里</div>' + rows
-+ '<button type="button" class="sheet-btn" data-hmgo="couple">去情侣空间</button>'
-+ '<button type="button" class="sheet-btn sheet-cancel" id="hmMoreCancel">取消</button></div>';
+m.innerHTML = '<div class="sheet hm-sheet"><div class="hm-sheet-hd">'
++ '<div><b>屋里</b><span>想做点什么</span></div>'
++ '<button type="button" class="hm-sheet-x" id="hmMoreCancel" aria-label="关闭">×</button></div>'
++ '<p class="hm-more-sec-t">在一起</p><div class="hm-more-grid">' + live + '</div>'
++ (more ? '<p class="hm-more-sec-t">翻一翻</p><div class="hm-more-grid">' + more + '</div>' : '')
++ '<p class="hm-more-sec-t">小窝设置</p><div class="hm-more-grid">' + cfg + '</div>'
++ '</div>';
 m.addEventListener('click', e => {
 if (e.target === m || e.target.closest('#hmMoreCancel')) { m.remove(); return; }
 if (e.target.closest('[data-hmdo],[data-hmgo]')) setTimeout(() => m.remove(), 0);
@@ -2960,13 +2874,6 @@ const meta = HM_PROPS[id] || null;
 if (!meta) return;
 const n = meta.n || '家具';
 if (id === 'plant') { _hmPlantTap(cid); return; }
-if (id === 'lamp') {
-const o = _hmEnsure(cid);
-o.look.lampOn = (o.look.lampOn === false);
-save(); _hmApplyLook(); _hmRepaint(cid);
-showToast(o.look.lampOn ? '灯亮了。' : '灯关了，屋里暗下来。');
-return;
-}
 const pools = {
 cat: ['猫眯起眼睛让你摸。', '猫翻了个身，把肚皮露出来。', '猫的尾巴慢慢扫过你的手。'],
 books: ['书页里夹着一句旧话。', '你随手翻开一页，字迹很轻。', '书脊上有一道折痕。'],
@@ -2986,19 +2893,24 @@ _hmPlantPickOpen(cid, room);
 function _hmPlantPickOpen(cid, room) {
 const page = document.getElementById('hmPage');
 if (!page) return;
-const old = document.getElementById('hmPlantMask');
+if (typeof _hmPanelOpenMask === 'function' && _hmPanelOpenMask()) { try { _hmSetClose(); } catch (e) {} }
+const old = document.getElementById('hmPlantPickMask');
 if (old) old.remove();
 const kinds = ['', 'daisy', 'bell', 'rose', 'succulent'];
 const chips = kinds.map(k => {
 const f = HM_FLOWER[k] || { n: '一盆花' };
+const prev = _hmPlantSVG({ born: '2000-01-01', n: 99, kind: k }, false);
 return '<button type="button" class="sheet-btn hm-plant-pick" data-hmflower="' + k + '">'
++ '<span class="hm-plant-big hm-plant hm-pp-art" data-hm-flower="' + k + '" aria-hidden="true">' + prev + '</span>'
 + '<b>' + f.n + '</b><span>' + (f.lang || '') + '</span></button>';
 }).join('');
 const m = document.createElement('div');
-m.className = 'sheet-mask';
-m.id = 'hmPlantMask';
-m.innerHTML = '<div class="sheet"><div class="sheet-head">种一盆花</div>' + chips
-+ '<button type="button" class="sheet-btn sheet-cancel" id="hmPlantCancel">取消</button></div>';
+m.className = 'sheet-mask hm-sheet-mask';
+m.id = 'hmPlantPickMask';
+m.innerHTML = '<div class="sheet hm-sheet"><div class="hm-sheet-hd">'
++ '<div><b>种一盆花</b><span>挑一种，它会慢慢长</span></div>'
++ '<button type="button" class="hm-sheet-x" id="hmPlantCancel" aria-label="取消">×</button></div>'
++ '<div class="hm-plant-pick-grid">' + chips + '</div></div>';
 m.addEventListener('click', e => {
 if (e.target === m || e.target.closest('#hmPlantCancel')) { m.remove(); return; }
 const b = e.target.closest('[data-hmflower]');
@@ -3113,6 +3025,34 @@ return '<button type="button" class="hm-ev-teaser" data-hmdo="roomlog">'
 + '<i>' + escapeHTML(ev.item) + ' · ' + escapeHTML(ev.act) + (ev.dur ? '（' + ev.dur + ' 分钟）' : '') + '</i>'
 + '<em aria-hidden="true">›</em></button>';
 }
+function _hmQuickCardsHTML(cid) {
+const look = _hmLookOf(cid) || {};
+const rk = _hmRoomOf(cid);
+const p = _hmPlantOf(cid, rk);
+const pst = _hmPlantStage(p);
+const pstep = pst >= 2 ? '开花了' : (pst >= 1 ? '长高了' : (p.born ? '冒了新芽' : '刚栽下'));
+const pnm = p.nm ? p.nm : ((HM_FLOWER[p.kind] && p.kind) ? HM_FLOWER[p.kind].n : '窗台那盆花');
+const pwater = (p.day === _hmToday());
+const snow = _hmPlantSnowToday(cid);
+const pkind = HM_FLOWER[p.kind] ? p.kind : '';
+const card = (look.card && typeof look.card.text === 'string' && look.card.text) ? look.card : null;
+const arrow = '<span class="hm-qcard-go" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5.5l6.5 6.5L9 18.5"/></svg></span>';
+const one = (kind, ic, cap, main, sub, attr) => '<button type="button" class="hm-qcard hm-qcard-' + kind + '" ' + attr + '>'
++ '<span class="hm-qcard-ic" aria-hidden="true">' + ic + '</span>'
++ '<span class="hm-qcard-tx"><i>' + escapeHTML(cap) + '</i><b>' + escapeHTML(main) + '</b><span>' + escapeHTML(sub) + '</span></span>'
++ arrow + '</button>';
+const plantIc = '<span class="hm-plant-big hm-plant hm-qcard-mini" data-hm-flower="' + pkind + '">' + _hmPlantSVG(p, snow) + '</span>';
+const noteIc = card
+? '<span class="hm-qcard-nt"><i>' + escapeHTML(String(card.text).slice(0, 2)) + '</i></span>'
+: '<svg viewBox="0 0 40 44" fill="none" aria-hidden="true"><path d="M10 6h17l5 5v25a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fffaf0" stroke="#c9a98a" stroke-width="1.6"/><path d="M27 6v6h5" stroke="#c9a98a" stroke-width="1.5"/><path d="M13 17h14M13 22h11M13 27h8" stroke="#b9a48a" stroke-width="1.6" stroke-linecap="round"/><path d="M24 32l6-2-2 6z" fill="#d7a47a"/></svg>';
+return '<div class="hm-qcards">'
++ '<div class="hm-qcards-hd"><span>屋里的小事</span></div>'
++ one('plant', plantIc, '窗台的花', pnm + ' · ' + pstep, (pwater ? '今天浇过了 · 点开碰碰它' : '今天还没浇 · 点开照看它'), 'data-hmcmd="openplant"')
++ (card
+? one('card', noteIc, '桌上的字卡', String(card.text).slice(0, 18), '点开看全文', 'data-hmdo="readcard"')
+: one('card', noteIc, '桌上的字卡', '还空着', '点开放一张字卡', 'data-hmdo="card"'))
++ '</div>';
+}
 function _hmDayRecordHTML(cid, en) {
 const dk = _hmEvDateKey();
 const a = _hmEventsOf(cid).filter(ev => ev && ev.dk === dk).sort((x, y) => x.at - y.at);
@@ -3124,7 +3064,7 @@ const rows = a.map(ev =>
 + '<span class="hm-dayroom">' + escapeHTML(_hmEvRoomName(ev.room)) + '</span>'
 + '<span class="hm-dayact">' + escapeHTML(ev.item) + ' · ' + escapeHTML(ev.act) + '</span>'
 + '<i>' + (ev.dur || 0) + ' 分钟</i></div>').join('');
-return _hmToolbarHTML(cid) + '<div class="hm-day">'
+return _hmToolbarHTML(cid) + _hmQuickCardsHTML(cid) + '<div class="hm-day">'
 + '<div class="hm-dayhead"><div><b>' + (now.getMonth() + 1) + '月' + now.getDate() + '日</b><span>周' + wd + '</span></div>'
 + '<em>' + (home ? 'TA 在家' : 'TA 出门了') + ' · 今天 ' + a.length + ' 件事</em></div>'
 + (rows ? '<div class="hm-daylist">' + rows + '</div>' : '<p class="hm-dayempty">今天还没有留下什么。</p>')
@@ -3208,7 +3148,6 @@ return '<div class="hm-sec" id="hmLiveSec"><div class="hm-sec-hd">' + _hmSecIcon
 + _hmEvLineHTML(cid)
 + '</div>';
 }
-var HM_TONES = ['', '#8a6d5b', '#7a6ba0', '#5e7d8c', '#a06d84', '#5f7d5a', '#4a4a4a'];
 function _hmRoomSwap(cid, after) {
 const stage = document.getElementById('hmStage');
 const hero = document.getElementById('hmBodyTop');
@@ -3231,68 +3170,8 @@ function _hmSwap(fn) {
 if (typeof apSwapFade === 'function') { try { apSwapFade(fn); return; } catch (e) {} }
 fn();
 }
-var HM_DTABS = ['room', 'light', 'plant', 'photo', 'life', 'more'];
-var HM_DTAB_LBL = { room: '装修', light: '灯窗', plant: '养花', photo: '照片墙', life: '动静', more: '其他' };
-var HM_DTAB_KEY = 'ordinal-hm-dtab';
-var _hmDtab = 'room';
-(function _hmDtabInit() {
-let v = '';
-try { v = localStorage.getItem(HM_DTAB_KEY) || ''; } catch (e) {}
-if (HM_DTABS.indexOf(v) >= 0) _hmDtab = v;
-})();
-function _hmDtabApply() {
-const body = document.getElementById('hmSetBody');
-if (!body) return;
-body.querySelectorAll('.hm-dtab').forEach(b => b.classList.toggle('on', b.dataset.hmdtab === _hmDtab));
-body.querySelectorAll('.hm-dress-sec[data-hm-dtab]').forEach(g => { g.hidden = g.dataset.hmDtab !== _hmDtab; });
-}
-function _hmDtabSet(t) {
-if (HM_DTABS.indexOf(t) < 0 || t === _hmDtab) return;
-_hmDtab = t;
-try { localStorage.setItem(HM_DTAB_KEY, t); } catch (e) {}
-_hmDtabApply();
-}
-function _hmDressHTML(cid) {
-const o = homeOf(cid) || {};
-const look = o.look || {};
-const evCfg = _hmEvCfg(cid);
-const skinOn = (typeof look.skin === 'string') ? look.skin : '';
-const sk = (skinOn ? HM_SKINS.find(x => x.k === skinOn) : null) || HM_SKINS[0];
-const hex = v => (typeof v === 'string' && /^#[0-9a-fA-F]{6}$/.test(v)) ? v : '';
-const eff = {
-wall: hex(look.wall) || sk.wall, floor: hex(look.floor) || sk.floor,
-wood: hex(look.wood) || sk.wood, line: hex(look.line) || sk.line,
-tone: hex(look.tone) || hex(sk.tone) || '#4a4a4a'
-};
-const colCell = (k, label, resetAttr) => {
-const id = (k === 'tone') ? 'hmTone' : ('hmCol' + k.charAt(0).toUpperCase() + k.slice(1));
-const custom = !!hex(look[k]);
-return '<span class="hm-deck-col' + (custom ? ' is-custom' : '') + '">'
-+ '<input type="color" id="' + id + '" data-hmcol="' + k + '" value="' + eff[k] + '" aria-label="' + label + '">'
-+ '<span class="hm-deck-col-n">' + label + '</span>'
-+ '<button type="button" class="hm-deck-col-x" ' + resetAttr + ' aria-label="' + label + '跟样子" title="跟样子">↺</button>'
-+ '</span>';
-};
-const glowNow = (typeof look.glow === 'number' && isFinite(look.glow)) ? Math.min(30, Math.max(0, Math.round(look.glow))) : 0;
-const glowChip = (v, label) => '<button type="button" class="hm-chip' + (glowNow === v ? ' on' : '') + '" data-glow="' + v + '">' + label + '</button>';
-const skinSw = s => '<button type="button" class="hm-skin' + (skinOn === s.k ? ' on' : '') + '" data-skin="' + s.k + '" aria-label="' + s.n + '"'
-+ ' style="--sk-wall:' + s.wall + ';--sk-floor:' + s.floor + ';--sk-wood:' + s.wood + ';--sk-tone:' + (s.tone || 'transparent') + ';--sk-glow:' + (s.glow / 30).toFixed(2) + '">'
-+ '<span class="hm-skin-sw" aria-hidden="true"></span><span class="hm-skin-n">' + s.n + '</span></button>';  const roomNow = _hmRoomOf(cid);
-const roomChip = (k, label) => '<button type="button" class="hm-chip' + (roomNow === k ? ' on' : '') + '" data-room="' + k + '">' + label + '</button>';
-const ps = _hmPhotosOf(cid, roomNow);
-const psSrc = _hmPhotoSrcList(cid, ps);
-const albumN = (typeof coupleAlbumOf === 'function') ? coupleAlbumOf(cid).length : 0;
-const psRow = '<div class="hm-photos-set">'
-+ [0, 1, 2].map(i => ps[i]
-? '<span class="hm-photo-slot"><img src="' + escapeHTML(psSrc[i] || '') + '" alt="" loading="lazy" decoding="async"><button type="button" class="hm-photo-x" data-hmcmd="photoclear" data-i="' + i + '" aria-label="摘掉这张">×</button></span>'
-: '<span class="hm-photo-slot hm-empty"><i>空</i></span>').join('')
-+ '</div>'
-+ '<div class="hm-photos-acts">'
-+ '<button type="button" class="hm-btn hm-btn-pri" data-hmcmd="photopick">传一张照片</button>'
-+ '<button type="button" class="hm-btn" data-hmcmd="albumpick">从相册选' + (albumN ? '（' + albumN + '）' : '') + '</button>'
-+ '<button type="button" class="hm-btn" data-hmcmd="favphoto">从收藏选</button>'
-+ '</div>'
-+ (ps.length >= 3 ? '<p class="hm-dress-note">这面墙已经放满三张；点照片右上角的 × 可以先摘下一张。</p>' : '');
+function _hmPlantPanelHTML(cid) {
+const roomNow = _hmRoomOf(cid);
 const plantRoom = roomNow;
 const plant = _hmPlantOf(cid, plantRoom);
 const watered = (plant.day === _hmToday());
@@ -3315,66 +3194,39 @@ return '<button type="button" class="hm-chip is-lock" data-flower="' + k + '" da
 }
 return '<button type="button" class="hm-chip' + ((plant.kind || '') === k ? ' on' : '') + '" data-flower="' + k + '" data-hmroom="' + plantRoom + '">' + t[1] + '</button>';
 };
-const tabBar = '<div class="hm-dtabbar">' + HM_DTABS.map(k =>
-'<button type="button" class="hm-dtab' + (_hmDtab === k ? ' on' : '') + '" data-hmdo="dtab" data-hmdtab="' + k + '">' + HM_DTAB_LBL[k] + '</button>').join('') + '</div>';
-let html = '<div class="hm-dress">' + tabBar
-+ '<p class="hm-dress-note hm-dress-scope">装修这间屋：样子、颜色、灯窗、养花、照片墙和 TA 的动静都在这里。资料卡、相册、心情、清单、账本在「情侣空间」。</p>'
-+ '<div class="hm-dress-sec" data-hm-dtab="room">'
-+ '<p class="hm-set-cap">屋子</p>'
-+ '<p class="hm-dress-note">样子与四色按屋各存；换屋走页面上那一枚「换屋」。</p>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">样子</span><div class="hm-dress-main"><div class="hm-skins">'
-+ HM_SKINS.map(skinSw).join('')
-+ '</div></div></div>'
-+ '<p class="hm-dress-note">一套会改主色调和暖光，不动背景图；下面四色与暖光可以单独改。</p>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">颜色</span><div class="hm-dress-main hm-deck-cols">'
-+ colCell('wall', '墙', 'data-hmcolor="wall"') + colCell('floor', '地', 'data-hmcolor="floor"')
-+ colCell('wood', '木', 'data-hmcolor="wood"') + colCell('line', '线', 'data-hmcolor="line"')
-+ colCell('tone', '主色', 'data-tone=""')
-+ '</div></div>'
-+ '<p class="hm-dress-note">改了就盖过样子那一档，点右上角 ↺ 回到「跟样子」。</p>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">暖光</span><div class="hm-dress-main">'
-+ glowChip(0, '关') + glowChip(10, '弱') + glowChip(20, '中') + glowChip(30, '强')
-+ '</div></div>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">背景</span><div class="hm-dress-main">'
-+ '<button type="button" class="hm-btn" data-hmcmd="bgpick">' + (look.bg ? '换一张图' : '传一张图') + '</button>'
-+ (look.bg ? '<button type="button" class="hm-btn" data-hmcmd="bgclear">清掉</button>' : '<span class="hm-plant-hint">不传＝用墙色</span>')
-+ '</div></div>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">家具色</span><div class="hm-dress-main">'
-+ [['', '跟屋子'], ['wood', '木色'], ['ink', '墨色'], ['warm', '暖色']].map(t =>
-'<button type="button" class="hm-chip' + ((look.propTone || '') === t[0] ? ' on' : '') + '" data-proptone="' + t[0] + '">' + t[1] + '</button>').join('')
-+ '</div></div>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">字体</span><div class="hm-dress-main">'
-+ '<button type="button" class="hm-btn" data-hmgo="couple">去「情侣空间」换字体</button>'
-+ '</div></div>'
-+ '</div><div class="hm-dress-sec" data-hm-dtab="light">'
-+ '<p class="hm-set-cap">灯与窗</p>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">灯</span><div class="hm-dress-main">'
-+ '<button type="button" class="hm-chip' + (look.lampOn !== false ? ' on' : '') + '" data-lamp="on">开</button>'
-+ '<button type="button" class="hm-chip' + (look.lampOn === false ? ' on' : '') + '" data-lamp="off">关</button>'
-+ '</div></div>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">窗</span><div class="hm-dress-main">'
-+ '<button type="button" class="hm-chip' + (look.winOpen === true ? ' on' : '') + '" data-win="open">开</button>'
-+ '<button type="button" class="hm-chip' + (look.winOpen !== true ? ' on' : '') + '" data-win="closed">拉帘</button>'
-+ '</div></div>'
-+ '<p class="hm-dress-note">灯关掉＝夜里不再有灯晕、白天暖光也收掉；拉上帘子窗外就隔一层纱。</p>'
-+ '</div><div class="hm-dress-sec" data-hm-dtab="plant">'
-+ '<p class="hm-set-cap">' + plantCap + '</p>'
-+ '<div class="hm-dress-row" id="hmSetPlant"><span class="hm-dress-cap">花</span><div class="hm-dress-main">'
+const roomLbl = (HM_ROOMS[roomNow] && HM_ROOMS[roomNow].n) || '客厅';
+return '<div class="hm-dress hm-dress-plant">'
++ '<div class="hm-scope-bar"><span class="hm-scope-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 13h10l-1.3 6.5H8.3z"/><path d="M12 13V8"/><path d="M12 8c-2.4 0-4-1.4-4-3.5C10.4 4.5 12 6 12 8z"/><path d="M12 8c2.4 0 4-1.4 4-3.5C13.6 4.5 12 6 12 8z"/></svg></span>'
++ '<p class="hm-dress-note hm-dress-scope">养花单独一间：这里只管' + roomLbl + '这盆花，换屋后各屋的花各有各的账。</p></div>'
++ '<div class="hm-panel-card hm-plant-card">'
++ '<div class="hm-panel-hd"><span class="hm-panel-t">' + plantCap + '</span><span class="hm-panel-badge">' + plantStep + '</span></div>'
++ '<div class="hm-plant-show" id="hmSetPlant">'
 + '<button type="button" class="hm-plant-big hm-plant small' + (watered ? ' is-watered' : '') + '" data-hmwater="1" data-hmplant="1" data-hmroom="' + plantRoom + '" data-hm-thirst="' + _hmPlantThirst(plant, cid) + '"' + (_hmPlantSnowToday(cid) ? ' data-hm-snow="1"' : '') + (_hmSunFresh(plant) ? ' data-hm-sun="1"' : '') + (plant.seed === 1 ? ' data-hm-seed="1"' : '') + (plantSt >= 2 ? ' data-hm-bloom="1"' : '') + ' data-hm-flower="' + (HM_FLOWER[plant.kind] ? plant.kind : '') + '" aria-label="' + (watered ? '碰一碰这盆花' : '给花浇水') + '" title="' + (watered ? '今天浇过了 · 点它碰一碰' : '浇点水') + '">'
 + _hmPlantSVG(plant, _hmPlantSnowToday(cid)) + '<span class="hm-water-drops" aria-hidden="true"><i></i><i></i><i></i></span><span class="hm-soil-dots" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="hm-fall" aria-hidden="true"><i></i><i></i><i></i></span></button>'
++ '<div class="hm-plant-side">'
 + '<span class="hm-plant-st">' + plantStep + ' · 浇过 ' + plant.n + ' 次 · ' + (watered ? '今天浇过了' : (rainNow ? '今天下雨，天替你浇了' : '今天还没浇')) + '</span>'
-+ '<button type="button" class="hm-btn" data-hmcmd="plantplay" data-hmroom="' + plantRoom + '">碰一碰它</button>'
-+ '</div></div>'
++ '<button type="button" class="hm-btn hm-btn-pri hm-plant-play" data-hmcmd="plantplay" data-hmroom="' + plantRoom + '">碰一碰它</button>'
++ '</div></div></div>'
++ '<div class="hm-panel-card">'
++ '<div class="hm-panel-hd"><span class="hm-panel-t">照看它</span><span class="hm-panel-sub">养在' + roomLbl + '</span></div>'
 + '<div class="hm-dress-row"><span class="hm-dress-cap">名字</span><div class="hm-dress-main">'
 + '<input class="hm-name-inp" id="hmPlantName" data-hmroom="' + plantRoom + '" maxlength="12" placeholder="给它起个名字" value="' + escapeHTML(plant.nm || '') + '">'
 + '<button type="button" class="hm-btn" data-hmdo="plantcard" data-hmroom="' + plantRoom + '">看记录</button>'
 + '</div></div>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">品种</span><div class="hm-dress-main">'
-+ Object.keys(HM_FLOWER).map(k => flChip([k, HM_FLOWER[k].n])).join('')
++ '<div class="hm-dress-row hm-flower-row"><span class="hm-dress-cap">品种</span><div class="hm-dress-main hm-flower-wrap">'
++ (() => {
+const ks = Object.keys(HM_FLOWER);
+const openK = ks.filter(k => !_hmFlowerLocked(k, cid));
+const lockK = ks.filter(k => _hmFlowerLocked(k, cid));
+return '<div class="hm-flower-grp"><span class="hm-grp-l">可选</span><div class="hm-flower-chips">'
++ openK.map(k => flChip([k, HM_FLOWER[k].n])).join('') + '</div></div>'
++ (lockK.length ? '<div class="hm-flower-grp"><span class="hm-grp-l">照顾解锁</span><div class="hm-flower-chips">'
++ lockK.map(k => flChip([k, HM_FLOWER[k].n])).join('') + '</div></div>' : '');
+})()
 + '</div></div>'
 + '<div class="hm-dress-row"><span class="hm-dress-cap">照顾</span><div class="hm-dress-main">'
-+ '<button type="button" class="hm-chip' + (soilWait ? ' is-lock' : '') + '" data-hmdo="soil" data-hmroom="' + plantRoom + '">松土<i>' + (soilWait ? '等 ' + soilWait + ' 天' : '三天保水') + '</i></button>'
-+ '<button type="button" class="hm-chip' + (sunWait ? ' is-lock' : '') + '" data-hmdo="sun" data-hmroom="' + plantRoom + '">晒太阳<i>' + (sunWait ? '等 ' + sunWait + ' 天' : '花色更亮') + '</i></button>'
++ '<button type="button" class="hm-chip hm-care-chip' + (soilWait ? ' is-lock' : '') + '" data-hmdo="soil" data-hmroom="' + plantRoom + '">松土<i>' + (soilWait ? '等 ' + soilWait + ' 天' : '三天保水') + '</i></button>'
++ '<button type="button" class="hm-chip hm-care-chip' + (sunWait ? ' is-lock' : '') + '" data-hmdo="sun" data-hmroom="' + plantRoom + '">晒太阳<i>' + (sunWait ? '等 ' + sunWait + ' 天' : '花色更亮') + '</i></button>'
 + '</div></div>'
 + '<p class="hm-dress-note">松土三天保水（渴得慢一拍），晒太阳两天花瓣更亮；都要隔几天才再来一次。</p>'
 + (plant.seed === 1 || seedN > 0
@@ -3385,28 +3237,17 @@ let html = '<div class="hm-dress">' + tabBar
 + '</div></div>'
 + '<p class="hm-dress-note">开花满三天结一粒（一生一粒）；种子跟着收它那盆的品种走，去别的屋「用一粒种子种下」就是那间屋的新盆。</p>'
 : '')
-+ '<p class="hm-dress-note">点屋里的花或这里的花盆：今天还没浇＝浇水（一天一次）；今天浇过了再点＝碰一碰它，每次反应不一样，TA 在家时也可能接一句。「碰一碰它」按钮是同一个互动。种下按天数长叶开花，渴着不算成长；下雨天不用浇；向日葵/风信子/薰衣草要照顾够天数才解锁。</p>'
-+ '</div><div class="hm-dress-sec" data-hm-dtab="photo">'
-+ '<p class="hm-set-cap">照片墙 · ' + (HM_ROOMS[roomNow] ? HM_ROOMS[roomNow].n : '客厅') + '</p>'
-+ '<div class="hm-photo-wall"><p class="hm-dress-cap">墙上的照片</p>' + psRow + '</div>'
-+ '<p class="hm-dress-note">每间屋各有一面墙：挂在这里就只出现在「' + (HM_ROOMS[roomNow] ? HM_ROOMS[roomNow].n : '客厅') + '」，最多三张。传上来的照片会同时存进「情侣空间」的相册；点屋里墙上的照片也能看大图。</p>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">相框</span><div class="hm-dress-main">'
-+ [['', '白边'], ['wood', '木框'], ['polaroid', '拍立得']].map(t =>
-'<button type="button" class="hm-chip' + (((look.photoFrame || '') === t[0]) ? ' on' : '') + '" data-pframe="' + t[0] + '">' + t[1] + '</button>').join('')
-+ '<button type="button" class="hm-btn" data-hmcmd="photoswap">换位</button>'
-+ '</div></div>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">那行字</span><div class="hm-dress-main">'
-+ '<input class="hm-name-inp" id="hmPhotoNote" maxlength="16" placeholder="拍立得下面写一句" value="' + escapeHTML(look.photoNote || '') + '">'
-+ '</div></div>'
-+ '<p class="hm-set-cap">桌上</p>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">那张卡</span><div class="hm-dress-main">'
-+ (look.card ? '<span class="hm-card-cut">' + escapeHTML(String(look.card.text).slice(0, 22)) + '</span>' : '<span class="hm-plant-hint">桌上空着</span>')
-+ '<button type="button" class="hm-btn" data-hmdo="card">放一张字卡</button>'
-+ '<button type="button" class="hm-btn" data-hmcmd="favcard">从收藏放一句</button>'
-+ '</div></div>'
-+ '<p class="hm-dress-note">' + (look.card && look.card.fav ? '这一句来自收藏，点桌上那张卡能回去看。' : '字卡与收藏摘句都行；桌上只放一张。') + '</p>'
-+ '</div><div class="hm-dress-sec" data-hm-dtab="life">'
-+ '<p class="hm-set-cap">TA 的动静</p>'
++ '</div>'
++ '<p class="hm-dress-note hm-plant-footnote">点这里的花盆：今天还没浇＝浇水（一天一次）；今天浇过了再点＝碰一碰它，每次反应不一样，TA 在家时也可能接一句。「碰一碰它」按钮是同一个互动。种下按天数长叶开花，渴着不算成长；下雨天不用浇；向日葵/风信子/薰衣草要照顾够天数才解锁。</p>'
++ '</div>';
+}
+function _hmLifePanelHTML(cid) {
+const evCfg = _hmEvCfg(cid);
+return '<div class="hm-dress hm-dress-life">'
++ '<div class="hm-scope-bar"><span class="hm-scope-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l1.5 4.2 4.2 1.5-4.2 1.5L12 15l-1.5-4.3L6.3 9.2l4.2-1.5z"/><path d="M18 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></svg></span>'
++ '<p class="hm-dress-note hm-dress-scope">TA 的动静单独一间：管 TA 会不会自己在屋里动一下、多久一次、回应只留屋里还是也发聊天。</p></div>'
++ '<div class="hm-panel-card">'
++ '<div class="hm-panel-hd"><span class="hm-panel-t">TA 的动静</span><span class="hm-panel-badge' + (evCfg.on === false ? ' is-off' : '') + '">' + (evCfg.on === false ? '已关' : '开着') + '</span></div>'
 + '<div class="hm-dress-row"><span class="hm-dress-cap">总闸</span><div class="hm-dress-main">'
 + '<button type="button" class="hm-chip' + (evCfg.on === false ? '' : ' on') + '" data-hmdo="evset" data-ev="on" data-val="on">开</button>'
 + '<button type="button" class="hm-chip' + (evCfg.on === false ? ' on' : '') + '" data-hmdo="evset" data-ev="on" data-val="off">关</button>'
@@ -3420,47 +3261,48 @@ let html = '<div class="hm-dress">' + tabBar
 + '<button type="button" class="hm-chip' + (evCfg.chat === true ? ' on' : '') + '" data-hmdo="evset" data-ev="chat" data-val="on">也发聊天</button>'
 + '</div></div>'
 + '<p class="hm-dress-note">过一会儿 TA 可能在屋里弄出点动静；点那句话能回应，不理它三分钟就自己散了。关掉总闸＝屋里只剩你自己。</p>'
-+ '</div><div class="hm-dress-sec" data-hm-dtab="more">'
-+ '<p class="hm-set-cap">其他</p>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">换一套</span><div class="hm-dress-main">'
-+ '<button type="button" class="hm-btn" data-hmcmd="hmrandom">随机换一套</button>'
-+ '<span class="hm-plant-hint">样子 · 颜色 · 暖光一起换</span>'
++ '</div></div>';
+}
+function _hmDressHTML(cid) {
+const o = homeOf(cid) || {};
+const look = o.look || {};
+return '<div class="hm-dress hm-dress-set">'
++ '<div class="hm-scope-bar"><span class="hm-scope-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5L12 4l8 7.5"/><path d="M6 10.5V20h12v-9.5"/><path d="M10 20v-5h4v5"/></svg></span>'
++ '<p class="hm-dress-note hm-dress-scope">小窝设置：桌上那张卡、留个影与恢复出厂。养花、TA 的动静各自独立成面板。</p></div>'
++ '<div class="hm-panel-card">'
++ '<div class="hm-panel-hd"><span class="hm-panel-t">桌上那张卡</span></div>'
++ '<div class="hm-dress-row"><span class="hm-dress-cap">那张卡</span><div class="hm-dress-main">'
++ (look.card ? '<span class="hm-card-cut">' + escapeHTML(String(look.card.text).slice(0, 22)) + '</span>' : '<span class="hm-plant-hint">桌上空着</span>')
++ '<button type="button" class="hm-btn" data-hmdo="card">放一张字卡</button>'
++ '<button type="button" class="hm-btn" data-hmcmd="favcard">从收藏放一句</button>'
 + '</div></div>'
++ '<p class="hm-dress-note">' + (look.card && look.card.fav ? '这一句来自收藏，点桌上那张卡能回去看。' : '字卡与收藏摘句都行；桌上只放一张。') + '</p>'
++ '</div>'
++ '<div class="hm-panel-card">'
++ '<div class="hm-panel-hd"><span class="hm-panel-t">留个影</span><span class="hm-panel-sub">小窝的照片</span></div>'
 + '<div class="hm-dress-row"><span class="hm-dress-cap">存一张</span><div class="hm-dress-main">'
 + '<button type="button" class="hm-btn" data-hmcmd="shot">只存屋子</button>'
 + '<button type="button" class="hm-btn" data-hmcmd="shotpage">连门口一起</button>'
 + '</div></div>'
-+ '<div class="hm-dress-row"><span class="hm-dress-cap">恢复出厂</span><div class="hm-dress-main">'
-+ '<button type="button" class="hm-btn" data-hmcmd="hmreset">整间屋子回出厂</button>'
++ '</div>'
++ '<div class="hm-panel-card hm-reset-card">'
++ '<div class="hm-panel-hd"><span class="hm-panel-t">恢复出厂</span></div>'
++ '<div class="hm-dress-row"><span class="hm-dress-cap">清空</span><div class="hm-dress-main">'
++ '<button type="button" class="hm-btn hm-btn-danger" data-hmcmd="hmreset">整间屋子回出厂</button>'
 + '</div></div>'
-+ '<p class="hm-dress-note">恢复出厂只清这间屋的长相（背景/主色调/暖光/样子/摆件/照片/灯窗/贴纸/花），不动纸条、聊天与「情侣空间」那边。</p>'
++ '<p class="hm-dress-note">恢复出厂只清这间屋的长相（房间、花、桌上的字卡、动静开关），不动纸条与聊天。</p>'
 + '</div></div>';
-return html;
 }
 function _hmPaintDress(cid) {
-const body = document.getElementById('hmSetBody');
-if (body) body.innerHTML = _hmDressHTML(cid);
-_hmDtabApply();
-_hmBindPlantInput(cid);
-_hmBindPhotoNote(cid);
-_hmBindDeck(cid);
+let painted = false;
+const gas = [['hmSetMask', 'hmSetBody', _hmDressHTML], ['hmPlantMask', 'hmPlantBody', _hmPlantPanelHTML], ['hmLifeMask', 'hmLifeBody', _hmLifePanelHTML]];
+for (let i = 0; i < gas.length; i++) {
+const m = document.getElementById(gas[i][0]);
+if (!m || m.hidden) continue;
+const b = document.getElementById(gas[i][1]);
+if (b) { b.innerHTML = gas[i][2](cid); painted = true; }
 }
-function _hmBindDeck(cid) {
-const deck = document.getElementById('hmSetBody');
-if (!deck || !cid) return;
-deck.querySelectorAll('input[data-hmcol]').forEach(inp => {
-if (inp._hmBound) return;
-inp._hmBound = 1;
-const k = inp.getAttribute('data-hmcol');
-inp.addEventListener('input', () => {
-if (!/^#[0-9a-fA-F]{6}$/.test(inp.value)) return;
-const o = _hmEnsure(cid);
-o.look[k] = inp.value;
-save(); _hmApplyLook();
-const cell = inp.closest('.hm-deck-col');
-if (cell) cell.classList.add('is-custom');
-});
-});
+if (painted) _hmBindPlantInput(cid);
 }
 function _hmBindPlantInput(cid) {
 const inp = document.getElementById('hmPlantName');
@@ -3474,40 +3316,62 @@ const nt = document.getElementById('hmPlantNote');
 if (nt && _hmRoomOf(cid) === room) nt.textContent = _hmPlantLineText(acc.p, cid);
 };
 }
-function _hmBindPhotoNote(cid) {
-const inp = document.getElementById('hmPhotoNote');
-if (!inp) return;
-inp.oninput = () => {
-const o = _hmEnsure(cid);
-const v = inp.value.replace(/\s+/g, ' ').slice(0, 16);
-o.look.photoNote = v;
-save();
-const box = document.querySelector('#hmStage .hm-photos');
-if (!box) return;
-let n = box.querySelector('.hm-photo-note');
-const want = (box.getAttribute('data-hm-pframe') === 'polaroid' && v);
-if (want && !n) { n = document.createElement('span'); n.className = 'hm-photo-note'; box.appendChild(n); }
-if (want) n.textContent = v;
-else if (n) n.remove();
-};
+var _hmPanelFocusPrev = null;
+function _hmPanelOpenMask() {
+const ids = ['hmSetMask', 'hmPlantMask', 'hmLifeMask'];
+for (let i = 0; i < ids.length; i++) { const m = document.getElementById(ids[i]); if (m && !m.hidden) return m; }
+return null;
+}
+function _hmPanelFocusables(m) {
+if (!m) return [];
+const sel = 'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])';
+return Array.prototype.slice.call(m.querySelectorAll(sel)).filter(el => {
+if (el.disabled || el.hidden || el.getAttribute('aria-hidden') === 'true') return false;
+const cs = getComputedStyle(el);
+return cs.display !== 'none' && cs.visibility !== 'hidden';
+});
+}
+function _hmMaskKey(e) {
+const m = _hmPanelOpenMask();
+if (!m) return;
+if (e.key === 'Escape') { e.preventDefault(); _hmSetClose(); return; }
+if (e.key !== 'Tab') return;
+const f = _hmPanelFocusables(m);
+if (!f.length) { e.preventDefault(); return; }
+const first = f[0], last = f[f.length - 1];
+if (e.shiftKey && (document.activeElement === first || !m.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+else if (!e.shiftKey && (document.activeElement === last || !m.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
 }
 function _hmSetOpen() {
-const tab = arguments[0];
-const m = document.getElementById('hmSetMask');
+const which = arguments[0];
+const mid = which === 'plant' ? 'hmPlantMask' : (which === 'life' ? 'hmLifeMask' : 'hmSetMask');
+const m = document.getElementById(mid);
 if (!m) return;
 const cid = _hmCid();
 if (!cid) return;
-if (HM_DTABS.indexOf(tab) >= 0) {
-_hmDtab = tab;
-try { localStorage.setItem(HM_DTAB_KEY, tab); } catch (e) {}
-}
+if (!_hmPanelOpenMask()) { try { _hmPanelFocusPrev = document.activeElement; } catch (e) { _hmPanelFocusPrev = null; } }
+['hmSetMask', 'hmPlantMask', 'hmLifeMask'].forEach(id => {
+if (id === mid) return;
+const o = document.getElementById(id);
+if (o) o.hidden = true;
+});
+m.hidden = false;
 _hmPaintDress(cid);
 _hmBind(document.getElementById('hmPage'), cid);
-m.hidden = false;
+if (!window.__hmMaskKeyBound) { window.__hmMaskKeyBound = 1; document.addEventListener('keydown', _hmMaskKey); }
+const sb = m.querySelector('.fs-sheet-body');
+if (sb) sb.scrollTop = 0;
+const closeBtn = m.querySelector('.fs-sheet-close');
+if (closeBtn) { try { closeBtn.focus({ preventScroll: true }); } catch (e) { try { closeBtn.focus(); } catch (e2) {} } }
 }
-function _hmSetClose() { const m = document.getElementById('hmSetMask'); if (m) m.hidden = true; }
+function _hmSetClose() {
+['hmSetMask', 'hmPlantMask', 'hmLifeMask'].forEach(id => { const m = document.getElementById(id); if (m) m.hidden = true; });
+const prev = _hmPanelFocusPrev;
+_hmPanelFocusPrev = null;
+if (prev && prev.focus && document.contains(prev)) { try { prev.focus({ preventScroll: true }); } catch (e) { try { prev.focus(); } catch (e2) {} } }
+}
 function _hmCommand(e, cid) {
-if (e.currentTarget && e.currentTarget.id === 'hmSetMask' && e.target === e.currentTarget) { _hmSetClose(); return; }
+if (e.currentTarget && ['hmSetMask', 'hmPlantMask', 'hmLifeMask'].indexOf(e.currentTarget.id) >= 0 && e.target === e.currentTarget) { _hmSetClose(); return; }
 const go = e.target.closest('[data-hmgo]');
 if (go) {
 const to = go.dataset.hmgo || '';
@@ -3529,13 +3393,12 @@ if (t) showToast(t.line);
 else if (a === 'note') _hmNoteOpen(cid);
 else if (a === 'notetap') _hmNoteTap(cid);
 else if (a === 'more') _hmMoreOpen(cid);
+else if (a === 'who') _hmWhoOpen();
 else if (a === 'rooms') _hmRoomsOpen(cid);
 else if (a === 'notes') _hmNotesOpen(cid);
 else if (a === 'diary') _hmDiaryOpen(cid);
 else if (a === 'checkin') _hmCheckin(cid);
 else if (a === 'draw') _hmDraw(cid);
-else if (a === 'sit') _hmSitStart(cid);
-else if (a === 'stand') _hmSitEnd(cid);
 else if (a === 'plantcard') _hmPlantCard(cid, du.getAttribute('data-hmroom') || '');
 else if (a === 'soil') _hmSoil(cid, du.getAttribute('data-hmroom') || '');
 else if (a === 'sun') _hmSun(cid, du.getAttribute('data-hmroom') || '');
@@ -3543,11 +3406,9 @@ else if (a === 'seedpick') _hmSeedPick(cid, du.getAttribute('data-hmroom') || ''
 else if (a === 'seedsow') _hmSeedSow(cid, du.getAttribute('data-hmroom') || '');
 else if (a === 'daylog') _hmDayLogOpen(cid);
 else if (a === 'roomlog') _hmRoomLogOpen(cid);
-else if (a === 'roomact') _hmRoomAct(cid);
-else if (a === 'tea') _hmTea(cid);
-else if (a === 'tidy') _hmTidy(cid);
 else if (a === 'evreply') { _hmEvReply(cid); return; }
-else if (a === 'dtab') { _hmDtabSet(du.getAttribute('data-hmdtab') || ''); return; }
+else if (a === 'plantcfg') { _hmSetOpen('plant'); }
+else if (a === 'lifecfg') { _hmSetOpen('life'); }
 else if (a === 'evset') {
 const ek = du.getAttribute('data-ev') || '', ev = du.getAttribute('data-val') || '';
 const eo = _hmEnsure(cid);
@@ -3582,27 +3443,6 @@ else if (typeof showView === 'function') showView('calendar');
 return;
 }
 if (e.target.closest('[data-hmobj]')) { _hmObjTalk(cid); return; }
-const phv = e.target.closest('[data-hmphoto]');
-if (phv) {
-if (phv.dataset.hmphoto === 'add') { _hmSetOpen('photo'); return; }
-const ps = _hmPhotosOf(cid);
-const s = _hmPhotoSrc(cid, ps[+phv.dataset.hmphoto]);
-if (s && typeof openLightbox === 'function') openLightbox(s);
-return;
-}
-const ab = e.target.closest('[data-albumpick]');
-if (ab) {
-const id = ab.dataset.albumpick || '';
-const rk = _hmRoomOf(cid);
-const ids = _hmPhotosOf(cid, rk);
-if (id && ids.indexOf(id) < 0) {
-if (ids.length >= HM_PHOTO_MAX) { showToast('这面墙最多三张，先摘一张。'); return; }
-_hmPhotosSet(cid, rk, ids.concat([id]));
-save(); _hmPickClose(); _hmRepaint(cid); _hmPaintDress(cid);
-showToast('挂到这面墙上了。');
-} else { _hmPickClose(); }
-return;
-}
 const cp = e.target.closest('[data-cardpick]');
 if (cp) {
 const body = document.getElementById('hmPickBody');
@@ -3617,29 +3457,7 @@ showToast(isFav ? '从收藏放到桌上了。' : '放到桌上了。');
 }
 return;
 }
-const fimg = e.target.closest('[data-favimg]');
-if (fimg) {
-const body = document.getElementById('hmPickBody');
-const s = (body && body._pool) ? body._pool[+fimg.dataset.favimg] : null;
-const img = s && s.imgs && s.imgs[0];
-if (img) {
-const rk = _hmRoomOf(cid);
-if (_hmPhotosOf(cid, rk).length >= HM_PHOTO_MAX) { showToast('这面墙最多三张，先摘一张。'); return; }
-_hmPhotosSet(cid, rk, _hmPhotosOf(cid, rk).concat([String(img)]).slice(-HM_PHOTO_MAX));
-save(); _hmPickClose(); _hmRepaint(cid); _hmPaintDress(cid);
-showToast('挂到这面墙上了。');
-}
-return;
-}
 if (e.target.closest('#hmPickMask') && e.target.id === 'hmPickMask') { _hmPickClose(); return; }
-const pf = e.target.closest('[data-pframe]');
-if (pf) {
-const o = _hmEnsure(cid);
-const k = pf.getAttribute('data-pframe') || '';
-o.look.photoFrame = (k === 'wood' || k === 'polaroid') ? k : '';
-save(); _hmRepaint(cid); _hmPaintDress(cid);
-return;
-}
 const flw = e.target.closest('[data-flower]');
 if (flw) {
 const room = flw.getAttribute('data-hmroom') || '';
@@ -3650,37 +3468,6 @@ acc.p.kind = HM_FLOWER[k] ? k : '';
 save(); _hmRepaint(cid); _hmPaintDress(cid);
 return;
 }
-const pt = e.target.closest('[data-proptone]');
-if (pt) {
-const o = _hmEnsure(cid);
-o.look.propTone = pt.getAttribute('data-proptone') || '';
-save(); _hmFurnInkApply(cid); _hmPaintDress(cid);
-return;
-}
-const lm = e.target.closest('[data-lamp]');
-if (lm) {
-const o = _hmEnsure(cid);
-o.look.lampOn = lm.dataset.lamp !== 'off';
-save(); _hmApplyLook(); _hmPaintDress(cid);
-return;
-}
-const wn = e.target.closest('[data-win]');
-if (wn) {
-const o = _hmEnsure(cid);
-o.look.winOpen = wn.dataset.win === 'open';
-save(); _hmApplyLook(); _hmPaintDress(cid);
-return;
-}
-const sk = e.target.closest('[data-skin]');
-if (sk) {
-const k = sk.dataset.skin || '';
-const def = HM_SKINS.find(x => x.k === k) || HM_SKINS[0];
-const o = _hmEnsure(cid);
-o.look.skin = def.k; o.look.tone = def.tone; o.look.glow = def.glow;
-o.look.wall = ''; o.look.floor = ''; o.look.wood = ''; o.look.line = '';
-save(); _hmSwap(() => { _hmApplyLook(); _hmRepaint(cid); _hmPaintDress(cid); });
-return;
-}
 const rm = e.target.closest('[data-room]');
 if (rm) {
 const k = rm.getAttribute('data-room') || '';
@@ -3688,92 +3475,20 @@ const nk = Object.prototype.hasOwnProperty.call(HM_ROOMS, k) ? k : '';
 const old = _hmRoomOf(cid);
 if (nk === old) return;
 const o = _hmEnsure(cid);
-if (!o.look.roomProps || typeof o.look.roomProps !== 'object' || Array.isArray(o.look.roomProps)) o.look.roomProps = {};
-o.look.roomProps[old] = _hmPropsOf(cid).map(p => ({ id: p.id, x: p.x, y: p.y }));
 o.look.room = nk;
-const saved = o.look.roomProps[nk];
-o.look.props = Array.isArray(saved) ? saved.map(p => ({ id: p.id, x: p.x, y: p.y })) : (HM_ROOMS[nk] ? HM_ROOMS[nk].props.slice() : null);
-save(); _hmRoomSwap(cid, (rm.closest && rm.closest('#hmSetMask')) ? null : _hmStageIntoView);
+save(); _hmRoomSwap(cid, _hmStageIntoView);
 showToast('换到了' + HM_ROOMS[nk].n + '。');
 _hmRoomTagShow(HM_ROOMS[nk].n);
-return;
-}
-const tn = e.target.closest('[data-tone]');
-if (tn) {
-const o = _hmEnsure(cid);
-o.look.tone = tn.dataset.tone || '';
-save(); _hmSwap(() => { _hmApplyLook(); _hmRepaint(cid); _hmPaintDress(cid); });
-return;
-}
-const hc = e.target.closest('[data-hmcolor]');
-if (hc) {
-const k = hc.getAttribute('data-hmcolor') || '';
-if (['wall', 'floor', 'wood', 'line'].indexOf(k) < 0) return;
-const o = _hmEnsure(cid);
-o.look[k] = '';
-save(); _hmApplyLook(); _hmPaintDress(cid);
-return;
-}
-const gl = e.target.closest('[data-glow]');
-if (gl) {
-const o = _hmEnsure(cid);
-o.look.glow = Math.min(30, Math.max(0, Math.round(+gl.getAttribute('data-glow') || 0)));
-save(); _hmApplyLook(); _hmPaintDress(cid);
 return;
 }
 const cmd = e.target.closest('[data-hmcmd]');
 if (!cmd) return;
 const c = cmd.dataset.hmcmd;
-if (c === 'openroom') { _hmSetOpen('room'); return; }
-if (c === 'openphoto') { _hmSetOpen('photo'); return; }
 if (c === 'openplant') { _hmSetOpen('plant'); return; }
 if (c === 'plantplay') { _hmPlantPlay(cid, _hmRoomOf(cid)); return; }
 if (c === 'shot') { try { _hmShotRoom(cid, 'room'); } catch (e) {} return; }
 if (c === 'shotpage') { try { _hmShotRoom(cid, 'page'); } catch (e) {} return; }
-if (c === 'hmrandom') {
-const o = _hmEnsure(cid);
-const pool = HM_SKINS.filter(s => s.k !== (o.look.skin || ''));
-const def = pool[Math.floor(Math.random() * pool.length)] || HM_SKINS[0];
-o.look.skin = def.k; o.look.tone = def.tone; o.look.glow = def.glow;
-o.look.wall = ''; o.look.floor = ''; o.look.wood = ''; o.look.line = '';
-save(); _hmSwap(() => { _hmApplyLook(); _hmRepaint(cid); _hmPaintDress(cid); });
-showToast('换了一套：' + def.n);
-return;
-}
-if (c === 'photoswap') {
-const rk = _hmRoomOf(cid);
-const ps = _hmPhotosOf(cid, rk).slice();
-if (ps.length < 2) { showToast('这面墙至少两张才能换位。'); return; }
-ps.push(ps.shift());
-_hmPhotosSet(cid, rk, ps); save(); _hmRepaint(cid); _hmPaintDress(cid);
-const box = document.querySelector('#hmStage .hm-photos');
-if (box) { box.classList.add('is-swap'); setTimeout(() => { if (box) box.classList.remove('is-swap'); }, 340); }
-showToast('换了个位置。');
-return;
-}
-if (c === 'albumpick') { _hmPickOpen(cid, 'album'); return; }
-if (c === 'photopick') { _hmPhotoPick(cid); return; }
 if (c === 'favcard') { _hmPickOpen(cid, 'fav'); return; }
-if (c === 'favphoto') { _hmPickOpen(cid, 'favphoto'); return; }
-if (c === 'photoclear') {
-const rk = _hmRoomOf(cid);
-const i = Math.max(0, +cmd.dataset.i || 0);
-const ps = _hmPhotosOf(cid, rk);
-if (i < ps.length) {
-ps.splice(i, 1);
-_hmPhotosSet(cid, rk, ps);
-save(); _hmRepaint(cid); _hmPaintDress(cid);
-showToast('照片摘下来了。');
-}
-return;
-}
-if (c === 'bgpick') { const f = document.getElementById('hmFile'); if (f) f.click(); return; }
-if (c === 'bgclear') {
-const o = _hmEnsure(cid);
-o.look.bg = ''; o.look.bgLuma = null;
-save(); _hmSwap(() => { _hmApplyLook(); _hmRepaint(cid); _hmPaintDress(cid); });
-return;
-}
 if (c === 'hmreset') {
 const o = _hmEnsure(cid);
 o.look = _hmLookDefault();
@@ -3785,46 +3500,37 @@ function _hmBind(page, cid) {
 if (!page || !cid) return;
 const _hmClick = e => _hmCommand(e, cid);
 page.onclick = _hmClick;
-const setMask = document.getElementById('hmSetMask');
-if (setMask) setMask.onclick = _hmClick;
+['hmSetMask', 'hmPlantMask', 'hmLifeMask'].forEach(id => {
+const mk = document.getElementById(id);
+if (mk) mk.onclick = _hmClick;
+});
 const pickMask = document.getElementById('hmPickMask');
 if (pickMask) pickMask.onclick = _hmClick;
+const whoMask = document.getElementById('hmWhoMask');
+if (whoMask) whoMask.onclick = e => {
+const row = e.target.closest('[data-hmwho-cid]');
+if (row) {
+const nid = row.getAttribute('data-hmwho-cid') || '';
+_hmWhoClose();
+if (nid && nid !== cid && typeof switchChat === 'function') {
+switchChat(nid, true);
+try { renderHomePage(); } catch (eR) {}
+}
+return;
+}
+if (e.target === whoMask || e.target.closest('#hmWhoClose')) _hmWhoClose();
+};
+const whoClose = document.getElementById('hmWhoClose');
+if (whoClose) whoClose.onclick = () => _hmWhoClose();
 const pickClose = document.getElementById('hmPickClose');
 if (pickClose) pickClose.onclick = () => _hmPickClose();
 const setBtn = document.getElementById('hmSetBtn');
 if (setBtn) setBtn.onclick = () => _hmSetOpen();
-const setClose = document.getElementById('hmSetClose');
-if (setClose) setClose.onclick = () => _hmSetClose();
-_hmBindPlantInput(cid);
-_hmBindPhotoNote(cid);
-const fileInp = document.getElementById('hmFile');
-if (fileInp && !fileInp._hmBound) {
-fileInp._hmBound = 1;
-fileInp.addEventListener('change', () => {
-const f = fileInp.files && fileInp.files[0];
-fileInp.value = '';
-if (!f) return;
-const rd = new FileReader();
-rd.onload = () => {
-const put = img => {
-const o = _hmEnsure(cid);
-o.look.bg = img;
-save(); _hmSwap(() => { _hmApplyLook(); _hmRepaint(cid); _hmPaintDress(cid); });
-if (typeof _imgLuma === 'function') {
-try {
-_imgLuma(img).then(l => {
-o.look.bgLuma = (typeof l === 'number' && isFinite(l)) ? Math.round(l * 1000) / 1000 : null;
-save(); _hmApplyLook();
-}).catch(() => {});
-} catch (e) {}
-}
-};
-if (typeof compressImageDataURL === 'function') compressImageDataURL(String(rd.result), 1600, 0.85).then(put);
-else put(String(rd.result));
-};
-rd.readAsDataURL(f);
+['hmSetClose', 'hmPlantClose', 'hmLifeClose'].forEach(id => {
+const b = document.getElementById(id);
+if (b) b.onclick = () => _hmSetClose();
 });
-}
+_hmBindPlantInput(cid);
 }
 function homeApproach(cid) {
 if (!cid || typeof _cjEntry !== 'function' || typeof _cjHist !== 'function' || typeof _cjHiding !== 'function') return;
@@ -3847,24 +3553,16 @@ _cjHist(cid, { k: 'n', t: '……你来到了情侣小窝。', ts: now });
 save();
 }
 }
-function _hmStagePaint(cid, en) {
-const art = document.getElementById('hmStageArt');
-if (art) {
+function _hmOldStageSVG(cid, en) {
 const away = (typeof _cjHiding === 'function' && _cjHiding(en));
 const act = away ? 'away' : ((en && en.a && HM_ACT_KEYS.indexOf(en.a) >= 0) ? en.a : 'unknown');
 const rk = _hmRoomOf(cid);
 const room = HM_ROOMS[rk];
-const svg = (rk && room)
+return (rk && room)
 ? '<svg ' + HM_ROOM_ATTR + '>' + room.base + ((room.vig && room.vig[act]) || HM_ROOM_VIG[act] || HM_ROOM_VIG.unknown) + HM_ROOM_GRAIN + '</svg>'
 : (HM_SCENE_SVG[act] || HM_SCENE_SVG.unknown);
-if (art.innerHTML !== svg) art.innerHTML = svg;
 }
-_hmBigsPaint(cid);
-_hmShadowPaint(cid);
-_hmFurnPaint(cid);
-_hmPlantPaint(cid);
-_hmTablePaint(cid, en);
-_hmPhotosPaint(cid);
+function _hmStagePaint(cid, en) {
 _hmTaPaint(cid, en);
 }
 function _hmDepthK(footRoom) {
@@ -3970,9 +3668,6 @@ if (page.scrollTo) page.scrollTo({ top: Math.max(0, page.scrollTop + delta), beh
 else page.scrollTop = Math.max(0, page.scrollTop + delta);
 } catch (e) { page.scrollTop = Math.max(0, page.scrollTop + delta); }
 }
-function _hmFootHTML() {
-return '<div class="hm-foot"><button type="button" class="hm-go" data-hmgo="couple">去情侣空间 ›</button></div>';
-}
 function _hmPaint(cid, fresh) {
 const page = document.getElementById('hmPage');
 if (!page) return;
@@ -4018,7 +3713,6 @@ const hostTop = document.getElementById('hmBodyTop') || host;
 hostTop.innerHTML = _hmSublineHTML(cid, en, visitN);
 host.innerHTML = _hmDayRecordHTML(cid, en);
 _hmStagePaint(cid, en);
-_hmPlaquePaint(cid);
 _hmEvStagePaint(cid);
 if (fresh) {
 host.classList.add('hm-anim');
@@ -4070,7 +3764,6 @@ if (dayHost) dayHost.innerHTML = _hmDayRecordHTML(cid, en);
 }
 if (Math.random() < 0.15) _hmTaSpot = null;
 _hmStagePaint(cid, en);
-_hmPlaquePaint(cid);
 _hmEvStagePaint(cid);
 }
 function _hmRepaint(cid) { _hmPaint(cid, false); }

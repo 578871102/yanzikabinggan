@@ -66,7 +66,7 @@ if (!who || who === 'me') return { cover: data.momentsCover || '', avatar: data.
 return Object.assign({ cover: '', avatar: '', name: '' }, (data.momentWalls || {})[who] || {});
 }
 function _mmChatFace(who) {
-if (!who || who === 'me') return { name: chatMyName() || (data.me && data.me.name) || '我', avatar: chatMyAvatar() || (data.me && data.me.avatar) || '' };
+if (!who || who === 'me') return { name: (data.me && data.me.name) || '我', avatar: (data.me && data.me.avatar) || '' };
 const c = (data.contacts || []).find(x => x && x.id === who);
 if (c) return { name: fixedNameOf(c), avatar: chatAvatarOf(c) };
 return { name: (data.profile && data.profile.name) ? data.profile.name : TA_FALLBACK_NAME, avatar: '' };
@@ -751,8 +751,9 @@ return s.by === 'me'
 }).join('');
 }
 function _mmStkPool() {
-const out = [], seen = {};
+const out = [];
 const add = (n, items) => {
+const seen = {};
 const keep = items.filter(it => {
 const k = it.emoji ? 'e' + it.emoji : it.src;
 if (!k || seen[k]) return false;
@@ -783,6 +784,16 @@ add('emoji 贴纸', (data.groups || []).filter(g => !g.off && g.category === 'em
 .map(t => ({ emoji: t })));
 add('我的 emoji', ((data.myText && data.myText.emoji) || [])
 .flatMap(g => (g && g.items) || []).filter(t => typeof t === 'string' && t).map(t => ({ emoji: t })));
+return out;
+}
+function _mmStkUniq(items) {
+const seen = {}, out = [];
+(items || []).forEach(it => {
+if (!it) return;
+const k = it.emoji ? 'e' + it.emoji : it.src;
+if (!k || seen[k]) return;
+seen[k] = 1; out.push(it);
+});
 return out;
 }
 function _mmLikesLine(m) {
@@ -1204,7 +1215,23 @@ renderMoments();
 }
 const bar = _mmCmtBarEl();
 const ta = bar && bar.querySelector('.mp-cmt-in');
-if (ta) setTimeout(() => { ta.focus(); if (bar.scrollIntoView) bar.scrollIntoView({ block: 'nearest' }); }, 40);
+if (ta) setTimeout(() => {
+ta.focus();
+setTimeout(() => {
+if (!_mmCmtDraft) return;
+const bar2 = _mmCmtBarEl(); if (!bar2) return;
+const sc = document.getElementById('momentsView'); if (!sc) return;
+const vv = window.visualViewport;
+const bt = vv ? Math.round(vv.offsetTop || 0) : 0;
+const bb = vv ? bt + Math.round(vv.height) : window.innerHeight;
+const sr = sc.getBoundingClientRect();
+const topLimit = Math.max(bt, sr.top) + 12;
+const botLimit = Math.min(bb, sr.bottom) - 12;
+const r = bar2.getBoundingClientRect();
+if (r.bottom > botLimit) sc.scrollTop += Math.ceil(r.bottom - botLimit);
+else if (r.top < topLimit) sc.scrollTop -= Math.ceil(topLimit - r.top);
+}, 340);
+}, 40);
 }
 function closeMomentComment() {
 if (!_mmCmtDraft) return;
@@ -1235,7 +1262,7 @@ grid.hidden = true;
 return;
 }
 const pool = _mmStkPool();
-_mmCmtStkItems = pool.flatMap(g => g.items);
+_mmCmtStkItems = _mmStkUniq(pool.flatMap(g => g.items));
 if (!_mmCmtStkItems.length) {
 grid.innerHTML = '<span class="mp-cmt-stk-empty">还没有表情包，先到字卡库导入</span>';
 grid.hidden = false;
@@ -1299,7 +1326,7 @@ box.hidden = !cell;
 return;
 }
 if (_momentComposer.video) {
-const cell = `<span class="mpv-cell mpv-video"><video${videoAttrs(_momentComposer.video, _momentComposer.vposter)} muted playsinline preload="metadata"></video><button type="button" class="mpv-x" data-rm-v="1" aria-label="移除这段视频">×</button></span>`;
+const cell = `<span class="mpv-cell mpv-video"><video${videoAttrs(_momentComposer.video, _momentComposer.vposter)} controls muted playsinline preload="metadata"></video><button type="button" class="mpv-x" data-rm-v="1" aria-label="移除这段视频">×</button></span>`;
 box.innerHTML = cell;
 box.hidden = false;
 return;
@@ -1335,7 +1362,7 @@ function buildMomentStickerGrid() {
 const grid = $('#momentStickerGrid');
 if (!grid) return;
 const token = ++_mmGridToken;
-_mmGridSrcs = _mmStkPool().flatMap(g => g.items).map(it => it.src).filter(Boolean);
+_mmGridSrcs = _mmStkUniq(_mmStkPool().flatMap(g => g.items)).map(it => it.src).filter(Boolean);
 if (!_mmGridSrcs.length) {
 grid.innerHTML = '<span class="empty">还没有表情包，先到字卡库导入</span>';
 return;
@@ -1380,9 +1407,10 @@ if (chips) { chips.innerHTML = ''; chips.hidden = true; }
 body.innerHTML = '<span class="mm-stk-empty">还没有能贴的东西——先到字卡库的「表情包」或「图片」里存几张，或在表情包抽屉里建自己的一组</span>';
 return;
 }
-const total = pool.reduce((n, g) => n + g.items.length, 0);
+const allItems = _mmStkUniq(pool.flatMap(g => g.items));
+const total = allItems.length;
 const rows = pool.filter(g => !_mmStkCur || g.n === _mmStkCur);
-_mmStkItems = rows.flatMap(g => g.items);
+_mmStkItems = _mmStkCur ? rows.flatMap(g => g.items) : allItems;
 if (chips) {
 chips.hidden = pool.length < 2;
 chips.innerHTML = [{ n: '', t: '全部 ' + total }]
