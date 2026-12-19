@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.8.9.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.8.9.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.8.9.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.8.9.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.8.9.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.8.9.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.8.9.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.8.9.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.8.9.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.8.9.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.8.9.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.8.9.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.8.9.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.8.9.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.8.9.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.8.9.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.8.9.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.8.9.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.8.9.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.8.9.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.8.9.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.8.9.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.8.9.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.8.9.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.8.9.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.9.0.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.9.0.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.9.0.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.9.0.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.9.0.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.9.0.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.9.0.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.9.0.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.9.0.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.9.0.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.9.0.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.9.0.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.9.0.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.9.0.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.9.0.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.9.0.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.9.0.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.9.0.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.9.0.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.9.0.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.9.0.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.9.0.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.9.0.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.9.0.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.9.0.update.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -30367,7 +30367,7 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: '聊天页右上 ⋯', ico: '<path d="M4 7h16M4 12h16M4 17h16"/><circle cx="9" cy="7" r="2.2" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="2.2" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="2.2" fill="currentColor" stroke="none"/>', name: 'TA 的设置', desc: '一位 TA 一整本：形象（切换 TA ∶ 单人模式 ∶ 称呼）∶ 回话（快慢与条数 ∶ 已读不回 ∶ 话没挤过来 ∶ 抽牌）∶ 主动（主动找你 ∶ 收藏回响概率）∶ 外观（气泡、背景、两栏、引用框、单人框）∶ 声音（音色、四种提示音、MiniMax）∶ 通话（共用 ∶ 语音 ∶ 视频 ∶ 通话美化）∶ 记录（聊天记录导出导入清空）∶ 我的（回车发送、批量发送、发语音、发视频、合并气泡、允许删除）。入口＝聊天页名字/头像那一块，或「更多」那一列', nav: 'mate' },
 { where: '底部导航 → 更多 → 设置', ico: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>', name: '设置', desc: '四格：通知 · 音效 · AI · 功能（外观与数据已各自独立成页）', nav: 'settings', more: { o: 20, d: '通知 · 音效 · AI · 功能', i: '<line x1="3" y1="6" x2="5.5" y2="6"/><line x1="10.5" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="12.5" y2="12"/><line x1="17.5" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="7.5" y2="18"/><line x1="12.5" y1="18" x2="21" y2="18"/><circle cx="8" cy="6" r="2.5"/><circle cx="15" cy="12" r="2.5"/><circle cx="10" cy="18" r="2.5"/>' } },
 { where: '更多 → 功能管理', ico: '<rect x="3" y="4" width="8" height="7" rx="1.5"/><rect x="13" y="4" width="8" height="7" rx="1.5"/><rect x="3" y="13" width="8" height="7" rx="1.5"/><rect x="13" y="13" width="8" height="7" rx="1.5"/><path d="M6.2 7.5l1.2 1.2 2-2.2" opacity=".65"/>', name: '功能管理', desc: '一页看全所有能收起的功能：不用的收起来——入口从「更多」、底栏和功能大全里一起消失，独享的那一片代码也不再下载；想用时点「装回来」原样还在。聊天记录、字卡、信件这些数据一分不动。核心几页（会话 · 字卡库 · 聊天 · 设置 · 更新公告 · 反馈 …）不在这张单子里，收不起来——收掉就再没地方把它们放回来了', nav: 'feat', more: { o: 38, tool: true, d: '收起不用 · 数据不动' } },
-{ where: '更多 → 更新公告', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/>', name: '更新公告', desc: '每一版的更新与说明；2026-12-16 版式重排：卡头收成一行（日期／年份／字数／版号）＋衬线标题＋kicker，最新一条展开在最上面、其余折起；「怎么更新到最新版」收成一条折叠行（6 条，点开看）；开屏公告弹层与这里同一套卡面（六节可各自折叠、页首目录与节头合一）。想确认手上这版是不是最新：看开屏公告那一行「线上已有新版」或去使用大全 → 检测', nav: 'update', more: { o: 17, tool: true, d: '每版更新 · 最新置顶' } },
+{ where: '更多 → 更新公告', ico: '<path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h6M9 16h6"/>', name: '更新公告', desc: '每一版的更新与说明；2026-12-19 页顶新增版本与更新卡：显示当前版号与更新状态，可点「检查更新」比对线上版号，发现新版出现「立即更新」，也可点「强制拉取」忽略缓存重新下载最新版；下载期间开屏「确认进入」暂时锁住、拉齐自动重开（下不下去可看进度条与再试一次）。卡片版式照 12-16 收拢：卡头一行（日期／年份／字数／版号）＋衬线标题＋kicker，最新一条展开在最上面；「怎么更新到最新版」是一条折叠说明；开屏公告弹层与这里同一套卡面', nav: 'update', more: { o: 17, tool: true, d: '每版更新 · 最新置顶' } },
 { where: '使用大全 → 新手引导', ico: '<path d="M5 21V4"/><path d="M5 4h12l-2.5 4L17 12H5"/>', name: '新手引导', desc: '第一次怎么开始：添加联系人 ∶ 字卡库加字卡 ∶ 回复节奏怎么调 ∶ 聊天三处长按各开什么；「已读不回」按 TA 此刻在做什么浮动的那张表也在这一页', nav: 'onboard', more: { o: 21, d: '第一次怎么开始 · 三步' }, moreHide: true },
 { where: '更多 → 回复节奏说明', ico: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/><path d="M7.5 4.5l1.2 2M16.5 4.5l-1.2 2"/>', name: '回复节奏说明', desc: '把「TA 多久回、回几条」那套概率讲清楚的一页：每一轮回复前先掷两枚骰子——一枚「话没挤过来」∶ 一枚「已读不回」，哪一枚中了这一轮就不发正文，两枚都没中才回你；条数与间隔按你填的那几格现算，TA 此刻在做什么还会把「已读不回」往上抬（睡着 ×3）。页上的数字按这一本现算，不是抄来的；三处（这一册 ∶ 新手引导 ∶ TA 的设置）都指到同一页', nav: 'replyhelp' },
 { where: '更多 → 反馈', ico: '<path d="M4.5 5h15v10.5H9.5L4.5 19z"/><path d="M8 9h8M8 12.5h5"/>', name: '反馈', desc: '用不了 · 显示不对 · 其他：怎么报修、要带上什么，一页说清；机型与版本点一下就复制走。这一页只收报修，不收功能建议（作者不接受许愿）', nav: 'feedback', more: { o: 18, d: '用不了 · 显示不对 · 其他' }, moreHide: true },
@@ -41568,6 +41568,17 @@ applyAppearance();
 renderApSettings();
 await flushSave();
 };
+const _fontResetBtn = $('#fontResetSystem');
+if (_fontResetBtn) _fontResetBtn.onclick = async () => {
+const s = _apSh();
+s.fontFamily = 'system';
+s.customFontCss = ''; s.customFontName = '';
+s.customGlobalFontCss = ''; s.customGlobalFontName = '';
+applyAppearance();
+renderApSettings();
+await flushSave();
+if (typeof showToast === 'function') showToast('已恢复系统默认字体');
+};
 async function _apCssClick(e) {
 const t = e.target && e.target.closest
 ? e.target.closest('#customBubbleCssRemove,#customBubbleCssApply,#customBubbleCssClear,#customBubbleCssUpload')
@@ -41876,6 +41887,13 @@ _echoUiFontScale();
 echoApSets();
 const fs = $('#customFontStatus');
 if (fs) fs.textContent = a.customFontName || '未加载';
+const fss = $('#fontSysState');
+if (fss) {
+const _ff = String(a.fontFamily || 'system');
+const _hasCustom = !!(a.customFontCss || a.customGlobalFontCss);
+fss.textContent = _hasCustom ? '当前：已使用自定义字体（下面可一键恢复系统）'
+: (_ff === 'serif' ? '当前：旧档「衬线」字族（可恢复系统）' : (_ff === 'round' ? '当前：旧档「圆体」字族（可恢复系统）' : '当前：系统默认字体'));
+}
 const fsum = $('#sumFont');
 if (fsum) {
 const bits = [];
@@ -48669,7 +48687,7 @@ const btn = $('#ageGateEnter');
 const hint = $('#ageGateHint');
 g.classList.add('readok');
 if (check) check.disabled = false;
-if (btn && check && check.checked) btn.disabled = false;
+if (btn && check && check.checked && !window.__updBlocking) btn.disabled = false;
 if (hint) hint.textContent = AGE_HINT_OK;
 }
 function _gateRevealDesktop() {
@@ -48738,7 +48756,7 @@ passBtn.addEventListener('click', () => { _passGateSubmit(); });
 }
 if (sc) sc.addEventListener('scroll', _ageGateUpdate, { passive: true });
 window.addEventListener('resize', _ageGateUpdate);
-check.addEventListener('change', () => { btn.disabled = !check.checked; });
+check.addEventListener('change', () => { btn.disabled = !check.checked || !!window.__updBlocking; });
 const reveal = () => {
 _ageGateEntered = true;
 g.classList.add('gone');
@@ -48759,12 +48777,23 @@ return;
 _qGo(true);
 };
 const go = () => {
+if (window.__updBlocking) {
+if (typeof showToast === 'function') showToast('正在下载新版，请稍候 · 拉完会自动重开', 3000);
+return;
+}
 if (_passGateOk()) { reveal(); return; }
 _passGateOkAsync().then((ok) => {
 if (ok) reveal(); else _passGateShow(reveal);
 }, () => _passGateShow(reveal));
 };
-btn.addEventListener('click', () => { if (!check.checked) return; go(); });
+btn.addEventListener('click', () => {
+if (!check.checked) return;
+if (window.__updBlocking) {
+if (typeof showToast === 'function') showToast('正在下载新版，请稍候 · 拉完会自动重开', 3000);
+return;
+}
+go();
+});
 const fold = $('#ageGateFold');
 if (fold) {
 fold.hidden = false;
@@ -51664,8 +51693,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v34.8.9';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.8.9' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v34.9.0';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.9.0' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -53151,6 +53180,21 @@ hasCanvas: !!cv, zIndex: cv ? cv.style.zIndex : '', raf: !!raf };
 } catch (e) {}
 })();
 (function () {
+if (/^https?:$/.test(location.protocol)) return;
+const pc = document.getElementById('updVerCur'), ps = document.getElementById('updVerState');
+const pb1 = document.getElementById('updCheckBtn'), pb2 = document.getElementById('updPullBtn');
+if (pc) pc.textContent = window.APP_VER || '';
+if (ps) ps.textContent = '本地文件打开 · 刷新页面就是最新';
+if (pb1) pb1.disabled = true;
+if (pb2) pb2.disabled = true;
+})();
+(function () {
+const pageCur = document.getElementById('updVerCur');
+const pageState = document.getElementById('updVerState');
+const pageCheckBtn = document.getElementById('updCheckBtn');
+const pagePullBtn = document.getElementById('updPullBtn');
+const pageApplyBtn = document.getElementById('updApplyBtn');
+const pageCard = document.getElementById('updVerCard');
 if (!/^https?:$/.test(location.protocol)) return;
 const wrap = document.getElementById('ageGateUpd'), btn = document.getElementById('ageGateUpdate');
 if (!wrap || !btn) return;
@@ -53325,6 +53369,49 @@ function _upgpSame(ver) {
 _upgpShow('same', { title: '已是最新版', ver: ver || '', pct: 100, sub: '线上就是这一版', autoHide: 2200 });
 }
 const num = v => { const m = /^v?(\d+)\.(\d+)\.(\d+)$/.exec(String(v || '')); return m ? (+m[1]) * 10000 + (+m[2]) * 100 + (+m[3]) : 0; };
+let pageChecking = false, pageFoundNew = false;
+function pagePaint(st, text) {
+if (pageCur) pageCur.textContent = window.APP_VER || '';
+if (pageState) pageState.textContent = text || '';
+if (pageApplyBtn) pageApplyBtn.hidden = !pageFoundNew;
+const busy = pageChecking || downloading;
+if (pageCheckBtn) { pageCheckBtn.disabled = busy; pageCheckBtn.textContent = pageChecking ? '检查中…' : '检查更新'; }
+if (pagePullBtn) { pagePullBtn.disabled = busy; pagePullBtn.textContent = (downloading && !pageChecking) ? '正在拉取…' : '强制拉取'; }
+}
+function updPageCheck(manual) {
+if (pageChecking || downloading) return;
+pageChecking = true;
+pageFoundNew = false;
+pagePaint('check', '正在检查线上版本…');
+fetchVer().then(function (d) {
+pageChecking = false;
+const rnum = num(d && d.ver), mnum = num(window.APP_VER);
+if (!d || !d.ver || !rnum || !mnum) {
+pageFoundNew = false;
+pagePaint('fail', '网络不稳，没拉到线上版号；可点「强制拉取」绕过缓存');
+if (manual && typeof showToast === 'function') showToast('网络不稳，没拉到版号；可点「强制拉取」绕过缓存');
+return;
+}
+lastOnline = String(d.ver || '');
+if (rnum <= mnum) {
+pageFoundNew = false;
+pagePaint('same', '已是最新版（线上也是 ' + window.APP_VER + '）');
+if (manual && typeof showToast === 'function') showToast('已是最新版本 ' + window.APP_VER);
+return;
+}
+pageFoundNew = true;
+pagePaint('new', '发现新版本 ' + d.ver + '（当前 ' + window.APP_VER + '）· 点「立即更新」');
+if (manual && typeof showToast === 'function') showToast('发现新版本 ' + d.ver + '，可以立即更新');
+}).catch(function () {
+pageChecking = false;
+pageFoundNew = false;
+pagePaint('fail', '网络不稳，没拉到线上版号；可点「强制拉取」绕过缓存');
+});
+}
+window.updPageOpen = function () {
+if (!pageCard) return;
+updPageCheck(false);
+};
 let _waitMem = null;
 function _waitOne(raw) {
 try {
@@ -53398,8 +53485,32 @@ if (document.documentElement.classList.contains('gate-early')) return true;
 return gateUp();
 } catch (e) { return false; }
 }
+function setSplashBlock(on) {
+window.__updBlocking = !!on;
+const eb = document.getElementById('ageGateEnter');
+if (eb) {
+if (on) {
+if (!eb.dataset.updBlock) {
+eb.dataset.updBlock = '1';
+eb.dataset.updLabel = eb.textContent || '确认进入';
+}
+eb.disabled = true;
+eb.textContent = '正在下载新版…';
+} else if (eb.dataset.updBlock) {
+delete eb.dataset.updBlock;
+eb.textContent = eb.dataset.updLabel || '确认进入';
+delete eb.dataset.updLabel;
+const ck = document.getElementById('ageGateCheck');
+const g = document.getElementById('ageGate');
+eb.disabled = !(ck && ck.checked && g && g.classList.contains('readok'));
+}
+}
+const fold = document.getElementById('ageGateFold');
+if (fold) fold.disabled = !!on;
+}
 function autoSwap(want) {
 writeWait(want, failedReloads);
+if (atSplash()) setSplashBlock(true);
 showRow('线上已有新版 ' + want + ' · 正在自动换到新版…');
 doRefresh(true);
 }
@@ -53440,33 +53551,56 @@ if (typeof showToast === 'function') showToast('通话中先不换版，挂断�
 if (cb) cb('call');
 return;
 }
+const _splashBlock = atSplash();
+if (_splashBlock) setSplashBlock(true);
 upgpMuted = false;
 _upgpChecking();
 const _retry = function () { doRefresh(false); };
 fetchVer().then(function (d) {
 const remote = num(d && d.ver);
 if (!remote) {
+if (_splashBlock) setSplashBlock(false);
 setState('fail');
 _upgpFail('问不到线上那一版 · 连上网后点「再试一次」', _retry);
 if (cb) cb('fail'); return;
 }
-if (remote <= num(window.APP_VER)) { lastOnline = String(d.ver || ''); setState('same'); _upgpSame(lastOnline); if (cb) cb('same', lastOnline); return; }
+if (remote <= num(window.APP_VER)) { if (_splashBlock) setSplashBlock(false); lastOnline = String(d.ver || ''); setState('same'); _upgpSame(lastOnline); if (cb) cb('same', lastOnline); return; }
 lastOnline = String(d.ver || '');
 writeWait(d.ver, failedReloads);
 runPrefetch(auto, cb);
 }).catch(function () {
+if (_splashBlock) setSplashBlock(false);
 setState('fail');
 _upgpFail('问不到线上那一版 · 连上网后点「再试一次」', _retry);
 if (cb) cb('fail');
 });
 }
-function runPrefetch(auto, cb) {
+function forcePull(cb) {
+if (downloading) { if (cb) cb('busy'); return; }
+if (typeof callLiveOn === 'function' && callLiveOn()) {
+setState('call');
+_upgpShow('fail', { title: '先不换版', sub: '正在通话 · 挂断后再点强制拉取', autoHide: 4000 });
+if (typeof showToast === 'function') showToast('通话中先不换版，挂断后再点');
+if (cb) cb('call');
+return;
+}
+upgpMuted = false;
+_upgpChecking();
+lastOnline = '';
+failedReloads = Math.max(1, failedReloads);
+writeWait('force', failedReloads);
+if (atSplash()) setSplashBlock(true);
+runPrefetch(false, cb, true);
+}
+function runPrefetch(auto, cb, force) {
 let swc = null;
 try { swc = navigator.serviceWorker && navigator.serviceWorker.controller; } catch (e) {}
-if (!swc) { setState('swap'); _upgpDownloading(); if (cb) cb('start', lastOnline); goReload(); return; }
+if (!swc) { setState('swap'); _upgpDownloading(); if (cb) cb('start', lastOnline); if (atSplash()) setSplashBlock(false); goReload(); return; }
 downloading = true;
+if (atSplash()) setSplashBlock(true);
 lastProg = null;
 try { window.__updProg = null; } catch (e) {}
+const _retryPrefetch = function () { if (force) forcePull(); else doRefresh(false); };
 const _vp = lastOnline ? lastOnline + ' · ' : '';
 showRow(auto ? '正在自动换到新版… ' + _vp + '（弱网约一两分钟，别退出）' : '正在下载新版… ' + _vp + '（弱网约一两分钟，别连点）');
 setState('swap');
@@ -53500,9 +53634,10 @@ _updRecord(d);
 const names = Array.isArray(d.failedNames) ? d.failedNames.slice(0, 2) : [];
 const tn = (lastProg.total ? '（已下载 ' + lastProg.okN + '/' + lastProg.total + ' 件）' : '');
 const nt = names.length ? ' · 卡在 ' + names.join('、') : '';
+if (atSplash()) setSplashBlock(false);
 showRow('新版没下完' + tn + ' · 点按再试，或换流量再试');
 setState('slow');
-_upgpFail('新版没下完' + tn + nt + ' · 换个网络再点「再试一次」', function () { doRefresh(false); });
+_upgpFail('新版没下完' + tn + nt + ' · 换个网络再点「再试一次」', _retryPrefetch);
 if (typeof showToast === 'function') showToast('新版没下完' + tn + '：网络慢，等一下再按一次', 7000);
 if (cb) cb('slow', lastOnline);
 return;
@@ -53510,10 +53645,11 @@ return;
 _updRecord(d);
 lastProg = null;
 try { window.__updProg = null; } catch (e) {}
+if (atSplash()) setSplashBlock(false);
 _upgpDone();
 goReload();
 };
-const send = function () { try { swc.postMessage({ type: 'UPD_PREFETCH' }); } catch (e) {} };
+const send = function () { try { swc.postMessage({ type: 'UPD_PREFETCH', force: !!force }); } catch (e) {} };
 const ping = setInterval(function () {
 if (doneSeen) { clearInterval(ping); return; }
 send();
@@ -53526,9 +53662,10 @@ downloading = false;
 cleanup();
 try { window.__updProg = null; } catch (e) {}
 _updRecord({ ok: false, okN: lastProg ? lastProg.okN : 0, total: lastProg ? lastProg.total : 0, failed: lastProg ? lastProg.failed : 0, bytes: lastProg ? lastProg.bytes : 0, totalBytes: lastProg ? lastProg.totalBytes : 0 }, { timeout: true });
+if (atSplash()) setSplashBlock(false);
 showRow('下载没完成（网络慢）· 点按再试，或换流量再试');
 setState('slow');
-_upgpFail('下载没完成（网络慢）· 点「再试一次」或换个网络', function () { doRefresh(false); });
+_upgpFail('下载没完成（网络慢）· 点「再试一次」或换个网络', _retryPrefetch);
 if (cb) cb('slow', lastOnline);
 }, 150000);
 }
@@ -53574,6 +53711,37 @@ showRow('网络不稳，暂时没法确认版本 · 连上网后再点一次刷�
 window.__updChecked = true;
 });
 }
+if (pageCheckBtn) pageCheckBtn.addEventListener('click', function () { updPageCheck(true); });
+if (pageApplyBtn) pageApplyBtn.addEventListener('click', function () {
+if (downloading || pageChecking) return;
+pageChecking = true;
+pageFoundNew = false;
+pagePaint('dl', '正在检查并准备下载新版…');
+doRefresh(false, function (st) {
+pageChecking = false;
+if (st === 'same') pagePaint('same', '已是最新版（线上也是 ' + window.APP_VER + '）');
+else if (st === 'fail') { pageFoundNew = false; pagePaint('fail', '没拉到线上版号 · 连上网后再点「检查更新」'); }
+else if (st === 'call') { pageFoundNew = true; pagePaint('fail', '正在通话 · 挂断后再点更新'); }
+else if (st === 'slow') { pageFoundNew = true; pagePaint('fail', '新版没下完 · 换个网络再点「立即更新」或「强制拉取」'); }
+else if (st === 'busy') pagePaint('dl', '正在下载新版… 别连点');
+else if (st === 'start') pagePaint('dl', '正在下载新版… 下完会自动重开');
+});
+});
+if (pagePullBtn) pagePullBtn.addEventListener('click', function () {
+if (downloading || pageChecking) return;
+pageChecking = true;
+pageFoundNew = false;
+pagePaint('dl', '正在强制拉取最新版… 下完会自动重开');
+forcePull(function (st) {
+pageChecking = false;
+if (st === 'call') { pageFoundNew = true; pagePaint('fail', '正在通话 · 挂断后再点强制拉取'); }
+else if (st === 'slow') { pageFoundNew = true; pagePaint('fail', '新版没下完 · 换个网络再点「强制拉取」'); }
+else if (st === 'busy') pagePaint('dl', '正在下载新版… 别连点');
+else if (st === 'start') pagePaint('dl', '正在下载新版… 下完会自动重开');
+});
+});
+if (pageCur) pageCur.textContent = window.APP_VER || '';
+if (pageState && pageCard) pageState.textContent = '尚未检查';
 btn.onclick = function () { doRefresh(); };
 check(false);
 if (moreBtn) {

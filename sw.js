@@ -816,7 +816,9 @@ self.addEventListener('message', (e) => {
     }
     return;
   }
-  const run = { sources: [], prog: null };
+  // 2026-12-19：force＝更新公告页「强制拉取」——跳过「账本里已有就不重下」那道捷径，
+  // 导航与核心代码件一律带 cache:'reload' 从线上重拉（弱网/页面看着像旧的最后手段）。
+  const run = { sources: [], prog: null, force: !!data.force };
   _updAddSource(run, src);
   _updFlight = run;
   const base = new URL('./', self.registration.scope).href;
@@ -923,7 +925,7 @@ self.addEventListener('message', (e) => {
     // 导航那两发仍强制走网络（要看线上最新那一页）；核心合并件跳过前先验长度/收尾标记，防旧 SW 留下的残件。
     const runOne = async (u) => {
       const isNav = isNavUrl(u);
-      if (!isNav) {
+      if (!isNav && !run.force) {
         try {
           const hit = await code.match(canon(u));
           if (hit) {

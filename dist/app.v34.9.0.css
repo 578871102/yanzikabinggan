@@ -3082,6 +3082,20 @@ font: inherit; font-size: 13px;
 .upd-en{display:block;font-size:10.5px;letter-spacing:2.5px;color:var(--muted)}
 .upd-head h2{font-family:var(--font-display);font-size:24px;font-weight:800;letter-spacing:.04em;color:var(--ink);margin-top:4px;line-height:1.3}
 .upd-lead{font-size:11.5px;line-height:1.7;color:var(--muted);margin:7px 0 0}
+.updv-card{margin:0 0 12px;padding:12px 14px 12px;border:1px solid var(--hair);border-radius:var(--r-card);background:var(--glass-grad)}
+.updv-row{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 8px;min-width:0}
+.updv-k{font-size:11px;color:var(--muted);letter-spacing:.02em;white-space:nowrap}
+.updv-v{font-size:15px;font-weight:800;letter-spacing:-.2px;color:var(--ink);font-variant-numeric:tabular-nums;line-height:1.25}
+.updv-st{flex:1 1 100%;min-width:0;font-size:11px;line-height:1.6;color:var(--muted);word-break:break-word}
+.updv-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+.updv-btn{min-height:36px;padding:0 14px;border-radius:var(--r-m);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:transparent;color:var(--ink);font-family:inherit;font-size:12.5px;font-weight:600;letter-spacing:.2px;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s,background .15s}
+.updv-btn:active{background:var(--press)}
+.updv-btn:disabled{opacity:.45;cursor:default}
+.updv-btn[hidden]{display:none}
+.updv-btn-solid{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.updv-btn-solid:active{opacity:.82;background:var(--ink)}
+.updv-hint{margin:9px 0 0;font-size:10.5px;line-height:1.65;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.updv-btn{transition:none}}
 .upd-how{margin:0 0 12px;border:1px solid var(--hair);border-radius:var(--r-card);background:var(--glass-grad);overflow:hidden}
 .upd-how-hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;font-size:12.5px;font-weight:700;letter-spacing:.02em;color:var(--ink);cursor:pointer;list-style:none;-webkit-tap-highlight-color:transparent}
 .upd-how-hd::-webkit-details-marker{display:none}
@@ -3621,7 +3635,7 @@ color-scheme:only light;
 --e2:0 8px 20px rgba(var(--shadow-rgb),.07);
 --e3:0 24px 56px rgba(var(--shadow-rgb),.14);
 --dur-press:120ms; --dur-release:280ms;
---font-display:"Yan Serif",Georgia,"Songti SC","SimSun",serif;
+--font-display:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 --font-ui:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
 --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
 --danger-ink:#c8443c;
@@ -4307,7 +4321,8 @@ body[data-ap-desk=on] .app-shell::before{background-image:linear-gradient(rgba(v
 }
 body[data-ap-fontfamily=serif]{--font-ui:Georgia,"Times New Roman","Songti SC","SimSun",serif}
 body[data-ap-fontfamily=round]{--font-ui:-apple-system,"PingFang SC","Hiragino Maru Gothic ProN","Yuanti SC","Microsoft YaHei UI",sans-serif}
-body[data-ap-fontfamily=custom]{--font-display:'ordinal-custom',"Yan Serif",Georgia,"Songti SC","SimSun",serif;--serif:'ordinal-custom',Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif}
+body{--font-display:var(--font-ui)}
+body[data-ap-fontfamily=custom]{--font-display:'ordinal-custom',-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;--serif:'ordinal-custom',Georgia,"Times New Roman","Songti SC","Noto Serif SC","Source Han Serif SC","SimSun",serif}
 body[data-ap-chatfont=serif] .chat-area .bubble,body[data-ap-chatfont=serif] .ap-preview .ap-prev-bub{font-family:Georgia,"Times New Roman","Songti SC","SimSun",serif}
 body[data-ap-chatfont=round] .chat-area .bubble,body[data-ap-chatfont=round] .ap-preview .ap-prev-bub{font-family:-apple-system,"PingFang SC","Hiragino Maru Gothic ProN","Yuanti SC","Microsoft YaHei UI",sans-serif}
 body[data-ap-chatfont=system] .chat-area .bubble,body[data-ap-chatfont=system] .ap-preview .ap-prev-bub{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif}
@@ -5769,6 +5784,7 @@ transition:opacity .15s}
 .ag-update{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:10px 12px;border-radius:var(--r-card);border:1px solid color-mix(in srgb,var(--ink) 22%,transparent);background:transparent;color:var(--ink);font-size:12.5px;line-height:1.5;letter-spacing:.2px;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .15s}
 .ag-update:active{opacity:.6}
 .ag-upd-note{font-size:11px;line-height:1.6;color:var(--muted);margin-top:7px}
+.ag-fold:disabled{opacity:.45;pointer-events:none}
 .ag-warn{display:flex;gap:10px;padding:13px 13px 12px;border-radius:var(--r-card);background:color-mix(in srgb,var(--red) 6%,transparent);margin:10px 0 4px}
 .ag-warn>svg{flex:none;width:15px;height:15px;margin-top:2px;stroke:var(--red);stroke-width:1.9;fill:none;stroke-linecap:round;stroke-linejoin:round}
 .ag-warn-t{font-size:14px;font-weight:600;color:var(--red);letter-spacing:.2px;margin-bottom:5px;line-height:1.45}

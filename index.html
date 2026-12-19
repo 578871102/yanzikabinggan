@@ -134,8 +134,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v34.8.9.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v34.8.9.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v34.9.0.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v34.9.0.js" fetchpriority="high"></script>
 
    
   <script>
@@ -402,7 +402,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v34.8.9.css','dist/app.v34.8.9.js'];
+      var BOOT_FILES = ['dist/app.v34.9.0.css','dist/app.v34.9.0.js'];
 
 
 
@@ -4976,14 +4976,28 @@
       <h2>更新公告</h2>
       <p class="upd-lead">最新一条展开在最上面；之前发过的折在下面，点一下再展开。标了「首次使用必读」的那条，没读完之前不收折。</p>
     </div>
+     
+    <div class="updv-card" id="updVerCard">
+      <div class="updv-row">
+        <span class="updv-k">当前版本</span>
+        <b class="updv-v" id="updVerCur">v—</b>
+        <span class="updv-st" id="updVerState">尚未检查</span>
+      </div>
+      <div class="updv-acts">
+        <button type="button" class="updv-btn" id="updCheckBtn">检查更新</button>
+        <button type="button" class="updv-btn" id="updPullBtn">强制拉取</button>
+        <button type="button" class="updv-btn updv-btn-solid" id="updApplyBtn" hidden>立即更新</button>
+      </div>
+      <p class="updv-hint">网络不稳、或页面看着还像旧的：点「强制拉取」，忽略缓存重新下载最新版。</p>
+    </div>
     <details class="upd-how" id="updHow">
       <summary class="upd-how-hd"><span>怎么更新到最新版</span><small>6 条</small></summary>
       <ol class="upd-ol">
         <li><b>平时不用手动查版本</b>：只要刷新一次页面（浏览器里的刷新键，或下拉刷新），网站就会自动换成线上最新版；新版下完后页面会自己重开，重开就是新版。</li>
-        <li><b>站内有两处会提示</b>：打开时开屏的那一行、以及「更多」页版号下面那一行，都会写明「线上已有新版」还是「线上也是这一版」，点一下就拉新版。</li>
-        <li><b>弱网要多等一会儿</b>：新版是一整包（页面加代码，约 3MB）。网络慢时下载大概要一两分钟，最差可能几分钟——这期间别退出、别连着点，它下完会自动重开。</li>
-        <li><b>刷完还是旧版</b>：多半是这一趟没下完。再点一次；仍不行就彻底关掉浏览器再重开一次，或换更快的网络（比如手机流量）再试。</li>
-        <li><b>想确认是不是最新</b>：到「更多」页点一下版号下面那一行，它若说「线上也是这一版」，就已经是最新版了。</li>
+        <li><b>站内会提示也有手动入口</b>：打开时开屏的那一行会写「线上已有新版」还是「线上也是这一版」；进了应用可到这一页顶部的版本卡点「检查更新」，发现新版再点「立即更新」。</li>
+        <li><b>弱网要多等一会儿</b>：新版是一整包（页面加代码，约 3MB）。网络慢时下载大概要一两分钟，最差可能几分钟——这期间别退出、别连着点，它下完会自动重开；开屏下载期间「确认进入」会暂时锁住，拉齐才放行。</li>
+        <li><b>刷完还是旧版</b>：多半是这一趟没下完。再点一次「立即更新」或直接点「强制拉取」；仍不行就彻底关掉浏览器再重开一次，或换更快的网络（比如手机流量）再试。</li>
+        <li><b>想确认是不是最新</b>：到这一页顶部点「检查更新」，它若说「已是最新版」，就已经是最新版了。</li>
         <li><b>从主屏图标进来的</b>：这种方式打开的不会自己刷新，旧版会一直留着。从最近任务里把应用划掉，再从主屏点开；开屏那一行若说有新版，点它一下，等下完自动重开。划一次不行就再划一次。</li>
       </ol>
     </details>
@@ -7575,6 +7589,12 @@
         <div class="ac-fc-samp">设置卡、字卡库也是这一副字 —— ABCdefg 0123456789 · 2026年11月1日</div>
       </div>
       <p class="data-note">这块就是页面上真渲染着的文字：点「应用字体 CSS」、上传或移除字体文件、点「清空」，这里当场变——与全站看到的是同一份效果。没设置过＝显示系统默认字。</p>
+    </div>
+
+    <div class="setting-card">
+      <div class="setting-subhead">系统字体</div>
+      <div class="ap-frow"><span class="ap-status" id="fontSysState">当前：系统默认字体</span><button type="button" class="ap-btn" id="fontResetSystem">恢复系统默认字体</button></div>
+      <p class="data-note">一键清掉上传的字体文件、字体 CSS 与旧的全站字族设置，页面回到手机系统字体。只改全站字体，不动聊天记录、字卡与其它外观。</p>
     </div>
 
     <div class="setting-card">
