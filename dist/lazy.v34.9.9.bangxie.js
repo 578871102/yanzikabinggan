@@ -3200,9 +3200,16 @@ cat: d.cat, scope: d.scope,
 ctxN: d.ctx ? BX_CTX_N : 0, prev: d.cards.slice(), fix: d.lastFix, onDelta
 }, btOpts));
 if (!r.cards.length) throw new Error('这次没写出来（模型返回空）');
+let _rTypes = r.cards.map(() => '');
+if (btOpts && btOpts.types && btOpts.types.length) {
+const _rTmp = [];
+const _plan = _bxTypePlan(btOpts.types, btOpts.each, btOpts.total);
+_plan.forEach(p => { for (let i = 0; i < p.k; i++) _rTmp.push(p.name); });
+_rTypes = r.cards.map((c, i) => _rTmp[i] || '');
+}
 if (_bxDesk !== d || d.cid !== myCid) {
-_bxHistAdd({ cid: myCid, req: useReq, group: r.group, cards: r.cards.slice(), cat: d.cat, scope: d.scope });
-const st = await _bxDeskAutoStore(myCid, r.cards, myAutoGroup, r.group, d, null);
+_bxHistAdd({ cid: myCid, req: useReq, group: r.group, cards: r.cards.slice(), types: _rTypes.slice(), cat: d.cat, scope: d.scope });
+const st = await _bxDeskAutoStore(myCid, r.cards, myAutoGroup, r.group, d, _rTypes);
 try {
 showToast(st && st.added
 ? ('这一批写好了 ' + r.cards.length + ' 张，已自动存进「' + st.group + '」')
@@ -3214,14 +3221,7 @@ _bxCmpAutoPrev(d);
 d.cards = r.cards;
 d.sel = r.cards.map(() => true);
 d.sat = [];
-d.cardTypes = [];
-if (btOpts && btOpts.types && btOpts.types.length) {
-const _plan = _bxTypePlan(btOpts.types, btOpts.each, btOpts.total);
-_plan.forEach(p => { for (let i = 0; i < p.k; i++) d.cardTypes.push(p.name); });
-d.cardTypes = d.cards.map((c, i) => d.cardTypes[i] || '');
-} else {
-d.cardTypes = d.cards.map(() => '');
-}
+d.cardTypes = _rTypes.slice();
 d.group = r.group;
 d.lastFix = '';
 _bxFails = 0;
@@ -3408,10 +3408,13 @@ function _bxCmpHas(d, key) { return !!(d && (d.cmp || []).some(v => v.key === ke
 function _bxCmpLibSet(cid, cat, scope) {
 const set = {};
 try {
-_bxGroupsOf(cid, cat, scope).forEach(g => (g.cards || []).forEach(c => {
-const t = String((typeof cardText === 'function') ? cardText(c) : '').replace(/\s+/g, ' ').trim();
+const cats = [cat || '帮写字卡'];
+const evCat = _bxEvCat();
+if (cats.indexOf(evCat) < 0) cats.push(evCat);
+cats.forEach(c => _bxGroupsOf(cid, c, scope).forEach(g => (g.cards || []).forEach(card => {
+const t = String((typeof cardText === 'function') ? cardText(card) : '').replace(/\s+/g, ' ').trim();
 if (t) set[t] = 1;
-}));
+})));
 } catch (e) {}
 return set;
 }
@@ -3677,11 +3680,10 @@ d.group = x.group || '';
 d.cards = (x.cards || []).slice();
 d.sel = d.cards.map(() => true);
 d.sat = (x.sat || []).slice();
-const evNames = _bxEvTypeNames();
-const xEv = x.cat === _bxEvCat() || !!(Array.isArray(x.types) && x.types.some(t => t && evNames.indexOf(t) >= 0));
-d.cat = xEv ? _bxEvCat() : ((x.cat === '帮写字卡' || !x.cat) ? '帮写字卡' : d.cat);
-if (xEv) d.scope = x.scope || d.scope || 'own';
-d.cardTypes = d.cards.map((c, i) => (x.types && x.types[i]) ? String(x.types[i]) : (xEv && !Array.isArray(x.types) ? _bxEvTypeNames()[0] : ''));
+const xEvCat = x.cat === _bxEvCat();
+d.cat = xEvCat ? _bxEvCat() : ((x.cat === '帮写字卡' || !x.cat) ? '帮写字卡' : d.cat);
+if (xEvCat) d.scope = x.scope || d.scope || 'own';
+d.cardTypes = d.cards.map((c, i) => (x.types && x.types[i]) ? String(x.types[i]) : (xEvCat && !Array.isArray(x.types) ? _bxEvTypeNames()[0] : ''));
 d.histAt = x.at || 0;
 d.lastFix = '';
 _bxDeskPaint(true);

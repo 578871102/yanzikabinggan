@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.9.6.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.9.6.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.9.6.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.9.6.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.9.6.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.9.6.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.9.6.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.9.6.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.9.6.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.9.6.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.9.6.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.9.6.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.9.6.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.9.6.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.9.6.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.9.6.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.9.6.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.9.6.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.9.6.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.9.6.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.9.6.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.9.6.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.9.6.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.9.6.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.9.6.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.9.9.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.9.9.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.9.9.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.9.9.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.9.9.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.9.9.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.9.9.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.9.9.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.9.9.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.9.9.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.9.9.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.9.9.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.9.9.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.9.9.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.9.9.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.9.9.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.9.9.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.9.9.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.9.9.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.9.9.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.9.9.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.9.9.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.9.9.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.9.9.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.9.9.update.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -17059,7 +17059,7 @@ const _rgScrollHost = root.closest ? root.closest('.view') : null;
 const _rgScrollCtxNow = [rootSel || '#groupList', subSel || '#cardsSub', !!presetOnly, presetOnly ? currentSysCardsTab : currentCardsTab,
 (typeof currentCardsScope !== 'undefined' ? currentCardsScope : ''), (presetOnly ? sysCardSearch : groupSearch) || '',
 (typeof currentCardsWho !== 'undefined' ? currentCardsWho : ''), (typeof _cardsWhoOpen !== 'undefined' && _cardsWhoOpen ? 1 : 0),
-(typeof cardsSort !== 'undefined' ? cardsSort : ''), selectedGroupGi,
+(typeof cardsSort !== 'undefined' ? cardsSort : ''), (typeof currentEvRoom !== 'undefined' ? currentEvRoom : ''), selectedGroupGi,
 (typeof selectedGroupName !== 'undefined' ? selectedGroupName : '')].join('|');
 const _rgWasAt = _rgScrollHost ? Math.max(0, _rgScrollHost.scrollTop) : 0;
 const _rgKeepTop = (_rgRestoreTop > 0) ? _rgRestoreTop : ((_rgScrollCtxNow === _rgScrollCtx) ? _rgWasAt : 0);
@@ -23128,6 +23128,7 @@ return `<img src="${escapeHTML(s)}" data-si="${i}" data-skey="${escapeHTML(k)}" 
 }
 function _stGridFill(grid, cards, key, token, wantTop) {
 let i = 0;
+try { i = grid.querySelectorAll('img[data-si]').length || 0; } catch (e) { i = 0; }
 let settled = false;
 const root = grid.closest('.sticker-body') || grid.parentElement;
 const settle = () => {
@@ -23376,10 +23377,57 @@ return '<div class="stk-empty' + (o.slim ? ' slim' : '') + '">' + ico
 + '<p class="stk-empty-t">' + o.t + '</p>'
 + '<p class="stk-empty-h">' + o.h + '</p>' + go + '</div>';
 }
-function renderStickers() {
+const ST_PANE_CACHE_MAX = 8;
+const _stPaneCache = new Map();
+function _stPaneBox() {
+let box = document.getElementById('stickerPaneBox');
+if (!box) {
+box = document.createElement('div');
+box.id = 'stickerPaneBox'; box.setAttribute('aria-hidden', 'true');
+box.style.cssText = 'position:absolute;left:-99999px;top:0;width:300px;visibility:hidden;pointer-events:none;overflow:hidden';
+(document.getElementById('stickerDrawer') || document.body).appendChild(box);
+}
+return box;
+}
+function _stPaneClear() {
+_stPaneCache.forEach(v => { try { if (v && v.el && v.el.parentNode) v.el.parentNode.removeChild(v.el); } catch (e) {} });
+_stPaneCache.clear();
+}
+function _stPaneKey() {
+return [_scat, _stab, _sgCur[_stab] || '', _sBatch ? 'b' : '', _stImgMode(), _stTextDirectMode(), _stBigEmoji() ? '1' : '0', _stAutoClose() ? '1' : '0'].join('|');
+}
+function _stPaneSave(root, key) {
+if (!root || !key || !root.firstChild) return;
+if (!root.querySelector('.sticker-grid,.sticker-txt-grid')) return;
+let old = _stPaneCache.get(key);
+if (old && old.el && old.el.parentNode) old.el.parentNode.removeChild(old.el);
+const slot = document.createElement('div'); slot.className = 'st-pane-slot';
+_stPaneBox().appendChild(slot);
+while (root.firstChild) slot.appendChild(root.firstChild);
+_stPaneCache.set(key, { el: slot });
+while (_stPaneCache.size > ST_PANE_CACHE_MAX) {
+const k = _stPaneCache.keys().next().value;
+const v = _stPaneCache.get(k);
+if (v && v.el && v.el.parentNode) v.el.parentNode.removeChild(v.el);
+_stPaneCache.delete(k);
+}
+}
+function _stPaneRestore(root, key) {
+const c = _stPaneCache.get(key);
+if (!c || !c.el) return false;
+root.textContent = '';
+while (c.el.firstChild) root.appendChild(c.el.firstChild);
+if (c.el.parentNode) c.el.parentNode.removeChild(c.el);
+_stPaneCache.delete(key);
+return true;
+}
+function renderStickers(opt) {
 const root = $('#stickerBody');
 const tabs = document.querySelectorAll('#stickerTabs .sticker-tab');
 if (!root || !tabs.length) return;
+const keepPanes = !!(opt && opt.keepPanes);
+if (!keepPanes) _stPaneClear();
+else if (root.__stKey) _stPaneSave(root, root.__stKey);
 _stGridToken++;
 _stViewCards = [];
 tabs.forEach(b => b.classList.toggle('active', b.dataset.stickerTab === _stab));
@@ -23403,6 +23451,7 @@ if (!groups.some(g => g.key === _sgCur[_stab])) {
 const first = groups.find(g => !g.recent && g.cards.length) || groups.find(g => g.cards.length) || groups[0];
 _sgCur[_stab] = first ? first.key : '';
 }
+const paneKey = _stPaneKey();
 const unbound = _stab === 'partner' ? _stUnboundGroups(_stCatNames()) : [];
 const _uc = {};
 unbound.forEach(g => { const c = g.category || '表情包'; _uc[c] = (_uc[c] || 0) + 1; });
@@ -23447,6 +23496,18 @@ hdAuto.title = on ? '发送后自动关闭面板，点击切换为保持打开' 
 hdAuto.setAttribute('aria-label', hdAuto.title);
 }
 })();
+if (keepPanes && cur && cur.cards && cur.cards.length && _stPaneRestore(root, paneKey)) {
+root.__stKey = paneKey;
+if (cur.mineImg) {
+_stViewCards = cur.cards;
+const grid = root.querySelector('.sticker-grid');
+if (grid) _stGridFill(grid, cur.cards, cur.key, _stGridToken, _sBatch ? 0 : _stScrollGet(_stScrollKey()));
+} else {
+const wantTop = _sBatch ? 0 : _stScrollGet(_stScrollKey());
+if (wantTop) root.scrollTop = wantTop;
+}
+return;
+}
 if (!groups.length) {
 const cat = _stCatName();
 const icoPic = _scat === 'sticker' ? 'pic' : '';
@@ -23469,6 +23530,7 @@ o = { icon: 'add', t: '还没有我的表情', h: '点上方「添加」从相�
 o = { icon: '', t: `还没有我的${cat}`, h: '点上方「添加」写几条进来' };
 }
 root.innerHTML = _stkEmptyHTML(o) + unboundHtml;
+root.__stKey = paneKey;
 return;
 }
 if (!cur || !cur.cards.length) {
@@ -23478,6 +23540,7 @@ t: `${escapeHTML(cur.label)}还是空的`,
 h: _scat === 'sticker' ? '点上方「添加」传几张进来'
 : (_stab === 'mine' ? '点上方「添加」写几条进来' : '去字卡库给这一组加几条')
 }) + unboundHtml;
+root.__stKey = paneKey;
 return;
 }
 if (cur.mineImg) {
@@ -23494,6 +23557,7 @@ root.innerHTML = unboundHtml
 + (_stab === 'partner' && !cur.recent ? '<p class="sticker-tip">来自字卡库「' + escapeHTML(cur.label) + '」分组</p>' : '');
 const grid = root.querySelector('.sticker-grid');
 if (grid) _stGridFill(grid, cur.cards, cur.key, token, _sBatch ? 0 : _stScrollGet(_stScrollKey()));
+root.__stKey = paneKey;
 } else {
 const modeBtn = (_sBatch || _scat === 'sticker') ? '' : (() => {
 const on = _stTextDirectMode();
@@ -23508,6 +23572,7 @@ root.innerHTML = unboundHtml
       }).join('')}</div>`;
 const wantTop = _sBatch ? 0 : _stScrollGet(_stScrollKey());
 if (wantTop) root.scrollTop = wantTop;
+root.__stKey = paneKey;
 }
 }
 function _stScrollReplay() {
@@ -24124,7 +24189,7 @@ _stGScrollFlush();
 _stab = b.dataset.stickerTab;
 _sBatch = false; _sSel.clear();
 _stickerSaveLast();
-renderStickers();
+renderStickers({ keepPanes: true });
 });
 $('#stickerCats').addEventListener('click', e => {
 const b = e.target.closest('.sticker-cat-chip');
@@ -24133,7 +24198,7 @@ _stGScrollFlush();
 _scat = b.dataset.scat;
 _sBatch = false; _sSel.clear();
 _stickerSaveLast();
-renderStickers();
+renderStickers({ keepPanes: true });
 });
 $('#stickerGroups').addEventListener('click', e => {
 if (e.target.closest('#stickerGroupAdd')) { _stickerNewGroup(); return; }
@@ -24143,7 +24208,7 @@ _stGScrollFlush();
 _sgCur[_stab] = b.dataset.sgroup;
 _sBatch = false; _sSel.clear();
 _stickerSaveLast();
-renderStickers();
+renderStickers({ keepPanes: true });
 });
 if (gbar) {
 let _stGScrollSaveT = 0;
@@ -27018,7 +27083,7 @@ body = '';
 const needPaint = [];
 segs = months.map(mk => {
 const items = byMonth[mk];
-const cards = items.map(f => {
+const cardHtmls = items.map(f => {
 const kind = f.kind || 'msg';
 const au = _favAuthorSide(f);
 const who = (collectTab === 'ta' && au === 'ta')
@@ -27051,8 +27116,16 @@ const reasonHtml = f.by === 'ta'
 : '')
 : `<div class="fav-reason fav-note${f.reason ? '' : ' todo'}">${f.reason ? '我写的 · ' + _collectEsc(f.reason) : '留一句话'}</div>`;
 const selKey = _favSelKeyOf(f);
-return `<div class="fav-card${img ? ' has-img' : ''}${faceHtml ? ' has-face' : ''}${_favMulti && _favSel.has(selKey) ? ' sel' : ''}" data-cts="${f.ts || ''}" data-cid="${_collectEsc(f._cid || '')}">${_favMulti ? '<span class="fav-check" aria-hidden="true"></span>' : ''}<div class="gt-top">${whoTag(f)}<div class="gm">${meta}</div></div>${imgHtml}<div class="gt">${faceHtml}${txtHtml}${voidHtml}${askHtml}${reasonHtml}</div></div>`;
-}).join('');
+return { html: `<div class="fav-card${img ? ' has-img' : ''}${faceHtml ? ' has-face' : ''}${_favMulti && _favSel.has(selKey) ? ' sel' : ''}" data-cts="${f.ts || ''}" data-cid="${_collectEsc(f._cid || '')}">${_favMulti ? '<span class="fav-check" aria-hidden="true"></span>' : ''}<div class="gt-top">${whoTag(f)}<div class="gm">${meta}</div></div>${imgHtml}<div class="gt">${faceHtml}${txtHtml}${voidHtml}${askHtml}${reasonHtml}</div></div>`,
+w: (img ? 230 : 0) + (faceHtml ? 190 : 0) + 96 + Math.min(150, Math.round((plain ? plain.length : 0) * 2)) + (f.reason ? 30 : 0) };
+});
+const _colH = [0, 0], _colHtml = [[], []];
+cardHtmls.forEach(it => {
+const c = _colH[0] <= _colH[1] ? 0 : 1;
+_colHtml[c].push(it.html);
+_colH[c] += it.w;
+});
+const cards = `<div class="fav-cols"><div class="fav-col">${_colHtml[0].join('')}</div><div class="fav-col">${_colHtml[1].join('')}</div></div>`;
 const first = items[0];
 const dd = new Date(first.ts || 0);
 const CN = ['一', '二', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
@@ -27102,8 +27175,17 @@ res.books++; res.items += b.items.length;
 return res;
 }
 function _collectBindCards(root) {
-const nodes = Array.isArray(root) ? root
-: (root && root.querySelectorAll ? Array.prototype.slice.call(root.querySelectorAll('.fav-card')) : []);
+let nodes;
+if (Array.isArray(root)) {
+nodes = [];
+root.forEach(n => {
+if (!n || n.nodeType !== 1) return;
+if (n.classList && n.classList.contains('fav-card')) { nodes.push(n); return; }
+if (n.querySelectorAll) Array.prototype.push.apply(nodes, Array.prototype.slice.call(n.querySelectorAll('.fav-card')));
+});
+} else {
+nodes = (root && root.querySelectorAll) ? Array.prototype.slice.call(root.querySelectorAll('.fav-card')) : [];
+}
 nodes.forEach(card => {
 if (!card || card.nodeType !== 1 || !card.classList || !card.classList.contains('fav-card')) return;
 if (_favMulti) {
@@ -29418,12 +29500,13 @@ _mbSearchOpenResult(row.dataset.mbsent === '1', Number(row.dataset.mbidx));
 const inp = $('#mbSearchInput');
 if (inp) {
 const kick = () => {
+if (inp.__mbComp) return;
 _mbSearchState.q = inp.value || '';
 const clr = $('#mbSearchClear'); if (clr) clr.hidden = !_mbSearchState.q;
 if (_mbSearchTimer) clearTimeout(_mbSearchTimer);
 _mbSearchTimer = setTimeout(() => { _mbSearchTimer = null; _mbSearchRun(); }, 140);
 };
-inp.addEventListener('input', kick);
+inp.addEventListener('input', e => { if (inp.__mbComp || (e && e.isComposing)) return; kick(); });
 inp.addEventListener('compositionstart', () => { inp.__mbComp = true; });
 inp.addEventListener('compositionend', () => { inp.__mbComp = false; kick(); });
 inp.addEventListener('keydown', e => { if (e.key === 'Escape') _mbSearchClose(); });
@@ -29566,16 +29649,26 @@ if (cid === data.activeChat) renderMessages();
 }
 function _avApplyMyAvatar(src, cid) {
 const r = cid ? chatMyRowOf(cid) : null;
-if (r) r.myChatAvatar = src || '';
-else { if (!data.me) data.me = {}; data.me.avatar = src || ''; }
+const v = src || '';
+if (r) {
+r.myChatAvatar = v;
+if (!data.me) data.me = {};
+data.me.avatar = v;
+}
+else { if (!data.me) data.me = {}; data.me.avatar = v; }
 _avAfterChange(cid || null);
 }
 function _avApplyTaAvatar(src) { const c = _avSelContact(); if (!c) return; c.chatAvatar = src || ''; _avAfterChange(c.id); }
 function _avApplyTaNick(name) { const c = _avSelContact(); if (!c) return; c.chatName = name; _avAfterChange(c.id); }
 function _avApplyMyNick(name, cid) {
 const r = cid ? chatMyRowOf(cid) : null;
-if (r) r.myChatName = name || '';
-else { if (!data.me) data.me = {}; data.me.name = name; }
+const v = name || '';
+if (r) {
+r.myChatName = v;
+if (!data.me) data.me = {};
+data.me.name = v || '我';
+}
+else { if (!data.me) data.me = {}; data.me.name = v; }
 _avAfterChange(cid || null);
 }
 const AV_IMPR_ANY = '*';
@@ -30881,6 +30974,7 @@ name: '系统', sub: '设置 · 提醒 · 数据', rows: [
 { where: '更多 → 设置与 AI → 数据 → 关于', ico: '<path d="M4 4.5h16v15H4z"/><path d="M8 9h8M8 13h8M8 17h5"/>', name: '许可与关于', desc: '代码已开源：私人自改不用问；链接禁止二传，公开二改需先经作者同意、只能从本人主页获取，一比一照搬与 AI 洗码冒充从零写都算抄袭', nav: '#about' },
 { where: '开屏公告页那一行 / 使用大全 → 检测', ico: '<path d="M20 11a8 8 0 10-2.3 6.2"/><path d="M20 5v6h-6"/><path d="M12 8v4l3 2"/>', name: '线上对照 · 一键换新', desc: '开屏公告页那一行会替你比一次线上那份 version.json：已是最新就静默，线上有新版＝当场写清「线上已有新版 vX · 点按刷新进入」，点一下刷新拿新包（带进度）；网络不稳、或刷新回来仍是旧版也会照实改口，不再装作成功。应用里回到前台与每 30 分钟复查一次，命中弹新版提醒；原「更多」页版号底下那行对照 2026-12-12 已撤下。使用大全 → 检测里也能拉线上那一份对一次', nav: 'check' },
 { where: '更多 → 设置与 AI', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M7.5 9h9M7.5 12h5"/>', name: '回复设置', desc: 'TA 多久回 ∶ 一次几条 ∶ 已读不回 ∶ 话没挤过来 ∶ 打分与表达——按人一份。2026-12-12 起独立成页：顶部选一位 TA，默认当前聊天对象；聊天设置里的「回话」只留一行入口', nav: 'replyset', more: { o: 30, tool: true, d: '按人一份 · 选人修改' } },
+{ where: '更多 → 设置与 AI', ico: '<path d="M4 5h16v11H9l-5 4z"/><path d="M7.5 9h9M7.5 12h5"/><path d="M15 8h3M15 12h3" opacity=".55"/>', name: '全站回复设置', desc: '把回复节奏、打分与理解、表达方式、卡片玩法、主动消息、信箱与收藏、我方输入的全部分类与功能收在一页；改一格同步写到全部 TA（以及对应的全站默认），之后仍可在「回复设置」里单独微调某一位', nav: 'greply', more: { o: 29.5, tool: true, d: '全部分类 · 一次改全部 TA' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M5 4h3.4l1.5 3.9-2 1.3a11 11 0 0 0 5.9 5.9l1.3-2L19 14.6V18a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z"/><path d="M14.5 4.5h6M14.5 8h4.5"/>', name: '通话设置', desc: '接通·拒绝·时长与铃声的全站默认，以及这一位 TA 的语音/视频通话参数——2026-12-12 起独立成页：顶部选人，按人那份跟着换；聊天设置里的「通话」只留一行入口', nav: 'callset', more: { o: 31, tool: true, d: '全站默认 · 按人一份' } },
 { where: '更多 → 设置与 AI', ico: '<path d="M18 8a6 6 0 10-12 0c0 7-3 8-3 8h18s-3-1-3-8"/><path d="M13.7 20a2 2 0 01-3.4 0"/>', name: '通知与弹窗', desc: '三档 tag：浏览器后台通知弹窗（默认，含手机浏览器怎么开通知权限的指引与一键授权）∶ 前台桌面弹窗（来源·行数·关闭钮）∶ 后台保活。全站一份，2026-12-12 起独立成页', nav: 'notifypop', more: { o: 32, tool: true, d: '后台通知 · 前台横幅' } },
 { where: '更多 → 设置与 AI', ico: '<circle cx="12" cy="14" r="4.5"/><path d="M12 3.5v2.2M5.3 6.5l1.6 1.6M18.7 6.5l-1.6 1.6"/>', name: '音效', desc: '游戏音效 ∶ 触点音效——只记在这台设备上，不分联系人、不随备份走。2026-12-12 起独立成页', nav: 'soundset', more: { o: 33, tool: true, d: '游戏触点 · 音效开关' } },
@@ -38897,7 +38991,7 @@ if (typeof storageViewShown === 'function') storageViewShown();
 }
 const CHAT_SUB_VIEWS = ['settings', 'mate', 'apcss', 'looklib', 'fontcss', 'mailbox', 'cards', 'anniversary', 'stats', 'letterstats', 'avatarlib', 'collect', 'cjian', 'cardfit', 'player', 'moments', 'taask', 'couple', 'home'];
 function topbarName(name) {
-const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '通知与弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', callset: '通话设置', replyset: '回复设置', bxusage: '用量与余额' };
+const names = { collect: '收藏', chat: chatPartnerName(), chats: '聊天', chathome: '主页', mailbox: '信箱', cards: '字卡库', syscards: '系统预设字卡', settings: '设置', data: '数据', look: '外观', mate: chatPartnerName() + ' 的设置', anniversary: '纪念日', stats: '聊天统计', letterstats: '写信统计', silent: '主动消息', avatarlib: '头像昵称', cjian: '世界感知', divine: '占卜', divinedex: '牌面图鉴', xinxun: '心讯', deal: '抽一张', games: '游戏', cardfit: '字卡适应度', shortcuts: '快捷方式', emoown: '聊天情绪自设池', cjown: '世界感知自设池', presetown: '其他功能字卡库', player: '音乐', hub: '使用大全', replyhelp: '回复节奏说明', onboard: '新手引导', update: '更新公告', more: '更多', moments: '朋友圈', calendar: '日历', memo: '备忘', bangxie: '帮写字卡', apcss: '气泡 CSS', looklib: '美化库', fontcss: '全站字体', screen: '屏幕信息', voice: '语音', taask: 'TA 想问你', feedback: '反馈', calllog: '通话记录', askhist: '问问TA 历史', soloframe: '单人框美化', quoteframe: '引用框美化', shixun: '时讯', sleeproom: '助眠频道', couple: '情侣空间', home: '情侣小窝', feat: '功能管理', notifypop: '通知与弹窗', soundset: '音效', mxset: 'MiniMax 语音', aidvset: 'AI 解读', callset: '通话设置', replyset: '回复设置', greply: '全站回复设置', bxusage: '用量与余额' };
 return names[name] || '';
 }
 const _navStack = [];
@@ -38971,7 +39065,7 @@ if (typeof _haTabOf === 'function' && _haTabOf() === 'check' && typeof renderChe
 name = 'hub';
 }
 if ((name === 'divine' || name === 'divinedex') && typeof window.divWarmOn === 'function') window.divWarmOn();
-const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', callset: 'callSetView', replyset: 'replySetView', bxusage: 'bxUsageView' };
+const map = { look: 'settingsView', chat: 'chatView', chats: 'chatsView', chathome: 'chathomeView', collect: 'collectView', mailbox: 'mailboxView', cards: 'cardsView', syscards: 'sysCardsView', settings: 'settingsView', data: 'dataView', mate: 'mateView', anniversary: 'anniversaryView', stats: 'statsView', letterstats: 'letterStatsView', silent: 'silentView', avatarlib: 'avatarlibView', cjian: 'cjianView', hub: 'hubView', replyhelp: 'replyHelpView', onboard: 'onboardView', update: 'updateView', divine: 'divineView', divinedex: 'divineDexView', xinxun: 'xinxunView', deal: 'dealView', games: 'gamesView', cardfit: 'cardFitView', shortcuts: 'shortcutsView', emoown: 'emoOwnView', cjown: 'cjOwnView', presetown: 'poView', player: 'playerView', moments: 'momentsView', calendar: 'calendarView', memo: 'memoView', bangxie: 'bangxieView', more: 'moreView', apcss: 'apcssView', looklib: 'looklibView', fontcss: 'fontcssView', screen: 'screenView', voice: 'voiceView', taask: 'taaskView', feedback: 'feedbackView', calllog: 'callLogView', askhist: 'askHistView', soloframe: 'soloFrameView', quoteframe: 'quoteFrameView', shixun: 'shixunView', sleeproom: 'sleeproomView', cardtidy: 'cardTidyView', couple: 'coupleView', home: 'hmView', feat: 'featView', notifypop: 'notifyPopView', soundset: 'soundSetView', mxset: 'mxSetView', aidvset: 'aidvSetView', callset: 'callSetView', replyset: 'replySetView', greply: 'gReplySetView', bxusage: 'bxUsageView' };
 const actual = map[name];
 if (actual && typeof shellEnsure === 'function') shellEnsure(actual);
 if (typeof chunkGate === 'function' && !chunkGate(name)) return;
@@ -39118,6 +39212,7 @@ if (typeof renderAidvPane === 'function') requestAnimationFrame(renderAidvPane);
 }
 if (name === 'callset' && typeof renderCallSetPage === 'function') requestAnimationFrame(renderCallSetPage);
 if (name === 'replyset' && typeof renderReplySetPage === 'function') requestAnimationFrame(renderReplySetPage);
+if (name === 'greply' && typeof renderGlobalReplyPage === 'function') requestAnimationFrame(renderGlobalReplyPage);
 if (name === 'bxusage') requestAnimationFrame(() => {
 if (typeof _bxPaintUsage === 'function') _bxPaintUsage();
 else if (typeof ensureChunk === 'function') ensureChunk('bangxie').then(ok => { if (ok && typeof _bxPaintUsage === 'function') _bxPaintUsage(); });
@@ -39612,7 +39707,10 @@ const img = await fileData(e.target.files[0], 256);
 if (!img) return;
 if (avatarPickTarget === 'me') {
 const _mr = chatMyRowOf(data.activeChat);
-if (_mr) _mr.myChatAvatar = img; else data.me.avatar = img;
+if (_mr) {
+_mr.myChatAvatar = img;
+if (data.me) data.me.avatar = img;
+} else { if (!data.me) data.me = {}; data.me.avatar = img; }
 } else {
 const c = (typeof _mateTarget === 'function' ? _mateTarget() : currentContact()) || currentContact();
 if (c) { c.avatar = img; c.chatAvatar = ''; }
@@ -45173,8 +45271,12 @@ function saveMateMe() {
 const el = $('#myNameInput');
 if (!el) return Promise.resolve();
 const r = chatMyRowOf(data.activeChat);
-if (r) r.myChatName = el.value.trim() || '我';
-else if (data.me) data.me.name = el.value.trim() || '我';
+const nm = el.value.trim() || '我';
+if (r) {
+r.myChatName = nm;
+if (data.me) data.me.name = nm;
+}
+else if (data.me) data.me.name = nm;
 save();
 if (typeof renderMessages === 'function') renderMessages();
 renderProfile();
@@ -46306,6 +46408,1238 @@ try { _planAutoTick(); } catch (e) {}
 _planLastAuto = Date.now();
 });
 hb30Add(_planAutoBeat);
+var _GR_TAB = 'pace';
+var _GR_SK = 'all';
+var _GR_SCID = '';
+var _GR_RANGE = {
+rsMin: [1, 3600], rsMax: [1, 3600], replyMin: [1, 10], replyMax: [1, 10],
+rnProb: [0, 100], rnTipProb: [0, 100], strayProb: [0, 100], referProb: [0, 100], meantProb: [0, 100],
+pyProb: [0, 100], pyMin: [1, 20], pyMax: [1, 20], tsMin: [1, 10], tsMax: [1, 10],
+touchProb: [0, 100], stickerProb: [0, 100], emojiProb: [0, 100], kaomojiProb: [0, 100],
+imageProb: [0, 100], voiceProb: [0, 100], quoteProb: [0, 100], rcProb: [0, 100], rcRefix: [0, 100],
+asProb: [0, 100], asMin: [1, 720], asMax: [1, 720], asCountMin: [1, 10], asCountMax: [1, 10],
+asGroupProb: [0, 100], flashProb: [0, 100], mbOpenProb: [0, 100]
+};
+var _GR_CATS = [
+{ id: 'pace', name: '回复节奏' },
+{ id: 'score', name: '打分与理解' },
+{ id: 'express', name: '表达方式' },
+{ id: 'card', name: '卡片玩法' },
+{ id: 'active', name: '主动消息' },
+{ id: 'collect', name: '信箱与收藏' },
+{ id: 'moments', name: '朋友圈' },
+{ id: 'world', name: '世界感知' },
+{ id: 'sx', name: '时讯与心讯' },
+{ id: 'call', name: '通话' },
+{ id: 'my', name: '我方输入' },
+{ id: 'feat', name: '功能开关' }
+];
+var _GR_PUNCT = [
+['pyPunctSpace', '空格'], ['pyPunctDou', '，'], ['pyPunctPer', '。'], ['pyPunctEx', '！'],
+['pyPunctQ', '？'], ['pyPunctEl', '......'], ['pyPunctDash', '——'], ['pyPunctNl', '换行']
+];
+var _GR_EMO_MODES = [['off', '关'], ['xingyan', '星言'], ['mochi', 'mochi'], ['mixed', '混合']];
+var _GR_MOM_LABEL = {
+publishProbability: '发圈概率（%）', dailyMaxMoments: '每天最多几条', minPublishIntervalMin: '发圈最短间隔（分）',
+maxPublishIntervalMin: '发圈最长间隔（分）', publishCooldownMin: '发圈冷却（分）', minCardsInMoment: '一条动态最少字卡',
+maxCardsInMoment: '一条动态最多字卡', useKaomojiProb: '动态颜文字概率（%）', useEmojiProb: '动态 emoji 概率（%）',
+useStickerProb: '动态表情包概率（%）', useImageProb: '动态图片概率（%）', multiCardProbability: '多卡评论概率（%）',
+maxCardsInComment: '一条评论最多字卡', useStickerInComment: '评论表情包概率（%）', useImageInComment: '评论图片概率（%）',
+useKaomojiInComment: '评论颜文字概率（%）', useEmojiInComment: '评论 emoji 概率（%）',
+taCommentOnMyPostProbability: 'TA 主动评论我动态（%）', taStickerProbability: 'TA 主动贴贴纸（%）',
+taStickerMinSec: 'TA 贴纸最短（秒）', taStickerMaxSec: 'TA 贴纸最长（秒）', stickerReplyProbability: '回贴概率（%）',
+stickerReplyMinSec: '回贴最短（秒）', stickerReplyMaxSec: '回贴最长（秒）', likeProbability: '点赞概率（%）',
+likeMinSec: '点赞最短（秒）', likeMaxSec: '点赞最长（秒）', commentProbability: '评论概率（%）',
+commentMinSec: '评论最短（秒）', commentMaxSec: '评论最长（秒）', replyProbability: '回复评论概率（%）',
+replyMinSec: '回复评论最短（秒）', replyMaxSec: '回复评论最长（秒）', returnLikeProbability: '回赞概率（%）',
+taCollectProb: 'TA 自动收藏动态概率（%）'
+};
+var _GR_MM_KEYS = Object.keys(_GR_MOM_LABEL);
+var _GR_MB_KEYS = [
+['minCardCount', '一封信最少字卡', 1, 99], ['maxCardCount', '一封信最多字卡', 1, 99],
+['writeProbability', 'TA 主动写信概率（%）', 0, 100], ['dailyMaxLetters', '每天最多主动写几封', 0, 99],
+['minWriteMinutes', '主动写信最短间隔（分）', 1, 1440], ['maxWriteMinutes', '主动写信最长间隔（分）', 1, 1440],
+['replyProbability', 'TA 回信概率（%）', 0, 100], ['minReplyMinutes', '回信最短间隔（分）', 1, 1440],
+['maxReplyMinutes', '回信最长间隔（分）', 1, 1440], ['minAttachCount', '一封信最少夹图', 0, 10],
+['maxAttachCount', '一封信最多夹图', 0, 10]
+];
+var _GR_MB_BOOLS = [
+['writeEnabled', '允许 TA 主动写信'], ['punctEnabled', '信件字卡拼接随机标点'], ['useKaomoji', '正文用颜文字'],
+['useEmoji', '正文用 emoji'], ['attachSticker', '夹表情包'], ['attachImage', '夹图片']
+];
+var _GR_CALL_KEYS = [
+['answerProb', '接通概率（%）', 0, 100], ['rejectProb', '拒绝概率（%）', 0, 100],
+['missProb', '未接概率（%）', 0, 100], ['busyProb', '忙线概率（%）', 0, 100],
+['ringMin', '响铃最快（秒）', 1, 60], ['ringMax', '响铃最慢（秒）', 1, 60],
+['callMinLen', '通话最短（分）', 1, 60], ['callMaxLen', '通话最长（分）', 1, 1440],
+['incomingProb', 'TA 主动打来概率（%）', 0, 100], ['incomingRingMin', '来电响铃最快（秒）', 1, 120],
+['incomingRingMax', '来电响铃最慢（秒）', 1, 120], ['incomingMin', '来电间隔最快（分）', 1, 1440],
+['incomingMax', '来电间隔最慢（分）', 1, 1440], ['incomingVideoProb', '来电是视频概率（%）', 0, 100],
+['voiceGreetProb', '接通语音概率（%）', 0, 100], ['voiceGreetMin', '接通语音最少几条', 1, 5],
+['voiceGreetMax', '接通语音最多几条', 1, 5], ['miniVoiceProb', '小框出声概率（%）', 0, 100]
+];
+var _GR_CALL_BOOLS = [
+['incomingEnable', '允许 TA 主动来电'], ['noAutoHangup', '禁止 TA 主动挂断'],
+['voiceGreetEnable', '接通时播放专属字卡语音'], ['miniVoiceEnable', '视频小框里 TA 会自己出声']
+];
+var _GR_SX_KEYS = [
+['perMin', '回复每次最少条数', 1, 7], ['perMax', '回复每次最多条数', 1, 7],
+['cardMin', '回复一条最少字卡', 1, 5], ['cardMax', '回复一条最多字卡', 1, 5],
+['actPerMin', '主动每次最少条数', 1, 7], ['actPerMax', '主动每次最多条数', 1, 7],
+['actCardMin', '主动一条最少字卡', 1, 5], ['actCardMax', '主动一条最多字卡', 1, 5]
+];
+var _GR_SX_PUNCT = [['space', '空格'], ['dou', '，'], ['per', '。'], ['ex', '！'], ['q', '？'], ['el', '......'], ['dash', '——'], ['nl', '换行']];
+var _GR_SPEC_RANGE = {};
+_GR_MB_KEYS.forEach(x => { _GR_SPEC_RANGE['mb.' + x[0]] = [x[2], x[3]]; });
+_GR_CALL_KEYS.forEach(x => { _GR_SPEC_RANGE['call.' + x[0]] = [x[2], x[3]]; });
+_GR_SX_KEYS.forEach(x => { _GR_SPEC_RANGE['sx.by.' + x[0]] = [x[2], x[3]]; });
+var _GR_MM_RANGES = { dailyMaxMoments:[0,99], minPublishIntervalMin:[1,1440], maxPublishIntervalMin:[1,1440], publishCooldownMin:[0,1440], minCardsInMoment:[1,99], maxCardsInMoment:[1,99], maxCardsInComment:[1,20], taStickerMinSec:[1,3600], taStickerMaxSec:[1,3600], stickerReplyMinSec:[1,3600], stickerReplyMaxSec:[1,3600], likeMinSec:[1,3600], likeMaxSec:[1,3600], commentMinSec:[1,3600], commentMaxSec:[1,3600], replyMinSec:[1,3600], replyMaxSec:[1,3600] };
+Object.keys(_GR_MM_RANGES).forEach(k => { _GR_SPEC_RANGE['mom.' + k] = _GR_MM_RANGES[k]; });
+Object.keys(_GR_MOM_LABEL).forEach(k => { if (!_GR_SPEC_RANGE['mom.' + k]) _GR_SPEC_RANGE['mom.' + k] = [0, 100]; });
+['cj.talkBlinkProb','cj.hideProb','cj.hideWake','cj.luck','xn.replyMin','xn.replyMax'].forEach(k => { if (!_GR_SPEC_RANGE[k]) _GR_SPEC_RANGE[k] = [0, 100]; });
+_GR_SPEC_RANGE['cj.luck'] = [0, 3];
+_GR_SPEC_RANGE['xn.replyMin'] = [1, 5];
+_GR_SPEC_RANGE['xn.replyMax'] = [1, 5];
+function _grEsc(s) {
+return (typeof escapeHTML === 'function') ? escapeHTML(String(s == null ? '' : s))
+: String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+}
+function _grDefs() { return (typeof defaults !== 'undefined' && defaults) || {}; }
+function _grSingles() { return ((data && data.contacts) || []).filter(c => c && c.id && c.kind !== 'group'); }
+function _grGroups() { return ((data && data.contacts) || []).filter(c => c && c.id && c.kind === 'group'); }
+function _grFirstCid() { const s = _grSingles()[0]; return s ? s.id : ''; }
+function _grTargetCid() { return (_GR_SK !== 'all' && _GR_SCID) ? _GR_SCID : ''; }
+function _grBook() {
+const tid = _grTargetCid();
+const cid = tid || _grFirstCid();
+if (cid && data && data.chatSettings && data.chatSettings[cid] && typeof data.chatSettings[cid] === 'object') return data.chatSettings[cid];
+if (tid) return {};
+return (data && data.behavior) || (_grDefs().behavior) || {};
+}
+function _grOvMap(mapName) {
+const tid = _grTargetCid();
+if (!tid) return null;
+const m = data && data[mapName];
+const o = (m && typeof m === 'object') ? m[tid] : null;
+return (o && typeof o === 'object' && !Array.isArray(o)) ? o : null;
+}
+function _grObjScoped(name, mapName) {
+const base = _grObj(name);
+if (!mapName) return base;
+const ov = _grOvMap(mapName);
+return ov ? Object.assign(base, ov) : base;
+}
+function _grEmScoped() { return _grObjScoped('emotion', 'emotionBy'); }
+function _grWbScoped() { return _grObjScoped('wishBack', 'wishBackBy'); }
+function _grMbScoped() { return _grObjScoped('mailbox', 'mailboxSettings'); }
+function _grMomScoped() { return _grObjScoped('momentsSettings', 'momentsBy'); }
+function _grCallScoped() {
+const base = _grCallObj();
+const tid = _grTargetCid();
+const ov = tid && data.callSettingsBy && data.callSettingsBy[tid];
+return (ov && typeof ov === 'object') ? Object.assign(base, ov) : base;
+}
+function _grColScoped() {
+const base = _grObj('collectSettings');
+const tid = _grTargetCid();
+if (!tid) return base;
+const ov = data.collectBy && data.collectBy[tid];
+if (ov && typeof ov === 'object') {
+['taMsgProb', 'taMailProb', 'taSendProb'].forEach(k => { if (typeof ov[k] === 'number' && isFinite(ov[k])) base[k] = ov[k]; });
+}
+return base;
+}
+function _grSetOv(mapName, key, val) {
+const tid = _grTargetCid();
+if (!tid) return false;
+if (!data[mapName] || typeof data[mapName] !== 'object') data[mapName] = {};
+const map = data[mapName];
+const cur = (map[tid] && typeof map[tid] === 'object') ? map[tid] : (map[tid] = {});
+cur[key] = val;
+return true;
+}
+function _grBhV(k, d) {
+const b = _grBook();
+let v = b[k];
+if (v === undefined || v === null || v === '') v = (_grDefs().behavior || {})[k];
+return (v === undefined || v === null || v === '') ? d : v;
+}
+function _grBhOn(k) { return _grBhV(k, true) !== false; }
+function _grObj(name) {
+const d = _grDefs()[name] || {};
+const o = (data && data[name] && typeof data[name] === 'object') ? data[name] : {};
+return Object.assign({}, d, o);
+}
+function _grNumParse(v, dflt) {
+const s = (typeof numInputText === 'function') ? numInputText(v) : String(v == null ? '' : v).trim();
+if (s === '') return null;
+const n = Number(s);
+return Number.isFinite(n) ? Math.round(n) : dflt;
+}
+function _grClamp(k, v) {
+const r = _GR_RANGE[k];
+if (!r) return Math.max(0, Math.min(100, Math.round(v)));
+return Math.max(r[0], Math.min(r[1], Math.round(v)));
+}
+function _grSaveDot() { if (typeof autoSaveToast === 'function') autoSaveToast('全站回复设置已保存'); }
+function _grRefreshAll() {
+try { if (typeof save === 'function') save(); } catch (e) {}
+try { if (typeof renderProfile === 'function') renderProfile(); } catch (e) {}
+try { if (typeof renderFoldSummaries === 'function') renderFoldSummaries(); } catch (e) {}
+_grPaintValues();
+}
+function _grEachBook(fn) {
+if (!data) return;
+if (!data.chatSettings || typeof data.chatSettings !== 'object') data.chatSettings = {};
+const seen = {};
+((data.contacts) || []).forEach(c => {
+if (!c || !c.id) return;
+let b = data.chatSettings[c.id];
+if (!b || typeof b !== 'object') b = data.chatSettings[c.id] = {};
+seen[c.id] = 1;
+fn(b, c);
+});
+if (!Object.keys(seen).length) {
+if (!data.behavior || typeof data.behavior !== 'object') data.behavior = {};
+fn(data.behavior, null);
+}
+if (data.activeChat && data.chatSettings[data.activeChat]) data.behavior = data.chatSettings[data.activeChat];
+}
+function _grNormBook(b) {
+[['rsMin', 'rsMax'], ['replyMin', 'replyMax'], ['pyMin', 'pyMax'], ['tsMin', 'tsMax']].forEach(p => {
+if (typeof b[p[0]] === 'number' && typeof b[p[1]] === 'number' && b[p[1]] < b[p[0]]) b[p[1]] = b[p[0]];
+});
+if (typeof b.asMin === 'number' && typeof b.asMax === 'number' && b.asMax < b.asMin) b.asMax = b.asMin;
+if (typeof b.asCountMin === 'number' && typeof b.asCountMax === 'number' && b.asCountMax < b.asCountMin) b.asCountMax = b.asCountMin;
+}
+function _grEachScopedBook(fn) {
+if (_GR_SK === 'all') { _grEachBook(fn); return; }
+const tid = _grTargetCid();
+if (!tid) { _grEachBook(fn); return; }
+if (!data.chatSettings || typeof data.chatSettings !== 'object') data.chatSettings = {};
+let b = data.chatSettings[tid];
+if (!b || typeof b !== 'object') b = data.chatSettings[tid] = JSON.parse(JSON.stringify(_grDefs().behavior || {}));
+fn(b);
+if (data.activeChat === tid) data.behavior = b;
+}
+function _grSetBh(k, raw) {
+const inv = k.charAt(0) === '!';
+const key = inv ? k.slice(1) : k;
+const val = inv ? !raw : raw;
+_grEachScopedBook(b => {
+if (typeof val === 'boolean') b[key] = val;
+else if (typeof val === 'number') b[key] = _grClamp(key, val);
+else b[key] = val;
+_grNormBook(b);
+});
+if (_GR_SK === 'all' && data && data.groupBh && typeof data.groupBh === 'object') {
+Object.keys(data.groupBh).forEach(gid => {
+const g = data.groupBh[gid];
+if (!g || !g.bh || typeof g.bh !== 'object') return;
+Object.keys(g.bh).forEach(nm => {
+const pt = g.bh[nm];
+if (pt && typeof pt === 'object' && Object.prototype.hasOwnProperty.call(pt, key)) pt[key] = val;
+});
+});
+}
+_grSaveDot(); _grRefreshAll();
+}
+function _grSpecClamp(k, v) {
+const r = _GR_SPEC_RANGE[k] || [0, 100];
+return Math.max(r[0], Math.min(r[1], Math.round(v)));
+}
+function _grPlanRec(cid) {
+if (!data.planLib || typeof data.planLib !== 'object') data.planLib = { custom: [], by: {} };
+if (!data.planLib.by || typeof data.planLib.by !== 'object') data.planLib.by = {};
+let rec = data.planLib.by[cid];
+if (!rec || typeof rec !== 'object') rec = data.planLib.by[cid] = { cur: '', auto: false, why: '', at: 0, sig: '', hit: { id: '', n: 0 }, swap: 8, swapAt: 0 };
+if (typeof rec.swap !== 'number' || !isFinite(rec.swap)) rec.swap = 8;
+if (!rec.hit || typeof rec.hit !== 'object') rec.hit = { id: '', n: 0 };
+return rec;
+}
+function _grSetSpecial(k, v) {
+if (k.indexOf('tw.') === 0 || k.indexOf('rs.') === 0 || k.indexOf('ud.') === 0) {
+const m = k.slice(0, 2), fld = k.slice(3);
+const nm = m === 'tw' ? 'topicWill' : (m === 'rs' ? 'replySat' : 'understand');
+const base = _grObj(nm);
+if (fld === 'on') base.on = !!v;
+else if (fld === 'prob') base.prob = Math.max(0, Math.min(100, Math.round(v)));
+else if (fld === 'group') base.group = (v === 'all' || v === 'each') ? v : 'reply';
+else if (fld === 'scope') base.scope = v === 'ids' ? 'ids' : 'all';
+if (nm === 'topicWill') { if (!Array.isArray(base.ids)) base.ids = []; }
+data[nm] = base; _grSaveDot(); _grRefreshAll(); return;
+}
+if (k.indexOf('wb.') === 0) {
+const fld = k.slice(3);
+const val = fld === 'on' ? !!v : Math.max(0, Math.min(100, Math.round(v)));
+if (_GR_SK !== 'all' && fld !== 'on') {
+_grSetOv('wishBackBy', fld, val);
+} else {
+const wb = _grObj('wishBack');
+wb[fld] = val;
+data.wishBack = wb;
+if (_GR_SK === 'all') data.wishBackBy = {};
+}
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k.indexOf('em.') === 0) {
+if (_GR_SK === 'group') return;
+const fld = k.slice(3);
+let val;
+if (fld === 'mode') val = (v === 'xingyan' || v === 'mochi' || v === 'mixed') ? v : 'off';
+else if (fld === 'tagStyle') val = v === 'frame' ? 'frame' : 'plain';
+else if (fld === 'tagGroup') val = !!v;
+else val = Math.max(0, Math.min(100, Math.round(v)));
+if (_GR_SK !== 'all') _grSetOv('emotionBy', fld, val);
+else { const em = _grObj('emotion'); em[fld] = val; data.emotion = em; data.emotionBy = {}; }
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k.indexOf('col.') === 0) {
+const fld = k.slice(4);
+const isProb = fld === 'taMsgProb' || fld === 'taMailProb' || fld === 'taSendProb';
+if (_GR_SK !== 'all' && isProb) {
+_grSetOv('collectBy', fld, Math.max(0, Math.min(100, Math.round(v))));
+_grSaveDot(); _grRefreshAll(); return;
+}
+const cs = _grObj('collectSettings');
+if (fld === 'taMsgOn' || fld === 'taMailOn' || fld === 'taSendOn') cs[fld] = v ? 1 : 0;
+else if (fld === 'taSendMin' || fld === 'taSendMax') cs[fld] = Math.max(1, Math.min(5, Math.round(v)));
+else cs[fld] = Math.max(0, Math.min(100, Math.round(v)));
+if (cs.taSendMax < cs.taSendMin) cs.taSendMax = cs.taSendMin;
+data.collectSettings = cs;
+if (_GR_SK === 'all') data.collectBy = {};
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k.indexOf('mb.') === 0) {
+const fld = k.slice(3);
+if (_GR_SK !== 'all') {
+const val = (typeof v === 'boolean') ? v : _grSpecClamp(k, v);
+_grSetOv('mailboxSettings', fld, val);
+_grSaveDot(); _grRefreshAll(); return;
+}
+const mb = _grObj('mailbox');
+if (typeof v === 'boolean') mb[fld] = v;
+else mb[fld] = _grSpecClamp(k, v);
+mb.maxCardCount = Math.max(mb.minCardCount || 1, mb.maxCardCount || 1);
+mb.maxWriteMinutes = Math.max(mb.minWriteMinutes || 1, mb.maxWriteMinutes || 1);
+mb.maxReplyMinutes = Math.max(mb.minReplyMinutes || 1, mb.maxReplyMinutes || 1);
+mb.maxAttachCount = Math.max(mb.minAttachCount || 0, mb.maxAttachCount || 0);
+data.mailbox = mb;
+data.mailboxSettings = {};
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k.indexOf('mom.') === 0) {
+const fld = k.slice(4);
+if (_GR_SK !== 'all' && fld !== 'momentPopup') {
+const val = (fld === 'postEnabled') ? !!v : _grSpecClamp(k, v);
+_grSetOv('momentsBy', fld, val);
+_grSaveDot(); _grRefreshAll(); return;
+}
+const ms = _grObj('momentsSettings');
+if (fld === 'postEnabled' || fld === 'momentPopup') ms[fld] = !!v;
+else ms[fld] = _grSpecClamp(k, v);
+['maxPublishIntervalMin:minPublishIntervalMin', 'maxCardsInMoment:minCardsInMoment', 'taStickerMaxSec:taStickerMinSec', 'stickerReplyMaxSec:stickerReplyMinSec', 'likeMaxSec:likeMinSec', 'commentMaxSec:commentMinSec', 'replyMaxSec:replyMinSec'].forEach(pair => {
+const a = pair.split(':')[0], b = pair.split(':')[1];
+if (ms[a] < ms[b]) ms[a] = ms[b];
+});
+data.momentsSettings = ms;
+data.momentsBy = {};
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k.indexOf('cj.') === 0) {
+const fld = k.slice(3);
+if (fld === 'cardProb') {
+const p = Math.max(0, Math.min(100, Math.round(v)));
+if (!data.cjian) data.cjian = {};
+if (!data.cjian.by || typeof data.cjian.by !== 'object') data.cjian.by = {};
+const tid = _grTargetCid();
+((data.contacts) || []).forEach(c => {
+if (!c || !c.id || c.kind === 'group') return;
+if (tid && c.id !== tid) return;
+const en = data.cjian.by[c.id] && typeof data.cjian.by[c.id] === 'object' ? data.cjian.by[c.id] : (data.cjian.by[c.id] = {});
+en.cardProb = p; en.cardNext = 0;
+});
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (fld === 'timeOn' && _GR_SK !== 'all' && _grTargetCid()) {
+if (!data.cjian) data.cjian = {};
+if (!data.cjian.by || typeof data.cjian.by !== 'object') data.cjian.by = {};
+const tid = _grTargetCid();
+const en = data.cjian.by[tid] && typeof data.cjian.by[tid] === 'object' ? data.cjian.by[tid] : (data.cjian.by[tid] = {});
+en.timeOn = !!v;
+_grSaveDot(); _grRefreshAll(); return;
+}
+const r = _grObj('cjian');
+const bools = ['enabled', 'moodOn', 'sgOn', 'readOn', 'btOn', 'ngOn', 'undOn', 'timeOn', 'chipOn', 'talkBlinkOn', 'hideOn', 'hideTimeOn'];
+if (bools.indexOf(fld) >= 0) r[fld] = !!v;
+else if (fld === 'luck') r.luck = Math.max(0, Math.min(3, Math.round(v)));
+else r[fld] = Math.max(0, Math.min(100, Math.round(v)));
+if (fld === 'timeOn' && r.by && typeof r.by === 'object') {
+((data.contacts) || []).forEach(c => { if (c && c.id && r.by[c.id] && typeof r.by[c.id] === 'object') delete r.by[c.id].timeOn; });
+}
+data.cjian = r;
+try { if (fld === 'chipOn' && typeof updateCjChip === 'function') updateCjChip(); } catch (e) {}
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k === 'sx.actAll') {
+if (!data.shixun || typeof data.shixun !== 'object') data.shixun = { by: {} };
+if (typeof sxSetGlobalAct === 'function') sxSetGlobalAct(!!v);
+else { data.shixun.actAll = !!v; _grSaveDot(); _grRefreshAll(); }
+return;
+}
+if (k.indexOf('sx.pk.') === 0) {
+const pk = k.slice(6);
+let ok = false;
+_grSxEach(b => {
+if (!Array.isArray(b.punctKeys)) b.punctKeys = _GR_SX_DEF.punctKeys.slice();
+const i = b.punctKeys.indexOf(pk);
+if (i >= 0) {
+if (b.punctKeys.length <= 1) return;
+b.punctKeys.splice(i, 1); ok = true;
+} else { b.punctKeys.push(pk); ok = true; }
+});
+if (!ok) { if (typeof showToast === 'function') showToast('至少保留一个拼接符号'); return; }
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k.indexOf('sx.by.') === 0) {
+const fld = k.slice(6);
+_grSxEach(b => {
+if (fld === 'active' || fld === 'punct') b[fld] = !!v;
+else b[fld] = _grSpecClamp(k, v);
+});
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k.indexOf('xn.') === 0) {
+const fld = k.slice(3), x = _grXnx();
+if (fld === 'replyMode') x.replyMode = v === 'one' ? 'one' : 'random';
+else if (fld === 'pickMode') x.pickMode = v === 'multi' ? 'multi' : 'one';
+else if (fld === 'wishMode') x.wishMode = v === 'hold' ? 'hold' : 'auto';
+else if (fld === 'replyMin' || fld === 'replyMax') {
+const n = Math.max(1, Math.min(5, Math.round(v)));
+if (fld === 'replyMin') { x.replyMin = n; if ((Number(x.replyMax) || 3) < n) x.replyMax = n; }
+else { x.replyMax = n; if ((Number(x.replyMin) || 1) > n) x.replyMin = n; }
+}
+data.xinxun = x;
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k === 'call.resume') { data.callResumeOnReload = !!v; _grSaveDot(); _grRefreshAll(); return; }
+if (k.indexOf('call.') === 0) {
+const fld = k.slice(5);
+const val = (typeof v === 'boolean') ? v : _grSpecClamp(k, v);
+if (_GR_SK !== 'all') {
+_grSetOv('callSettingsBy', fld, val);
+const c2 = _grCallScoped();
+if (c2.ringMax < c2.ringMin) _grSetOv('callSettingsBy', 'ringMax', c2.ringMin);
+if (c2.callMaxLen < c2.callMinLen) _grSetOv('callSettingsBy', 'callMaxLen', c2.callMinLen);
+if (c2.incomingRingMax < c2.incomingRingMin) _grSetOv('callSettingsBy', 'incomingRingMax', c2.incomingRingMin);
+if (c2.incomingMax < c2.incomingMin) _grSetOv('callSettingsBy', 'incomingMax', c2.incomingMin);
+if (c2.voiceGreetMax < c2.voiceGreetMin) _grSetOv('callSettingsBy', 'voiceGreetMax', c2.voiceGreetMin);
+_grSaveDot(); _grRefreshAll(); return;
+}
+const cs = _grCallObj();
+cs[fld] = val;
+if (cs.ringMax < cs.ringMin) cs.ringMax = cs.ringMin;
+if (cs.callMaxLen < cs.callMinLen) cs.callMaxLen = cs.callMinLen;
+if (cs.incomingRingMax < cs.incomingRingMin) cs.incomingRingMax = cs.incomingRingMin;
+if (cs.incomingMax < cs.incomingMin) cs.incomingMax = cs.incomingMin;
+if (cs.voiceGreetMax < cs.voiceGreetMin) cs.voiceGreetMax = cs.voiceGreetMin;
+data.callSettings = cs;
+data.callSettingsBy = {};
+_grSaveDot(); _grRefreshAll(); return;
+}
+if (k === 'ref.on') { data.referOn = !!v; _grSaveDot(); _grRefreshAll(); return; }
+if (k === 'ref.meantOn') { data.meantOn = !!v; _grSaveDot(); _grRefreshAll(); return; }
+if (k === 'my.batchSend') { data.batchSend = !!v; _grSaveDot(); _grRefreshAll(); return; }
+if (k === 'my.voiceSend') { data.voiceSend = !!v; _grSaveDot(); _grRefreshAll(); return; }
+if (k === 'my.videoSend') { data.videoSend = !!v; _grSaveDot(); _grRefreshAll(); return; }
+if (k === 'my.delMsgOn') { data.delMsgOn = !!v; _grSaveDot(); _grRefreshAll(); return; }
+if (k === 'plan.swap') { _grPlanSwap(v); return; }
+if (k === 'silent.all') {
+const list = (data.contacts || []).filter(c => c && c.id);
+if (typeof setChatSilent === 'function') {
+list.forEach(c => setChatSilent(c.id, !!v));
+if (typeof silentPrune === 'function') { try { silentPrune(); } catch (e) {} }
+}
+_grSaveDot(); _grRefreshAll(); return;
+}
+}
+function _grPlanSwap(v) {
+((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => { _grPlanRec(c.id).swap = Math.max(0, Math.min(100, Math.round(v))); });
+_grSaveDot(); _grRefreshAll();
+}
+function _grPlanAuto(on) {
+((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => { const r = _grPlanRec(c.id); r.auto = !!on; if (!on) r.hit = { id: '', n: 0 }; });
+_grSaveDot(); _grRefreshAll();
+}
+function _grPlanSave() {
+const inp = document.getElementById('grPlanName');
+const name = inp ? String(inp.value || '').trim().slice(0, 12) : '';
+if (!data.planLib || typeof data.planLib !== 'object') data.planLib = { custom: [], by: {} };
+if (!Array.isArray(data.planLib.custom)) data.planLib.custom = [];
+if (data.planLib.custom.length >= 20) { if (typeof showToast === 'function') showToast('自存方案已满 20 套，先删一套再存'); return; }
+const bh = _grBook(), dflt = _grDefs().behavior || {}, keys = {};
+let n = 0;
+if (typeof PLAN_KEYS !== 'undefined') PLAN_KEYS.forEach(k => {
+if (!Object.prototype.hasOwnProperty.call(bh, k)) return;
+if (Object.prototype.hasOwnProperty.call(dflt, k) && dflt[k] === bh[k]) return;
+keys[k] = bh[k]; n++;
+});
+data.planLib.custom.push({ id: 'u' + Date.now().toString(36) + Math.floor(Math.random() * 1000), name: name || ('我的方案 ' + (data.planLib.custom.length + 1)), keys: keys, at: Date.now(), auto: false });
+if (inp) inp.value = '';
+if (typeof showToast === 'function') showToast(n ? ('已存成方案（' + n + ' 格与出厂不同）') : '已存成方案：现在就是出厂「日常」');
+_grSaveDot(); _grRefreshAll(); renderGlobalReplyPage();
+}
+function _grPlanApply(id) {
+if (typeof PLAN_KEYS === 'undefined') return;
+const dflt = _grDefs().behavior || {};
+let plan = null;
+if (id !== '__reset__' && typeof _planAll === 'function') plan = (_planAll() || []).find(x => x && x.id === id);
+if (id !== '__reset__' && !plan) return;
+_grEachScopedBook(b => {
+PLAN_KEYS.forEach(k => {
+if (plan && plan.keys && Object.prototype.hasOwnProperty.call(plan.keys, k)) b[k] = plan.keys[k];
+else if (Object.prototype.hasOwnProperty.call(dflt, k)) b[k] = dflt[k];
+});
+_grNormBook(b);
+});
+((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => {
+const r = _grPlanRec(c.id);
+r.cur = plan ? plan.id : ''; r.auto = false; r.why = ''; r.at = Date.now();
+try { r.sig = (typeof _planSigOf === 'function') ? _planSigOf(_grBook()) : ''; } catch (e) {}
+r.hit = { id: '', n: 0 };
+if (!plan) r.swap = 8;
+});
+if (_GR_SK === 'all' && data && data.groupBh && typeof data.groupBh === 'object') {
+Object.keys(data.groupBh).forEach(gid => {
+const g = data.groupBh[gid];
+if (!g || !g.bh || typeof g.bh !== 'object') return;
+Object.keys(g.bh).forEach(nm => {
+const pt = g.bh[nm];
+if (!pt || typeof pt !== 'object') return;
+PLAN_KEYS.forEach(k => {
+if (!Object.prototype.hasOwnProperty.call(pt, k)) return;
+if (plan && plan.keys && Object.prototype.hasOwnProperty.call(plan.keys, k)) pt[k] = plan.keys[k];
+else if (Object.prototype.hasOwnProperty.call(dflt, k)) pt[k] = dflt[k];
+});
+});
+});
+}
+if (typeof showToast === 'function') showToast(plan ? ('已把「' + plan.name + '」套到全部 TA') : '已恢复全部 TA 的出厂回复设置');
+_grSaveDot(); _grRefreshAll();
+}
+function _grDvBase() {
+const cid = _grTargetCid() || _grFirstCid();
+const by = (data && data.dvTaBy && typeof data.dvTaBy === 'object') ? data.dvTaBy : {};
+const src = (cid && by[cid] && typeof by[cid] === 'object') ? by[cid] : {};
+return Object.assign({ on: false, deck: 'both', n: 'free', prob: 15, nMin: 1, nMax: 5, mixSet: ['free', 1, 3, 5] }, src);
+}
+function _grDvPatch(patch) {
+if (typeof featOff === 'function' && featOff('divine')) return;
+if (!data.dvTaBy || typeof data.dvTaBy !== 'object') data.dvTaBy = {};
+const cur = _grDvBase();
+const next = Object.assign({}, cur, patch);
+next.on = !!next.on;
+next.deck = (next.deck === 'tarot' || next.deck === 'lenormand') ? next.deck : 'both';
+next.n = (next.n === 'mix' || next.n === 'free' || next.n === 1 || next.n === 3 || next.n === 5) ? next.n : 'free';
+next.prob = Math.max(0, Math.min(100, Math.round(Number(next.prob) || 0)));
+next.nMin = Math.max(1, Math.min(10, Math.round(Number(next.nMin) || 1)));
+next.nMax = Math.max(next.nMin, Math.min(10, Math.round(Number(next.nMax) || next.nMin)));
+next.mixSet = Array.isArray(next.mixSet) && next.mixSet.length ? next.mixSet : ['free', 1, 3, 5];
+((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => data.dvTaBy[c.id] = Object.assign({}, next, { mixSet: next.mixSet.slice() }));
+_grSaveDot(); _grRefreshAll();
+}
+function _grDlBase() {
+const cid = _grTargetCid() || _grFirstCid();
+const by = (data && data.dlTaBy && typeof data.dlTaBy === 'object') ? data.dlTaBy : {};
+const src = (cid && by[cid] && typeof by[cid] === 'object') ? by[cid] : {};
+return Object.assign({ on: true, prob: 6, nMin: 1, nMax: 2 }, src);
+}
+function _grDlPatch(patch) {
+if (typeof featOff === 'function' && featOff('deal')) return;
+if (!data.dlTaBy || typeof data.dlTaBy !== 'object') data.dlTaBy = {};
+const next = Object.assign({}, _grDlBase(), patch);
+next.on = next.on !== false;
+next.prob = Math.max(0, Math.min(100, Math.round(Number(next.prob) || 0)));
+next.nMin = Math.max(1, Math.min(5, Math.round(Number(next.nMin) || 1)));
+next.nMax = Math.max(next.nMin, Math.min(5, Math.round(Number(next.nMax) || next.nMin)));
+((_GR_SK === 'all') ? _grSingles() : ((data.contacts || []).filter(c => c && c.id === _GR_SCID))).forEach(c => data.dlTaBy[c.id] = Object.assign({}, next));
+_grSaveDot(); _grRefreshAll();
+}
+function _grPlanApply(id) {
+if (typeof PLAN_KEYS === 'undefined') return;
+const dflt = _grDefs().behavior || {};
+let plan = null;
+if (id !== '__reset__' && typeof _planAll === 'function') plan = (_planAll() || []).find(x => x && x.id === id);
+if (id !== '__reset__' && !plan) return;
+_grEachBook(b => {
+PLAN_KEYS.forEach(k => {
+if (plan && plan.keys && Object.prototype.hasOwnProperty.call(plan.keys, k)) b[k] = plan.keys[k];
+else if (Object.prototype.hasOwnProperty.call(dflt, k)) b[k] = dflt[k];
+});
+_grNormBook(b);
+});
+if (data && data.groupBh && typeof data.groupBh === 'object') data.groupBh = {};
+if (typeof showToast === 'function') showToast(plan ? ('已把「' + plan.name + '」套到全部 TA') : '已恢复全部 TA 的出厂回复设置');
+_grSaveDot(); _grRefreshAll();
+}
+function _grNumRow(k, label, val, hint, min, max, d) {
+const r = d || _GR_RANGE[k] || [min || 0, max || 100];
+return '<div class="gr-row"><span>' + _grEsc(label) + (hint ? '<small>' + _grEsc(hint) + '</small>' : '') + '</span>'
++ '<input type="text" inputmode="numeric" data-gr-num="' + _grEsc(k) + '" value="' + _grEsc(val) + '" aria-label="' + _grEsc(label) + '"></div>';
+}
+function _grChkRow(k, label, on, hint) {
+return '<label class="gr-chk"><input type="checkbox" data-gr-chk="' + _grEsc(k) + '"' + (on ? ' checked' : '') + '><span>'
++ _grEsc(label) + (hint ? '<small>' + _grEsc(hint) + '</small>' : '') + '</span></label>';
+}
+function _grChipsRow(k, opts, cur, label) {
+return '<div class="gr-row" style="display:block;border-top:0;padding-bottom:0"><span style="display:block">' + _grEsc(label) + '</span>'
++ '<div class="gr-chips">' + opts.map(o => {
+const on = String(o[0]) === String(cur);
+return '<button type="button" class="gr-chip' + (on ? ' on' : '') + '" data-gr-chip="' + _grEsc(k) + '" data-gr-val="' + _grEsc(o[0]) + '">' + _grEsc(o[1]) + '</button>';
+}).join('') + '</div></div>';
+}
+function _grCard(title, sub, body) {
+return '<div class="gr-card"><div class="gr-card-h"><b>' + _grEsc(title) + '</b><small>' + _grEsc(sub) + '</small></div>' + body + '</div>';
+}
+function _grNumV(k) { return _grBhV(k, (_grDefs().behavior || {})[k] || 0); }
+function _grSP(k, label, val, hint, r) {
+return _grNumRow(k, label, val, hint, null, null, r || [0, 100]);
+}
+function _grPaintValues() {
+const host = document.getElementById('grBody');
+if (!host) return;
+host.querySelectorAll('[data-gr-num]').forEach(el => {
+if (el.dataset.grNum === 'plan.swap' && document.activeElement === el) return;
+const k = el.dataset.grNum;
+let v = '';
+try { v = _grGetVal(k); } catch (e) {}
+el.value = String(v);
+});
+host.querySelectorAll('[data-gr-chk]').forEach(el => {
+const k = el.dataset.grChk;
+let on = false;
+try { on = _grGetChk(k); } catch (e) {}
+el.checked = !!on;
+});
+host.querySelectorAll('[data-gr-chip]').forEach(el => {
+const k = el.dataset.grChip;
+let cur = '';
+try { cur = _grGetVal(k); } catch (e) {}
+el.classList.toggle('on', String(cur) === String(el.dataset.grVal));
+});
+host.querySelectorAll('[data-gr-mix]').forEach(el => {
+const ms = (_grDvBase().mixSet || []).map(String);
+el.classList.toggle('on', ms.indexOf(String(el.dataset.grMix)) >= 0);
+});
+host.querySelectorAll('[data-gr-twcid]').forEach(el => {
+const ids = (_grObj('topicWill').ids || []);
+el.classList.toggle('on', ids.indexOf(el.dataset.grTwcid) >= 0);
+});
+host.querySelectorAll('[data-gr-silent]').forEach(el => {
+el.classList.toggle('on', typeof chatSilentOn === 'function' ? !!chatSilentOn(el.dataset.grSilent) : false);
+});
+host.querySelectorAll('[data-gr-sxpk]').forEach(el => {
+const keys = _grSxBase().punctKeys || [];
+el.classList.toggle('on', keys.indexOf(el.dataset.grSxpk) >= 0);
+});
+host.querySelectorAll('[data-gr-feat]').forEach(el => {
+el.checked = !(typeof featOff === 'function' && featOff(el.dataset.grFeat));
+});
+}
+var _GR_SX_DEF = { active: true, perMin: 1, perMax: 3, cardMin: 1, cardMax: 3, actPerMin: 1, actPerMax: 3, actCardMin: 1, actCardMax: 5, punct: true, punctKeys: ['space', 'dou', 'per', 'ex', 'q', 'el', 'dash', 'nl'] };
+function _grSxBase() {
+const cid = _grTargetCid() || _grFirstCid();
+const by = (data && data.shixun && data.shixun.by && typeof data.shixun.by === 'object') ? data.shixun.by : {};
+const one = (cid && by[cid] && typeof by[cid] === 'object') ? by[cid] : {};
+const b = Object.assign({}, _GR_SX_DEF, one);
+b.punct = b.punct !== false;
+if (!Array.isArray(b.punctKeys)) b.punctKeys = _GR_SX_DEF.punctKeys.slice();
+return b;
+}
+function _grSxEach(fn) {
+if (!data.shixun || typeof data.shixun !== 'object') data.shixun = { by: {} };
+if (!data.shixun.by || typeof data.shixun.by !== 'object') data.shixun.by = {};
+const list = (_GR_SK === 'all') ? ((data.contacts) || []) : ((data.contacts) || []).filter(c => c && c.id === _GR_SCID);
+list.forEach(c => {
+if (!c || !c.id) return;
+let b = data.shixun.by[c.id];
+if (!b || typeof b !== 'object' || Array.isArray(b)) b = data.shixun.by[c.id] = Object.assign({}, _GR_SX_DEF, { msgs: [] });
+const base = _GR_SX_DEF;
+if (b.active === undefined) b.active = true;
+['perMin', 'perMax', 'cardMin', 'cardMax', 'actPerMin', 'actPerMax', 'actCardMin', 'actCardMax'].forEach(k => {
+if (typeof b[k] !== 'number' || !isFinite(b[k])) b[k] = base[k];
+});
+function fix(lo, hi, max) { while (b[lo] > b[hi]) { if (b[hi] < max) b[hi]++; else b[lo]--; } }
+fix('perMin', 'perMax', 7); fix('cardMin', 'cardMax', 5); fix('actPerMin', 'actPerMax', 7); fix('actCardMin', 'actCardMax', 5);
+b.punct = b.punct !== false;
+if (!Array.isArray(b.punctKeys)) b.punctKeys = _GR_SX_DEF.punctKeys.slice();
+fn(b);
+});
+}
+function _grXnx() {
+if (!data.xinxun || typeof data.xinxun !== 'object') data.xinxun = { sessions: [] };
+return data.xinxun;
+}
+function _grCallObj() {
+const d = _grDefs().callSettings || {};
+const o = (data && data.callSettings && typeof data.callSettings === 'object') ? data.callSettings : {};
+return Object.assign({}, d, o);
+}
+function _grCjNow() {
+const tid = _grTargetCid();
+const ids = (_GR_SK === 'contact' && tid) ? [tid] : _grSingles().map(c => c.id);
+if (!ids.length) return;
+const go = () => { ids.forEach(id => { try { cjCardSend(id, true); } catch (e) {} }); if (typeof showToast === 'function') showToast('已给 ' + ids.length + ' 位 TA 各发一张感知卡'); };
+if (typeof cjCardSend === 'function') { go(); return; }
+if (typeof ensureChunk === 'function') ensureChunk('cjian').then(ok => { if (ok && typeof cjCardSend === 'function') go(); else if (typeof showToast === 'function') showToast('世界感知分片没取到，稍后再试'); });
+}
+function _grGetChk(k) {
+if (k.indexOf('tw.') === 0 || k.indexOf('rs.') === 0 || k.indexOf('ud.') === 0) {
+const nm = k.slice(0, 2) === 'tw' ? 'topicWill' : (k.slice(0, 2) === 'rs' ? 'replySat' : 'understand');
+return _grObj(nm).on !== false;
+}
+if (k === 'wb.on') return _grWbScoped().on !== false;
+if (k === 'ref.on') return (data.referOn !== false);
+if (k === 'ref.meantOn') return (data.meantOn !== false);
+if (k === 'my.batchSend') return !!data.batchSend;
+if (k === 'my.voiceSend') return data.voiceSend === true;
+if (k === 'my.videoSend') return data.videoSend === true;
+if (k === 'my.delMsgOn') return data.delMsgOn === true;
+if (k.indexOf('col.') === 0) {
+const fld = k.slice(4), o = _grColScoped();
+return Number(o[fld]) ? true : false;
+}
+if (k === 'silent.all') {
+const list = (data.contacts || []).filter(c => c && c.id);
+return list.length > 0 && list.every(c => (typeof chatSilentOn === 'function' ? chatSilentOn(c.id) : false));
+}
+if (k === 'em.tagGroup') return _grEmScoped().tagGroup === true;
+if (k === 'plan.auto') {
+const cid = _grTargetCid() || _grFirstCid();
+const lib = (data.planLib && data.planLib.by) ? data.planLib.by[cid] : null;
+return !!(lib && lib.auto);
+}
+if (k.indexOf('mb.') === 0) return !!_grMbScoped()[k.slice(3)];
+if (k === 'mom.postEnabled') return _grMomScoped().postEnabled !== false;
+if (k === 'mom.momentPopup') return _grObj('momentsSettings').momentPopup !== false;
+if (k.indexOf('cj.') === 0) {
+const fld = k.slice(3), o = _grObj('cjian');
+if (fld === 'timeOn') {
+const tid = _grTargetCid();
+const by = tid && data.cjian && data.cjian.by && data.cjian.by[tid];
+if (by && typeof by.timeOn === 'boolean') return by.timeOn;
+}
+if (fld === 'hideTimeOn') return o.hideTimeOn === true;
+return o[fld] !== false;
+}
+if (k === 'sx.actAll') return !(data.shixun && data.shixun.actAll === false);
+if (k === 'sx.by.active') return _grSxBase().active !== false;
+if (k === 'sx.by.punct') return _grSxBase().punct !== false;
+if (k === 'call.resume') return data.callResumeOnReload !== false;
+if (k.indexOf('call.') === 0) return _grCallScoped()[k.slice(5)] !== false;
+if (k.charAt(0) === '!') return !_grBhOn(k.slice(1));
+return _grBhOn(k);
+}
+function _grGetVal(k) {
+if (k === 'plan.swap') {
+const cid = _grTargetCid() || _grFirstCid();
+const rec = (data.planLib && data.planLib.by) ? data.planLib.by[cid] : null;
+return (rec && typeof rec.swap === 'number' && isFinite(rec.swap)) ? Math.round(rec.swap) : 8;
+}
+if (k.indexOf('tw.') === 0 || k.indexOf('rs.') === 0 || k.indexOf('ud.') === 0) {
+const nm = k.slice(0, 2) === 'tw' ? 'topicWill' : (k.slice(0, 2) === 'rs' ? 'replySat' : 'understand');
+const fld = k.slice(3), o = _grObj(nm);
+if (fld === 'group') return (o.group === 'all' || o.group === 'each') ? o.group : 'reply';
+if (fld === 'scope') return o.scope === 'ids' ? 'ids' : 'all';
+if (fld === 'prob') return Math.round(Number(o.prob) || 8);
+return o.on !== false;
+}
+if (k.indexOf('wb.') === 0) {
+const fld = k.slice(3), o = _grWbScoped();
+if (fld === 'on') return o.on !== false;
+if (fld === 'kReply') return Math.round(Number(o.kReply) || 34);
+if (fld === 'kFound') return Math.round(Number(o.kFound) || 33);
+if (fld === 'kMore') return Math.round(Number(o.kMore) || 33);
+return Math.round(Number(o.prob) || 20);
+}
+if (k.indexOf('em.') === 0) {
+const fld = k.slice(3), o = _grEmScoped();
+if (fld === 'mode') return o.mode || 'mixed';
+if (fld === 'tagStyle') return o.tagStyle === 'frame' ? 'frame' : 'plain';
+if (fld === 'probMood') return Math.round(Number(o.probMood) || 70);
+if (fld === 'probHeart') return Math.round(Number(o.probHeart) || 40);
+if (fld === 'probIntent') return Math.round(Number(o.probIntent) || 40);
+if (fld === 'rcAppendProb') return Math.round(Number(o.rcAppendProb) || 20);
+if (fld === 'rcReplaceProb') return Math.round(Number(o.rcReplaceProb) || 0);
+return 0;
+}
+if (k.indexOf('col.') === 0) {
+const fld = k.slice(4), o = _grColScoped();
+if (fld === 'taSendMin') return Math.round(Number(o.taSendMin) || 1);
+if (fld === 'taSendMax') return Math.max(Number(o.taSendMin) || 1, Math.round(Number(o.taSendMax) || 2));
+if (fld === 'taMsgProb') return Math.round(Number(o.taMsgProb) || 15);
+if (fld === 'taMailProb') return Math.round(Number(o.taMailProb) || 15);
+if (fld === 'taSendProb') return Math.round(Number(o.taSendProb) || 10);
+return Number(o[fld]) ? 1 : 0;
+}
+if (k.indexOf('mb.') === 0) {
+const fld = k.slice(3), o = _grMbScoped();
+return Math.round(Number(o[fld]) || 0);
+}
+if (k.indexOf('mom.') === 0) {
+const fld = k.slice(4), o = _grMomScoped();
+const dv = (_grDefs().momentsSettings || {})[fld];
+return Math.round(Number(o[fld] === undefined ? dv : o[fld]) || 0);
+}
+if (k === 'cj.cardProb') {
+const cid = _grTargetCid() || _grFirstCid();
+const en = cid && data.cjian && data.cjian.by && data.cjian.by[cid];
+return (en && typeof en.cardProb === 'number' && isFinite(en.cardProb)) ? Math.round(en.cardProb) : 40;
+}
+if (k.indexOf('cj.') === 0) {
+const fld = k.slice(3), o = _grObj('cjian');
+if (fld === 'luck') return (typeof o.luck === 'number' && isFinite(o.luck)) ? Math.max(0, Math.min(3, Math.round(o.luck))) : 2;
+return Math.round(Number(o[fld]) || 0);
+}
+if (k.indexOf('sx.by.') === 0) {
+const fld = k.slice(6), b = _grSxBase();
+return Math.round(Number(b[fld]) || 0);
+}
+if (k === 'xn.replyMode') return _grXnx().replyMode === 'one' ? 'one' : 'random';
+if (k === 'xn.pickMode') return _grXnx().pickMode === 'multi' ? 'multi' : 'one';
+if (k === 'xn.wishMode') return _grXnx().wishMode === 'hold' ? 'hold' : 'auto';
+if (k === 'xn.replyMin') return Math.round(Number(_grXnx().replyMin) || 1);
+if (k === 'xn.replyMax') return Math.max(Math.round(Number(_grXnx().replyMin) || 1), Math.round(Number(_grXnx().replyMax) || 3));
+if (k === 'call.resume') return data.callResumeOnReload !== false;
+if (k.indexOf('call.') === 0) {
+const fld = k.slice(5), o = _grCallScoped();
+const dv = (_grDefs().callSettings || {})[fld];
+return Math.round(Number(o[fld] === undefined ? dv : o[fld]) || 0);
+}
+if (k === 'dv.on') return !!_grDvBase().on;
+if (k === 'dv.deck') return _grDvBase().deck || 'both';
+if (k === 'dv.n') return _grDvBase().n;
+if (k === 'dv.prob') return Math.round(Number(_grDvBase().prob) || 15);
+if (k === 'dv.nMin') return Math.max(1, Math.round(Number(_grDvBase().nMin) || 1));
+if (k === 'dv.nMax') return Math.max(Number(_grDvBase().nMin) || 1, Math.round(Number(_grDvBase().nMax) || 5));
+if (k === 'dl.on') return _grDlBase().on !== false;
+if (k === 'dl.prob') return Math.round(Number(_grDlBase().prob) || 6);
+if (k === 'dl.nMin') return Math.max(1, Math.round(Number(_grDlBase().nMin) || 1));
+if (k === 'dl.nMax') return Math.max(Number(_grDlBase().nMin) || 1, Math.round(Number(_grDlBase().nMax) || 2));
+const _v = _grBhV(k, '');
+return (typeof _v === 'boolean') ? (_v ? 1 : 0) : _v;
+}
+function _grPlanCard() {
+if (typeof _planAll !== 'function' || typeof PLAN_KEYS === 'undefined') return '';
+const chips = _planAll().map(p => '<button type="button" class="gr-chip" data-gr-plan="' + _grEsc(p.id) + '">' + _grEsc(p.name) + '</button>').join('')
++ '<button type="button" class="gr-chip" data-gr-plan="__reset__">恢复出厂</button>';
+return _grCard('回复方案', '套到全部 TA · 存新方案 · 自动换',
+'<div class="gr-chips">' + chips + '</div>'
++ '<div class="gr-row"><span>存为新方案</span><input type="text" id="grPlanName" maxlength="12" placeholder="方案名字" style="width:116px"><button type="button" class="gr-chip" data-gr-plan-save="1">保存</button></div>'
++ _grChkRow('plan.auto', '让 TA 自己挑方案', _grGetChk('plan.auto'))
++ _grNumRow('plan.swap', 'TA 自己想换方案的概率（%）', _grGetVal('plan.swap'))
++ '<p class="gr-note">方案会把这套里的节奏／表达／主动概率同步写给每一位 TA；之后仍可单独改某一位。</p>');
+}
+function _grPaceHTML() {
+return _grPlanCard()
++ _grCard('回复快慢与条数', 'TA 多久回 · 一次几条',
+_grNumRow('rsMin', '最短回复（秒）', _grNumV('rsMin')) + _grNumRow('rsMax', '最长回复（秒）', _grNumV('rsMax'))
++ _grNumRow('replyMin', '最少回复条数', _grNumV('replyMin')) + _grNumRow('replyMax', '最多回复条数', _grNumV('replyMax')))
++ _grCard('已读不回', '回不回 · 按状态浮动',
+_grChkRow('rnOn', '允许「已读不回」', _grBhOn('rnOn'))
++ _grNumRow('rnProb', '已读不回概率（%）', _grNumV('rnProb'))
++ _grChkRow('rnByState', '按 TA 此刻在做什么浮动', _grBhOn('rnByState'))
++ _grChkRow('rnTipOn', '连续已读不回之后的说明语', _grBhOn('rnTipOn'))
++ _grNumRow('rnTipProb', '换说明语的概率（%）', _grNumV('rnTipProb')))
++ _grCard('话没挤过来', '另一道拦截',
+_grChkRow('strayOn', '允许「话没挤过来」', _grBhOn('strayOn'))
++ _grNumRow('strayProb', '话没挤过来的概率（%）', _grNumV('strayProb')));
+}
+function _grScoreHTML() {
+if (_GR_SK !== 'all') return '<div class="gr-card"><div class="gr-card-h"><b>打分与理解</b><small>全站一份</small></div><p class="gr-note">话题意愿度、回复满意度、话的理解度三项只存一份全站账，不按联系人或群分开；请切到「全站（所有 TA）」里改。</p></div>';
+const tw = _grObj('topicWill'), rs = _grObj('replySat'), ud = _grObj('understand');
+const gopts = [['reply', '回你的那位'], ['all', '全群整体'], ['each', '每位成员']];
+const twg = tw.group === 'all' || tw.group === 'each' ? tw.group : 'reply';
+const rsg = rs.group === 'all' || rs.group === 'each' ? rs.group : 'reply';
+const udg = ud.group === 'all' || ud.group === 'each' ? ud.group : 'reply';
+const twScope = tw.scope === 'ids' ? 'ids' : 'all';
+const twIds = Array.isArray(tw.ids) ? tw.ids : [];
+const whoChips = _grSingles().map(c => '<button type="button" class="gr-chip' + (twIds.indexOf(c.id) >= 0 ? ' on' : '') + '" data-gr-twcid="' + _grEsc(c.id) + '">' + _grEsc((typeof chatNameOf === 'function' && chatNameOf(c)) || c.name || 'TA') + '</button>').join('');
+return _grCard('话题意愿度', '你发消息时 TA 看你上不上心',
+_grChkRow('tw.on', '开启话题意愿度', tw.on !== false)
++ _grSP('tw.prob', '触发概率（%）', Math.round(Number(tw.prob) || 8))
++ _grChipsRow('tw.scope', [['all', '全部联系人'], ['ids', '指定联系人']], twScope, '作用对象')
++ (twScope === 'ids' ? '<div class="gr-chips" data-gr-twids>' + whoChips + '</div>' : '')
++ _grChipsRow('tw.group', gopts, twg, '群聊给谁打意愿度'))
++ _grCard('回复满意度', 'TA 给你这一轮回复打分',
+_grChkRow('rs.on', '开启回复满意度', rs.on !== false)
++ _grSP('rs.prob', '触发概率（%）', Math.round(Number(rs.prob) || 8))
++ _grChipsRow('rs.group', gopts, rsg, '群聊给谁打满意度'))
++ _grCard('话的理解度', 'TA 看你对它的话理解多少',
+_grChkRow('ud.on', '开启话的理解度', ud.on !== false)
++ _grSP('ud.prob', '触发概率（%）', Math.round(Number(ud.prob) || 8))
++ _grChipsRow('ud.group', gopts, udg, '群聊给谁打理解度'));
+}
+function _grExpressHTML() {
+const em = _grObj('emotion');
+const mode = em.mode || 'mixed';
+const punct = _GR_PUNCT.map(p => '<button type="button" class="gr-chip' + (_grBhOn(p[0]) ? ' on' : '') + '" data-gr-chip="' + p[0] + '" data-gr-val="' + (_grBhOn(p[0]) ? '1' : '0') + '">' + _grEsc(p[1]) + '</button>').join('');
+return _grCard('TA 自己标那两枚签', _GR_SK === 'all' ? '「这句说谁」·「这句本意」' : '只改选中对象的概率；总闸全站一份',
+(_GR_SK === 'all' ? (_grChkRow('ref.on', '开启「这句说谁」', data.referOn !== false) + _grChkRow('ref.meantOn', '开启「这句本意」', data.meantOn !== false)) : '')
++ _grNumRow('referProb', '「这句说谁」自己标的概率（%）', _grNumV('referProb'))
++ _grNumRow('meantProb', '「这句本意」自己标的概率（%）', _grNumV('meantProb')))
++ _grCard('多字卡拼句', '拼句 · 标点 · 继续说',
+_grChkRow('pyEnabled', '开启多字卡回复', _grBhOn('pyEnabled'))
++ _grNumRow('pyProb', '多字卡概率（%）', _grNumV('pyProb'))
++ _grNumRow('pyMin', '最少张数', _grNumV('pyMin'))
++ _grNumRow('pyMax', '最多张数', _grNumV('pyMax'))
++ _grChkRow('pyPunctEnabled', '拼接随机标点', _grBhOn('pyPunctEnabled'))
++ '<div class="gr-sub">拼接符号（至少留一枚）</div><div class="gr-chips" data-gr-punct>' + punct + '</div>'
++ _grChkRow('csNormal', '让对方继续说 · 按正常回复时间', _grBhOn('csNormal'))
++ _grChkRow('csTriggerName', '点顶部昵称触发继续说', _grBhOn('csTriggerName')))
++ _grCard('回复时夹带', '表情包 · 图片 · 语音 · 撤回',
+_grNumRow('touchProb', '拍一拍概率（%）', _grNumV('touchProb'))
++ _grNumRow('stickerProb', '表情包概率（%）', _grNumV('stickerProb'))
++ _grChkRow('tsEnabled', '表情包／图片附带文字', _grBhOn('tsEnabled'))
++ _grNumRow('tsMin', '同一气泡附带图最少张数', _grNumV('tsMin'))
++ _grNumRow('tsMax', '同一气泡附带图最多张数', _grNumV('tsMax'))
++ _grNumRow('emojiProb', 'emoji 概率（%）', _grNumV('emojiProb'))
++ _grNumRow('kaomojiProb', '颜文字概率（%）', _grNumV('kaomojiProb'))
++ _grNumRow('imageProb', '图片概率（%）', _grNumV('imageProb'))
++ _grNumRow('voiceProb', '语音概率（%）', _grNumV('voiceProb'))
++ _grNumRow('quoteProb', '引用概率（%）', _grNumV('quoteProb'))
++ _grNumRow('rcProb', '撤回概率（%）', _grNumV('rcProb'))
++ _grNumRow('rcRefix', '撤回补发概率（%）', _grNumV('rcRefix'))
++ _grChkRow('!recallEnable', '禁止联系人撤回消息', _grBhOn('recallEnable')))
++ (_GR_SK === 'group'
+? _grCard('聊天情绪', '群聊没有自己的情绪档', '<p class="gr-note">群里按发言的那一位取情绪设置；要改某位 TA 的情绪请切到「指定联系人」，或切到「全站（所有 TA）」。 </p>')
+: _grCard('聊天情绪', _GR_SK === 'all' ? '情绪 · 心意 · 意图 · 连接词' : '只改选中的这位 TA',
+_grChipsRow('em.mode', _GR_EMO_MODES, mode, '模式')
++ _grChipsRow('em.tagStyle', [['plain', '素排'], ['frame', '灰底小签']], em.tagStyle === 'frame' ? 'frame' : 'plain', '标签样式')
++ _grChkRow('em.tagGroup', '显示分组名', em.tagGroup === true)
++ _grSP('em.probMood', '情绪字卡概率（%）', Math.round(Number(em.probMood) || 70))
++ _grSP('em.probHeart', '心意字卡概率（%）', Math.round(Number(em.probHeart) || 40))
++ _grSP('em.probIntent', '意图字卡概率（%）', Math.round(Number(em.probIntent) || 40))
++ _grSP('em.rcAppendProb', '连接词·句尾补一句（%）', Math.round(Number(em.rcAppendProb) || 20))
++ _grSP('em.rcReplaceProb', '连接词·只回这个词（%）', Math.round(Number(em.rcReplaceProb) || 0))
++ '<p class="gr-note">' + (_GR_SK === 'all' ? '改聊天情绪会收掉各 TA 单独存过的情绪覆盖，全部跟随这里。' : '这里只写选中这一位的情绪覆盖，不动其他 TA。') + '</p>'));
+}
+function _grCardHTML() {
+const wb = _grObj('wishBack');
+const dv = _grDvBase(), dl = _grDlBase();
+const gs = _GR_SK === 'group';
+const dvOff = gs || (typeof featOff === 'function' && featOff('divine'));
+const dlOff = gs || (typeof featOff === 'function' && featOff('deal'));
+const dvN = dv.n === 'mix' ? 'mix' : (dv.n === 'free' ? 'free' : String(dv.n));
+const nOpts = [['free', '自由抽牌'], ['1', '一张'], ['3', '三张'], ['5', '五张'], ['mix', '随机混合']];
+return _grCard('想收到的回复', _GR_SK === 'all' ? '回完再补一张卡' : '只改选中对象的概率与占比；总闸全站一份',
+(_GR_SK === 'all' ? _grChkRow('wb.on', '开启想收到的回复', wb.on !== false) : '')
++ _grSP('wb.prob', '触发概率（%）', Math.round(Number(wb.prob) || 20))
++ '<div class="gr-sub">卡头三种的占比（%）</div>'
++ _grSP('wb.kReply', '想收到的回复', Math.round(Number(wb.kReply) || 34))
++ _grSP('wb.kFound', '翻到了你说过的话', Math.round(Number(wb.kFound) || 33))
++ _grSP('wb.kMore', '想要更多字卡', Math.round(Number(wb.kMore) || 33))
++ '<p class="gr-note">' + (_GR_SK === 'all' ? '保存后会收掉各 TA 单设的占比与概率，全部跟随这里。' : '总闸「开启想收到的回复」全站一份；其余概率与占比只覆盖选中对象。') + '</p>')
++ (dvOff ? _grCard('TA 发牌面', gs ? '群聊没有这一项' : '占卜功能已收起', '<p class="gr-note">' + (gs ? 'TA 发牌面只在单聊生效，请切到「指定联系人」或全站。' : '占卜已在「功能管理」里收起，此项停用；打开后可在这里统一设置。') + '</p>')
+: _grCard('TA 发牌面', 'TA 自己抽一张发给你',
+_grChkRow('dv.on', '开启 TA 发牌面', dv.on)
++ _grChipsRow('dv.deck', [['tarot', '塔罗'], ['lenormand', '雷诺曼'], ['both', '两种都有']], dv.deck || 'both', '用哪一副')
++ _grChipsRow('dv.n', nOpts, dvN, '抽几张')
++ '<div class="gr-sub">随机混合时启用哪几档</div><div class="gr-chips">' + [['free', '自由抽牌'], ['1', '一张'], ['3', '三张'], ['5', '五张']].map(o => '<button type="button" class="gr-chip' + (((dv.mixSet || []).map(String)).indexOf(o[0]) >= 0 ? ' on' : '') + '" data-gr-mix="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>'
++ _grNumRow('dv.nMin', '自由抽牌最少张数', Math.max(1, Number(dv.nMin) || 1))
++ _grNumRow('dv.nMax', '自由抽牌最多张数', Math.max(1, Number(dv.nMax) || 5))
++ _grNumRow('dv.prob', '每轮开口时发牌的几率（%）', Math.round(Number(dv.prob) || 15))))
++ (dlOff ? _grCard('TA 抽字卡', gs ? '群聊没有这一项' : '递牌功能已收起', '<p class="gr-note">' + (gs ? 'TA 抽字卡只在单聊生效，请切到「指定联系人」或全站。' : '递牌已在「功能管理」里收起，此项停用；打开后可在这里统一设置。') + '</p>')
+: _grCard('TA 抽字卡', 'TA 偶尔自己抽几张递给你',
+_grChkRow('dl.on', '开启 TA 抽字卡', dl.on !== false)
++ _grNumRow('dl.nMin', '最少抽几张', Math.max(1, Number(dl.nMin) || 1))
++ _grNumRow('dl.nMax', '最多抽几张', Math.max(1, Number(dl.nMax) || 2))
++ _grNumRow('dl.prob', '每轮开口时抽字卡的几率（%）', Math.round(Number(dl.prob) || 6))));
+}
+function _grActiveHTML() {
+const silentAll = _grGetChk('silent.all');
+const mbOff = typeof featOff === 'function' && featOff('mailbox');
+const silentChips = (data.contacts || []).filter(c => c && c.id).map(c => '<button type="button" class="gr-chip' + (typeof chatSilentOn === 'function' && chatSilentOn(c.id) ? ' on' : '') + '" data-gr-silent="' + _grEsc(c.id) + '">' + _grEsc((typeof chatNameOf === 'function' && chatNameOf(c)) || c.name || 'TA') + '</button>').join('') || '<span class="gr-msg">还没有联系人</span>';
+return _grCard('主动找你', '什么时候开口 · 多久一次',
+_grChkRow('asEnabled', '开启主动发送', _grBhOn('asEnabled'))
++ _grNumRow('asProb', '主动概率（%）', _grNumV('asProb'))
++ _grNumRow('asMin', '最少间隔（分钟）', _grNumV('asMin'))
++ _grNumRow('asMax', '最多间隔（分钟）', _grNumV('asMax'))
++ _grNumRow('asCountMin', '条数最少', _grNumV('asCountMin'))
++ _grNumRow('asCountMax', '条数最多', _grNumV('asCountMax'))
++ _grChkRow('dndEnabled', '拉长主动找我的间隔（最长 3 小时一次）', _grBhOn('dndEnabled'))
++ _grChkRow('asBadge', '主动消息显示「主动」小签', _grBhOn('asBadge'))
++ _grChkRow('asByState', '按 TA 此刻在做什么浮动间隔', _grBhOn('asByState'))
++ _grNumRow('asGroupProb', '其中说给群（%）', _grNumV('asGroupProb')))
++ _grCard('回忆闪回', 'TA 自己开口时提旧话',
+_grNumRow('flashProb', '每次开口提旧话的机会（%）', _grNumV('flashProb')))
++ (mbOff ? _grCard('强制拆开未读的信', '信箱已收起', '<p class="gr-note">信箱已在「功能管理」里收起，此项停用。</p>')
+: _grCard('强制拆开未读的信', '进聊天页时 TA 自己摊开',
+_grChkRow('mbOpenOn', 'TA 会把没拆的信直接摊在你面前', _grBhOn('mbOpenOn'))
++ _grNumRow('mbOpenProb', '每次进聊天页的触发概率（%）', _grNumV('mbOpenProb'))))
++ _grCard('免打扰', '按人或全部关掉主动冒泡',
+_grChkRow('silent.all', '全部 TA 开启免打扰', silentAll)
++ '<div class="gr-sub">单独控制某一位</div><div class="gr-chips">' + silentChips + '</div>');
+}
+function _grCollectHTML() {
+const mb = _grObj('mailbox');
+const mbRows = _GR_MB_KEYS.map(x => _grRowOr('mb.' + x[0], x[1], _grGetVal('mb.' + x[0]))).join('');
+const mbBools = _GR_MB_BOOLS.map(x => _grChkRow('mb.' + x[0], x[1], _grGetChk('mb.' + x[0]))).join('');
+const mbCard = (_GR_SK === 'group')
+? _grCard('信箱', '群聊没有信箱', '<p class="gr-note">信箱按单聊联系人各一册（群聊不写信）；要改某位的信箱请切到「指定联系人」。</p>')
+: _grCard('信箱', _GR_SK === 'all' ? 'TA 主动写信与回信（全部 TA 默认）' : '只改选中的这位 TA',
+mbBools + mbRows
++ '<p class="gr-note">' + (_GR_SK === 'all' ? '改这里会收掉各 TA 在信箱设置里单独设过的覆盖，全部跟随这里。' : '这里只写选中这一位的单独覆盖，不动其他 TA。') + '</p>');
+return mbCard
++ _grCard('收藏', _GR_SK === 'all' ? 'TA 自动收藏与发回（全部 TA 默认）' : '只改选中对象的三项收藏概率',
+(_GR_SK === 'all' ? _grChkRow('col.taMsgOn', 'TA 自动收藏聊天消息', _grGetChk('col.taMsgOn')) : '')
++ _grNumRow('col.taMsgProb', '聊天消息（%）', _grGetVal('col.taMsgProb'))
++ (_GR_SK === 'all' ? _grChkRow('col.taMailOn', 'TA 自动收藏信件', _grGetChk('col.taMailOn')) : '')
++ _grNumRow('col.taMailProb', '信件（%）', _grGetVal('col.taMailProb'))
++ (_GR_SK === 'all' ? _grChkRow('col.taSendOn', 'TA 把收藏发回聊天', _grGetChk('col.taSendOn')) : '')
++ _grNumRow('col.taSendProb', '发回聊天（%）', _grGetVal('col.taSendProb'))
++ (_GR_SK === 'all' ? (_grNumRow('col.taSendMin', '一次发回最少条数', _grGetVal('col.taSendMin')) + _grNumRow('col.taSendMax', '一次发回最多条数', _grGetVal('col.taSendMax'))) : '')
++ '<p class="gr-note">' + (_GR_SK === 'all' ? '保存后会收掉各 TA 单设的收藏覆盖，全部跟随这里。' : '三项收藏概率按选中对象单独覆盖；开关与发回条数区间只存一份全站账。') + '</p>');
+}
+function _grRowOr(k, label, val) { return _grNumRow(k, label, val); }
+function _grMomentsHTML() {
+return _grCard('朋友圈', 'TA 发动态 · 点赞评论 · 收藏（全部 TA 默认）',
+_grChkRow('mom.postEnabled', '允许 TA 发朋友圈', _grGetChk('mom.postEnabled'))
++ (_GR_SK === 'all' ? _grChkRow('mom.momentPopup', '朋友圈互动提醒弹窗', _grGetChk('mom.momentPopup')) : '')
++ _GR_MM_KEYS.map(k => _grNumRow('mom.' + k, _GR_MOM_LABEL[k], _grGetVal('mom.' + k))).join('')
++ '<p class="gr-note">' + (_GR_SK === 'all' ? '改这里会收掉各 TA 在朋友圈设置里单独设过的覆盖，全部跟随这里。' : '除「互动提醒弹窗」全站一份外，其余项按选中对象单独覆盖。') + '</p>');
+}
+function _grWorldHTML() {
+if (_GR_SK === 'group') return '<div class="gr-card"><div class="gr-card-h"><b>世界感知</b><small>群聊没有这一项</small></div><p class="gr-note">世界感知与感知卡只面向单聊 TA；请切到「全站（所有 TA）」或「指定联系人」。</p></div>';
+const cjBools = [
+['cj.enabled', '靠近提示'], ['cj.moodOn', '情绪感知（含「你」那一行）'], ['cj.sgOn', '情绪卡里的语气行'],
+['cj.readOn', 'TA 读你的台词'], ['cj.btOn', '心动感知'], ['cj.ngOn', '干扰感知'], ['cj.undOn', '接住感知'],
+['cj.timeOn', 'TA 那边的时间'], ['cj.chipOn', '聊天顶栏那行小字'], ['cj.talkBlinkOn', 'TA 开口时状态可能变'],
+['cj.hideOn', 'TA 可以主动收起状态'], ['cj.hideTimeOn', '暂隐时一并收起点时刻']
+];
+const cardCard = _grCard('感知卡', _GR_SK === 'all' ? '世界感知偶尔来一张' : '只改选中的这位 TA',
+_grSP('cj.cardProb', '每次机会的发卡概率（%）', _grGetVal('cj.cardProb'))
++ '<div class="gr-row"><span>手动发一张给别人看</span><button type="button" class="gr-chip" data-gr-cj-now="1">' + (_GR_SK === 'contact' ? '现在给这位 TA 发一张' : '现在给全部 TA 各发一张') + '</button></div>');
+if (_GR_SK === 'contact') {
+return cardCard
++ _grCard('世界感知 · 按这位 TA', '只改选中的这一位',
+_grChkRow('cj.timeOn', 'TA 那边的时间', _grGetChk('cj.timeOn'))
++ '<p class="gr-note">其余世界感知开关（靠近提示、情绪感知、状态暂隐、概率活法等）只存一份全站账，请切到「全站（所有 TA）」改。</p>');
+}
+return cardCard
++ _grCard('世界感知开关', '时间 · 情绪 · 状态 · 暂隐（全站一份）',
+cjBools.map(x => _grChkRow(x[0], x[1], _grGetChk(x[0]))).join('')
++ _grSP('cj.talkBlinkProb', 'TA 开口时换状态的概率（%）', _grGetVal('cj.talkBlinkProb'))
++ _grSP('cj.hideProb', '主动收起状态的概率（%）', _grGetVal('cj.hideProb'))
++ _grSP('cj.hideWake', '暂停中叫醒概率（%）', _grGetVal('cj.hideWake'))
++ _grChipsRow('cj.luck', [['0', '固定'], ['1', '温和'], ['2', '自然'], ['3', '任性']], String(_grGetVal('cj.luck')), '概率的活法'));
+}
+function _grSxHTML() {
+if (_GR_SK === 'group') return '<div class="gr-card"><div class="gr-card-h"><b>时讯与心讯</b><small>群聊没有这一项</small></div><p class="gr-note">时讯与心讯只面向单聊联系人；请切到「全站（所有 TA）」或「指定联系人」。</p></div>';
+const sb = _grSxBase();
+const pkeys = sb.punctKeys || [];
+const sxCard = _grCard('时讯', _GR_SK === 'all' ? '回复 · 主动发讯 · 拼句' : '只改选中的这一位 TA',
+_grChkRow('sx.actAll', '全站总闸：联系人可以主动发时讯', _grGetChk('sx.actAll'))
++ _grChkRow('sx.by.active', '这位／全部 TA 都可以主动发时讯', _grGetChk('sx.by.active'))
++ _GR_SX_KEYS.map(x => _grRowOr('sx.by.' + x[0], x[1], _grGetVal('sx.by.' + x[0]))).join('')
++ _grChkRow('sx.by.punct', '时讯拼句随机标点', _grGetChk('sx.by.punct'))
++ '<div class="gr-sub">时讯拼接符号（至少留一枚）</div><div class="gr-chips">'
++ _GR_SX_PUNCT.map(x => '<button type="button" class="gr-chip' + (pkeys.indexOf(x[0]) >= 0 ? ' on' : '') + '" data-gr-sxpk="' + x[0] + '">' + _grEsc(x[1]) + '</button>').join('') + '</div>');
+if (_GR_SK === 'contact') return sxCard + '<div class="gr-card"><div class="gr-card-h"><b>心讯</b><small>全站一份</small></div><p class="gr-note">心讯的回牌档、发卡方式、心愿卡模式只存一份全站账；请切到「全站（所有 TA）」改。</p></div>';
+return sxCard + _grCard('心讯', 'TA 回牌档 · 发卡方式 · 心愿卡（全站一份）',
+_grChipsRow('xn.replyMode', [['one', '一人一句（固定一张）'], ['random', '每轮随机张数']], _grGetVal('xn.replyMode'), 'TA 回牌档')
++ _grNumRow('xn.replyMin', '每轮最少回几张', _grGetVal('xn.replyMin'))
++ _grNumRow('xn.replyMax', '每轮最多回几张', _grGetVal('xn.replyMax'))
++ _grChipsRow('xn.pickMode', [['one', '直接发'], ['multi', '多选']], _grGetVal('xn.pickMode'), '发卡方式')
++ _grChipsRow('xn.wishMode', [['auto', '自动更新'], ['hold', '保持']], _grGetVal('xn.wishMode'), '心愿卡模式'));
+}
+function _grCallHTML() {
+if (_GR_SK === 'group') return '<div class="gr-card"><div class="gr-card-h"><b>通话</b><small>群聊没有通话</small></div><p class="gr-note">群聊不能通话；通话参数按单聊 TA 一位一份（或全站默认）。请切到「全站（所有 TA）」或「指定联系人」。</p></div>';
+return _grCard('通话', _GR_SK === 'all' ? '全站默认 · 语音／视频 · 来电' : '只改选中的这位 TA 的通话参数',
+_GR_CALL_BOOLS.map(x => _grChkRow('call.' + x[0], x[1], _grGetChk('call.' + x[0]))).join('')
++ _grChkRow('call.resume', '刷新页面不打断通话', _grGetChk('call.resume'))
++ _GR_CALL_KEYS.map(x => _grRowOr('call.' + x[0], x[1], _grGetVal('call.' + x[0]))).join('')
++ '<p class="gr-note">改这里会收掉各 TA 单独设过的通话参数覆盖，全部跟随这里。</p>');
+}
+function _grFeatHTML() {
+if (_GR_SK !== 'all') return '<div class="gr-card"><div class="gr-card-h"><b>功能开关</b><small>全站一份</small></div><p class="gr-note">功能管理开关全站共用，不按联系人或群分开；请切到「全站（所有 TA）」改。</p></div>';
+if (typeof FEAT_REGS === 'undefined' || !Array.isArray(FEAT_REGS)) return '<p class="gr-msg">功能管理还没就绪</p>';
+return _grCard('功能管理', '关闭＝这项功能对你和 TA 一起停用',
+FEAT_REGS.map(f => '<label class="gr-chk"><input type="checkbox" data-gr-feat="' + _grEsc(f.key) + '"' + (!(typeof featOff === 'function' && featOff(f.key)) ? ' checked' : '') + '><span>' + _grEsc(f.name) + '<small>' + _grEsc(f.d || '') + '</small></span></label>').join('')
++ '<p class="gr-note">与「更多 → 功能管理」同一本账；数据不会删。</p>');
+}
+function _grMyHTML() {
+const enter = _grBhOn('enterSend'), merge = _grBhOn('meMergeSend');
+if (_GR_SK !== 'all') {
+return _grCard('我方输入', '只改选中的这一位／这一个群',
+_grChkRow('enterSend', '回车键发送消息', enter)
++ _grChkRow('meMergeSend', '文字和图片合成一条气泡', merge)
++ '<p class="gr-note">批量发送、发送语音、发送视频、允许删除消息只存一份全站账，请切到「全站（所有 TA）」改。</p>');
+}
+return _grCard('我方输入', '只影响我这侧（全站一份）',
+_grChkRow('enterSend', '回车键发送消息', enter)
++ _grChkRow('meMergeSend', '文字和图片合成一条气泡', merge)
++ _grChkRow('my.batchSend', '批量发送', _grGetChk('my.batchSend'))
++ _grChkRow('my.voiceSend', '发送语音', _grGetChk('my.voiceSend'))
++ _grChkRow('my.videoSend', '发送视频', _grGetChk('my.videoSend'))
++ _grChkRow('my.delMsgOn', '允许删除消息', _grGetChk('my.delMsgOn')));
+}
+function _grRenderScope() {
+const host = document.getElementById('grScope');
+if (!host) return;
+const singles = _grSingles(), groups = _grGroups();
+if (_GR_SK === 'contact' && !singles.some(c => c.id === _GR_SCID)) _GR_SCID = singles[0] ? singles[0].id : '';
+if (_GR_SK === 'group' && !groups.some(c => c.id === _GR_SCID)) _GR_SCID = groups[0] ? groups[0].id : '';
+if (_GR_SK !== 'all' && !_GR_SCID) _GR_SK = 'all';
+const nm = c => (typeof chatNameOf === 'function' && chatNameOf(c)) || c.name || 'TA';
+const kinds = [['all', '全站（所有 TA）'], ['contact', '指定联系人'], ['group', '指定群聊']];
+let h = '<div class="gr-scope-row">' + kinds.map(o => '<button type="button" class="gr-chip' + (_GR_SK === o[0] ? ' on' : '') + '" data-gr-sk="' + o[0] + '">' + o[1] + '</button>').join('') + '</div>';
+if (_GR_SK === 'contact') {
+h += '<div class="gr-scope-row">' + (singles.length ? singles.map(c => '<button type="button" class="gr-chip' + (c.id === _GR_SCID ? ' on' : '') + '" data-gr-scid="' + _grEsc(c.id) + '">' + _grEsc(nm(c)) + '</button>').join('') : '<span class="gr-msg">还没有联系人</span>') + '</div>';
+} else if (_GR_SK === 'group') {
+h += '<div class="gr-scope-row">' + (groups.length ? groups.map(c => '<button type="button" class="gr-chip' + (c.id === _GR_SCID ? ' on' : '') + '" data-gr-scid="' + _grEsc(c.id) + '">' + _grEsc(nm(c)) + '</button>').join('') : '<span class="gr-msg">还没有群聊</span>') + '</div>';
+}
+const tip = _GR_SK === 'all' ? '改一格＝全部 TA 一起改。'
+: (_GR_SK === 'contact' ? '只改选中的这一位 TA；标「全站一份」的项（打分与理解、话题意愿度、功能开关等）仍改全站。'
+: '只改选中的这一个群聊的共享设置；群里每位成员的单独覆盖仍在群成员自己的设置里调。');
+h += '<p class="gr-scope-note">' + tip + '</p>';
+host.innerHTML = h;
+}
+function renderGlobalReplyPage() {
+const host = document.getElementById('grBody');
+const tabs = document.getElementById('grTabs');
+if (!host || !tabs) return;
+_grRenderScope();
+if (!_GR_CATS.some(c => c.id === _GR_TAB)) _GR_TAB = _GR_CATS[0].id;
+tabs.innerHTML = _GR_CATS.map(c => '<button type="button" class="gr-tab' + (c.id === _GR_TAB ? ' on' : '') + '" data-gr-tab="' + c.id + '" role="tab" aria-selected="' + (c.id === _GR_TAB ? 'true' : 'false') + '">' + c.name + '</button>').join('');
+let h = '';
+if (_GR_TAB === 'pace') h = _grPaceHTML();
+else if (_GR_TAB === 'score') h = _grScoreHTML();
+else if (_GR_TAB === 'express') h = _grExpressHTML();
+else if (_GR_TAB === 'card') h = _grCardHTML();
+else if (_GR_TAB === 'active') h = _grActiveHTML();
+else if (_GR_TAB === 'collect') h = _grCollectHTML();
+else if (_GR_TAB === 'moments') h = _grMomentsHTML();
+else if (_GR_TAB === 'world') h = _grWorldHTML();
+else if (_GR_TAB === 'sx') h = _grSxHTML();
+else if (_GR_TAB === 'call') h = _grCallHTML();
+else if (_GR_TAB === 'my') h = _grMyHTML();
+else if (_GR_TAB === 'feat') h = _grFeatHTML();
+host.innerHTML = '<div class="gr-cat">' + h + '</div>';
+_grPaintValues();
+}
+(function () {
+if (window.__grBound) return;
+window.__grBound = 1;
+const root = () => document.getElementById('gReplySetView');
+function onField(el) {
+if (!root() || !el) return;
+if (el.dataset && el.dataset.grFeat) {
+if (typeof featSet === 'function') featSet(el.dataset.grFeat, !el.checked);
+renderGlobalReplyPage();
+return;
+}
+if (el.dataset && el.dataset.grNum) {
+const k = el.dataset.grNum;
+const raw = _grNumParse(el.value, null);
+if (raw === null) { _grPaintValues(); return; }
+if (k === 'plan.swap') { _grPlanSwap(raw); return; }
+if (k.indexOf('dv.') === 0) { const patch = {}; patch[k.slice(3)] = raw; _grDvPatch(patch); return; }
+if (k.indexOf('dl.') === 0) { const patch = {}; patch[k.slice(3)] = raw; _grDlPatch(patch); return; }
+if (/^(tw|rs|ud|wb|em|col|mb|mom|cj|sx|xn|call)\./.test(k) || k === 'cj.cardProb') {
+_grSetSpecial(k, raw); return;
+}
+_grSetBh(k, raw); return;
+}
+if (el.dataset && el.dataset.grChk) {
+const k = el.dataset.grChk, on = !!el.checked;
+if (k === 'plan.auto') { _grPlanAuto(on); return; }
+if (/^(ref|my|silent)\./.test(k) || /^(tw|rs|ud|wb|em|col|mb|mom|cj|sx|xn|call)\./.test(k) || k === 'silent.all' || k === 'em.tagGroup') {
+_grSetSpecial(k, on); return;
+}
+if (k === 'dv.on') { _grDvPatch({ on: on }); return; }
+if (k === 'dl.on') { _grDlPatch({ on: on }); return; }
+_grSetBh(k, on); return;
+}
+}
+document.addEventListener('change', e => {
+const t = e.target;
+if (!t || !root() || !root().contains(t)) return;
+if (t.matches && (t.matches('[data-gr-num]') || t.matches('[data-gr-chk]') || t.matches('[data-gr-feat]'))) onField(t);
+});
+document.addEventListener('click', e => {
+const t = e.target;
+if (!t || !root() || !root().contains(t)) return;
+const sk = t.closest && t.closest('[data-gr-sk]');
+if (sk) { _GR_SK = sk.dataset.grSk; _GR_SCID = ''; renderGlobalReplyPage(); return; }
+const scid = t.closest && t.closest('[data-gr-scid]');
+if (scid) { _GR_SCID = scid.dataset.grScid; renderGlobalReplyPage(); return; }
+const tab = t.closest && t.closest('[data-gr-tab]');
+if (tab) { _GR_TAB = tab.dataset.grTab; renderGlobalReplyPage(); return; }
+const plan = t.closest && t.closest('[data-gr-plan]');
+if (plan) { _grPlanApply(plan.dataset.grPlan); renderGlobalReplyPage(); return; }
+if (t.closest && t.closest('[data-gr-plan-save]')) { _grPlanSave(); return; }
+if (t.closest && t.closest('[data-gr-cj-now]')) { _grCjNow(); return; }
+const twc = t.closest && t.closest('[data-gr-twcid]');
+if (twc) {
+const tw = _grObj('topicWill');
+tw.ids = Array.isArray(tw.ids) ? tw.ids.slice() : [];
+const cid = twc.dataset.grTwcid;
+const i = tw.ids.indexOf(cid);
+if (i >= 0) tw.ids.splice(i, 1); else tw.ids.push(cid);
+data.topicWill = tw; _grSaveDot(); _grRefreshAll(); return;
+}
+const sil = t.closest && t.closest('[data-gr-silent]');
+if (sil) {
+const cid = sil.dataset.grSilent;
+if (typeof setChatSilent === 'function') {
+const on = !(typeof chatSilentOn === 'function' && chatSilentOn(cid));
+setChatSilent(cid, on);
+if (typeof save === 'function') save();
+_grRefreshAll();
+}
+return;
+}
+const mix = t.closest && t.closest('[data-gr-mix]');
+if (mix) {
+const v = mix.dataset.grMix;
+const cur = _grDvBase();
+let ms = (cur.mixSet || ['free', 1, 3, 5]).map(String);
+if (ms.indexOf(v) >= 0) {
+if (ms.length <= 1) { if (typeof showToast === 'function') showToast('至少要留一种抽法'); return; }
+ms = ms.filter(x => x !== v);
+} else ms.push(v);
+_grDvPatch({ mixSet: ms.map(x => x === 'free' ? 'free' : Number(x)) });
+return;
+}
+const sxpk = t.closest && t.closest('[data-gr-sxpk]');
+if (sxpk) { _grSetSpecial('sx.pk.' + sxpk.dataset.grSxpk, true); return; }
+const chip = t.closest && t.closest('[data-gr-chip]');
+if (!chip) return;
+const k = chip.dataset.grChip, v = chip.dataset.grVal;
+if (k.indexOf('dv.') === 0) {
+const fld = k.slice(3);
+const val = fld === 'n' ? (v === 'free' || v === 'mix' ? v : Number(v)) : v;
+const patch = {}; patch[fld] = val;
+if (fld === 'n' && val === 'mix') patch.mixSet = ['free', 1, 3, 5];
+_grDvPatch(patch); return;
+}
+if (/^(tw|rs|ud|em|xn)\./.test(k)) {
+_grSetSpecial(k, v); return;
+}
+if (k === 'cj.luck') { _grSetSpecial('cj.luck', Number(v)); return; }
+if (k.indexOf('pyPunct') === 0) {
+const on = !_grBhOn(k);
+if (!on) {
+const any = _GR_PUNCT.some(p => p[0] !== k && _grBhOn(p[0]));
+if (!any) { if (typeof showToast === 'function') showToast('至少保留一个拼接符号'); return; }
+}
+_grSetBh(k, on); return;
+}
+_grSetBh(k, v === '1');
+}, true);
+})();
+window.renderGlobalReplyPage = renderGlobalReplyPage;
 function _obShortcutList() {
 const box = document.getElementById('obScList');
 if (!box) return;
@@ -52288,8 +53622,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v34.9.6';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.9.6' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v34.9.9';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.9.9' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -55311,48 +56645,6 @@ try { _yzkBindBtn(); } catch (e) {}
 try { _yzkBindHotkey(); } catch (e) {}
 try { _yzkBindMiniCtl(); } catch (e) {}
 try { _yzkMiniBoot(); } catch (e) {}
-(function () {
-try {
-var vendor = navigator.vendor || '';
-if (vendor.indexOf('Apple') < 0) return;
-var root = document.documentElement;
-var timer = 0;
-function editable(el) {
-try {
-if (!el) return false;
-if (el.isContentEditable) return true;
-var tag = el.tagName;
-if (tag === 'TEXTAREA') return true;
-if (tag !== 'INPUT') return false;
-var t = String(el.type || 'text').toLowerCase();
-return ['checkbox', 'radio', 'range', 'file', 'color', 'button', 'submit', 'reset', 'image'].indexOf(t) < 0;
-} catch (e) { return false; }
-}
-function arm(ms) {
-if (!root.classList.contains('ios-pin')) return;
-root.classList.add('kb-smooth');
-clearTimeout(timer);
-timer = setTimeout(function () { root.classList.remove('kb-smooth'); }, ms || 900);
-}
-document.addEventListener('focusin', function (e) {
-if (editable(e.target)) arm(900);
-}, true);
-document.addEventListener('focusout', function () {
-arm(900);
-}, true);
-try {
-window.visualViewport && window.visualViewport.addEventListener('resize', function () {
-if (editable(document.activeElement)) arm(900);
-});
-} catch (e2) {}
-try {
-window.addEventListener('orientationchange', function () {
-root.classList.remove('kb-smooth');
-clearTimeout(timer);
-});
-} catch (e3) {}
-} catch (e) {}
-})();
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
 navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).then(() => console.log('[言字卡] Service Worker 已注册')).catch(() => {});
 window.addEventListener('load', () => {

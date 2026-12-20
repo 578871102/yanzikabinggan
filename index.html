@@ -134,8 +134,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v34.9.6.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v34.9.6.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v34.9.9.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v34.9.9.js" fetchpriority="high"></script>
 
    
   <script>
@@ -402,7 +402,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v34.9.6.css','dist/app.v34.9.6.js'];
+      var BOOT_FILES = ['dist/app.v34.9.9.css','dist/app.v34.9.9.js'];
 
 
 
@@ -3945,6 +3945,15 @@
         </div>
       </div>
     </section>
+ 
+<section class="view" id="gReplySetView">
+  <div class="settings-list gr-list" id="gReplyList">
+    <p class="data-lead">回复、主动、信箱、朋友圈、世界感知、时讯心讯、通话与功能开关都收在这一页：可切<b>全站 / 指定联系人 / 指定群聊</b>，改一格按当前选的对象落账。</p>
+    <div class="gr-scope" id="grScope"></div>
+    <div class="gr-tabs" id="grTabs" role="tablist" aria-label="全站回复设置分类"></div>
+    <div class="gr-body" id="grBody"></div>
+  </div>
+</section>
      
     <section class="view" id="screenView">
       <div class="diag-page">
@@ -4269,15 +4278,15 @@
                
               <p class="data-note" id="apDayLive"></p>
               <div class="ap-dotrow"><span class="ap-dotlab wide">时间颜色</span><div class="ap-dots" id="apMetaColor"><button type="button" class="ap-dot ap-txt" data-v="auto" title="跟随主题" aria-label="跟随主题">随</button><button type="button" class="ap-dot ap-txt" data-v="black" title="黑色" aria-label="黑色">A</button><button type="button" class="ap-dot ap-txt" data-v="white" style="background:#4a4a4a;color:#fff" title="白色" aria-label="白色">A</button><button type="button" class="ap-dot ap-txt" data-v="gold" style="color:var(--gold-ink)" title="金色" aria-label="金色">A</button><label class="ap-dot ap-dot-cust" id="apMetaColorPick" title="自定义颜色"><input type="color" value="#8a8a8e" aria-label="自定义时间颜色"></label></div><span class="ap-dotname"></span></div>
+               
+              <div class="ap-color-row"><span>线条颜色</span><input type="color" id="apTimeLineColor" class="ap-color" value="#8a8a8e" aria-label="时间轴线条颜色"><span class="ap-color-reset" id="apTimeLineColorRst" title="跟随时间颜色">×</span><em class="ap-bare-state" id="apTimeLineColorState">跟随时间颜色</em></div>
 
             </div>
 
-             
+               
             <div class="ap-sec">
               <div class="ap-sec-t">时间轴样式</div>
               <div class="ap-row"><span>样式</span><div class="contact-chip-row" style="margin:0" id="apTimeStyle"><button type="button" class="contact-chip" data-v="under">气泡下方</button><button type="button" class="contact-chip" data-v="side">气泡外侧</button><button type="button" class="contact-chip" data-v="pill">胶囊底</button><button type="button" class="contact-chip" data-v="line">两侧短线</button><button type="button" class="contact-chip" data-v="av">头像下方</button><button type="button" class="contact-chip" data-v="bubble">时间气泡</button><button type="button" class="contact-chip" data-v="center">消息上方居中</button><button type="button" class="contact-chip" data-v="divider">时间分隔线</button></div></div>
-               
-              <div class="ap-color-row"><span>线条颜色</span><input type="color" id="apTimeLineColor" class="ap-color" value="#8a8a8e" aria-label="时间轴线条颜色"><span class="ap-color-reset" id="apTimeLineColorRst" title="跟随时间颜色">×</span><em class="ap-bare-state" id="apTimeLineColorState">跟随时间颜色</em></div>
                
               <p class="data-note ap-timewarn" id="apTimeWarn"><b>消息时间现在是隐藏的</b>——先在下面「消息时间」点「显示」，这八档才看得到变化。</p>
                

@@ -3098,6 +3098,7 @@ if (tgt) tgt.addEventListener('click', e => {
 e.preventDefault(); e.stopPropagation();
 const m = document.getElementById('cardsGroupPickMask');
 if (m && !m.hidden && _groupPickAnchor === tgt) { _closeGroupPick(); return; }
+if (_qaGi < 0) { showToast('还没有分组：直接写一句回车，会自动新建一组'); return; }
 _openGroupPick(tgt);
 });
 })();

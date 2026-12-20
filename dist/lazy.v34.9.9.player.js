@@ -7847,6 +7847,22 @@ if (pg) {
 pg.addEventListener('scroll', _plmUnscroll, { passive: true });
 const pin = document.getElementById('plmInput');
 if (pin) pin.addEventListener('focusout', () => { _plmUnscroll(); setTimeout(_plmUnscroll, 60); setTimeout(_plmUnscroll, 280); }, { passive: true });
+const pl = document.getElementById('plmChatList');
+if (pl && typeof ResizeObserver === 'function' && !pl.__plmHtRO) {
+pl.__plmHtRO = 1;
+let _lastH = pl.clientHeight;
+try {
+new ResizeObserver(() => {
+const l = document.getElementById('plmChatList');
+if (!l) return;
+const h = l.clientHeight;
+if (h === _lastH) return;
+const wasNear = _lastH > 0 && (l.scrollHeight - l.scrollTop - _lastH) < 56;
+_lastH = h;
+if (wasNear && l.scrollTop + h < l.scrollHeight - 1) { try { l.scrollTop = l.scrollHeight; } catch (e) {} }
+}).observe(pl);
+} catch (e) {}
+}
 } }
 }
 function _plAct(kind, el) {

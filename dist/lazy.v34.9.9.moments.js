@@ -35,6 +35,7 @@ var _mmQueryFrom = '';
 var _mmQueryTo = '';
 var _mmQueryAuthor = 'all';
 var _mmClosedBuckets = {};
+var _mmSearchDeb = null;
 var _mmLastTopId = '';
 var _mmLastSig = '';
 var _mmNewIds = [];
@@ -73,7 +74,14 @@ if (!who || who === 'me') return { cover: data.momentsCover || '', avatar: data.
 return Object.assign({ cover: '', avatar: '', name: '' }, (data.momentWalls || {})[who] || {});
 }
 function _mmChatFace(who) {
-if (!who || who === 'me') return { name: (data.me && data.me.name) || '我', avatar: (data.me && data.me.avatar) || '' };
+if (!who || who === 'me') {
+const cid = (data && data.activeChat) || '';
+let nm = (data.me && data.me.name) || '';
+let av = (data.me && data.me.avatar) || '';
+if ((!nm || nm === '我') && cid && typeof chatMyName === 'function') nm = chatMyName(cid) || '';
+if (!av && cid && typeof chatMyAvatar === 'function') av = chatMyAvatar(cid) || '';
+return { name: nm || '我', avatar: av || '' };
+}
 const c = (data.contacts || []).find(x => x && x.id === who);
 if (c) return { name: fixedNameOf(c), avatar: chatAvatarOf(c) };
 return { name: (data.profile && data.profile.name) ? data.profile.name : TA_FALLBACK_NAME, avatar: '' };
@@ -1091,6 +1099,8 @@ showView('cards');
 }
 function openMomentById(id) {
 _mmFilter = 'all'; _mmBucket = 'all';
+_mmQuery = ''; _mmQueryExact = false; _mmQueryField = 'all';
+_mmQueryTime = 'all'; _mmQueryFrom = ''; _mmQueryTo = ''; _mmQueryAuthor = 'all';
 _mmRevealTo(id);
 renderMoments();
 const box = $('#momentsList');
@@ -1734,10 +1744,11 @@ const ssh = $('#mmSearchSheet');
 if (ssh) ssh.addEventListener('click', e => {
 if (e.target === ssh || e.target.closest('.fs-sheet-close')) { ssh.hidden = true; return; }
 if (e.target.closest('#mmSearchClear')) {
-_mmQuery = '';
+_mmQuery = ''; _mmQueryExact = false; _mmQueryField = 'all';
+_mmQueryTime = 'all'; _mmQueryFrom = ''; _mmQueryTo = ''; _mmQueryAuthor = 'all';
 const inp = $('#mmSearchInput'); if (inp) inp.value = '';
 const clr = $('#mmSearchClear'); if (clr) clr.hidden = true;
-ssh.hidden = true; _momentsKey = ''; renderMoments();
+ssh.hidden = true; _mmSearchSyncUI(); _momentsKey = ''; renderMoments();
 _mmSearchNote();
 return;
 }
@@ -1758,13 +1769,26 @@ _mmSearchSyncUI(); _momentsKey = ''; renderMoments(); _mmSearchNote(); return;
 }
 });
 const sinp = $('#mmSearchInput');
-if (sinp) sinp.addEventListener('input', () => {
+if (sinp) {
+const _mmSearchKick = function () {
+if (sinp.__mmComp) return;
 _mmQuery = sinp.value;
 const clr = $('#mmSearchClear'); if (clr) clr.hidden = !sinp.value.trim();
+if (_mmSearchDeb) clearTimeout(_mmSearchDeb);
+_mmSearchDeb = setTimeout(function () {
+_mmSearchDeb = null;
 _momentsKey = '';
 renderMoments();
 _mmSearchNote();
+}, 160);
+};
+sinp.addEventListener('compositionstart', function () { sinp.__mmComp = true; });
+sinp.addEventListener('compositionend', function () { sinp.__mmComp = false; _mmSearchKick(); });
+sinp.addEventListener('input', function (e) {
+if (sinp.__mmComp || (e && e.isComposing)) return;
+_mmSearchKick();
 });
+}
 ['#mmSearchFrom', '#mmSearchTo'].forEach(sel => {
 const el = $(sel);
 if (!el) return;

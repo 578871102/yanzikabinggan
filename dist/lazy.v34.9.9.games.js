@@ -219,28 +219,35 @@ const cid = data.games.with;
 const label = G_LABELS[game] || '游戏';
 _gSetPhase('waiting', game);
 _gamesRenderReady();
-const askSay = presetSayPick('邀他开局');
-if (askSay) _deliverToChat({ id: nextId(), from: 'me', text: askSay.replace('{g}', label) }, cid);
 _gAskTimer = setTimeout(() => {
 _gAskTimer = 0;
 if (_gPhaseOf(game) !== 'waiting' || data.games.tab !== game) return;
 const yes = Math.random() < 0.62;
 if (yes) {
+try {
 const yesSay = presetSayPick('他答应开局');
 if (yesSay) _deliverToChat({ id: nextId(), from: 'partner', text: yesSay }, cid);
+} catch (e) {}
 _gBegin(game);
 } else {
+try {
 const noSay = presetSayPick('他拒绝开局');
 if (noSay) _deliverToChat({ id: nextId(), from: 'partner', text: noSay }, cid);
+} catch (e) {}
 _gSetPhase('', '');
 renderGames();
 showToast('TA 这会儿不想玩 · 这局没开成');
 }
 }, 2000 + Math.random() * 4000);
+try {
+const askSay = presetSayPick('邀他开局');
+if (askSay) _deliverToChat({ id: nextId(), from: 'me', text: askSay.replace('{g}', label) }, cid);
+} catch (e) {}
 }
 function _gBegin(game) {
 _gSetPhase('playing', game);
 renderGames();
+try { if (_gSkillMode(game) === 'vs') _gTaLiveStart(game); } catch (e) {}
 showToast(G_LABELS[game] + ' 开始');
 }
 function _gamesRenderWho() {
@@ -695,6 +702,7 @@ if (!['solo', 'coop', 'vs'].includes(m) || _g2048Mode() === m) return;
 data.games.g2048Mode = m;
 save();
 g2048Restart();
+if (m === 'vs') _gTaLiveStart('g2048');
 }
 function _g2048CoopRender() {
 const box = $('#coopLine2048');
@@ -1026,7 +1034,7 @@ _merge.mode = mode;
 _gModeChrome('merge');
 const cl = $('#coopLine'); if (cl) cl.hidden = mode !== 'coop';
 $$('#mergeModes .merge-scheme').forEach(b => b.classList.toggle('on', b.dataset.mmode === mode));
-if (mode === 'coop') _gMergeCoopRender();
+if (mode === 'coop') _gMergeCoopRender(); else _gamesRenderTaLine('merge');
 gMergeRefreshStat();
 }
 function _gMergeSetMode(m) {
@@ -1035,6 +1043,7 @@ data.games.mergeMode = m;
 save();
 gMergeRestart();
 _gMergeApplyMode();
+if (m === 'vs') _gTaLiveStart('merge');
 showToast(m === 'coop' ? '和 ' + _gName(data.games.with) + ' 一起玩：你丢一颗，TA 也丢一颗' : (m === 'solo' ? '自己玩，练手无压力' : '比分对战，可别输给 TA'));
 }
 function _gMergeCoopRender() {
@@ -1573,6 +1582,46 @@ b.style.top = y + 'px';
 box.appendChild(b);
 setTimeout(() => b.remove(), 560);
 }
+function _popTapAt(x, y) {
+if (!_pop.cells) return false;
+let hitId = 0;
+try {
+if (_pop._els && _pop._els.forEach) {
+let best = Infinity;
+_pop._els.forEach((el, id) => {
+if (!el || !el.getBoundingClientRect) return;
+const r = el.getBoundingClientRect();
+if (r.width <= 0 || r.height <= 0) return;
+if (x >= r.left - 2 && x <= r.right + 2 && y >= r.top - 2 && y <= r.bottom + 2) {
+const dx = x - (r.left + r.width / 2), dy = y - (r.top + r.height / 2);
+const d = dx * dx + dy * dy;
+if (d < best) { best = d; hitId = id; }
+}
+});
+}
+} catch (e) {}
+if (!hitId) {
+const g = _popGeom();
+const box = g && g.box;
+if (box) {
+try {
+const r = box.getBoundingClientRect();
+const col = Math.floor((x - r.left - g.pad + g.gap / 2) / g.sx);
+const row = Math.floor((y - r.top - g.pad + g.gap / 2) / g.sy);
+if (col >= 0 && col < POP_N && row >= 0 && row < POP_N) {
+const b = _pop.cells[row * POP_N + col];
+if (b) hitId = b.id;
+}
+} catch (e) {}
+}
+}
+if (!hitId) return false;
+for (let i = 0; i < _pop.cells.length; i++) {
+const b = _pop.cells[i];
+if (b && b.id === hitId) { popTap(i); return true; }
+}
+return false;
+}
 function popTap(idx) {
 if (_pop.over || !_pop.cells) return;
 if (_gPopMode() === 'coop' && _pop.turn === 'ta') return;
@@ -1737,6 +1786,7 @@ if (!['solo', 'coop', 'vs'].includes(m) || _gPopMode() === m) return;
 data.games.popMode = m;
 save();
 gPopRestart();
+if (m === 'vs') _gTaLiveStart('pop');
 showToast(m === 'coop' ? '和 ' + _gName(data.games.with) + ' 一起玩：你消一片，TA 消一片' : (m === 'solo' ? '自己玩，练手无压力' : '比分对战，可别输给 TA'));
 }
 function _gPopCoopRender() {
@@ -2288,6 +2338,7 @@ if (!['solo', 'coop', 'vs'].includes(m) || _gLinkMode() === m) return;
 data.games.linkMode = m;
 save();
 gLinkRestart();
+if (m === 'vs') _gTaLiveStart('link');
 showToast(m === 'coop' ? '和 ' + _gName(data.games.with) + ' 一起玩：你连一对，TA 连一对' : (m === 'solo' ? '自己玩，练手无压力' : '比分对战，可别输给 TA'));
 }
 function _gLinkCoopRender() {
@@ -2584,18 +2635,20 @@ pg.addEventListener('pointerup', e => {
 const c = tap; tap = null;
 if (!c || c.moved || e.pointerId !== c.id) return;
 if (Math.abs(e.clientX - c.x) + Math.abs(e.clientY - c.y) > 16) return;
+skipClickAt = Date.now();
+if (_popTapAt(e.clientX, e.clientY)) return;
 let idx = -1;
 if (_pop.cells) for (let i = 0; i < _pop.cells.length; i++) {
 const b = _pop.cells[i];
 if (b && b.id === c.cellId) { idx = i; break; }
 }
 if (idx < 0) return;
-skipClickAt = Date.now();
 popTap(idx);
 }, { passive: true });
 pg.addEventListener('click', e => {
 if (skipClickAt && Date.now() - skipClickAt < 700) { skipClickAt = 0; return; }
 skipClickAt = 0;
+if ((e.clientX || e.clientY) && _popTapAt(e.clientX, e.clientY)) return;
 const t = e.target && e.target.closest ? e.target.closest('[data-pidx]') : null;
 if (t) popTap(+t.dataset.pidx);
 });
