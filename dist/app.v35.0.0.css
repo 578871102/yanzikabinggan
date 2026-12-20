@@ -584,6 +584,17 @@ body[data-ap-stickerbubble=off] .bubble.sticker-message:not(.has-text)::after{co
 .sticker-message .sticker-imgs img.big{object-fit:cover}
 .sticker-message .sticker-imgs img:last-child:nth-child(odd){grid-column:1 / -1;justify-self:center;width:calc((100% - 8px)/2)}
 .sticker-message.sticker-photo:has(.sticker-imgs){max-width:min(249px,calc(100% - 20px))}
+body .message .bubble.emoji-big{
+font-size:64px!important;line-height:1!important;letter-spacing:0!important;
+padding:2px 6px 4px!important;
+background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+-webkit-backdrop-filter:none!important;backdrop-filter:none!important;
+filter:drop-shadow(0 10px 16px rgba(0,0,0,.22));
+max-width:100%;white-space:pre-wrap;
+}
+@media (max-width:360px){
+body .message .bubble.emoji-big{font-size:56px!important}
+}
 .video-message video{display:block;width:220px;max-width:100%;max-height:360px;border-radius:8px;background:#000;object-fit:contain}
 .video-message{position:relative}
 .video-gone{position:absolute;left:0;right:0;bottom:0;padding:6px 8px;font-size:var(--fs-xs);line-height:1.4;
@@ -713,6 +724,17 @@ background:transparent;border:1px solid var(--ctl-hair);box-shadow:none;letter-s
 .sticker-drawer .sticker-tabs::-webkit-scrollbar{width:0;height:0;display:none}
 .sticker-drawer .sticker-tab{height:auto;flex:none;padding:7px 14px;border-radius:999px;border:1px solid transparent;background:none;box-shadow:none;font-size:12.5px;color:var(--muted);font-weight:500;letter-spacing:.3px;white-space:nowrap;overflow:visible;text-overflow:clip}
 .sticker-drawer .sticker-tab.active{background:var(--panel);color:var(--ink);font-weight:600;border:1px solid rgba(var(--ink-rgb),.24);box-shadow:0 1px 2px rgba(var(--shadow-rgb),.05)}
+.sticker-drawer .sticker-auto{
+flex:none;margin-left:auto;height:28px;padding:0 10px;border-radius:999px;box-sizing:border-box;
+border:1px solid var(--ctl-hair);background:transparent;color:var(--muted);
+font-family:inherit;font-size:11px;line-height:1;letter-spacing:.2px;white-space:nowrap;
+box-shadow:none;transition:background .16s ease,color .16s ease,border-color .16s ease;
+}
+.sticker-drawer .sticker-auto:active{background:var(--press)}
+.sticker-drawer .sticker-auto.on{
+background:var(--panel);color:var(--ink);font-weight:600;
+border-color:rgba(var(--ink-rgb),.24);box-shadow:0 1px 2px rgba(var(--shadow-rgb),.05);
+}
 .poke-tabs{display:flex;gap:5px;border-bottom:0;margin:8px 0 0;padding:0 16px;flex:none}
 .poke-tab{flex:1;padding:7px 0;border-radius:999px;border:1px solid transparent;background:none;font-size:12.5px;color:var(--muted);font-weight:500;text-align:center;letter-spacing:.3px;border-bottom:0;transition:color .15s}
 .poke-tab.on{background:var(--panel);color:var(--ink);font-weight:600;border:1px solid rgba(var(--ink-rgb),.24);box-shadow:0 1px 2px rgba(var(--shadow-rgb),.05)}
@@ -745,6 +767,12 @@ background:transparent;border:1px solid var(--ctl-hair);box-shadow:none;letter-s
 .sticker-body>.st-sec-mode{position:sticky;top:0;z-index:3;background:var(--panel)}
 .sticker-body>.st-sec-mode::before{content:'';position:absolute;z-index:-1;inset:-2px -16px -10px;background:var(--panel)}
 .st-sec-mode .sticker-text-mode{width:auto;flex:none;margin:0;min-height:28px;padding:0 12px}
+.st-sec-acts{display:flex;align-items:center;gap:6px;flex:none}
+.st-sec-mode .sticker-text-mode.on{
+background:var(--panel);color:var(--ink);font-weight:600;
+border-color:rgba(var(--ink-rgb),.24);box-shadow:0 1px 2px rgba(var(--shadow-rgb),.05);
+}
+.st-sec-mode .sticker-text-mode.on .etm-main{color:var(--ink);font-weight:600}
 .sticker-txt:active{opacity:.8}
 .sticker-txt-grid.batch .sticker-txt{cursor:pointer}
 .sticker-txt-grid.batch .sticker-txt.sel{box-shadow:var(--island-shadow),inset 0 0 0 2px var(--ctl-on-ring)}
@@ -17040,90 +17068,6 @@ body[data-view=syscards] .sys-own-item .card-actions .card-edit,
 body[data-view=syscards] .sys-own-item .card-actions .card-off,
 body[data-view=syscards] .sys-own-item .card-actions .card-delete{
 width:34px;height:34px;border-radius:9px;
-}
-body .sticker-drawer .sticker-top{display:flex;align-items:center;gap:8px;padding:2px 16px 0;margin:0 0 6px;flex:none}
-body .sticker-drawer .sticker-hd-title{
-flex:1 1 auto;min-width:0;text-align:center;
-font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--ink);
-white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-body .sticker-drawer .sticker-auto{
-flex:0 0 auto;appearance:none;-webkit-appearance:none;cursor:pointer;
-height:28px;padding:0 11px;border-radius:999px;box-sizing:border-box;
-border:1px solid var(--ctl-hair);background:var(--ctl-glass);color:var(--muted);
-font-family:inherit;font-size:10px;line-height:1;letter-spacing:.02em;white-space:nowrap;
-box-shadow:none;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
-}
-body .sticker-drawer .sticker-auto:active{transform:scale(.95)}
-body .sticker-drawer .sticker-auto.on{background:var(--ink);border-color:var(--ink);color:var(--panel);font-weight:600}
-body .sticker-drawer .sticker-main{display:flex;flex:1 1 auto;min-height:0;gap:10px;padding:0 16px 0 12px;overflow:hidden}
-body .sticker-drawer .sticker-rail{
-flex:0 0 82px;min-width:0;min-height:0;display:flex;flex-direction:column;
-padding:0 8px 0 0;border-right:1px solid var(--hair);
-overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none;
-}
-body .sticker-drawer .sticker-rail::-webkit-scrollbar{display:none}
-body .sticker-drawer .sticker-rail .sticker-cats{
-display:flex;flex-direction:column;flex-wrap:nowrap;width:100%;gap:5px;
-padding:0;margin:0;overflow:visible;flex:0 0 auto;
-}
-body .sticker-drawer .sticker-rail .sticker-cat-chip{
-display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
-width:100%;min-height:52px;box-sizing:border-box;padding:7px 4px;
-border-radius:12px;border:1px solid transparent;background:transparent;box-shadow:none;
-font-size:11.5px;line-height:1.25;letter-spacing:0;font-weight:500;color:var(--muted);
-white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:none;
-transition:background .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease;
-}
-body .sticker-drawer .sticker-rail .sticker-cat-chip.on{
-background:var(--panel);border-color:rgba(var(--ink-rgb),.24);color:var(--ink);font-weight:600;
-box-shadow:0 1px 2px rgba(var(--shadow-rgb),.05);
-}
-body .sticker-drawer .sticker-side{flex:1 1 auto;min-width:0;min-height:0;display:flex;flex-direction:column}
-body .sticker-drawer .sticker-side > .sticker-tabs{flex:0 0 auto;align-self:flex-start;max-width:100%;margin:0 0 6px}
-body .sticker-drawer .sticker-head{display:flex;align-items:center;gap:7px;flex:0 0 auto;min-width:0;padding:0 0 3px}
-body .sticker-drawer .sticker-head-name{
-font-size:12.5px;font-weight:600;line-height:1.3;letter-spacing:.02em;color:var(--ink);
-white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
-}
-body .sticker-drawer .sticker-head-count{
-flex:none;font-family:var(--mono,ui-monospace,monospace);font-size:9.5px;line-height:1;color:var(--muted);white-space:nowrap;
-}
-body .sticker-drawer .sticker-big{
-margin-left:auto;flex:none;appearance:none;-webkit-appearance:none;cursor:pointer;
-height:26px;padding:0 10px;border-radius:999px;box-sizing:border-box;
-border:1px solid var(--ctl-hair);background:var(--ctl-glass);color:var(--muted);
-font-family:inherit;font-size:9.5px;line-height:1;letter-spacing:.02em;white-space:nowrap;
-box-shadow:none;transition:background .16s ease,color .16s ease,border-color .16s ease,transform .12s ease;
-}
-body .sticker-drawer .sticker-big[hidden]{display:none}
-body .sticker-drawer .sticker-big:active{transform:scale(.95)}
-body .sticker-drawer .sticker-big.on{background:var(--ink);border-color:var(--ink);color:var(--panel);font-weight:600}
-body .sticker-drawer .sticker-side > .sticker-tools{padding:0 0 2px;margin:0;gap:14px}
-body .sticker-drawer .sticker-side > .sticker-groups{padding:0 0 2px;margin:0}
-body .sticker-drawer .sticker-side > .sticker-body{flex:1 1 auto;min-height:0;padding:0 0 12px}
-body .sticker-drawer .sticker-side > .sticker-body > :first-child{padding-top:2px}
-body .sticker-drawer .sticker-body > .st-sec-mode{background:var(--panel)}
-body .sticker-drawer .sticker-body > .st-sec-mode::before{inset:-2px 0 -10px}
-body .sticker-drawer .sticker-batch{margin-top:2px}
-body .message .bubble.emoji-big{
-font-size:64px!important;line-height:1!important;letter-spacing:0!important;
-padding:2px 6px 4px!important;
-background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
--webkit-backdrop-filter:none!important;backdrop-filter:none!important;
-filter:drop-shadow(0 10px 16px rgba(0,0,0,.22));
-max-width:100%;white-space:pre-wrap;
-}
-@media (max-width:360px){
-body .sticker-drawer .sticker-rail{flex-basis:68px;padding-right:6px}
-body .sticker-drawer .sticker-rail .sticker-cat-chip{min-height:48px;font-size:11px}
-body .sticker-drawer .sticker-main{gap:8px;padding:0 12px 0 10px}
-body .sticker-drawer .sticker-auto{padding:0 9px;font-size:9.5px}
-body .message .bubble.emoji-big{font-size:56px!important}
-}
-@media (prefers-reduced-motion:reduce){
-body .sticker-drawer .sticker-auto,body .sticker-drawer .sticker-big,
-body .sticker-drawer .sticker-rail .sticker-cat-chip{transition:none}
 }
 body[data-view=cards] .cards-more-btn{
 display:inline-flex;align-items:center;gap:4px;

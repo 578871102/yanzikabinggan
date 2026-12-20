@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v34.9.9.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v34.9.9.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v34.9.9.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v34.9.9.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v34.9.9.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v34.9.9.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v34.9.9.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v34.9.9.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v34.9.9.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v34.9.9.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v34.9.9.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v34.9.9.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v34.9.9.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v34.9.9.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v34.9.9.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v34.9.9.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v34.9.9.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v34.9.9.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v34.9.9.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v34.9.9.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v34.9.9.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v34.9.9.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v34.9.9.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v34.9.9.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v34.9.9.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.0.0.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.0.0.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.0.0.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.0.0.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.0.0.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.0.0.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.0.0.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.0.0.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.0.0.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.0.0.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.0.0.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.0.0.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.0.0.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.0.0.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.0.0.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.0.0.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.0.0.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.0.0.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.0.0.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.0.0.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.0.0.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.0.0.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.0.0.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.0.0.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.0.0.update.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -23472,21 +23472,7 @@ if (bcnt) bcnt.textContent = `已选 ${_sSel.size} ${_stMineUnit()}`;
 }
 const cur = groups.find(g => g.key === _sgCur[_stab]);
 (function _syncStkHead() {
-const hdName = $('#stickerHeadName'), hdCount = $('#stickerHeadCount');
-const hdBig = $('#stickerBigEmoji'), hdAuto = $('#stickerAutoClose');
-const total = groups.filter(g => !g.recent).reduce((n, g) => n + ((g.cards && g.cards.length) || 0), 0);
-if (hdName) hdName.textContent = _stCatName();
-if (hdCount) hdCount.textContent = total + ' ' + (_scat === 'sticker' ? '张' : '条');
-if (hdBig) {
-const show = _scat === 'emoji';
-hdBig.hidden = !show;
-const on = _stBigEmoji();
-hdBig.textContent = on ? '大表情' : '小气泡';
-hdBig.classList.toggle('on', on);
-hdBig.setAttribute('aria-pressed', on ? 'true' : 'false');
-hdBig.title = on ? '当前：大透明表情（点击切回小气泡）' : '当前：小气泡（点击切换大透明表情）';
-hdBig.setAttribute('aria-label', hdBig.title);
-}
+const hdAuto = $('#stickerAutoClose');
 if (hdAuto) {
 const on = _stAutoClose();
 hdAuto.textContent = on ? '发送后关闭' : '发送后保持';
@@ -23564,8 +23550,14 @@ const on = _stTextDirectMode();
 const sub = on ? '点这里切换为「先填进输入栏」，发不发由你点「发送」定' : '可连点多条，点「发送」才发出；点这里切换为「直接发送」';
 return `<button type="button" class="sticker-text-mode st-mode-chip" id="stickerTextMode" title="${escapeHTML(sub)}" aria-label="${escapeHTML(sub)}"><span class="etm-main">${on ? '直发' : '填入'} · 切换</span></button>`;
 })();
+const bigOn = _stBigEmoji();
+const bigBtn = (_scat === 'emoji' && !_sBatch) ? (() => {
+const sub = bigOn ? '当前：大透明表情（点击切回小气泡）' : '当前：小气泡（点击切换大透明表情）';
+return `<button type="button" class="sticker-text-mode st-mode-chip sticker-big${bigOn ? ' on' : ''}" id="stickerBigEmoji" aria-pressed="${bigOn ? 'true' : 'false'}" title="${escapeHTML(sub)}" aria-label="${escapeHTML(sub)}"><span class="etm-main">${bigOn ? '大表情' : '小气泡'}</span></button>`;
+})() : '';
+const secActs = (modeBtn || bigBtn) ? `<span class="st-sec-acts">${modeBtn}${bigBtn}</span>` : '';
 root.innerHTML = unboundHtml
-+ `<div class="st-sec${modeBtn ? ' st-sec-mode' : ''}"><span class="st-sec-t">${escapeHTML(cur.label)} · ${cur.cards.length} 条</span>${modeBtn}</div>`
++ `<div class="st-sec${secActs ? ' st-sec-mode' : ''}"><span class="st-sec-t">${escapeHTML(cur.label)} · ${cur.cards.length} 条</span>${secActs}</div>`
 + `<div class="sticker-txt-grid${_sBatch ? ' batch' : ''}">${cur.cards.map((t, i) => {
         const k = _stMineTextKey(cur.key, i);
         return `<button type="button" class="sticker-txt${_sSel.has(k) ? ' sel' : ''}" data-skey="${escapeHTML(k)}" data-stxt="${escapeHTML(t)}">${escapeHTML(t)}</button>`;
@@ -24175,13 +24167,6 @@ _stAutoCloseSet(next);
 renderStickers();
 showToast(next ? '已切换：发完自动收起表情包面板' : '已切换：发完保持表情包面板打开');
 };
-const bigBtn0 = $('#stickerBigEmoji');
-if (bigBtn0) bigBtn0.onclick = () => {
-const next = !_stBigEmoji();
-_stBigEmojiSet(next);
-renderStickers();
-showToast(next ? '已切换：点 emoji 发成不带气泡的大表情' : '已切换：点 emoji 发成小气泡文字');
-};
 $('#stickerTabs').addEventListener('click', e => {
 const b = e.target.closest('.sticker-tab');
 if (!b || b.dataset.stickerTab === _stab) return;
@@ -24262,6 +24247,13 @@ const next = !_stTextDirectMode();
 _stTextDirectSet(next);
 renderStickers();
 showToast(next ? '已切换：点颜文字/emoji 直接发出' : '已切换：点颜文字/emoji 先填进输入栏，发不发由你定');
+return;
+}
+if (e.target.closest('#stickerBigEmoji')) {
+const next = !_stBigEmoji();
+_stBigEmojiSet(next);
+renderStickers();
+showToast(next ? '已切换：点 emoji 发成不带气泡的大表情' : '已切换：点 emoji 发成小气泡文字');
 return;
 }
 if (e.target.closest('#stickerImgMode')) {
@@ -38061,6 +38053,12 @@ const ik = _bubCardInks();
 return P + ' .ask-card,' + P + ' .taask-card{' + _inkDecls(ik.askPart, _CARD_INK_VARS.ask) + '}\n'
 + P + ' .message.mine .bubble.ask-card,' + P + ' .message.mine .bubble.taask-card{' + _inkDecls(ik.askMine, _CARD_INK_VARS.ask) + '}';
 }
+function _askCardWidthGuardCss() {
+const P = _BUBCSS_PRE + _BUBCSS_PLAIN;
+const sel = P + ' .bubble-wrap.ask-wrap > .bubble.ask-card,' + P + ' .bubble-wrap.ask-wrap > .bubble.taask-card';
+return sel + '{width:100%!important;min-width:min(max(224px,17em),var(--msg-fit,224px))!important;'
++ 'max-width:100%!important;box-sizing:border-box!important}';
+}
 function _dvCardLegibleCss(pre) {
 const P = pre || (_BUB_PRE0 + _BUBCSS_PLAIN);
 const ik = _bubCardInks();
@@ -38701,7 +38699,8 @@ bubbleStyle.textContent = (a.bubcssCards ? _askCardLegibleCss() + '\n' : '')
 + (_dvOn ? _dvCardLegibleCss() + '\n' : '')
 + (_clOn ? _clCardLegibleCss() + '\n' : '')
 + (_lcOn ? _lcCardLegibleCss() + '\n' : '')
-+ _userCss;
++ _userCss
++ (a.bubcssCards ? '\n' + _askCardWidthGuardCss() : '');
 const _fbCss = _bubblePaintFallbackCss();
 if (_fbCss) bubbleStyle.textContent += '\n' + _fbCss;
 if (_paintFix) b.dataset.apBubpaint = 'fallback'; else delete b.dataset.apBubpaint;
@@ -53622,8 +53621,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v34.9.9';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v34.9.9' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v35.0.0';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.0.0' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -53814,6 +53813,7 @@ let _vvBaseH = 0, _vvBaseLH = 0, _vvShellPinned = false;
 let _kbViewW = Math.round(window.innerWidth || 0);
 let _kbBaseStale = false;
 let _kbLatch = false;
+let _kbLostFocusAt = 0, _kbClosedAt = 0, _kbBgAt = 0, _kbPrevKb = false;
 const _kbForce = (() => { const m = /[?&]kb=(compress|nocompress|off|overlay)\b/.exec(String(location.search || '')); return m ? m[1] : ''; })();
 window.__kbForce = _kbForce || 'auto';
 let _kbPeakTop = 0, _kbPeakMt = 0, _kbPeakDy = 0, _kbPeakIh = 0;
@@ -53830,6 +53830,13 @@ _kbLatch = false;
 _vvShellPinned = false;
 _kbShellMode = '';
 _kbViewW = Math.round(window.innerWidth || 0);
+if (_appShell.style.height || _appShell.style.marginTop) { _appShell.style.height = ''; _appShell.style.marginTop = ''; }
+_vvApplied = null;
+};
+const _kbSoftReset = () => {
+_kbBgAt = Date.now();
+_kbLatch = false; _kbLostFocusAt = 0; _kbPrevKb = false;
+_vvShellPinned = false; _kbShellMode = '';
 if (_appShell.style.height || _appShell.style.marginTop) { _appShell.style.height = ''; _appShell.style.marginTop = ''; }
 _vvApplied = null;
 };
@@ -53948,23 +53955,50 @@ return;
 }
 const h = _vv.height;
 const _vvTextFocus = !!(document.activeElement && (document.activeElement.tagName === 'INPUT' || document.activeElement.tagName === 'TEXTAREA' || document.activeElement.isContentEditable === true));
+const _lh = window.innerHeight || h;
 const _vvDrop = _vvBaseH > 0 ? (_vvBaseH - h) : 0;
-const _layoutDropNow = Math.max(0, _vvBaseLH - (window.innerHeight || h));
+const _layoutDropNow = Math.max(0, _vvBaseLH - _lh);
 const _kbNow = _ovOn ? (_ovKb > 0) : (_vvTextFocus && (((_vv.scale || 1) <= 1.01 && h < window.innerHeight - 80) || (_vvDrop > 80 && _layoutDropNow > 80)));
 if (!_ovOn) {
-if (_kbNow) _kbLatch = true;
-else if (_kbLatch && (!_vvTextFocus || _vvDrop <= 24 || Math.abs(h - (window.innerHeight || h)) <= 24)) _kbLatch = false;
+if (_kbNow) { _kbLatch = true; _kbLostFocusAt = 0; }
+else if (_kbLatch) {
+const _ih0 = Math.round(window.innerHeight || h);
+const _layoutStill = _vvBaseLH > 0 && (_vvBaseLH - _ih0) > 24;
+const _stillShrunk = (_vvBaseH > 0 && (_vvBaseH - h) > 24) || _layoutStill;
+if (_vvTextFocus) {
+if (!_stillShrunk || Math.abs(h - _ih0) <= 24) _kbLatch = false;
+} else {
+const _grace = _layoutStill ? 900 : 300;
+if (!_kbLostFocusAt) {
+_kbLostFocusAt = Date.now();
+setTimeout(function () { try { _vvFix(); } catch (e0) {} }, _grace + 30);
+}
+if (!_stillShrunk || Date.now() - _kbLostFocusAt > _grace) { _kbLatch = false; _kbLostFocusAt = 0; }
+}
+}
 }
 const kb = _kbNow || _kbLatch;
+if (kb && !_kbPrevKb) _kbLostFocusAt = 0;
+if (!kb && _kbPrevKb) _kbClosedAt = Date.now();
+_kbPrevKb = !!kb;
 { const _cv = document.getElementById('chatView'); if (_cv && _cv.scrollTop) _cv.scrollTop = 0; }
 if (_appShell && _appShell.scrollTop) _appShell.scrollTop = 0;
-if (!kb && !_vvTextFocus) _vvBaseH = Math.round(h) || 0;
-const _lh = window.innerHeight || h;
-if (!kb && !_vvTextFocus) _vvBaseLH = Math.round(_lh) || 0;
+const _nowKB = Date.now();
+if (!kb && !_vvTextFocus) {
+const _warmKB = (_nowKB - _kbClosedAt < 1100) || (_nowKB - _kbBgAt < 900);
+const _hhNow = Math.round(h) || 0, _llNow = Math.round(_lh) || 0;
+if (!_warmKB) {
+if (_hhNow && (!_vvBaseH || _hhNow >= _vvBaseH - 24)) _vvBaseH = _hhNow;
+if (_llNow && (!_vvBaseLH || _llNow >= _vvBaseLH - 24)) _vvBaseLH = _llNow;
+}
+}
 _pinApply(kb, _vvTextFocus);
 const _layoutDrop = Math.max(0, _vvBaseLH - _lh);
 const _icbNow = _icbH();
-if (!kb && !_vvTextFocus && _icbNow > 0) _icbBase = _icbNow;
+if (!kb && !_vvTextFocus && _icbNow > 0) {
+const _warmI = (_nowKB - _kbClosedAt < 1100) || (_nowKB - _kbBgAt < 900);
+if (!_warmI && (!_icbBase || _icbNow >= _icbBase - 24)) _icbBase = _icbNow;
+}
 const _ihNow = Math.round(_lh);
 const _icbShrunk = _icbBase > 0 && (_icbBase - _icbNow) > 40 && (_icbNow - _ihNow) <= 120;
 _kbLD = _layoutDrop;
@@ -54082,7 +54116,8 @@ const _vvBurst = () => { if (typeof window.__moBurst === 'function') window.__mo
 const _vvBurstZero = () => { _kbRootZero(); _vvBurst(); };
 const _vvVisibleFix = () => {
 if (document.hidden) return;
-if (!_kbRecEditable()) _kbResetBase();
+if (!_kbRecEditable()) _kbSoftReset();
+else _kbBgAt = Date.now();
 _vvQueued = false;
 _vvFix();
 };
@@ -54225,6 +54260,8 @@ standalone = ['(display-mode: standalone)', '(display-mode: fullscreen)', '(disp
 if (!coarse) return;
 let bestH = 0, bestW = -1, since = 0, tries = 0, lastAt = 0, hinted = 0;
 const now = () => Date.now();
+let quietUntil = 0;
+const quiet = ms => { quietUntil = Math.max(quietUntil, now() + (ms || 1300)); since = 0; tries = 0; };
 let _lvhH = 0, _lvhAt = 0;
 const lvhOf = () => {
 const t = now();
@@ -54255,6 +54292,7 @@ if (r.sc > 1.01) return '';
 if (Math.abs(r.vh - r.ih) > 24) return '';
 if (editing()) return '';
 if (document.body.dataset.kb === 'on') return '';
+if (r.ih <= r.iw) return '';
 const _scrH = (r.iw > r.ih) ? Math.min(r.sw || r.sh, r.sh) : r.sh;
 if (_scrH - r.ih < 96) return '';
 if (!(r.oh >= _scrH - 8 || r.oh - r.ih >= 96)) return '';
@@ -54280,6 +54318,7 @@ try { const de = document.documentElement, h = de.style.height; de.style.height 
 function tick() {
 try {
 if (document.hidden) return;
+if (now() < quietUntil) return;
 const r = read();
 if (r.iw !== bestW) { bestW = r.iw; bestH = r.ih; since = 0; tries = 0; return; }
 if (r.ih > bestH) bestH = r.ih;
@@ -54318,10 +54357,10 @@ try { location.reload(); } catch (e) {}
 }
 tick();
 setInterval(tick, 2000);
-window.addEventListener('pageshow', () => setTimeout(tick, 400));
-window.addEventListener('orientationchange', () => setTimeout(tick, 700));
-document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(tick, 400); });
-document.addEventListener('focusout', () => setTimeout(tick, 500), true);
+window.addEventListener('pageshow', (ev) => { if (ev && ev.persisted) quiet(1400); setTimeout(tick, 600); });
+window.addEventListener('orientationchange', () => { quiet(1500); setTimeout(tick, 900); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden) { quiet(1400); setTimeout(tick, 500); } });
+document.addEventListener('focusout', () => { quiet(1100); setTimeout(tick, 600); }, true);
 window.__vpGuardTick = tick;
 } catch (e) {}
 })();
