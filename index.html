@@ -134,8 +134,8 @@
 
   </style>
 
-  <link rel="stylesheet" href="dist/app.v35.0.0.css" media="print" onload="this.media='all'">
-  <script defer src="dist/app.v35.0.0.js" fetchpriority="high"></script>
+  <link rel="stylesheet" href="dist/app.v35.0.3.css" media="print" onload="this.media='all'">
+  <script defer src="dist/app.v35.0.3.js" fetchpriority="high"></script>
 
    
   <script>
@@ -402,7 +402,7 @@
 
 
 
-      var BOOT_FILES = ['dist/app.v35.0.0.css','dist/app.v35.0.0.js'];
+      var BOOT_FILES = ['dist/app.v35.0.3.css','dist/app.v35.0.3.js'];
 
 
 
@@ -577,7 +577,12 @@
 
 
 
-        if (n >= total) { tt.textContent = '载入完成 · 共 ' + total + ' 件'; return; }
+        if (n >= total) {
+          tt.textContent = window.__yzkBooted === true
+            ? '载入完成 · 共 ' + total + ' 件'
+            : '正在准备应用…（' + total + '/' + total + ' 件）';
+          return;
+        }
 
 
 
@@ -631,7 +636,7 @@
 
 
 
-        if (_bfDone >= BOOT_FILES.length) p = 100;
+        if (_bfDone >= BOOT_FILES.length) p = window.__yzkBooted === true ? 100 : 99.4;    
 
 
 

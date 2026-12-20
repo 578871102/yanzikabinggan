@@ -329,6 +329,18 @@ if (R) {
 L.push('键盘逐帧（' + R.n + ' 帧／' + R.span + 'ms）：' + R.series);
 L.push('逐帧字段：t,kb,nx,vvH,vvTop,innerH,shellH,shellTop,chatTop,preDocTop,preDocLeft,preShellTop,preChatTop（t＝ms；nx=-1＝壳高没写内联；pre* ＝归零前读到的值）');
 } else L.push('键盘逐帧：本轮未采到（没在 iOS 真机的输入框里打过字＝无帧可记，这一行不是故障）');
+try {
+const cap = (typeof window.__kbAutoCap === 'boolean') ? (window.__kbAutoCap ? '可用（VirtualKeyboard）' : '不适用') : '未挂（旧产物/非安卓）';
+const pr = window.__kbAutoProbe || (() => { try { return JSON.parse(localStorage.getItem('ordinal-kb-auto') || 'null'); } catch (e) { return null; } })();
+let s = '键盘叠加补路: ' + cap + ' · 现在=' + ((window.__kbAutoOvOn && window.__kbAutoOvOn()) ? '开着' : '关着');
+if (pr && pr.t) {
+const fm = a => a ? (a.vv + '/' + a.ih + '/ICB' + a.icb) : '?';
+s += ' · 上次聚焦探针: ' + (pr.act || '?') + ' · ' + new Date(+pr.t).toLocaleTimeString('zh-CN')
++ ' · 视口 ' + fm(pr.snap) + (pr.now ? (' → ' + fm(pr.now)) : '')
++ (pr.ph ? (' · 焦点 ' + String(pr.ph).slice(0, 40)) : '') + (pr.kh != null ? (' · 键盘矩形高 ' + pr.kh) : '');
+} else s += ' · 还没采到聚焦探针';
+L.push(s);
+} catch (e) {}
 return L;
 }
 function diagGuardLines() {
