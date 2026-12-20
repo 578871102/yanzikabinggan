@@ -877,7 +877,10 @@ background:none !important;border-color:transparent !important;box-shadow:none !
 -webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 body[data-kb-overlay=on] #chatView{padding-bottom:calc(var(--kb-h,0px) / var(--ui-zoom,1))}
 body[data-kb-overlay=on] .view.active:not(#chatView){padding-bottom:calc(var(--kb-h,0px) / var(--ui-zoom,1))}
-
+body[data-kb-overlay=on] #chatView .scroll-bottom-btn{bottom:calc(var(--kb-h,0px) / var(--ui-zoom,1) + var(--composer-h,70px) + 12px)}
+body[data-kb-overlay=on] #chatView > .sticker-drawer{bottom:calc(var(--kb-h,0px) / var(--ui-zoom,1) + var(--composer-h,70px) + 8px);max-height:calc(100% - var(--kb-h,0px) / var(--ui-zoom,1) - var(--composer-h,70px) - 70px)}
+body[data-kb-overlay=on] #chatView > #stickerDrawer.open{height:calc((100% - var(--kb-h,0px) / var(--ui-zoom,1)) * .7)}
+body[data-kb-overlay=on] #chatView > .sticker-drawer#pokeMask{height:calc((100% - var(--kb-h,0px) / var(--ui-zoom,1)) * .5);max-height:calc(100% - var(--kb-h,0px) / var(--ui-zoom,1) - var(--composer-h,70px) - 70px)}
 .voice-rec{display:flex;align-items:center;gap:8px;box-sizing:border-box;min-height:46px;padding:6px 8px;background:var(--surface);border:1px solid var(--line);border-radius:26px}
 .voice-rec[hidden]{display:none}
 .composer.rec .composer-row{display:none}
@@ -4832,6 +4835,7 @@ input[type=range]:focus{outline:none}
 .mailbox-row.tearing{animation:envelopeTear .45s cubic-bezier(.22,.6,.36,1)}
 .mb-group .mailbox-row:nth-child(even).tearing{animation-name:envelopeTearE}
 @media(max-height:520px){.letter-textarea{min-height:120px}.letter-body-write{padding-top:18px}.letter-draft .letter-rail{padding-top:14px}}
+body[data-kb-overlay=on] .letter-page{bottom:calc(var(--kb-h,0px) / var(--ui-zoom,1))}
 body:not([data-ap-bubcsscards=on]) .message .bubble.ask-card,
 body:not([data-ap-bubcsscards=on]) .message .bubble.taask-card{
 --card-fg:var(--ink);--card-mut:var(--muted);--card-hair:var(--line);--card-fill:rgba(var(--ink-rgb),.04);
@@ -8153,6 +8157,7 @@ body[data-pl-music="chat"] #plfFloatBtn{display:none}
 .pl-own-ban{flex:none;border:0;background:none;padding:6px 4px;font-size:11px;color:var(--muted);cursor:pointer}
 .pl-own-ban.on{color:var(--ink);font-weight:600}
 .pl-own-list .pl-note{margin:6px 0 0}
+body[data-kb-overlay=on] .pl-float{bottom:calc(var(--kb-h,0px) / var(--ui-zoom,1) + var(--composer-h,70px) + 12px)}
 .moments-list{padding:6px 16px 28px}
 .mm-bar{display:flex;align-items:center;gap:8px;flex:none;padding:calc(var(--topbar-h) + var(--safe-t,env(safe-area-inset-top,0px)) + 6px) 16px 0}
 .mm-quiet{display:flex;align-items:center;gap:10px;flex:none;margin:0;padding:0 16px 6px;font-size:12px;line-height:1.55;color:var(--muted)}

@@ -1,5 +1,5 @@
 // 本件由 tools/assemble.py 生成·勿手改：源＝js/ 那些拆分件，按 assemble.json 的 js_order 拼死。改逻辑请改那一份再重跑组装
-window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.0.3.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.0.3.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.0.3.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.0.3.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.0.3.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.0.3.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.0.3.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.0.3.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.0.3.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.0.3.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.0.3.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.0.3.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.0.3.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.0.3.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.0.3.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.0.3.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.0.3.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.0.3.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.0.3.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.0.3.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.0.3.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.0.3.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.0.3.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.0.3.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.0.3.update.js"}];
+window.__LAZY_CFG__ = [{"id": "bangxie", "views": [], "url": "dist/lazy.v35.0.4.bangxie.js"}, {"id": "taask", "views": ["taask"], "url": "dist/lazy.v35.0.4.taask.js"}, {"id": "call", "views": ["calllog"], "url": "dist/lazy.v35.0.4.call.js"}, {"id": "anniv", "views": ["anniversary"], "url": "dist/lazy.v35.0.4.anniv.js"}, {"id": "stats", "views": ["stats"], "url": "dist/lazy.v35.0.4.stats.js"}, {"id": "lstats", "views": ["letterstats"], "url": "dist/lazy.v35.0.4.lstats.js"}, {"id": "ptools", "views": ["replyhelp", "screen"], "url": "dist/lazy.v35.0.4.ptools.js"}, {"id": "cardtidy", "views": ["cardtidy"], "url": "dist/lazy.v35.0.4.cardtidy.js"}, {"id": "shixun", "views": ["shixun"], "url": "dist/lazy.v35.0.4.shixun.js"}, {"id": "moments", "views": ["moments"], "url": "dist/lazy.v35.0.4.moments.js"}, {"id": "games", "views": ["games"], "url": "dist/lazy.v35.0.4.games.js"}, {"id": "divine", "views": ["divine", "divinedex"], "url": "dist/lazy.v35.0.4.divine.js"}, {"id": "xinxun", "views": ["xinxun"], "url": "dist/lazy.v35.0.4.xinxun.js"}, {"id": "cardfit", "views": ["cardfit"], "url": "dist/lazy.v35.0.4.cardfit.js"}, {"id": "emoown", "views": ["emoown"], "url": "dist/lazy.v35.0.4.emoown.js"}, {"id": "presetown", "views": ["presetown"], "url": "dist/lazy.v35.0.4.presetown.js"}, {"id": "player", "views": ["player"], "url": "dist/lazy.v35.0.4.player.js"}, {"id": "couple", "views": ["couple"], "url": "dist/lazy.v35.0.4.couple.js"}, {"id": "home", "views": ["home"], "url": "dist/lazy.v35.0.4.home.js"}, {"id": "cards", "views": ["cards", "syscards"], "url": "dist/lazy.v35.0.4.cards.js"}, {"id": "beauty", "views": ["apcss", "looklib", "soloframe", "quoteframe", "fontcss"], "url": "dist/lazy.v35.0.4.beauty.js"}, {"id": "sleeproom", "views": ["sleeproom"], "url": "dist/lazy.v35.0.4.sleeproom.js"}, {"id": "cjian", "views": ["cjian", "cjown"], "url": "dist/lazy.v35.0.4.cjian.js"}, {"id": "deal", "views": ["deal"], "url": "dist/lazy.v35.0.4.deal.js"}, {"id": "update", "views": ["update"], "url": "dist/lazy.v35.0.4.update.js"}];
 let data;
 window.__jsAlive = 1;
 const DIAG_ERRS_KEY = 'ordinal-diag-errs';
@@ -53808,8 +53808,8 @@ srBedTick();
 };
 window.__srBedProbe.tickNow = function () { srBedTick(); };
 })();
-window.APP_VER = 'v35.0.3';
-function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.0.3' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
+window.APP_VER = 'v35.0.4';
+function markStep(s) { const e = document.getElementById('splashStep'); if (e) e.textContent = 'v35.0.4' + s; try { if (window.__bootMark) window.__bootMark(s); } catch (e2) {} }
 function _mmSchSync() {
 if (typeof startMomentsScheduler !== 'function' || typeof pauseMomentsScheduler !== 'function') return;
 if (window.__mmSchPaused) pauseMomentsScheduler(); else startMomentsScheduler();
@@ -54070,7 +54070,7 @@ try { _vkApi.overlaysContent = true; } catch (e) {}
 try { _vkApi.addEventListener('geometrychange', _ovApply); } catch (e) {}
 window.addEventListener('pagehide', () => { try { _vkApi.removeEventListener('geometrychange', _ovApply); } catch (e) {} }, { once: true });
 }
-let _autoOvOn = false, _autoOvH = 0, _autoOvTrying = false;
+let _autoOvOn = false, _autoOvH = 0, _autoOvTrying = false, _autoOvArmed = false;
 const _autoOvCap = (() => {
 try {
 if (_ovOn || _kbForce === 'off') return false;
@@ -54093,7 +54093,7 @@ const _autoOvSnap = () => ({ vv: Math.round(_vv.height) || 0, ih: Math.round(win
 const _autoOvShow = (h, snap) => {
 if (!(h > 0)) return;
 const was = _autoOvOn;
-_autoOvOn = true; _autoOvH = h; _autoOvTrying = false;
+_autoOvOn = true; _autoOvH = h; _autoOvTrying = false; _autoOvArmed = true;
 try { document.documentElement.style.setProperty('--kb-h', h + 'px'); } catch (e) {}
 document.body.dataset.kbOverlay = 'on';
 document.body.dataset.kb = 'on';
@@ -54125,7 +54125,7 @@ _autoOvProbe({ t: Date.now(), act: 'off', snap: null, now: _autoOvSnap(), ph: ''
 }
 };
 const _autoOvApply = () => {
-if (!_autoOvTrying && !_autoOvOn) return;
+if (!_autoOvTrying && !_autoOvOn && !_autoOvArmed) return;
 let top = 0, kh = 0;
 try { const r = _vkApi.boundingRect || {}; top = Math.round(r.top || 0); kh = Math.round(r.height || 0); } catch (e) { kh = 0; }
 const ih = Math.round(window.innerHeight || 0);
@@ -54133,7 +54133,16 @@ const h = (kh > 60 && top > 0 && ih > top) ? Math.max(0, ih - top) : 0;
 if (h > 0) _autoOvShow(h);
 else if (_autoOvOn) _autoOvHide();
 };
-const _autoOvGeom = () => { if (_autoOvTrying || _autoOvOn) _autoOvApply(); };
+const _autoOvGeom = () => { if (_autoOvTrying || _autoOvOn || _autoOvArmed) _autoOvApply(); };
+const _autoOvRelease = () => {
+if (_autoOvEditable(document.activeElement)) return;
+if (_autoOvOn) _autoOvApply();
+if (_autoOvOn) return;
+if (_autoOvTrying || _autoOvArmed) {
+_autoOvTrying = false; _autoOvArmed = false;
+try { _vkApi.overlaysContent = false; } catch (e) {}
+}
+};
 if (_autoOvCap) {
 let _autoOvTid = 0;
 document.addEventListener('focusin', e => {
@@ -54173,9 +54182,12 @@ if (_autoOvOn && !_autoOvEditable(document.activeElement)) {
 _autoOvApply();
 if (_autoOvOn) _autoOvHide();
 }
+setTimeout(_autoOvRelease, 80);
 }, 260);
+else setTimeout(_autoOvRelease, 80);
 }, 140);
 }, true);
+document.addEventListener('visibilitychange', () => { if (document.hidden) _autoOvRelease(); });
 try { _vkApi.addEventListener('geometrychange', _autoOvGeom); } catch (e) {}
 window.addEventListener('pagehide', () => { try { _vkApi.removeEventListener('geometrychange', _autoOvGeom); } catch (e) {} }, { once: true });
 }
@@ -54238,7 +54250,6 @@ _vvQueued = false;
 if (_autoOvOn || _autoOvTrying) { _autoOvApply(); if (_autoOvOn) return; }
 const _vwNow = Math.round(window.innerWidth || 0);
 if (_vwNow !== _kbViewW) _kbResetBase(_kbRecEditable());
-if (_kbBaseStale && !_kbRecEditable()) { _vvBaseH = Math.round(_vv.height) || 0; _vvBaseLH = Math.round(window.innerHeight) || 0; _kbBaseStale = false; }
 try {
 if (document.documentElement.classList.contains('ios-pin') && document.body.dataset.kbFix !== 'off') {
 if (!_kbRec.on && _kbRecEditable()) { _kbRec.on = true; _kbRec.t0 = _kbRecNow(); _kbRec.frames.length = 0; _kbRec.last = ''; }
@@ -54286,7 +54297,11 @@ _kbPrevKb = !!kb;
 { const _cv = document.getElementById('chatView'); if (_cv && _cv.scrollTop) _cv.scrollTop = 0; }
 if (_appShell && _appShell.scrollTop) _appShell.scrollTop = 0;
 const _nowKB = Date.now();
-if (!kb && !_vvTextFocus) {
+if (!kb && !_vvTextFocus && _kbBaseStale) {
+_vvBaseH = Math.round(h) || 0;
+_vvBaseLH = Math.round(_lh) || 0;
+_kbBaseStale = false;
+} else if (!kb && !_vvTextFocus) {
 const _warmKB = (_nowKB - _kbClosedAt < 1100) || (_nowKB - _kbBgAt < 900);
 const _hhNow = Math.round(h) || 0, _llNow = Math.round(_lh) || 0;
 if (!_warmKB) {
